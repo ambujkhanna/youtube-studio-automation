@@ -473,7 +473,7 @@
       "video_id": "qcngBDu9I8g",
       "url": "https://www.youtube.com/shorts/qcngBDu9I8g",
       "uploaded_at": "2026-11-28T23:23:11+05:30",
-      "thumbnail_checked": "2026-11-29T23:49+05:30 set"
+      "thumbnail_checked": "2026-12-01T04:28+05:30 set"
     },
     "ep031": {
       "voices": "chatterbox",
@@ -492,7 +492,8 @@
       "status": "uploaded",
       "video_id": "t2lxtehjhDQ",
       "url": "https://www.youtube.com/shorts/t2lxtehjhDQ",
-      "uploaded_at": "2026-11-29T23:49:30+05:30"
+      "uploaded_at": "2026-11-29T23:49:30+05:30",
+      "thumbnail_checked": "2026-12-01T04:27+05:30 set"
     },
     "ep032": {
       "voices": "chatterbox",
@@ -501,10 +502,17 @@
         "ok": true
       },
       "title": "What Is AGI? (And Is It Here?)",
-      "rendered_at": "2026-11-30T11:29:22+05:30",
+      "rendered_at": "2026-12-01T04:24:46+05:30",
       "duration_s": 59.8,
-      "status": "rendered",
-      "note": "dry run"
+      "status": "uploaded",
+      "publish_at_ist": "2026-12-01T18:20+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1993436438295108), cover set",
+      "instagram": "posted (reel 18137536369775307) with the 2.4 Mbps copy, designed cover",
+      "video_id": "sO_SYcMw10w",
+      "url": "https://www.youtube.com/shorts/sO_SYcMw10w",
+      "uploaded_at": "2026-12-01T04:27:43+05:30"
     }
   }
 }
