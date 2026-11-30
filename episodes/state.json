@@ -413,7 +413,7 @@
       "video_id": "oYOvs2YJiCQ",
       "url": "https://www.youtube.com/shorts/oYOvs2YJiCQ",
       "uploaded_at": "2026-11-26T01:12:46+05:30",
-      "thumbnail_checked": "2026-11-27T00:50+05:30 set"
+      "thumbnail_checked": "2026-11-28T00:49+05:30 set"
     },
     "ep028": {
       "voices": "chatterbox",
@@ -432,7 +432,67 @@
       "status": "uploaded",
       "video_id": "yJPa42g6FBQ",
       "url": "https://www.youtube.com/shorts/yJPa42g6FBQ",
-      "uploaded_at": "2026-11-27T00:49:55+05:30"
+      "uploaded_at": "2026-11-27T00:49:55+05:30",
+      "thumbnail_checked": "2026-11-28T23:23+05:30 set"
+    },
+    "ep029": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.992,
+        "ok": true
+      },
+      "title": "What Are AI Agents and Can They Work for You?",
+      "rendered_at": "2026-11-28T00:47:28+05:30",
+      "duration_s": 50.41,
+      "publish_at_ist": "2026-11-28T17:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2333867674078507), cover set",
+      "instagram": "posted (reel 18032904092692463) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "SXiKafqC5h0",
+      "url": "https://www.youtube.com/shorts/SXiKafqC5h0",
+      "uploaded_at": "2026-11-28T00:49:07+05:30",
+      "thumbnail_checked": "2026-11-29T23:50+05:30 set"
+    },
+    "ep030": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Translation Works",
+      "rendered_at": "2026-11-28T23:21:33+05:30",
+      "duration_s": 61.38,
+      "publish_at_ist": "2026-11-29T17:05+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1797164688066513), cover set",
+      "instagram": "posted (reel 18128309123291763) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "qcngBDu9I8g",
+      "url": "https://www.youtube.com/shorts/qcngBDu9I8g",
+      "uploaded_at": "2026-11-28T23:23:11+05:30",
+      "thumbnail_checked": "2026-11-29T23:49+05:30 set"
+    },
+    "ep031": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Will AI Take My Job?",
+      "rendered_at": "2026-11-29T23:41:09+05:30",
+      "duration_s": 62.04,
+      "publish_at_ist": "2026-11-30T18:55+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 882349944968679), cover set",
+      "instagram": "failed: 1) direct: [3 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [2.4 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.8 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.2 Mbps] HTTP 400: ProcessingFailedErro | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "t2lxtehjhDQ",
+      "url": "https://www.youtube.com/shorts/t2lxtehjhDQ",
+      "uploaded_at": "2026-11-29T23:49:30+05:30"
     }
   }
 }
