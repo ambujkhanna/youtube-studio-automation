@@ -493,7 +493,7 @@
       "video_id": "t2lxtehjhDQ",
       "url": "https://www.youtube.com/shorts/t2lxtehjhDQ",
       "uploaded_at": "2026-11-29T23:49:30+05:30",
-      "thumbnail_checked": "2026-12-02T09:06+05:30 set"
+      "thumbnail_checked": "2026-12-02T12:47+05:30 set"
     },
     "ep032": {
       "voices": "chatterbox",
@@ -513,7 +513,26 @@
       "video_id": "sO_SYcMw10w",
       "url": "https://www.youtube.com/shorts/sO_SYcMw10w",
       "uploaded_at": "2026-12-01T04:27:43+05:30",
-      "thumbnail_checked": "2026-12-02T09:06+05:30 set"
+      "thumbnail_checked": "2026-12-02T12:47+05:30 set"
+    },
+    "ep033": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Does AI Use a Lot of Energy?",
+      "rendered_at": "2026-12-02T12:45:08+05:30",
+      "duration_s": 57.75,
+      "publish_at_ist": "2026-12-02T17:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1130589652941554), cover set",
+      "instagram": "posted (reel 18110908901123308) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "QR8EZa7MAAo",
+      "url": "https://www.youtube.com/shorts/QR8EZa7MAAo",
+      "uploaded_at": "2026-12-02T12:46:55+05:30"
     }
   }
 }
