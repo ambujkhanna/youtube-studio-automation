@@ -513,7 +513,7 @@
       "video_id": "sO_SYcMw10w",
       "url": "https://www.youtube.com/shorts/sO_SYcMw10w",
       "uploaded_at": "2026-12-01T04:27:43+05:30",
-      "thumbnail_checked": "2026-12-03T14:02+05:30 set"
+      "thumbnail_checked": "2026-12-03T17:30+05:30 set"
     },
     "ep033": {
       "voices": "chatterbox",
@@ -533,7 +533,26 @@
       "video_id": "QR8EZa7MAAo",
       "url": "https://www.youtube.com/shorts/QR8EZa7MAAo",
       "uploaded_at": "2026-12-02T12:46:55+05:30",
-      "thumbnail_checked": "2026-12-03T14:02+05:30 set"
+      "thumbnail_checked": "2026-12-03T17:29+05:30 set"
+    },
+    "ep034": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "title": "Robots vs AI: What's the Difference?",
+      "rendered_at": "2026-12-03T17:27:43+05:30",
+      "duration_s": 58.15,
+      "publish_at_ist": "2026-12-03T19:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1149120001421472), cover set",
+      "instagram": "posted (reel 18124135447994625) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "MBqwimOIlO0",
+      "url": "https://www.youtube.com/shorts/MBqwimOIlO0",
+      "uploaded_at": "2026-12-03T17:29:25+05:30"
     }
   }
 }
