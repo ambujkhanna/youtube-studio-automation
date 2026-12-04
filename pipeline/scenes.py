@@ -420,7 +420,50 @@ def build_timeline(E, i, t0, t1, sc):
     E.el(t0, t1, _safe(draw), None, (E.BCX, E.BCY))
 
 
-BUILDERS.update({"tiles": build_tiles, "timeline": build_timeline})
+
+def build_tokens(E, i, t0, t1, sc):
+    """Show a phrase splitting into readable token chunks, then recombining into an AI-ready sequence."""
+    raw = sc.get("items") or [{"label": part} for part in sc.get("text", "I love AI").split()]
+    items = raw[:6]
+    n = len(items)
+    if not n: return
+    top = _title(E, i, t0, t1, sc) + 34
+    # The first spoken cue starts the demonstration; subsequent chunks arrive in a deliberate sequence.
+    start = E.cue_t(i, sc, t0 + 0.35)
+    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
+    gap = 18
+    w = min(220, (E.BW - 100 - gap * (n - 1)) / n)
+    h = 172
+    x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+    cy = top + (E.BY + E.BH - top) * 0.43
+    def draw(c, t, e):
+        current = max([k for k in range(n) if t >= times[k]] or [-1])
+        # A scanning beam makes the segmentation visibly progress instead of leaving a static icon.
+        for k, it in enumerate(items):
+            if t < times[k] - 0.04: continue
+            active = k == current
+            u = _back((t - times[k]) / 0.32)
+            x = x0 + k * (w + gap)
+            fill = ("#DCEBFF" if active else "#F1F4F8") if not _studio() else "#FFFFFF"
+            edge = "#2878E8" if active else "#CBD5E1"
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p("#1F2D44", 0.08, blur=10))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(fill, 1))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(edge, 1, 5 if active else 2))
+            c.save(); c.translate(x + w / 2, cy); c.scale(0.88 + 0.12 * u, 0.88 + 0.12 * u)
+            E.big_text(c, it.get("label", ""), 0, 0, 48, NAVY, w - 24, lines=2, min_size=28)
+            c.restore()
+            if active:
+                c.drawCircle(x + w - 18, cy - h / 2 + 18, 9 + 3 * math.sin(t * 8), _p("#2ECC71"))
+        if current >= 0:
+            x = x0 + current * (w + gap) + w / 2
+            c.drawLine(x0 + w / 2, cy + h / 2 + 36, x, cy + h / 2 + 36, _p("#2F80ED", 1, 9))
+        # The chunks visually become one sequence after the final piece arrives.
+        if t >= times[-1] + 0.35:
+            E.big_text(c, "TOKENS → AI", E.BCX, cy + h / 2 + 132, 42, "#2878E8", E.BW - 80, lines=1, min_size=28)
+    E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+
+
+BUILDERS.update({"tiles": build_tiles, "timeline": build_timeline, "tokens": build_tokens})
 
 
 def use_for_lists(BUILD, E):
