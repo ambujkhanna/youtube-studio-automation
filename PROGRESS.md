@@ -412,3 +412,18 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Re-ran that workflow (attempt 2) using the current repository secret; OAuth refresh, read-only analytics collection, growth brief generation, tests and artifact upload all completed successfully.
 - [x] Together with successful retry 44603311245, this confirms the current AInation analytics refresh token is working. The upload secret `YT_REFRESH_TOKEN` was not changed.
 - [ ] Safe Daily Short dry-run remains pending; select only `Dry run (render only, nothing uploaded)`, and for the previous episode-ID regression use `EP020`.
+
+
+## 2026-12-04 — AInation visual explanation engine
+- Started `feature/visual-explanation-engine` from current `main`.
+- Added a dedicated `tokens` animated scene: text chunks appear progressively, the active chunk is highlighted, a scan/progress line advances, and the final token sequence is shown. This directly supports explanations such as tokenization instead of relying on a static document/puzzle icon.
+- Registered `tokens` in the AInation episode validator and documented authoring guidance: visual beat target 2–4 seconds; avoid unchanged explanatory boards beyond 5 seconds except where the explanation warrants it.
+- Preserved Dad/Teen, classic room, camera style, existing scene builders and 3D icon handling.
+- Validation/rendering status: source-level change prepared; local renderer and GitHub Actions have not yet been run. A sample MP4 render is still required before calling the visual improvement verified.
+
+
+## 2026-12-04T18:45:00+05:30 (2026-12-04T13:15:00Z) — AInation topic-specific road graphics
+- Owner approved replacing generic green ticks/red crosses with meaningful illustrations and diagrams tied to the narration.
+- Added a dedicated `road_scene` design in the visual-engine branch: moving road/car, lane markings, detected road users and signs; hazard mode adds animated rain, wet-road highlights, roadworks cones/barricades and unexpected-hazard visuals.
+- Updated ep035 to use the existing self-driving-car hero artwork and the new road scenes for traffic detection and difficult conditions.
+- Added validator registration and authoring documentation. Pending: syntax/episode validation, workflow render, artifact inspection and owner visual approval. Do not merge until the preview is reviewed.

@@ -108,3 +108,35 @@ Two board types put **real** pictures in the card. They use no API key and are c
 ## Ideas for the next scenes
 
 `zoom_in` (look inside: a heart, a cell, a computer chip) · `build_up` (parts assemble: a sandwich, a robot) · `day_night` (Earth turns, Sun and Moon) · `food_chain` · `tokens` (a sentence splits into coloured chunks for AInation). Add them to `pipeline/scenes.py`, `BUILDERS` and the validator's `TYPES`.
+
+
+## Token-by-token explanation (AInation)
+
+Use `tokens` when explaining tokenization or another concept where a whole becomes smaller pieces. It animates each chunk into its own card, moves a scan/progress line across the phrase, highlights the active chunk, then reveals the combined `TOKENS → AI` step. Use 2–6 short `items`; each item may have a cue word from the spoken line. If item cues are omitted, chunks arrive in sequence after the scene's `cue`.
+
+```json
+{"type":"tokens","title":"TEXT BECOMES TOKENS","cue":"token","items":[
+  {"label":"Hel","cue":"piece"},
+  {"label":"lo"},
+  {"label":"AI"}
+]}
+```
+
+For new Shorts, prefer a visual demonstration (for example `tokens`, `flow`, `transform` or `lifecycle`) whenever dialogue describes something being split, processed, moved or changed. Keep static `big` boards for a single key fact, not as a substitute for a process demonstration. Target a meaningful visual change every 2–4 seconds; avoid leaving an unchanged explanatory graphic for more than 5 seconds unless the spoken explanation genuinely needs it.
+
+
+## Topic-specific road scenes (AInation, 2026-12-04)
+
+Use `road_scene` when an explanation is about real road objects or driving conditions. It draws an animated road with lane markings and a moving car; `mode: "traffic"` progressively introduces vehicles, pedestrians, bikes and traffic signs with detection frames. `mode: "hazards"` progressively demonstrates heavy rain, roadworks and unexpected hazards using falling rain, wet-road reflections, cones and barricades. This replaces generic checklist ticks/crosses with the actual subjects being discussed.
+
+Example:
+```json
+{"type":"road_scene","title":"WHAT THE CAR DETECTS","mode":"traffic","items":[
+ {"label":"Cars","icon":"🚙","cue":"cars"},
+ {"label":"People","icon":"🚶","cue":"people"},
+ {"label":"Bikes","icon":"🚲","cue":"bikes"},
+ {"label":"Road signs","icon":"🚦","cue":"signs"}
+]}
+```
+
+Use `mode: "hazards"` with rain, roadworks and unusual-hazard items for limitations. Keep cues tied to words spoken in the line. The new renderer scene is currently a vector/3D-icon hybrid; it does not yet use generated photorealistic video footage.
