@@ -791,3 +791,11 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - 2026-11-23 07:15 IST (01:45 UTC): Owner: decide more languages on data → **audience by country** added to analytics. **Weekly Kaggle art run** built (secrets added; first manual run next). Hybrid trend model option. AInation board bridge. **docs/PLATFORMS.md** for more platforms (advice: Threads → Pinterest → LinkedIn → Bluesky).
 - 2026-11-23 08:30 IST (03:00 UTC): **Plans:** make the code private but keep free runs (docs/PRIVATE_CODE_PLAN.md), Pinterest for kids (docs/PINTEREST_PLAN.md); open tasks in **docs/TODO.md**. LICENSE: All rights reserved. 14B model not better than 7B.
 - 2026-11-23 09:15 IST (03:45 UTC): ▶ CURRENT STATE snapshot added at the top of this file; HOW_IT_WORKS.md refreshed.
+
+
+## 2026-12-04 — AInation visual explanation upgrade (in progress)
+- Owner approved improving graphical explanations based on the supplied AInation Short reference.
+- Reviewed the existing renderer: board scenes persist until the next board; `big` scenes can hold one icon/label across multiple dialogue lines. Existing animated scene infrastructure already supports lifecycle, flow and transform.
+- New branch: `feature/visual-explanation-engine` from `main`.
+- Added `tokens` scene concept to show a phrase splitting into chunks, active-token highlighting and a progressive scan line, then a combined TOKENS → AI outcome. Registered it in validation and documented visual pacing guidance.
+- No render or CI verification has been completed yet. Next: run validation/CI, inspect any errors, then request owner review through a PR.
