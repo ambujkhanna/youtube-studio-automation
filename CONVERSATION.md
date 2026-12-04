@@ -799,3 +799,7 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - New branch: `feature/visual-explanation-engine` from `main`.
 - Added `tokens` scene concept to show a phrase splitting into chunks, active-token highlighting and a progressive scan line, then a combined TOKENS → AI outcome. Registered it in validation and documented visual pacing guidance.
 - No render or CI verification has been completed yet. Next: run validation/CI, inspect any errors, then request owner review through a PR.
+
+
+## 2026-12-04T18:45:00+05:30 (2026-12-04T13:15:00Z) — User approval: improve topic-specific graphics
+User rejected generic green ticks/red crosses in the AInation self-driving-car Short and asked for real topic visuals (rain, people, cars, signs, roadworks). Decision: preserve Dad/Teen and the classic room, but make the board a visual demonstration. Implemented a new `road_scene` renderer concept and updated ep035 to use topic-specific road graphics instead of checklists. Existing `ain_self_driving` artwork is reused for the sensor introduction. This is a vector/3D-icon hybrid, not photorealistic video footage. Validation and a new rendered preview are still required; PR #21 must remain unmerged until review.
