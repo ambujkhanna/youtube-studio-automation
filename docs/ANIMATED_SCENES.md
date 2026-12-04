@@ -108,3 +108,18 @@ Two board types put **real** pictures in the card. They use no API key and are c
 ## Ideas for the next scenes
 
 `zoom_in` (look inside: a heart, a cell, a computer chip) · `build_up` (parts assemble: a sandwich, a robot) · `day_night` (Earth turns, Sun and Moon) · `food_chain` · `tokens` (a sentence splits into coloured chunks for AInation). Add them to `pipeline/scenes.py`, `BUILDERS` and the validator's `TYPES`.
+
+
+## Token-by-token explanation (AInation)
+
+Use `tokens` when explaining tokenization or another concept where a whole becomes smaller pieces. It animates each chunk into its own card, moves a scan/progress line across the phrase, highlights the active chunk, then reveals the combined `TOKENS → AI` step. Use 2–6 short `items`; each item may have a cue word from the spoken line. If item cues are omitted, chunks arrive in sequence after the scene's `cue`.
+
+```json
+{"type":"tokens","title":"TEXT BECOMES TOKENS","cue":"token","items":[
+  {"label":"Hel","cue":"piece"},
+  {"label":"lo"},
+  {"label":"AI"}
+]}
+```
+
+For new Shorts, prefer a visual demonstration (for example `tokens`, `flow`, `transform` or `lifecycle`) whenever dialogue describes something being split, processed, moved or changed. Keep static `big` boards for a single key fact, not as a substitute for a process demonstration. Target a meaningful visual change every 2–4 seconds; avoid leaving an unchanged explanatory graphic for more than 5 seconds unless the spoken explanation genuinely needs it.
