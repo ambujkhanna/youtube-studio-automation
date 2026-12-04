@@ -803,3 +803,7 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 
 ## 2026-12-04T18:45:00+05:30 (2026-12-04T13:15:00Z) — User approval: improve topic-specific graphics
 User rejected generic green ticks/red crosses in the AInation self-driving-car Short and asked for real topic visuals (rain, people, cars, signs, roadworks). Decision: preserve Dad/Teen and the classic room, but make the board a visual demonstration. Implemented a new `road_scene` renderer concept and updated ep035 to use topic-specific road graphics instead of checklists. Existing `ain_self_driving` artwork is reused for the sensor introduction. This is a vector/3D-icon hybrid, not photorealistic video footage. Validation and a new rendered preview are still required; PR #21 must remain unmerged until review.
+
+
+## 2026-12-04 — Automatic visual planner
+User approved moving beyond episode-specific scene additions to automatic visual planning for both AInation and CurioKids. Created `feature/automatic-visual-planner` in each repository. The converter calls an in-repo deterministic planner when no manual board hint is supplied. Each channel keeps its own renderer and asset style. This is an initial rules-based implementation, not yet a general LLM semantic planner; validation and tests are required before merge.

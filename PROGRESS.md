@@ -427,3 +427,9 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added a dedicated `road_scene` design in the visual-engine branch: moving road/car, lane markings, detected road users and signs; hazard mode adds animated rain, wet-road highlights, roadworks cones/barricades and unexpected-hazard visuals.
 - Updated ep035 to use the existing self-driving-car hero artwork and the new road scenes for traffic detection and difficult conditions.
 - Added validator registration and authoring documentation. Pending: syntax/episode validation, workflow render, artifact inspection and owner visual approval. Do not merge until the preview is reviewed.
+
+
+## 2026-12-04 — Automatic visual planner
+- Added deterministic topic-aware scene selection to custom-script conversion. Explicit author hints retain priority; planner handles scripts without hints.
+- Scene families currently selected: road/traffic and driving hazards, water cycle, plant growth, tokenization, and input-process-output flows; conservative picture fallback otherwise.
+- This first version is rules-based, not general semantic understanding. Pending syntax/episode validation and representative planner tests; no render is claimed yet.
