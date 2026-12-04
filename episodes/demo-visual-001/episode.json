@@ -28,7 +28,7 @@
   },
   "loop_card": {
     "text": "How does AI read your words?",
-    "cue": "words",
+    "cue": "AI",
     "left": "chat",
     "right": "brain"
   },
@@ -93,7 +93,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Exactly. A token can be a whole word, part of a word, punctuation, or even a space.",
+      "text": "Exactly. A token can be a whole word, part of a word, a word piece, punctuation, or even a space.",
       "board": {
         "type": "flow",
         "title": "WHAT CAN A TOKEN BE?",
