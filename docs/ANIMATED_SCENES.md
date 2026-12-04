@@ -140,3 +140,7 @@ Example:
 ```
 
 Use `mode: "hazards"` with rain, roadworks and unusual-hazard items for limitations. Keep cues tied to words spoken in the line. The new renderer scene is currently a vector/3D-icon hybrid; it does not yet use generated photorealistic video footage.
+
+
+## Automatic visual planning
+Custom scripts are passed through `pipeline/visual_planner.py` when no explicit board hint is supplied. Manual hints remain authoritative. Conservative topic signals select dedicated scenes for road/traffic and driving hazards, the water cycle, plant growth, tokenization, and clearly signalled input-process-output flows. If no dedicated scene is a confident match, the planner uses a relevant subject icon or the existing big-board fallback. This first version is deterministic keyword-based planning, not general semantic understanding; ambiguous topics are not forced into unrelated scenes.
