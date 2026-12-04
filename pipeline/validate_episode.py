@@ -5,7 +5,7 @@
 import json, os, sys
 
 TYPES = {"chat", "permission", "title", "big", "steps", "compare", "checklist", "summary", "poem", "gallery", "body", "cycle", "journey", "orbit",
-         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
+         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
 CAST = {"DAD", "TEEN"}
 LEGACY_ICONS = {"chat", "robot", "check", "sun", "train", "doc", "lock", "target", "search", "calendar", "mail", "suitcase",
                 "warn", "x", "user", "bulb", "shield", "coin", "eye", "book", "globe", "brain", "phone"}
