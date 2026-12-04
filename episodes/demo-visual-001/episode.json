@@ -28,7 +28,7 @@
   },
   "loop_card": {
     "text": "How does AI read your words?",
-    "cue": "AI",
+    "cue": "ai",
     "left": "chat",
     "right": "brain"
   },
