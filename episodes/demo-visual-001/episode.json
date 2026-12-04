@@ -1,0 +1,159 @@
+{
+  "id": "demo-visual-001",
+  "slug": "visual-explanation-demo",
+  "status": "draft",
+  "title": "How AI Reads Your Words",
+  "cover_text": "WORDS INTO TOKENS",
+  "description": "A visual demonstration of how an AI system breaks text into tokens before processing it.\\n\\nAInation Studio — AI, explained simply.",
+  "hashtags": [
+    "#AI",
+    "#Tokens",
+    "#AIExplained",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI tokens",
+    "tokenization explained",
+    "how AI reads text"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How does AI read your words?",
+    "cue": "words",
+    "left": "chat",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "When I type a sentence into AI, does it read every word just like I do?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "chat",
+          "label": "YOUR TEXT"
+        },
+        "right": {
+          "icon": "brain",
+          "label": "AI MODEL"
+        },
+        "mid": "→",
+        "subtitle": "How AI reads your words"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Not exactly. First, it breaks the text into smaller pieces called tokens.",
+      "board": {
+        "type": "big",
+        "icon": "doc",
+        "text": "TEXT → TOKENS",
+        "cue": "tokens"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Smaller pieces? Show me."
+    },
+    {
+      "who": "TEEN",
+      "text": "Take the phrase Hello world. The system can split it into pieces like Hel, lo, and world. Watch them appear one by one.",
+      "board": {
+        "type": "tokens",
+        "title": "ONE PHRASE, MANY TOKENS",
+        "cue": "Hello",
+        "items": [
+          {
+            "label": "Hel",
+            "cue": "Hel"
+          },
+          {
+            "label": "lo",
+            "cue": "lo"
+          },
+          {
+            "label": "world",
+            "cue": "world"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So a token is not always a whole word?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Exactly. A token can be a whole word, part of a word, punctuation, or even a space.",
+      "board": {
+        "type": "flow",
+        "title": "WHAT CAN A TOKEN BE?",
+        "items": [
+          {
+            "icon": "📖",
+            "label": "Whole word",
+            "cue": "word"
+          },
+          {
+            "icon": "🔤",
+            "label": "Word piece",
+            "cue": "piece"
+          },
+          {
+            "icon": "✳️",
+            "label": "Punctuation",
+            "cue": "punctuation"
+          }
+        ],
+        "packet": "🔹"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "And what happens after the text becomes tokens?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The model processes those tokens and uses them to work out what comes next, building a response piece by piece.",
+      "board": {
+        "type": "flow",
+        "title": "FROM TOKENS TO RESPONSE",
+        "items": [
+          {
+            "icon": "🔹",
+            "label": "Tokens",
+            "cue": "tokens"
+          },
+          {
+            "icon": "🧠",
+            "label": "AI model",
+            "cue": "model"
+          },
+          {
+            "icon": "💬",
+            "label": "Response",
+            "cue": "response"
+          }
+        ],
+        "packet": "✨"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Now I understand. AI reads text in pieces, not just whole words."
+    },
+    {
+      "who": "TEEN",
+      "text": "That's it! What AI concept should we explain next? Drop it in the comments. Subscribe to AI Nation Studio and share this with a friend!"
+    }
+  ]
+}
