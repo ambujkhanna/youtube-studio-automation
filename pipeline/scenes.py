@@ -332,8 +332,92 @@ def build_plant_growth(E, i, t0, t1, sc):
     E.el(t0, t1, _safe(draw), None, (px, gy))
 
 
+
+
+# ------------------------------------------------------------------ road_scene: topic-specific road visuals, not generic yes/no marks
+def build_road_scene(E, i, t0, t1, sc):
+    """Animated road demonstration: recognisable vehicles, people, signs, rain and roadworks."""
+    items = sc.get("items", [])[:4]
+    if not items: return
+    top = _title(E, i, t0, t1, sc) + 4
+    times = _times(E, i, t0, items, 0.9)
+    L, R = E.BX + 42, E.BX + E.BW - 42
+    road_top = top + (E.BY + E.BH - top) * 0.36
+    road_bottom = E.BY + E.BH - 62
+    road_mid = (road_top + road_bottom) / 2
+    mode = sc.get("mode", "traffic")
+
+    def draw(c, t, e):
+        # Sky / roadside
+        c.drawRect(skia.Rect.MakeLTRB(L, road_top - 72, R, road_bottom), _p("#EAF5FF"))
+        c.drawRect(skia.Rect.MakeLTRB(L, road_top + 76, R, road_bottom), _p("#D9EAD3"))
+        # Road surface and shoulder
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(L, road_top + 120, R, road_bottom + 36), 24, 24), _p("#4B5563"))
+        c.drawLine(L + 10, road_top + 128, R - 10, road_top + 128, _p("#FFFFFF", 0.85, 7))
+        c.drawLine(L + 10, road_bottom + 24, R - 10, road_bottom + 24, _p("#FFFFFF", 0.85, 7))
+        # Animated lane dashes
+        dash_y = road_mid + 72
+        offset = (t * 105) % 150
+        x = L - 150 + offset
+        while x < R:
+            c.drawRRect(_rr(x, dash_y, 72, 12, 6), _p("#FDE68A"))
+            x += 150
+
+        # A recognisable car drives along the road.
+        car_x = L + 170 + ((t - t0) * 52) % max(180, (R - L - 340))
+        car_y = road_bottom - 84
+        c.drawOval(skia.Rect.MakeXYWH(car_x - 102, car_y + 35, 204, 24), _p("#111827", 0.22, blur=8))
+        c.drawRRect(_rr(car_x - 105, car_y - 42, 210, 82, 24), _p("#1976D2"))
+        c.drawRRect(_rr(car_x - 55, car_y - 88, 116, 58, 22), _p("#90CAF9"))
+        c.drawRRect(_rr(car_x - 42, car_y - 78, 40, 38, 10), _p("#E3F2FD"))
+        c.drawRRect(_rr(car_x + 8, car_y - 78, 40, 38, 10), _p("#E3F2FD"))
+        for wx in (car_x - 66, car_x + 66):
+            c.drawCircle(wx, car_y + 39, 22, _p("#202938"))
+            c.drawCircle(wx, car_y + 39, 10, _p("#CBD5E1"))
+
+        cur = max([k for k in range(len(items)) if t >= times[k]] or [-1])
+        if mode == "traffic":
+            # Real-world road actors appear in the scene, with detection frames.
+            actors = [("🚙", L + 310, road_top + 185), ("🚶", E.BCX, road_top + 188),
+                      ("🚲", R - 310, road_top + 190), ("🚦", R - 110, road_top + 95)]
+            for k, (ico, ax, ay) in enumerate(actors[:len(items)]):
+                if t < times[k]: continue
+                u = _back((t - times[k]) / 0.4)
+                _icon(E, c, ico, ax, ay, 1.45 * u)
+                c.drawRRect(_rr(ax - 62, ay - 76, 124, 150, 18), _p("#22C55E", 0.9, 4))
+                E.pill(c, ax, ay + 100, items[k].get("label", ""), "#167D55", 30)
+        else:
+            # Rain, roadworks and unexpected hazards are shown as physical conditions on the road.
+            if mode in ("rain", "hazards") and (mode == "rain" or cur == 0):
+                for k in range(34):
+                    rx = L + ((k * 97 + t * (95 + (k % 4) * 12)) % (R - L))
+                    ry = road_top - 18 + ((k * 43 + t * 170) % (road_bottom - road_top + 35))
+                    c.drawLine(rx, ry, rx - 13, ry + 28, _p("#3B82F6", 0.65, 4))
+                c.drawRRect(_rr(L + 18, road_top + 18, 210, 60, 18), _p("#2563EB", 0.92))
+                E.big_text(c, "HEAVY RAIN", L + 123, road_top + 48, 30, "#FFFFFF", 190, lines=1, min_size=22)
+            if mode in ("roadworks", "hazards") and (mode == "roadworks" or cur == 1):
+                for k in range(4):
+                    cx = E.BCX + 30 + k * 72
+                    cy = road_mid + 18
+                    c.drawPath((lambda p: (p.moveTo(cx, cy - 42), p.lineTo(cx - 32, cy + 34), p.lineTo(cx + 32, cy + 34), p.close(), p)[-1])(skia.Path()), _p("#F97316"))
+                    c.drawLine(cx - 22, cy + 8, cx + 22, cy + 8, _p("#FFFFFF", 1, 7))
+                c.drawRRect(_rr(E.BCX - 120, road_top + 16, 240, 62, 14), _p("#F97316"))
+                E.big_text(c, "ROAD WORKS", E.BCX, road_top + 47, 30, "#FFFFFF", 220, lines=1, min_size=22)
+            if mode == "hazards" and cur >= 2:
+                _icon(E, c, "⚠️", R - 150, road_top + 45, 1.8, 1.0, rot=4 * math.sin(t * 4))
+                _icon(E, c, "🚧", E.BCX + 140, road_mid - 10, 1.5)
+            if cur >= 0:
+                _icon(E, c, items[cur].get("icon", "⚠️"), E.BCX, road_top + 44, 1.15, 1.0, rot=3 * math.sin(t * 3))
+                E.pill(c, E.BCX, road_top + 116, items[cur].get("label", ""), "#D35400", 30)
+            # Wet-road sheen makes the rain example visibly different from a dry road.
+            if mode in ("rain", "hazards") and (mode == "rain" or cur == 0):
+                c.drawOval(skia.Rect.MakeXYWH(L + 70, road_bottom - 52, 190, 22), _p("#93C5FD", 0.5, blur=5))
+                c.drawOval(skia.Rect.MakeXYWH(R - 280, road_bottom - 42, 210, 18), _p("#93C5FD", 0.45, blur=5))
+    E.el(t0, t1, _safe(draw), None, (E.BCX, road_mid))
+
+
 BUILDERS = {"lifecycle": build_lifecycle, "flow": build_flow, "transform": build_transform,
-            "water_cycle": build_water_cycle, "plant_growth": build_plant_growth}
+            "water_cycle": build_water_cycle, "plant_growth": build_plant_growth, "road_scene": build_road_scene}
 
 
 # ------------------------------------------------------------------ list designs (lighter alternatives to the full-width rows)
