@@ -190,11 +190,12 @@ def build(path):
                         if c2: e["board"]["sub_cue"] = c2
             last_board = i
         elif not l.get("auto"):
-            # Tokenization is a multi-step explanation: refresh the board on every
-            # spoken line so one token strip or bot icon cannot dominate the whole Short.
-            # Other topics retain the slower keyword-card cadence to avoid visual churn.
+            # AInation explainers need dialogue-paced visual changes: whenever the
+            # topic planner recognises the current line, refresh the board so a single
+            # token strip, diagram, or bot icon cannot dominate the whole Short.
+            # CurioKids keeps its longer staged lifecycle scenes intact.
             planned = plan_board(l["text"], title, auto_icon, kids=KIDS)
-            if planned and planned.get("type") == "tokens":
+            if planned and not KIDS:
                 e["board"] = planned
                 last_board = i
             elif i - last_board >= 3:
