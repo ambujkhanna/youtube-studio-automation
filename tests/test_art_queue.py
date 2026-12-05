@@ -49,6 +49,15 @@ class CustomScriptArtDiscoveryTests(unittest.TestCase):
         })
         self.assertEqual(Path(episodes[0]["_file"]).name, "ready.txt")
 
+    def test_checked_in_custom_scripts_pass_discovery_and_validation(self):
+        repo_root = Path(__file__).resolve().parents[1]
+        with patch.object(art_queue, "ROOT", str(repo_root)):
+            diagnostics = {}
+            episodes = art_queue._custom_script_episodes(art_queue._state("custom"), diagnostics)
+        self.assertGreater(diagnostics["custom_scripts"]["discovered"], 0)
+        self.assertGreater(diagnostics["custom_scripts"]["eligible"], 0)
+        self.assertTrue(all(episode.get("lines") for episode in episodes))
+
     def test_upcoming_includes_custom_scripts_and_reports_queue_counts(self):
         with patch.object(art_queue, "KIDS", False), \
              patch.object(art_queue, "_eps", return_value=[]), \
