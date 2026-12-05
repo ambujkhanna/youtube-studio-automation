@@ -28,7 +28,8 @@ class CustomScriptArtDiscoveryTests(unittest.TestCase):
             return {"id": episode_id, "title": episode_id, "lines": []}, None, []
 
         self.module_patch = patch.dict(sys.modules, {
-            "script2episode": types.SimpleNamespace(build=build)
+            "script2episode": types.SimpleNamespace(build=build),
+            "validate_episode": types.SimpleNamespace(check=lambda path: []),
         })
         self.module_patch.start()
 
