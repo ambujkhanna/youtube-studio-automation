@@ -553,7 +553,7 @@
       "video_id": "MBqwimOIlO0",
       "url": "https://www.youtube.com/shorts/MBqwimOIlO0",
       "uploaded_at": "2026-12-03T17:29:25+05:30",
-      "thumbnail_checked": "2026-12-04T23:53+05:30 set"
+      "thumbnail_checked": "2026-12-05T23:55+05:30 set"
     },
     "ep035": {
       "voices": "chatterbox",
@@ -572,7 +572,27 @@
       "instagram": "posted (reel 18039134006855081) with the 3 Mbps copy, designed cover",
       "video_id": "MzGpmXa_fDQ",
       "url": "https://www.youtube.com/shorts/MzGpmXa_fDQ",
-      "uploaded_at": "2026-12-04T23:52:57+05:30"
+      "uploaded_at": "2026-12-04T23:52:57+05:30",
+      "thumbnail_checked": "2026-12-05T23:55+05:30 set"
+    },
+    "ep036": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "title": "AI in Healthcare: What It Can (and Can't) Do",
+      "rendered_at": "2026-12-05T23:53:13+05:30",
+      "duration_s": 52.86,
+      "publish_at_ist": "2026-12-06T18:20+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1801436334271303), cover set",
+      "instagram": "posted (reel 17911353108599681) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "Ov4LWvUHMYE",
+      "url": "https://www.youtube.com/shorts/Ov4LWvUHMYE",
+      "uploaded_at": "2026-12-05T23:55:00+05:30"
     }
   }
 }
