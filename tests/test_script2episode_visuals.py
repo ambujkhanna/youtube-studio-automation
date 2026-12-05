@@ -31,7 +31,7 @@ DAD: That makes more sense now!
             os.unlink(path)
 
         self.assertEqual(problems, [])
-        dialogue = [line for line in episode["lines"] if line.get("who") in ("DAD", "TEEN")]
+        dialogue = episode["lines"][:-1]  # exclude the automatically appended CTA line
         self.assertGreaterEqual(len(dialogue), 10)
         self.assertTrue(all(line.get("board", {}).get("type") == "tokens" for line in dialogue))
         self.assertGreater(len({tuple(item["label"] for item in line["board"]["items"]) for line in dialogue}), 1)
