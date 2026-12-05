@@ -44,7 +44,7 @@ class CustomScriptArtDiscoveryTests(unittest.TestCase):
             {"uploaded": {"status": "uploaded"}}, diagnostics
         )
         self.assertEqual([episode["id"] for episode in episodes], ["ready"])
-        self.assertEqual(diagnostics, {
+        self.assertEqual(diagnostics["custom_scripts"], {
             "discovered": 3, "eligible": 1, "invalid": 1, "already_done": 1
         })
         self.assertEqual(Path(episodes[0]["_file"]).name, "ready.txt")
