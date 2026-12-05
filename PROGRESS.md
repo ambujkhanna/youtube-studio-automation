@@ -441,4 +441,4 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added in-memory custom-script conversion via `script2episode.build` (no generated files written during discovery), and excludes scripts already uploaded/published/manual.
 - Added source diagnostics for regular episodes, custom scripts (eligible/invalid/already done), long videos, historical Trend Short records, and request counts.
 - Trend Shorts choose their topic and create the episode at runtime; their future visual boards cannot be predicted by this weekly pre-run scan. The JSON diagnostics now say so explicitly rather than silently implying the queue is complete.
-- Added regression tests in `tests/test_art_queue.py`. CI/runtime validation is pending; no Kaggle job, asset installation, upload, or publishing was triggered.
+- Added regression tests in `tests/test_art_queue.py`, including an integration check against the checked-in AInation scripts. GitHub Actions run 47506272732 passed (20 tests). The Kaggle artifact-only validation has not been run; no Kaggle job, asset installation, upload, or publishing was triggered.
