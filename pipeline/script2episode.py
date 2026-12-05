@@ -189,10 +189,20 @@ def build(path):
                         e["board"]["sub"] = sub.strip()[:32]; c2 = cue_for(sub, l["text"])
                         if c2: e["board"]["sub_cue"] = c2
             last_board = i
-        elif i - last_board >= 3 and not l.get("auto"):  # keep the board lively: a picture for a keyword in this line
-            ic, w = auto_icon(l["text"])
-            if ic:
-                e["board"] = {"type": "big", "icon": ic, "text": w.capitalize() + "!", "cue": w}; last_board = i
+        elif not l.get("auto"):
+            # AInation explainers need dialogue-paced visual changes: whenever the
+            # topic planner recognises the current line, refresh the board so a single
+            # token strip, diagram, or bot icon cannot dominate the whole Short.
+            # CurioKids keeps its longer staged lifecycle scenes intact.
+            planned = plan_board(l["text"], title, auto_icon, kids=KIDS)
+            if planned and not KIDS:
+                e["board"] = planned
+                last_board = i
+            elif i - last_board >= 3:
+                ic, w = auto_icon(l["text"])
+                if ic:
+                    e["board"] = {"type": "big", "icon": ic, "text": w.capitalize() + "!", "cue": w}
+                    last_board = i
         eps.append(e)
     sid = "s-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(path))[0].lower()).strip("-")[:40]
     first_answer = next((l["text"] for l in lines[1:] if l["who"] != lines[0]["who"]), lines[0]["text"])
