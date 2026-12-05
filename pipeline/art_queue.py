@@ -10,7 +10,7 @@ AInation Trend Shorts are generated from live topics at runtime, so their future
   * pictures: "picture"/"photo" boards whose "art" name has no file in assets/art/.
 Each request gets a prompt in the house style (same wording as the hand-run notebooks). Nothing is generated here.
 """
-import argparse, glob, json, os, sys, unicodedata
+import argparse, glob, json, os, sys, tempfile, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -67,6 +67,20 @@ def _custom_script_episodes(state, diagnostics):
             invalid += 1
             continue
         if problems or not ep:
+            invalid += 1
+            continue
+        # Match daily.py's full episode validation without leaving generated episode files behind.
+        from validate_episode import check
+        tmp_path = None
+        try:
+            with tempfile.NamedTemporaryFile("w", suffix=".json", dir=ROOT, delete=False, encoding="utf-8") as tmp:
+                json.dump(ep, tmp, ensure_ascii=False)
+                tmp_path = tmp.name
+            validation_errors = check(tmp_path)
+        finally:
+            if tmp_path and os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        if validation_errors:
             invalid += 1
             continue
         status = (state.get(ep["id"], {}) or {}).get("status")
