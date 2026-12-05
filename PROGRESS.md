@@ -433,3 +433,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added deterministic topic-aware scene selection to custom-script conversion. Explicit author hints retain priority; planner handles scripts without hints.
 - Scene families currently selected: road/traffic and driving hazards, water cycle, plant growth, tokenization, and input-process-output flows; conservative picture fallback otherwise.
 - This first version is rules-based, not general semantic understanding. Pending syntax/episode validation and representative planner tests; no render is claimed yet.
+
+
+## 2026-12-05 — Weekly art discovery: custom scripts and queue diagnostics
+- Started `fix/aination-weekly-art-discovery-2026-12` from the current `main`.
+- Root cause confirmed: `pipeline/art_queue.py` only inspected `episodes/*/episode.json` and `long/*/episode.json`; it ignored AInation's separate `scripts/*.txt` custom-script queue under `custom/state.json`.
+- Added in-memory custom-script conversion via `script2episode.build` (no generated files written during discovery), and excludes scripts already uploaded/published/manual.
+- Added source diagnostics for regular episodes, custom scripts (eligible/invalid/already done), long videos, historical Trend Short records, and request counts.
+- Trend Shorts choose their topic and create the episode at runtime; their future visual boards cannot be predicted by this weekly pre-run scan. The JSON diagnostics now say so explicitly rather than silently implying the queue is complete.
+- Added regression tests in `tests/test_art_queue.py`. CI/runtime validation is pending; no Kaggle job, asset installation, upload, or publishing was triggered.
