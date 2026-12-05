@@ -22,7 +22,7 @@ def plan_board(text, title="", auto_icon=None, kids=False):
         return {"type":"water_cycle","title":"THE WATER CYCLE","items":[item("Evaporation","☀️","evaporat"),item("Condensation","☁️","condensat"),item("Precipitation","🌧️","precipitat"),item("Collection","🌊","collect")]}
     if re.search(r"\b(seed|germin|sprout|plant growth|grow into a plant)\w*\b",s):
         return {"type":"plant_growth","title":"FROM SEED TO PLANT","items":[item("Seed","🌰","seed"),item("Roots","🌱","root"),item("Shoot","🌿","shoot"),item("Leaves","🍃","leaf"),item("Plant","🌳","plant")]}
-    if re.search(r"\\b(token|tokenization|tokens|word pieces)\\w*\\b",s) and re.search(r"\\b(ai|language model|model|word|text)\\w*\\b",s):
+    if re.search(r"\b(token|tokenization|tokens|word pieces)\w*\b",s) and re.search(r"\\b(ai|language model|model|word|text)\\w*\\b",s):
         # Prefer the concrete example being spoken over arbitrary words from the sentence.
         if re.search(r"\bplaying\b", line) and re.search(r"\b(split|pieces|smaller)\b", line):
             return {"type":"tokens","title":"ONE WORD, TWO TOKENS","items":[
