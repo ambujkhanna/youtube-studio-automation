@@ -27,6 +27,17 @@ class VisualPlannerTests(unittest.TestCase):
         b=plan_board("An AI model splits text into tokens.", "How AI reads words", no_icon)
         self.assertEqual(b["type"], "tokens")
 
+    def test_playing_example_uses_actual_subword_pieces(self):
+        b=plan_board('Look! The word "playing" can be split into "play" and "ing".', "How Does AI Turn Text Into Tokens?", no_icon)
+        self.assertEqual(b["type"], "tokens")
+        self.assertEqual([x["label"] for x in b["items"]], ["playing", "play", "ing"])
+
+    def test_token_number_explanation_shows_illustrative_ids(self):
+        b=plan_board("Exactly! Each token gets its own number.", "How Does AI Turn Text Into Tokens?", no_icon)
+        self.assertEqual(b["type"], "tokens")
+        self.assertIn("ID 01", b["items"][0]["label"])
+        self.assertIn("ID 02", b["items"][1]["label"])
+
     def test_unknown_topic_does_not_force_unrelated_scene(self):
         self.assertIsNone(plan_board("A surprising story about kindness.", "Being kind", no_icon))
 
