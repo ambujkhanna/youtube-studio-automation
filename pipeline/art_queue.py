@@ -3,7 +3,8 @@ Same file in both repos. Writes art_requests.json for the Kaggle job (tools/kagg
 
     python pipeline/art_queue.py --days 7 --out out/art_requests     # prints how many requests
 
-Looks at the next N unposted episodes of every queue (English/Hindi order, Spanish, long videos) plus a WANTED list:
+Looks at the next N unposted episodes of every queue (regular episodes, custom scripts, Spanish, long videos) plus a WANTED list.
+AInation Trend Shorts are generated from live topics at runtime, so their future boards cannot be predicted here; diagnostics report this limitation:
   * icons: a board icon that has neither our house icon nor a Fluent 3D emoji (it would fall back to a flat drawing),
            house-only names ("w_...") without a file, and the WANTED list below (e.g. w_grass);
   * pictures: "picture"/"photo" boards whose "art" name has no file in assets/art/.
