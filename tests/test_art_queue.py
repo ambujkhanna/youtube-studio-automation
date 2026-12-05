@@ -51,9 +51,15 @@ class CustomScriptArtDiscoveryTests(unittest.TestCase):
 
     def test_checked_in_custom_scripts_pass_discovery_and_validation(self):
         repo_root = Path(__file__).resolve().parents[1]
-        with patch.object(art_queue, "ROOT", str(repo_root)):
-            diagnostics = {}
-            episodes = art_queue._custom_script_episodes(art_queue._state("custom"), diagnostics)
+        fake_script2episode = sys.modules.pop("script2episode")
+        fake_validator = sys.modules.pop("validate_episode")
+        try:
+            with patch.object(art_queue, "ROOT", str(repo_root)):
+                diagnostics = {}
+                episodes = art_queue._custom_script_episodes(art_queue._state("custom"), diagnostics)
+        finally:
+            sys.modules["script2episode"] = fake_script2episode
+            sys.modules["validate_episode"] = fake_validator
         self.assertGreater(diagnostics["custom_scripts"]["discovered"], 0)
         self.assertGreater(diagnostics["custom_scripts"]["eligible"], 0)
         self.assertTrue(all(episode.get("lines") for episode in episodes))
