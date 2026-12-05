@@ -137,12 +137,12 @@
     "s-pasted-how-does-ai-turn-text-into-tokens": {
       "voices": "chatterbox",
       "selfcheck": {
-        "heard": 1.0,
+        "heard": 0.992,
         "ok": true
       },
       "title": "How Does AI Turn Text Into Tokens? \ud83e\udd16",
-      "rendered_at": "2026-12-05T15:54:53+05:30",
-      "duration_s": 42.28,
+      "rendered_at": "2026-12-05T16:40:43+05:30",
+      "duration_s": 52.48,
       "status": "rendered",
       "note": "dry run"
     }
