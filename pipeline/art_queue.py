@@ -77,6 +77,10 @@ def _custom_script_episodes(state, diagnostics):
                 json.dump(ep, tmp, ensure_ascii=False)
                 tmp_path = tmp.name
             validation_errors = check(tmp_path)
+        except Exception as exc:
+            print(f"note: custom episode validation failed for {os.path.basename(path)}: {exc}")
+            invalid += 1
+            continue
         finally:
             if tmp_path and os.path.exists(tmp_path):
                 os.remove(tmp_path)
