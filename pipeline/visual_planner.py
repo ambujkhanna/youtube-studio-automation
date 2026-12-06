@@ -23,6 +23,18 @@ def plan_board(text, title="", auto_icon=None, kids=False):
     if re.search(r"\b(seed|germin|sprout|plant growth|grow into a plant)\w*\b",s):
         return {"type":"plant_growth","title":"FROM SEED TO PLANT","items":[item("Seed","🌰","seed"),item("Roots","🌱","root"),item("Shoot","🌿","shoot"),item("Leaves","🍃","leaf"),item("Plant","🌳","plant")]}
     if re.search(r"\b(token|tokenization|tokens|word pieces)\w*\b",s) and re.search(r"\b(ai|language model|model|word|text)\w*\b",s):
+        # Prefer the concrete example being spoken over arbitrary words from the sentence.
+        if re.search(r"\bplaying\b", line) and re.search(r"\b(split|pieces|smaller)\b", line):
+            return {"type":"tokens","title":"ONE WORD, TWO TOKENS","items":[
+                {"label":"playing","cue":"playing"},
+                {"label":"play","cue":"play"},
+                {"label":"ing"}]}
+        if re.search(r"\b(number|numbers|id|ids)\b", line) and re.search(r"\b(token|piece)\w*\b", line):
+            return {"type":"tokens","title":"TOKENS GET NUMBER IDS","items":[
+                {"label":"play · ID 01"},{"label":"ing · ID 02"}]}
+        if re.search(r"\b(sequence|sentence)\b", line) and re.search(r"\b(token|tokens)\b", line):
+            return {"type":"tokens","title":"A SEQUENCE OF TOKENS","items":[
+                {"label":"play"},{"label":"ing"},{"label":"…"}]}
         words=re.findall(r"[A-Za-z]+",text)[:4]
         if len(words)>=2: return {"type":"tokens","title":"WORDS BECOME TOKENS","items":[{"label":w} for w in words[:6]]}
     if re.search(r"\b(first|next|then|finally|process|flows through|step by step)\b",line) and re.search(r"\b(input|process|output|data|result|stage|step)\w*\b",s):
