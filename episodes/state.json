@@ -573,7 +573,7 @@
       "video_id": "MzGpmXa_fDQ",
       "url": "https://www.youtube.com/shorts/MzGpmXa_fDQ",
       "uploaded_at": "2026-12-04T23:52:57+05:30",
-      "thumbnail_checked": "2026-12-05T23:55+05:30 set"
+      "thumbnail_checked": "2026-12-06T23:44+05:30 set"
     },
     "ep036": {
       "voices": "chatterbox",
@@ -592,7 +592,27 @@
       "status": "uploaded",
       "video_id": "Ov4LWvUHMYE",
       "url": "https://www.youtube.com/shorts/Ov4LWvUHMYE",
-      "uploaded_at": "2026-12-05T23:55:00+05:30"
+      "uploaded_at": "2026-12-05T23:55:00+05:30",
+      "thumbnail_checked": "2026-12-06T23:44+05:30 set"
+    },
+    "ep037": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Makes Your Phone Photos Better",
+      "rendered_at": "2026-12-06T23:42:39+05:30",
+      "duration_s": 56.15,
+      "publish_at_ist": "2026-12-07T18:15+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1708878633979246), cover set",
+      "instagram": "posted (reel 17972653158198954) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "eIYkL8s3jZs",
+      "url": "https://www.youtube.com/shorts/eIYkL8s3jZs",
+      "uploaded_at": "2026-12-06T23:44:30+05:30"
     }
   }
 }
