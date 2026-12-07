@@ -593,7 +593,7 @@
       "video_id": "Ov4LWvUHMYE",
       "url": "https://www.youtube.com/shorts/Ov4LWvUHMYE",
       "uploaded_at": "2026-12-05T23:55:00+05:30",
-      "thumbnail_checked": "2026-12-06T23:44+05:30 set"
+      "thumbnail_checked": "2026-12-08T04:48+05:30 set"
     },
     "ep037": {
       "voices": "chatterbox",
@@ -612,7 +612,27 @@
       "status": "uploaded",
       "video_id": "eIYkL8s3jZs",
       "url": "https://www.youtube.com/shorts/eIYkL8s3jZs",
-      "uploaded_at": "2026-12-06T23:44:30+05:30"
+      "uploaded_at": "2026-12-06T23:44:30+05:30",
+      "thumbnail_checked": "2026-12-08T04:48+05:30 set"
+    },
+    "ep038": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "title": "The AI You Use Every Day: Spam Filters",
+      "rendered_at": "2026-12-08T04:45:52+05:30",
+      "duration_s": 55.64,
+      "publish_at_ist": "2026-12-08T18:55+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1431800329031552), cover set",
+      "instagram": "posted (reel 17959392426321608) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "MewQRXsqESg",
+      "url": "https://www.youtube.com/shorts/MewQRXsqESg",
+      "uploaded_at": "2026-12-08T04:47:47+05:30"
     }
   }
 }
