@@ -613,7 +613,7 @@
       "video_id": "eIYkL8s3jZs",
       "url": "https://www.youtube.com/shorts/eIYkL8s3jZs",
       "uploaded_at": "2026-12-06T23:44:30+05:30",
-      "thumbnail_checked": "2026-12-08T04:48+05:30 set"
+      "thumbnail_checked": "2026-12-09T03:16+05:30 set"
     },
     "ep038": {
       "voices": "chatterbox",
@@ -632,7 +632,27 @@
       "status": "uploaded",
       "video_id": "MewQRXsqESg",
       "url": "https://www.youtube.com/shorts/MewQRXsqESg",
-      "uploaded_at": "2026-12-08T04:47:47+05:30"
+      "uploaded_at": "2026-12-08T04:47:47+05:30",
+      "thumbnail_checked": "2026-12-09T03:16+05:30 set"
+    },
+    "ep039": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.987,
+        "ok": true
+      },
+      "title": "Why AI Gives Different Answers Each Time",
+      "rendered_at": "2026-12-09T03:08:07+05:30",
+      "duration_s": 56.23,
+      "publish_at_ist": "2026-12-09T19:35+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 3024558961270388), cover set",
+      "instagram": "failed: 1) direct: [3 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [2.4 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.8 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.2 Mbps] HTTP 400: ProcessingFailedErro | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "tLSnRpuxOb8",
+      "url": "https://www.youtube.com/shorts/tLSnRpuxOb8",
+      "uploaded_at": "2026-12-09T03:15:49+05:30"
     }
   }
 }
