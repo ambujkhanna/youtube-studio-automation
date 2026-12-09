@@ -18,6 +18,20 @@ def plan_board(text, title="", auto_icon=None, kids=False):
         entries=[item("Cars","🚙","car"),item("People","🚶","people"),item("Bikes","🚲","bike"),item("Road signs","🚦","sign")]
         entries=[x for x in entries if x.get("cue")]
         if entries: return {"type":"road_scene","title":"WHAT'S ON THE ROAD","mode":"traffic","items":entries[:4]}
+    # RAG uses two distinct architecture views: offline indexing and online retrieval.
+    if re.search(r"\b(rag|retrieval[- ]augmented generation|retrieval augmented)\b",s):
+        if re.search(r"\b(document|documents|chunk|chunking|embedding|index|vector database|ingestion)\w*\b",line):
+            return {"type":"architecture","title":"RAG · KNOWLEDGE INGESTION","caption":"OFFLINE INDEXING","items":[
+                {"label":"Documents","detail":"PDF · web · files","icon":"📄","cue":cue("documents") or cue("document")},
+                {"label":"Chunking","detail":"small passages","icon":"🧩","cue":cue("chunk") or cue("chunking")},
+                {"label":"Embeddings","detail":"vectors + metadata","icon":"🧠","cue":cue("embedding")},
+                {"label":"Vector store","detail":"indexed chunks","icon":"🗄️","cue":cue("vector") or cue("database")}]}
+        if re.search(r"\b(query|question|similarity|retrieve|retrieval|rerank|context|prompt|answer)\w*\b",line):
+            return {"type":"architecture","title":"RAG · ANSWER GENERATION","caption":"ONLINE RETRIEVAL","items":[
+                {"label":"User query","detail":"question","icon":"❓","cue":cue("question") or cue("query")},
+                {"label":"Query vector","detail":"same embedding model","icon":"🧠","cue":cue("embedding") or cue("vector")},
+                {"label":"Top-K retrieval","detail":"similarity search","icon":"🔎","cue":cue("retrieve") or cue("similarity")},
+                {"label":"LLM + context","detail":"grounded response","icon":"🤖","cue":cue("context") or cue("answer")}]}
     if re.search(r"\b(water cycle|evaporat|condensat|precipitat)\w*\b",s):
         return {"type":"water_cycle","title":"THE WATER CYCLE","items":[item("Evaporation","☀️","evaporat"),item("Condensation","☁️","condensat"),item("Precipitation","🌧️","precipitat"),item("Collection","🌊","collect")]}
     if re.search(r"\b(seed|germin|sprout|plant growth|grow into a plant)\w*\b",s):
