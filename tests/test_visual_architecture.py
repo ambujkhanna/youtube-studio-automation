@@ -18,6 +18,12 @@ class TechnicalArchitectureValidationTests(unittest.TestCase):
                 {"who": "DAD", "text": "How does the system work?", "board": {
                     "type": "architecture", "title": "SYSTEM FLOW", "items": items}},
                 {"who": "TEEN", "text": "The system processes data."},
+                {"who": "DAD", "text": "What happens after that?"},
+                {"who": "TEEN", "text": "The next service receives the result."},
+                {"who": "DAD", "text": "How does it continue?"},
+                {"who": "TEEN", "text": "It passes the information downstream."},
+                {"who": "DAD", "text": "And what is the final step?"},
+                {"who": "TEEN", "text": "The output is returned to the caller."},
                 {"who": "DAD", "text": "Subscribe to the channel!"}
             ]
         }
