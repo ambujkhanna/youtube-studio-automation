@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-11-10T09:20:00+05:30
+**Last updated:** 2026-12-09T19:00:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -433,3 +433,15 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added deterministic topic-aware scene selection to custom-script conversion. Explicit author hints retain priority; planner handles scripts without hints.
 - Scene families currently selected: road/traffic and driving hazards, water cycle, plant growth, tokenization, and input-process-output flows; conservative picture fallback otherwise.
 - This first version is rules-based, not general semantic understanding. Pending syntax/episode validation and representative planner tests; no render is claimed yet.
+
+
+## 2026-12-09 — Technical architecture visual engine (in progress)
+
+- [x] Created feature branch \`feature/technical-architecture-visuals\` from the verified \`main\` head.
+- [x] Added a reusable \`architecture\` board renderer: connected component cards, concise technical details, progressive reveals, highlighted active node and animated data packets.
+- [x] Added deterministic RAG planning for two distinct diagrams: offline document ingestion/indexing and online query/retrieval/generation.
+- [x] Added architecture schema validation, unit tests, documentation and the custom script \`scripts/what-is-rag.txt\`.
+- [ ] Run CI and fix any failures.
+- [ ] Render a dry-run MP4 and inspect the actual frames for legibility, pacing, narration/diagram synchronization and visual quality.
+- [ ] Open a PR for owner review. Do not merge until CI passes and the rendered output has been reviewed.
+- Safety: no daily workflow dispatch, upload, scheduling, publishing settings, secrets or channel variables were changed.
