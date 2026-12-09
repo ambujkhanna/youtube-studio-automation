@@ -145,6 +145,18 @@
       "duration_s": 52.48,
       "status": "rendered",
       "note": "dry run"
+    },
+    "s-ai-concepts-02-tokenization-visual": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Turns a Word Into Tokens",
+      "rendered_at": "2026-12-09T19:38:52+05:30",
+      "duration_s": 47.08,
+      "status": "rendered",
+      "note": "dry run"
     }
   }
 }
