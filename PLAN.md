@@ -271,3 +271,8 @@ The initial three-channel/Shorts-only plan above is historical baseline context.
 - No visual-engine PR is merged to `main` on CI alone.
 
 Detailed task ownership, branch states and sequence are maintained in [the 2026-12-09 repository audit](docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md).
+
+
+## 2026-12-10 — Storyboard runtime integration
+
+Implement the v0.1 sidecar as an opt-in renderer adapter on `feature/aination-storyboard-runtime`. Preserve the existing episode scene path when no sidecar matches. Acceptance requires schema/semantic tests, CI, a render-only RAG MP4, and full-frame phone-legibility review. Do not merge or publish before owner review.
