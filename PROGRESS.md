@@ -491,3 +491,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added an opt-in sidecar adapter, persistent object/connector rendering, authored normalized positions, cue-driven actions, optional styling, packet animation, and contract validation. Existing episode scene rendering remains the fallback when no matching sidecar exists.
 - Added the RAG storyboard fixture, contract copy, runtime documentation and validator tests. Verified all 25 authored action cues map to the corresponding dialogue lines in `scripts/what-is-rag.txt`.
 - Pending: CI/test execution, check line-ID alignment against generated TTS timing, render-only RAG MP4, full-frame visual QA and phone legibility. No merge, upload, publishing, workflow dispatch, secrets or production settings changed.
+
+
+### Validation update — 2026-12-10
+
+- Draft PR #38: https://github.com/ambujkhanna/youtube-studio-automation/pull/38.
+- First PR CI run: Visual explanation engine checks passed. Growth engine tests failed because the new validation-only module imported Skia, which is not installed in the lightweight unit-test job.
+- Removed the unnecessary top-level Skia import; the renderer receives Skia at draw time. Added another contract regression test, corrected multi-word cue timing to anchor on the first spoken word, and expanded the online lane to contain answer-generation nodes.
+- GitHub did not report a new CI run for follow-up commits, so the fix is not yet CI-verified. No dry-run render has been executed.
