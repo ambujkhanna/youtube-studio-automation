@@ -454,12 +454,17 @@ try:
 except Exception as _storyboard_error:
     raise RuntimeError("storyboard sidecar could not be loaded/validated: " + str(_storyboard_error))
 
+_STORYBOARD_RENDERED = False
 for k in range(len(scene_starts)):
     i, t0, t1 = scene_window(k)
     sc = ELINES[i]["board"]
     _a = len(ELEMS)
     if _STORYBOARD and sc.get("type") == "architecture":
-        storyboard_runtime.build(_E, _STORYBOARD, LN, t0, t1, wt, el, BX, BY, BW, BH, skia)
+        if not _STORYBOARD_RENDERED:
+            storyboard_runtime.build(_E, _STORYBOARD, LN, t0, DUR + 1, wt, el, BX, BY, BW, BH, skia)
+            _STORYBOARD_RENDERED = True
+        # Later architecture board declarations belong to the same persistent sidecar;
+        # do not restart or duplicate the graph at each dialogue beat.
     else:
         BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
     _SCENE_EL.append((_a, len(ELEMS), t1))
