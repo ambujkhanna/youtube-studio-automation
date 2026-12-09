@@ -1,6 +1,5 @@
 """Opt-in renderer for AInation persistent storyboard sidecars (contract v0.1)."""
 import json, os, re, math
-import skia
 KINDS={"document","process","model","store","actor","data","boundary","output","note"}
 ACTION_TYPES={"reveal_object","reveal_connector","highlight_object","highlight_connector","send_packet","update_label","show_note"}
 CONNECTOR_KINDS={"data","control","reference","optional"}
