@@ -482,3 +482,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Both original feature PRs are being superseded by one consolidated PR; neither is being merged into `main`.
 - Important: this is consolidation of the two prototypes, not completion of the new storyboard-driven engine. The current token and RAG renderers remain interim scene builders. Persistent scene state, fixed-coordinate graph layouts, draw/reveal actions and formal multi-lane architecture rendering remain to be designed and implemented.
 - Next acceptance gate: CI plus actual render-only MP4 reviews for both tokenization and RAG. No publishing/upload workflow was dispatched.
+
+
+## 2026-12-10 — Storyboard runtime integration
+
+- User approved implementation after the full-frame review of Run #93. That render remains a baseline, not an acceptance pass.
+- Created branch `feature/aination-storyboard-runtime` from the unified visual engine head. Existing PRs #35/#36/#37 remain untouched.
+- Added an opt-in sidecar adapter, persistent object/connector rendering, authored normalized positions, cue-driven actions, optional styling, packet animation, and contract validation. Existing episode scene rendering remains the fallback when no matching sidecar exists.
+- Added the RAG storyboard fixture, contract copy, runtime documentation and validator tests. Verified all 25 authored action cues map to the corresponding dialogue lines in `scripts/what-is-rag.txt`.
+- Pending: CI/test execution, check line-ID alignment against generated TTS timing, render-only RAG MP4, full-frame visual QA and phone legibility. No merge, upload, publishing, workflow dispatch, secrets or production settings changed.
