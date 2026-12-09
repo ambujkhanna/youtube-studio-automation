@@ -825,3 +825,13 @@ Important limitations / acceptance gates:
 - RAG auto-planning is currently deterministic and keyword-based; manual architecture boards remain available for other subjects.
 - CI and actual MP4 rendering/frame review are still pending. Do not claim the visuals have passed review until a dry-run artifact is rendered and inspected.
 - No publishing/upload workflow was dispatched and no production settings or secrets were changed.
+
+
+## 2026-12-09 — Technical architecture PR validation update
+
+- PR #32: https://github.com/ambujkhanna/youtube-studio-automation/pull/32
+- Latest PR head: \`c7b5891095a25ca7c1bbea3130a579e51c4a304f\`.
+- Verified latest GitHub Actions checks: \`planner-checks\`, \`validate-visual-engine\`, and \`unit-tests\` all succeeded.
+- Updated the daily workflow so the explicit render-only dry-run option skips the state-commit step. This avoids writing a test render status into the branch state file.
+- The connected GitHub tools in this session are read/write for repository files and PRs but do not expose workflow dispatch. Therefore the RAG MP4 has not yet been rendered. Owner can manually run Actions → Daily AInation Short → Run workflow on branch \`feature/technical-architecture-visuals\`, choosing action \`Dry run (render only, nothing uploaded)\` and script \`scripts/what-is-rag.txt\`.
+- No workflow was dispatched, no video uploaded, and no public publishing occurred.
