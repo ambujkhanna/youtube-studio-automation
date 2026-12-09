@@ -242,3 +242,12 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Do not change OAuth tokens, secrets, schedules, state files or social destinations.
 - No paid APIs or recurring spend without explicit approval.
 - CI success is not visual approval.
+
+
+### Content audit handoff — 2026-12-09
+
+Read `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` before choosing the next content task. The audit inspected episode JSON ep002–ep048, long L01–L08 and the numbered concept scripts. It did not fact-check every catalogue episode or inspect their rendered MP4s.
+
+**RAG storyboard constraints:** separate offline indexing from online query/retrieval; keep persistent index visible; show application/orchestrator executing retrieval and context assembly; connect query/context to LLM; treat metadata filtering, reranking and source citations as optional/configuration-dependent; never invent similarity scores or vector IDs. Keep stable object positions/topology and progressive narration-synced reveal. Preserve Dad–Teen and AInation studio set.
+
+**Do not proceed to broad renderer refactor yet.** First fact-check/source-map the RAG script, write the storyboard data file/schema and topology tests, then render a single render-only pilot. No upload.
