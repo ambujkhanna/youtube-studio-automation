@@ -866,3 +866,8 @@ User confirmed AInation may use hand-drawn visual explanation together with form
 User explicitly approved proceeding after the Run #93 full-frame review. The earlier contact sheets were only sampled QA; the later full-frame sweep showed a largely static Dad–Teen composition and small board text. Run #93 remains a baseline, not an acceptance pass.
 
 Created `feature/aination-storyboard-runtime` from the unified visual engine head, leaving PR #35/#36/#37 untouched. Added the opt-in v0.1 storyboard sidecar adapter, persistent object/connector rendering, fixed authored positions, cue-based reveal, optional styling, packet animation, validator tests, RAG fixture and runtime docs. Verified the 25 authored action cues occur in their mapped script lines. CI, generated timing alignment, render-only MP4 and full-frame visual acceptance remain pending. No publishing or merge is authorized.
+
+
+### 2026-12-10 — First CI feedback on storyboard adapter
+
+PR #38 first CI run showed Visual explanation engine checks passing and Growth engine tests failing because the new sidecar module imported Skia at module import time, while the unit-test job does not install the rendering dependency. Removed that import and pass Skia into the rendering function. Also tightened multi-word cue timing, made the sidecar render persist across repeated architecture board declarations, and extended the online lane to contain the answer-generation nodes. Added a further validator regression test. Follow-up commits did not produce a new CI run in the available GitHub run results; therefore the fix remains unverified by CI. No MP4 render or visual acceptance claim is made.
