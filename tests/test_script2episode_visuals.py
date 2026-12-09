@@ -7,6 +7,35 @@ import script2episode
 
 
 class ScriptEpisodeVisualTests(unittest.TestCase):
+    def test_rag_script_gets_offline_and_online_architecture_boards(self):
+        source = """TITLE: What Is RAG? How AI Uses Your Data
+---
+DAD: What is RAG, and how does it help an AI answer with your own data?
+TEEN: RAG retrieves relevant external knowledge for a language model.
+DAD: Where does the data start?
+TEEN: The ingestion pipeline loads documents and splits them into chunks.
+DAD: How does it make those chunks searchable?
+TEEN: An embedding model creates vectors that are indexed in a vector database.
+DAD: What happens when a user asks a question?
+TEEN: The query becomes a vector and similarity search retrieves relevant chunks.
+DAD: Who generates the final answer?
+TEEN: The language model uses retrieved context to generate an answer.
+DAD: Subscribe to AI Nation Studio!
+"""
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8", delete=False) as handle:
+            handle.write(source)
+            path = handle.name
+        try:
+            episode, _, problems = script2episode.build(path)
+        finally:
+            os.unlink(path)
+        self.assertEqual(problems, [])
+        boards = [line.get("board", {}) for line in episode["lines"]]
+        architecture = [b for b in boards if b.get("type") == "architecture"]
+        self.assertGreaterEqual(len(architecture), 2)
+        self.assertIn("OFFLINE INDEXING", [b.get("caption") for b in architecture])
+        self.assertIn("ONLINE RETRIEVAL", [b.get("caption") for b in architecture])
+
     def test_tokenization_script_gets_a_fresh_board_for_each_dialogue_line(self):
         source = """TITLE: How Does AI Turn Text Into Tokens?
 ---
