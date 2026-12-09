@@ -519,3 +519,10 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added an initial research source register to the content inventory: original Lewis et al. NeurIPS paper, Microsoft Learn RAG guide, UK Government RAG workflow note and Microsoft Azure Architecture Center retrieval/reranking guide.
 - Important limitation: storyboard JSON is a proposal/example only. The current production renderer does not consume it. No schema validator, renderer adapter, CI test or MP4 render has been implemented yet.
 - Next: validate storyboard semantics (IDs, lanes, geometry, connector endpoints, action cue/line mapping and required RAG invariants); then implement a small adapter behind an opt-in path. Do not replace existing architecture renderer yet.
+
+
+### RAG storyboard draft consistency check — 2026-12-09
+
+- Parsed the JSON sample and checked unique IDs, lane references, normalized object bounds, connector endpoint references, action targets and action cue text against the current 15 spoken lines in `scripts/what-is-rag.txt`.
+- Result: 12 objects, 13 connectors and 25 actions; no errors in those manual structural/cue checks.
+- This was an inline consistency check only, not a committed reusable validator or CI test. It does not establish visual layout quality or renderer compatibility.
