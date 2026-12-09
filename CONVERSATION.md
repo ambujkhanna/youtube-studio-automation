@@ -881,3 +881,12 @@ Latest PR #38 checks are green: 33 unit tests passed and visual-engine validatio
 ### 2026-12-10 — Runtime geometry review
 
 After the 33-test CI pass, a second static review identified two renderer defects: connector arrowheads terminated at node centres (and were covered by cards), and packet animations remained visible at their endpoints indefinitely. Both are fixed in PR #38 with helper-level regression tests. Latest commits require fresh CI and a render-only MP4; no workflow was dispatched and no publish occurred.
+
+
+### CI confirmation — 2026-12-10
+
+- Code commit `b08cd90a420edd8f1b485091a58caa397dcaf850` triggered fresh PR CI: Growth engine tests passed with 35/35 unit tests, including connector-anchor and packet-expiry regressions; Visual explanation engine checks passed.
+- Later commits only update documentation and PR metadata; the tested runtime code is unchanged. Latest branch head is `5f72b575d5a2a539020f651c17ddbc5b986e27a3`.
+- PR #38 description refreshed with the exact validation and dry-run safety caveats. PR remains draft and based on `feature/visual-storytelling-engine`.
+- Workflow dry-run still has notification side effects on failure/self-check, even though the normal YouTube upload/social-post path is bypassed. A human-triggered dry-run should use only the exact dry-run action and script `scripts/what-is-rag.txt`; do not use scheduled/publish-now/social-backfill actions.
+- No workflow dispatch was available through the connected GitHub tools, so the RAG MP4 and full-frame review remain blocked on a supported manual/dispatch path.
