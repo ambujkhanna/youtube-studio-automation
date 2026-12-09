@@ -510,3 +510,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Recommended visual-engine proof order: RAG first (offline indexing + online retrieval/generation lanes), tokenization second (progressive split and ordered token sequence). This is a visual-engine test order, not a final publishing sequence.
 - No existing content was changed or deleted. No tests, workflow dispatch or MP4 render was run. No state/secrets/OAuth/upload/schedule changes.
 - Pending owner review: inventory dispositions and proposed learning sequence. RAG sources and storyboard schema still need implementation/fact-check before rendering.
+
+
+## 2026-12-09 — RAG storyboard contract drafted
+
+- Added `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md`: explicit persistent object, directed connector, fixed lane/layout and narration-cued action contract; migration and acceptance rules included.
+- Added `storyboards/rag-architecture.json`: first two-lane RAG storyboard draft with offline indexing and online retrieval/generation objects, cross-lane index lookup, context assembly boundary and optional reranking. Cue actions were aligned to the existing 12-line `scripts/what-is-rag.txt`.
+- Added an initial research source register to the content inventory: original Lewis et al. NeurIPS paper, Microsoft Learn RAG guide, UK Government RAG workflow note and Microsoft Azure Architecture Center retrieval/reranking guide.
+- Important limitation: storyboard JSON is a proposal/example only. The current production renderer does not consume it. No schema validator, renderer adapter, CI test or MP4 render has been implemented yet.
+- Next: validate storyboard semantics (IDs, lanes, geometry, connector endpoints, action cue/line mapping and required RAG invariants); then implement a small adapter behind an opt-in path. Do not replace existing architecture renderer yet.
