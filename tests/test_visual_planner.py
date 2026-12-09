@@ -38,6 +38,18 @@ class VisualPlannerTests(unittest.TestCase):
         self.assertIn("ID 01", b["items"][0]["label"])
         self.assertIn("ID 02", b["items"][1]["label"])
 
+    def test_rag_ingestion_selects_technical_architecture(self):
+        b=plan_board("Documents are parsed, chunked and passed to an embedding model before vector storage.", "What is RAG?", no_icon)
+        self.assertEqual(b["type"], "architecture")
+        self.assertEqual(b["caption"], "OFFLINE INDEXING")
+        self.assertEqual([x["label"] for x in b["items"]], ["Documents", "Chunking", "Embeddings", "Vector store"])
+
+    def test_rag_query_selects_online_retrieval_architecture(self):
+        b=plan_board("The question becomes a query vector, then similarity search retrieves the top-K chunks and adds context for the answer.", "What is RAG?", no_icon)
+        self.assertEqual(b["type"], "architecture")
+        self.assertEqual(b["caption"], "ONLINE RETRIEVAL")
+        self.assertEqual([x["label"] for x in b["items"]], ["User query", "Query vector", "Top-K retrieval", "LLM + context"])
+
     def test_unknown_topic_does_not_force_unrelated_scene(self):
         self.assertIsNone(plan_board("A surprising story about kindness.", "Being kind", no_icon))
 
