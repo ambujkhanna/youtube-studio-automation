@@ -421,7 +421,7 @@
     {
       "id": "a10",
       "line_id": "L08",
-      "cue": "vector",
+      "cue": "embedded",
       "type": "reveal_connector",
       "target": "c5",
       "order": 3
@@ -437,7 +437,7 @@
     {
       "id": "a12",
       "line_id": "L08",
-      "cue": "index",
+      "cue": "retriever",
       "type": "reveal_connector",
       "target": "c4",
       "order": 5
@@ -525,7 +525,7 @@
     {
       "id": "a23",
       "line_id": "L12",
-      "cue": "answer",
+      "cue": "generates",
       "type": "reveal_object",
       "target": "answer",
       "order": 2
@@ -541,7 +541,7 @@
     {
       "id": "a25",
       "line_id": "L12",
-      "cue": "answer",
+      "cue": "generates",
       "type": "reveal_connector",
       "target": "c13",
       "order": 4
