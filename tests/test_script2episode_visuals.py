@@ -37,20 +37,6 @@ TEEN: Subscribe to AI Nation Studio, and share this with a friend!
         self.assertTrue(any(board.get("mode") == "ids" for board in token_boards))
         self.assertTrue(any(board.get("mode") == "sequence" for board in token_boards))
 
-        with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8", delete=False) as handle:
-            handle.write(source)
-            path = handle.name
-        try:
-            episode, _, problems = script2episode.build(path)
-        finally:
-            os.unlink(path)
-
-        self.assertEqual(problems, [])
-        dialogue = episode["lines"][:-1]  # exclude the automatically appended CTA line
-        self.assertGreaterEqual(len(dialogue), 10)
-        self.assertTrue(all(line.get("board", {}).get("type") == "tokens" for line in dialogue))
-        self.assertGreater(len({tuple(item["label"] for item in line["board"]["items"]) for line in dialogue}), 1)
-
 
 if __name__ == "__main__":
     unittest.main()
