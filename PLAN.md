@@ -290,3 +290,10 @@ The October 2026 plan above is retained as historical foundation. The current AI
 
 ### Guardrails
 Keep Dad–Teen, AInation Studio identity and the existing environment. Free tools only; no new paid API, secrets/OAuth changes, public upload, schedule change, production-state mutation or renderer replacement without explicit approval/evidence. User merges PRs manually.
+
+
+### Content audit milestone — 2026-12-09
+
+The first inventory is recorded in `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md`. It covers numbered Shorts, long-form episodes and custom scripts, identifies overlap and proposes a technical learning sequence. Preserve existing content; use the dispositions as editorial recommendations, not automatic deletion/rewrite instructions.
+
+**Next implementation gate:** fact-check and source-map the existing RAG draft, then create a persistent two-lane storyboard data contract (offline ingestion/indexing and online retrieval/generation). Add stable object IDs, fixed lane positions, connector endpoints, narration actions and topology validation before extending renderer behaviour. Render only after the storyboard contract is testable.
