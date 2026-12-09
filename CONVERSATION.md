@@ -871,3 +871,8 @@ Created `feature/aination-storyboard-runtime` from the unified visual engine hea
 ### 2026-12-10 — First CI feedback on storyboard adapter
 
 PR #38 first CI run showed Visual explanation engine checks passing and Growth engine tests failing because the new sidecar module imported Skia at module import time, while the unit-test job does not install the rendering dependency. Removed that import and pass Skia into the rendering function. Also tightened multi-word cue timing, made the sidecar render persist across repeated architecture board declarations, and extended the online lane to contain the answer-generation nodes. Added a further validator regression test. Follow-up commits did not produce a new CI run in the available GitHub run results; therefore the fix remains unverified by CI. No MP4 render or visual acceptance claim is made.
+
+
+### 2026-12-10 — CI green and render workflow audited
+
+Latest PR #38 checks are green: 33 unit tests passed and visual-engine validation passed. Audited daily-short.yml and daily.py: the exact render-only dry-run input invokes `--dry-run`, returns before upload/social publishing and skips the workflow's state-commit step. Only temporary runner workspace state is written. The job exposes credentials and notification hooks, but no upload/post function is called by this dry-run path. The connected GitHub tools do not offer workflow dispatch, so no render was triggered. Next gate is a supported dispatch of the exact dry-run action, then artifact download and full-frame review.
