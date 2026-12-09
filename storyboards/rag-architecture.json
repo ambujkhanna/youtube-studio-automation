@@ -348,7 +348,7 @@
   "actions": [
     {
       "id": "a01",
-      "line_id": "L1",
+      "line_id": "L04",
       "cue": "documents",
       "type": "reveal_object",
       "target": "source_docs",
@@ -356,23 +356,23 @@
     },
     {
       "id": "a02",
-      "line_id": "L2",
-      "cue": "extracts",
+      "line_id": "L04",
+      "cue": "chunks",
       "type": "reveal_object",
       "target": "extract_chunk",
-      "order": 1
-    },
-    {
-      "id": "a03",
-      "line_id": "L2",
-      "cue": "chunks",
-      "type": "reveal_connector",
-      "target": "c1",
       "order": 2
     },
     {
+      "id": "a03",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "reveal_connector",
+      "target": "c1",
+      "order": 3
+    },
+    {
       "id": "a04",
-      "line_id": "L3",
+      "line_id": "L06",
       "cue": "embedding",
       "type": "reveal_object",
       "target": "doc_embed",
@@ -380,79 +380,79 @@
     },
     {
       "id": "a05",
-      "line_id": "L3",
-      "cue": "vectors",
+      "line_id": "L06",
+      "cue": "vector",
       "type": "reveal_connector",
       "target": "c2",
       "order": 2
     },
     {
       "id": "a06",
-      "line_id": "L4",
-      "cue": "indexed",
+      "line_id": "L06",
+      "cue": "metadata",
       "type": "reveal_object",
       "target": "vector_index",
-      "order": 1
+      "order": 3
     },
     {
       "id": "a07",
-      "line_id": "L4",
-      "cue": "metadata",
+      "line_id": "L06",
+      "cue": "indexed",
       "type": "reveal_connector",
       "target": "c3",
-      "order": 2
+      "order": 4
     },
     {
       "id": "a08",
-      "line_id": "L5",
-      "cue": "question",
+      "line_id": "L08",
+      "cue": "query",
       "type": "reveal_object",
       "target": "user_query",
       "order": 1
     },
     {
       "id": "a09",
-      "line_id": "L6",
+      "line_id": "L08",
       "cue": "embedded",
       "type": "reveal_object",
       "target": "query_embed",
-      "order": 1
+      "order": 2
     },
     {
       "id": "a10",
-      "line_id": "L6",
+      "line_id": "L08",
       "cue": "vector",
       "type": "reveal_connector",
       "target": "c5",
-      "order": 2
-    },
-    {
-      "id": "a11",
-      "line_id": "L7",
-      "cue": "retriever",
-      "type": "reveal_object",
-      "target": "retriever",
-      "order": 1
-    },
-    {
-      "id": "a12",
-      "line_id": "L7",
-      "cue": "index",
-      "type": "reveal_connector",
-      "target": "c4",
-      "order": 2
-    },
-    {
-      "id": "a13",
-      "line_id": "L7",
-      "cue": "search",
-      "type": "reveal_connector",
-      "target": "c6",
       "order": 3
     },
     {
+      "id": "a11",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "reveal_object",
+      "target": "retriever",
+      "order": 4
+    },
+    {
+      "id": "a12",
+      "line_id": "L08",
+      "cue": "index",
+      "type": "reveal_connector",
+      "target": "c4",
+      "order": 5
+    },
+    {
+      "id": "a13",
+      "line_id": "L08",
+      "cue": "similarity",
+      "type": "reveal_connector",
+      "target": "c6",
+      "order": 6
+    },
+    {
       "id": "a14",
-      "line_id": "L8",
+      "line_id": "L10",
       "cue": "rerank",
       "type": "reveal_object",
       "target": "rerank",
@@ -460,35 +460,91 @@
     },
     {
       "id": "a15",
-      "line_id": "L8",
-      "cue": "context",
-      "type": "reveal_object",
-      "target": "context",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "reveal_connector",
+      "target": "c7",
       "order": 2
     },
     {
       "id": "a16",
-      "line_id": "L8",
-      "cue": "question",
+      "line_id": "L10",
+      "cue": "context",
       "type": "reveal_object",
-      "target": "app_boundary",
+      "target": "context",
       "order": 3
     },
     {
       "id": "a17",
-      "line_id": "L9",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c8",
+      "order": 4
+    },
+    {
+      "id": "a18",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c9",
+      "order": 5
+    },
+    {
+      "id": "a19",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_object",
+      "target": "app_boundary",
+      "order": 6
+    },
+    {
+      "id": "a20",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c10",
+      "order": 7
+    },
+    {
+      "id": "a21",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c11",
+      "order": 8
+    },
+    {
+      "id": "a22",
+      "line_id": "L12",
       "cue": "language model",
       "type": "reveal_object",
       "target": "llm",
       "order": 1
     },
     {
-      "id": "a18",
-      "line_id": "L9",
+      "id": "a23",
+      "line_id": "L12",
       "cue": "answer",
       "type": "reveal_object",
       "target": "answer",
       "order": 2
+    },
+    {
+      "id": "a24",
+      "line_id": "L12",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c12",
+      "order": 3
+    },
+    {
+      "id": "a25",
+      "line_id": "L12",
+      "cue": "answer",
+      "type": "reveal_connector",
+      "target": "c13",
+      "order": 4
     }
   ],
   "validation": {
