@@ -835,3 +835,15 @@ Important limitations / acceptance gates:
 - Updated the daily workflow so the explicit render-only dry-run option skips the state-commit step. This avoids writing a test render status into the branch state file.
 - The connected GitHub tools in this session are read/write for repository files and PRs but do not expose workflow dispatch. Therefore the RAG MP4 has not yet been rendered. Owner can manually run Actions → Daily AInation Short → Run workflow on branch \`feature/technical-architecture-visuals\`, choosing action \`Dry run (render only, nothing uploaded)\` and script \`scripts/what-is-rag.txt\`.
 - No workflow was dispatched, no video uploaded, and no public publishing occurred.
+
+
+## 2026-12-09 — Unified visual storytelling branch
+
+User confirmed AInation may use hand-drawn visual explanation together with formal, professional architecture diagrams. Consolidated overlapping work from `feature/technical-architecture-visuals` and `feature/tokenization-visual-storytelling` into `feature/visual-storytelling-engine`.
+
+- Shared scene and planner changes were reconciled manually because both PRs modified the same files and GitHub reported a merge conflict.
+- Preserved RAG architecture scene/planning and staged tokenization split/IDs/sequence modes.
+- Preserved tokenization sample script and docs; combined regression tests.
+- Excluded dry-run-only `custom/state.json` mutation.
+- This is an integration baseline only. It does not yet meet the storyboard reference: fixed persistent object positions, drawing actions, multi-lane architecture layout and frame-level topology validation are still outstanding.
+- Keep both original PRs out of `main`; use the unified branch as the only active development track.
