@@ -22,4 +22,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_action_line_ids_and_orders_are_valid(self):
   self.assertTrue(all(a["line_id"].startswith("L") and a["order"] > 0 for a in self.data["actions"]))
   self.assertEqual(len({a["id"] for a in self.data["actions"]}),len(self.data["actions"]))
+ def test_connector_anchors_touch_node_edges_not_centres(self):
+  start,end=storyboard_runtime.connector_anchors((0,0,100,60),(200,0,80,40))
+  self.assertEqual(start,(50,0))
+  self.assertEqual(end,(160,0))
+ def test_packet_position_expires_after_flight(self):
+  self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
+  self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
 if __name__=="__main__": unittest.main()
