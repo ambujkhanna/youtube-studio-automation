@@ -875,3 +875,16 @@ The user said to proceed with the next stage after the two repository-specific e
 - Preserved the existing AInation identity and operational settings. No production code, workflows, secrets, OAuth, upload privacy, schedules or state files changed.
 - No render/test was run and no MP4 was reviewed in this step.
 - Next: inventory current content, select the first learning sequence, approve the RAG storyboard brief, then define and implement the storyboard model in small testable slices.
+
+
+---
+
+## 2026-12-09 — AInation content inventory and RAG storyboard
+
+User approved continuing after the editorial foundation. Inspected the existing AInation episode/script catalogue on `feature/aination-editorial-foundation`: numbered Shorts ep002–ep048, long-form L01–L08, 20 numbered AI-concepts scripts and additional RAG/tokenization/SLM/local inference scripts. ep001 has pilot/reference material but no normal `episode.json` at the expected path.
+
+Created `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` with initial keep/deepen/reframe/duplicate dispositions, repeat-topic warnings, a proposed technical learning sequence and a detailed RAG two-lane storyboard brief. Main finding: the existing catalogue is largely broad consumer AI literacy; the custom technical scripts are useful seeds but need stronger source evidence and engineering depth.
+
+RAG is selected as the first visual-engine acceptance test because it requires persistent objects and separate offline indexing / online retrieval-generation lanes. Tokenization is the second test for progressive transformation and ordered sequence. This does not establish final release order.
+
+No existing episodes/scripts were edited or deleted. No tests or render were run. No workflow was dispatched; no upload, schedule, state, secrets or OAuth settings changed.
