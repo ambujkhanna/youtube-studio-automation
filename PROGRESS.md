@@ -499,3 +499,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - First PR CI run: Visual explanation engine checks passed. Growth engine tests failed because the new validation-only module imported Skia, which is not installed in the lightweight unit-test job.
 - Removed the unnecessary top-level Skia import; the renderer receives Skia at draw time. Added another contract regression test, corrected multi-word cue timing to anchor on the first spoken word, and expanded the online lane to contain answer-generation nodes.
 - GitHub did not report a new CI run for follow-up commits, so the fix is not yet CI-verified. No dry-run render has been executed.
+
+
+### CI recovery and render-path audit — 2026-12-10
+
+- Latest PR #38 head `9c4df84788f7db187d749993c19d303e1e2657ba` now has both checks green: Growth engine tests (33 unit tests, all passed) and Visual explanation engine checks (passed). This confirms the earlier Skia import issue is fixed.
+- Audited `.github/workflows/daily-short.yml` and `pipeline/daily.py`: the explicit `Dry run (render only, nothing uploaded)` input maps to `--dry-run`; the daily runner checks `dry` before the YouTube upload and social-post branches. The workflow also skips its `Commit run state` step for that exact action. The runner does write a local rendered status into its ephemeral checkout, but does not persist it to the repository.
+- Workflow still receives publishing credentials as environment variables and failure/self-check notification hooks exist; dry-run code path does not call upload/social-post methods. Keep review focused on no external publish and avoid any normal/scheduled action.
+- The available GitHub connector exposes read/write file, PR and rerun operations but no workflow-dispatch action. No run was dispatched. Next gate is to get a render-only run through the repository's GitHub Actions UI or a supported dispatch connection, then inspect the artifact frame-by-frame. Do not substitute a normal scheduled/publish action.
