@@ -507,3 +507,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Audited `.github/workflows/daily-short.yml` and `pipeline/daily.py`: the explicit `Dry run (render only, nothing uploaded)` input maps to `--dry-run`; the daily runner checks `dry` before the YouTube upload and social-post branches. The workflow also skips its `Commit run state` step for that exact action. The runner does write a local rendered status into its ephemeral checkout, but does not persist it to the repository.
 - Workflow still receives publishing credentials as environment variables and failure/self-check notification hooks exist; dry-run code path does not call upload/social-post methods. Keep review focused on no external publish and avoid any normal/scheduled action.
 - The available GitHub connector exposes read/write file, PR and rerun operations but no workflow-dispatch action. No run was dispatched. Next gate is to get a render-only run through the repository's GitHub Actions UI or a supported dispatch connection, then inspect the artifact frame-by-frame. Do not substitute a normal scheduled/publish action.
+
+
+### 2026-12-10 — Connector geometry hardening
+
+- Current PR #38 head at start of this pass: 889b8a58edbdd1bd35c96ac014b519601bb7a624. Both CI workflows passed on that head (Growth engine tests and Visual explanation engine checks).
+- Static renderer review found connector arrowheads were drawn at node centres and then covered by the target cards. Updated connector paths to terminate at rectangle-edge anchors.
+- Fixed packet markers that previously stayed at the destination after their 0.85-second flight; they now disappear after the animation.
+- Added unit tests for connector edge anchors and packet expiry. These new commits still need CI confirmation and a render-only MP4; no workflow was dispatched.
