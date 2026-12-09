@@ -300,7 +300,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit run state
-        if: always()
+        if: always() && inputs.action != 'Dry run (render only, nothing uploaded)'
         env:
           STATE_BOT: aination-bot
         run: |
