@@ -240,3 +240,34 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - Initial publishing target: daily at **7:00 PM IST** after the end-to-end pilot and destination verification.
 - The user wants daily publishing to become unattended after the first pilot succeeds. Keep strict automated QC and fail-closed behavior; do not publish failed or unverified content.
 - Channel 1 editorial positioning remains practical AI/technology for now. Confirm whether the name implies a specific AI-animation niche before finalizing the channel promise.
+
+
+---
+
+## Current strategic plan — 2026-12-09T19:30:00+05:30
+
+The initial three-channel/Shorts-only plan above is historical baseline context. The active operating scope is now two separate channel repositories, with this repository dedicated to AInation Studio. CurioKids remains in its own repository and must not be mixed into this work.
+
+### Confirmed AInation positioning
+- Primary audience: technology professionals — software/AI engineers, architects, technical leads and engineering managers.
+- Format: hybrid — Shorts plus detailed technical videos.
+- Promise: explain how AI systems are designed, built, integrated, secured and operated, not merely define AI terms.
+- Pillars: (1) AI architecture/system design, (2) AI engineering internals, (3) building AI applications, (4) enterprise AI/security, (5) production AI engineering.
+- Budget guardrail remains ₹0 additional recurring spend unless the user explicitly approves otherwise.
+
+### New delivery priorities
+1. **Editorial foundation:** professional audience promise, depth rubric, source/fact-check standard, technical episode schema, series roadmap and audit of existing episodes/scripts.
+2. **Visual storytelling:** one persistent storyboard model for hand-drawn conceptual storytelling and formal professional architecture/sequence/data-flow diagrams. Stable object IDs, coordinates, layers, graph topology and connector endpoints must be independent of animation state.
+3. **Kinetic dialogue captions:** separate on-screen typography layer with phrase grouping, restrained keyword emphasis, optional script hints and word-timing synchronization. This is distinct from YouTube SRT caption-track generation in `pipeline/subtitles.py`.
+4. **Acceptance renders:** RAG architecture first, tokenization second; review actual portrait MP4s and frame continuity before merge.
+5. **Operations and growth:** independently audit PR #11/#10 analytics/growth work and PR #23 art discovery; validate safe dry-runs and production reliability.
+
+### Definition of done for visual work
+- The diagram/storyboard preserves topology and object placement across every frame.
+- Drawing/reveal actions follow narration without random reordering, layout jumps, overlap or clipped labels.
+- Technical diagrams communicate correct components, boundaries, data/control flow and trade-offs.
+- Captions use clear hierarchy and meaningful phrase emphasis, synchronized to spoken timing.
+- Automated tests validate data/layout contracts, but a real rendered MP4 and owner review are also mandatory.
+- No visual-engine PR is merged to `main` on CI alone.
+
+Detailed task ownership, branch states and sequence are maintained in [the 2026-12-09 repository audit](docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md).
