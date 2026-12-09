@@ -1,6 +1,6 @@
 # AInation storyboard contract — persistent visual scenes
 
-**Status:** v0.1 proposal + RAG example. Not yet consumed by the production renderer.  
+**Status:** v0.1 sidecar adapter implemented on feature branch; CI and rendered-MP4 acceptance are still pending.  
 **Design goal:** make visual meaning explicit and testable before rendering. The storyboard is an independent sidecar; existing `episode.json` scripts continue to work unchanged.
 
 ## 1. Design principles
