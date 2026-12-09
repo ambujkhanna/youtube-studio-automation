@@ -297,3 +297,8 @@ Keep Dad–Teen, AInation Studio identity and the existing environment. Free too
 The first inventory is recorded in `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md`. It covers numbered Shorts, long-form episodes and custom scripts, identifies overlap and proposes a technical learning sequence. Preserve existing content; use the dispositions as editorial recommendations, not automatic deletion/rewrite instructions.
 
 **Next implementation gate:** fact-check and source-map the existing RAG draft, then create a persistent two-lane storyboard data contract (offline ingestion/indexing and online retrieval/generation). Add stable object IDs, fixed lane positions, connector endpoints, narration actions and topology validation before extending renderer behaviour. Render only after the storyboard contract is testable.
+
+
+### Storyboard contract milestone — 2026-12-09
+
+A v0.1 sidecar contract and RAG sample now exist at `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` and `storyboards/rag-architecture.json`. They are not yet used by the renderer. The next coding step is a validator for stable IDs, lane references, normalized geometry, connector endpoints, action ordering, cue-to-line matching and RAG invariants. Only after those tests pass should a minimal render adapter be implemented behind an opt-in path. Keep the current renderer as fallback.
