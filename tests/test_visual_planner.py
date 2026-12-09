@@ -38,6 +38,24 @@ class VisualPlannerTests(unittest.TestCase):
         self.assertIn("ID 01", b["items"][0]["label"])
         self.assertIn("ID 02", b["items"][1]["label"])
 
+
+    def test_playing_is_planned_as_a_word_to_two_piece_transformation(self):
+        b=plan_board('The word "playing" can split into "play" and "ing".', "How AI reads tokens", no_icon)
+        self.assertEqual(b["type"], "tokens")
+        self.assertEqual(b["mode"], "split")
+        self.assertEqual(b["source"], "playing")
+        self.assertEqual(b["parts"], ["play", "ing"])
+
+    def test_token_ids_are_explicitly_marked_as_illustrative(self):
+        b=plan_board("Each token piece gets a numerical ID.", "How AI reads tokens", no_icon)
+        self.assertEqual(b["mode"], "ids")
+        self.assertEqual(b["ids"], ["ID 01*", "ID 02*"])
+
+    def test_token_sequence_has_separate_pieces(self):
+        b=plan_board("The model receives the sequence of tokens.", "How AI reads tokens", no_icon)
+        self.assertEqual(b["mode"], "sequence")
+        self.assertEqual(b["parts"], ["play", "ing"])
+
     def test_unknown_topic_does_not_force_unrelated_scene(self):
         self.assertIsNone(plan_board("A surprising story about kindness.", "Being kind", no_icon))
 
