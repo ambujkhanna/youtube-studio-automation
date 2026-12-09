@@ -28,3 +28,18 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] **Owner:** daily: make API uploads public in YouTube Studio until Google approves the API audit
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
+
+
+## AInation professional channel + production backlog (2026-12-09)
+
+Authoritative detailed checklist: [Repository audit and pending tasks](REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md).
+
+- [ ] **Strategy:** update AInation config/playbook for technology professionals and hybrid Shorts + detailed technical videos.
+- [ ] **Content:** audit existing 48 Shorts, 8 long videos and 20 AI-concept scripts; classify retain/deepen/series/retire.
+- [ ] **Storyboard engine:** persistent scene objects, stable IDs/coordinates, fixed topology, progressive drawing and professional architecture/sequence layouts.
+- [ ] **Kinetic captions:** implement expressive on-screen typography, semantic keyword highlighting and phrase-level synchronization (distinct from YouTube SRT tracks); design preserved in [TRANSCRIPT_STYLING_PLAN.md](TRANSCRIPT_STYLING_PLAN.md).
+- [ ] **Acceptance:** render RAG and tokenization MP4s; inspect frame continuity, legibility, narration sync and technical correctness; owner approval before PR #35 merge.
+- [ ] **Growth:** reconcile/rebase PR #11 and roadmap PR #10; validate analytics, playlist planning and reach reporting.
+- [ ] **Art discovery:** rebase/review PR #23 and validate weekly-art output in artifact/review mode.
+- [ ] **Operations:** audit workflow triggers, permissions, dry-run safety, publishing privacy, credentials, cost and end-to-end reliability.
+- [ ] **Branch hygiene:** archive/delete superseded branches only after checking unique commits and preserving unmerged work.
