@@ -859,3 +859,10 @@ User confirmed AInation may use hand-drawn visual explanation together with form
 - Added `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md` with verified main capabilities, limitations, branch/PR table, validation snapshot, prioritized backlog and execution sequence.
 - Updated `PLAN.md`, `PROGRESS.md`, and `AGENT_HANDOVER.md` with the current strategy and next steps. Kept older historical entries rather than deleting project history.
 - No source pipeline implementation, publishing settings, secrets, upload, schedule or production state was changed during this audit. No branch was deleted and no PR was merged.
+
+
+## 2026-12-10 — User approved storyboard runtime implementation
+
+User explicitly approved proceeding after the Run #93 full-frame review. The earlier contact sheets were only sampled QA; the later full-frame sweep showed a largely static Dad–Teen composition and small board text. Run #93 remains a baseline, not an acceptance pass.
+
+Created `feature/aination-storyboard-runtime` from the unified visual engine head, leaving PR #35/#36/#37 untouched. Added the opt-in v0.1 storyboard sidecar adapter, persistent object/connector rendering, fixed authored positions, cue-based reveal, optional styling, packet animation, validator tests, RAG fixture and runtime docs. Verified the 25 authored action cues occur in their mapped script lines. CI, generated timing alignment, render-only MP4 and full-frame visual acceptance remain pending. No publishing or merge is authorized.
