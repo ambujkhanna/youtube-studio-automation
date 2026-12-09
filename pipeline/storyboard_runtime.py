@@ -61,6 +61,23 @@ def load_for_episode(episode):
             if data.get("episode_id") in (episode.get("id"),episode.get("slug"),slug,"what-is-rag"): return data
     return None
 
+def connector_anchors(source, target):
+    """Return rectangle-edge endpoints for a directed connector (centres plus full sizes)."""
+    x0,y0,w0,h0=source; x1,y1,w1,h1=target
+    dx,dy=x1-x0,y1-y0
+    if dx==0 and dy==0: return (x0,y0),(x1,y1)
+    scale0=min((w0/2)/abs(dx) if dx else float("inf"),(h0/2)/abs(dy) if dy else float("inf"))
+    scale1=min((w1/2)/abs(dx) if dx else float("inf"),(h1/2)/abs(dy) if dy else float("inf"))
+    return (x0+dx*scale0,y0+dy*scale0),(x1-dx*scale1,y1-dy*scale1)
+
+
+def packet_position(source, target, elapsed, duration=.85):
+    """Return a packet position while in flight; None once its animation has finished."""
+    if elapsed < 0 or elapsed > duration: return None
+    u=max(0.0,min(1.0,elapsed/duration))
+    return (source[0]+(target[0]-source[0])*u,source[1]+(target[1]-source[1])*u)
+
+
 def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
     objects={o["id"]:dict(o) for o in data["objects"]}; connectors={c["id"]:c for c in data["connectors"]}; actions=[]
     for a in data["actions"]:
@@ -96,7 +113,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         for cid in visible_c:
             con=connectors[cid]
             if con["from"] not in geom or con["to"] not in geom: continue
-            x0,y0,_,_=geom[con["from"]]; x1,y1,_,_=geom[con["to"]]
+            (x0,y0),(x1,y1)=connector_anchors(geom[con["from"]],geom[con["to"]])
             col="#D97706" if con.get("kind")=="optional" else ("#1769C2" if cid in active_c else "#70849D")
             path=skia_module.Path(); path.moveTo(x0,y0)
             if con.get("route")=="elbow":
@@ -116,6 +133,9 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         for at,cid,label in packets:
             con=connectors[cid]
             if cid not in visible_c or con["from"] not in geom or con["to"] not in geom: continue
-            a,b=geom[con["from"]],geom[con["to"]]; u=max(0,min(1,(t-at)/.85)); x=a[0]+(b[0]-a[0])*u; y=a[1]+(b[1]-a[1])*u
+            a,b=connector_anchors(geom[con["from"]],geom[con["to"]])
+            pos=packet_position(a,b,t-at)
+            if pos is None: continue
+            x,y=pos
             c.drawCircle(x,y,12,paint("#F59E0B")); E.big_text(c,label,x,y-22,16,"#8A4B08",110,lines=1,min_size=12)
     add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
