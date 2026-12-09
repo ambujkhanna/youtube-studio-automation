@@ -807,3 +807,21 @@ User rejected generic green ticks/red crosses in the AInation self-driving-car S
 
 ## 2026-12-04 — Automatic visual planner
 User approved moving beyond episode-specific scene additions to automatic visual planning for both AInation and CurioKids. Created `feature/automatic-visual-planner` in each repository. The converter calls an in-repo deterministic planner when no manual board hint is supplied. Each channel keeps its own renderer and asset style. This is an initial rules-based implementation, not yet a general LLM semantic planner; validation and tests are required before merge.
+
+
+## 2026-12-09 — User approved professional technical architecture visuals
+
+User clarified that AInation scripts should explain AI concepts like a professional AI expert and that the video engine must be able to draw technical architecture, not merely show generic icons. User approved proceeding.
+
+Implementation on \`feature/technical-architecture-visuals\`:
+- Added reusable \`architecture\` scene renderer in \`pipeline/scenes.py\`: 2–5 connected component cards, labels/details, progressive reveal, active-node emphasis and animated data packets.
+- Extended deterministic \`pipeline/visual_planner.py\` so RAG narration produces separate offline ingestion/indexing and online retrieval/generation architecture diagrams.
+- Extended episode validation and added planner, custom-script and renderer-contract tests.
+- Added \`scripts/what-is-rag.txt\` with professional Dad–Teen narration, technical concepts and metadata.
+- Added \`docs/TECHNICAL_ARCHITECTURE_VISUALS.md\` and updated \`docs/ANIMATED_SCENES.md\`.
+
+Important limitations / acceptance gates:
+- This is a reusable connected horizontal pipeline renderer, not unrestricted AI-generated diagram synthesis or a full UML canvas.
+- RAG auto-planning is currently deterministic and keyword-based; manual architecture boards remain available for other subjects.
+- CI and actual MP4 rendering/frame review are still pending. Do not claim the visuals have passed review until a dry-run artifact is rendered and inspected.
+- No publishing/upload workflow was dispatched and no production settings or secrets were changed.
