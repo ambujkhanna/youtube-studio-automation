@@ -482,3 +482,20 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Both original feature PRs are being superseded by one consolidated PR; neither is being merged into `main`.
 - Important: this is consolidation of the two prototypes, not completion of the new storyboard-driven engine. The current token and RAG renderers remain interim scene builders. Persistent scene state, fixed-coordinate graph layouts, draw/reveal actions and formal multi-lane architecture rendering remain to be designed and implemented.
 - Next acceptance gate: CI plus actual render-only MP4 reviews for both tokenization and RAG. No publishing/upload workflow was dispatched.
+
+
+## 2026-12-09 (Asia/Kolkata) — AInation editorial foundation started
+
+- Created branch `feature/aination-editorial-foundation` from the current `feature/visual-storytelling-engine` integration branch (33 commits ahead of `main`, 0 behind at branch comparison).
+- Updated `channels/aination-studio/channel.config.json` to reflect the confirmed professional AI/technology engineering audience, hybrid Shorts + detailed-video format, five content pillars, technical-depth requirements and evidence-led editorial rules. Existing publishing/privacy, metadata, budget and voice/brand settings were preserved. The config remains reference-only; live pipeline behaviour does not consume it.
+- Added `docs/AINATION_EDITORIAL_PLAYBOOK.md` with the channel promise, audience, pillars, repeatable formats, technical-depth rubric, visual direction, research standards, idea scoring and approval gates.
+- This is a strategy/documentation foundation only. No production renderer, script library, workflow, publishing setting, secret, credential or state file was changed.
+- Not yet complete: audit/inventory of all 48 numbered Shorts, 8 long-form episodes and 20 custom scripts; first-series selection; storyboard schema; RAG pilot storyboard; rendered MP4 review.
+- No local test suite or MP4 render was run in this step. Do not treat the visual engine as accepted.
+
+### Next actions
+1. Review the editorial playbook and confirm the positioning/depth rubric.
+2. Inventory existing content (retain/deepen/rewrite/combine/retire with rationale) and map it to the five pillars.
+3. Approve the first learning sequence and RAG pilot brief.
+4. Define the storyboard data contract and deterministic layout tests before adding renderer complexity.
+5. Render-only RAG proof; inspect the actual MP4 before further expansion.
