@@ -13,3 +13,10 @@ Runtime behavior:
 - Existing scenes remain unchanged when no sidecar matches.
 
 Acceptance limits: fixed normalized positions, persistent nodes/connectors, cue-driven reveal, active highlighting, label updates and data packets are implemented in the adapter. show_note drawing, arbitrary route geometry, movement actions and a generalized UML editor remain out of scope. Actual MP4 review and phone-size legibility are still required.
+
+
+## Renderer hardening — 2026-12-10
+
+- Directed connector endpoints now terminate at the node rectangle edges instead of node centres, keeping arrowheads visible outside the target card.
+- Data-packet markers now disappear after their 0.85-second travel animation instead of remaining parked at the destination.
+- Added pure helper tests for edge anchoring and packet expiry. CI on this revision is pending.
