@@ -218,3 +218,8 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 ## Current AInation continuation — 2026-12-10
 
 Active branch: `feature/aination-storyboard-runtime`, based on the unified visual engine branch. The user approved implementation of the storyboard runtime. Read `docs/AINATION_STORYBOARD_RUNTIME.md` and `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` first. Current adapter is opt-in and keeps legacy episode scenes as fallback. The RAG sidecar is the integration fixture. Do not merge, publish, dispatch workflows, or change production settings. Next gates: run CI/tests; verify generated timing line mapping; render-only RAG MP4; inspect all frames for continuity and phone readability; then update this handoff and request owner review.
+
+
+### Storyboard adapter validation status — 2026-12-10
+
+Draft PR #38 is open. First CI: visual-engine checks passed; unit-tests failed due to a top-level Skia import in the validator module. The import was removed and a follow-up regression test was added, but GitHub did not expose a new run for the follow-up commit. Re-run CI before treating the adapter as validated. Cue phrases were checked against the 15 dialogue lines in the RAG script (25/25 match). Next: validate generated timing line IDs; get a fresh unit-test result; run render-only RAG MP4; inspect every frame and phone-size legibility. Do not merge or publish.
