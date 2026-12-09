@@ -67,7 +67,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         index=int(a["line_id"][1:])-1
         if index<0 or index>=len(lines): raise ValueError(f"{a['id']}: line_id outside episode timing")
         if a.get("cue") and a["cue"].lower() not in lines[index]["text"].lower(): raise ValueError(f"{a['id']}: cue '{a['cue']}' is not in {a['line_id']}")
-        actions.append((word_time(index,a.get("cue","")),a))
+        actions.append((word_time(index,a.get("cue","").split()[0] if a.get("cue") else ""),a))
     actions.sort(key=lambda x:(x[0],x[1]["line_id"],x[1]["order"]))
     if actions: t0=min(t0,actions[0][0])
     def paint(color,alpha=1,stroke=0):
