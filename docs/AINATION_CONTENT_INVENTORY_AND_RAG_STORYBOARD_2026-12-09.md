@@ -225,3 +225,26 @@ Record source URL, title, publisher, version/date and the exact claims supported
 5. Render-only pilot and inspect the actual MP4.
 6. Fix observed issues, then repeat with tokenization.
 7. Only after both visual proofs are accepted should the integrated visual-engine PR be considered for merge.
+
+
+## 10. Initial RAG source register (research checked 2026-12-09)
+
+These sources support the pilot's general architecture and limitations. The final script should map each factual claim to one or more of these sources and should distinguish general patterns from product-specific implementations.
+
+| Claim area | Source | What it supports / caution |
+|---|---|---|
+| Foundational RAG concept | Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, NeurIPS 2020: https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html | Foundational research describes combining parametric generation with non-parametric retrieved knowledge, including a dense vector index and neural retriever. The original paper's model formulation is not identical to every modern production RAG application. |
+| General application flow | Microsoft Learn, *Retrieval augmented generation (RAG) and indexes*: https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation | Supports retrieve → augment → generate, the role of an index, embeddings and application-provided grounding context. It is a Microsoft product guide; avoid implying all RAG systems use Azure components. |
+| Ingestion and indexing | UK Government, *AI Insights: RAG Systems*: https://www.gov.uk/government/publications/ai-insights/ai-insights-rag-systems-html | Supports ingestion/preprocessing, chunking, embeddings and storing chunks/embeddings in an index. Details vary by source modality and implementation. |
+| Retrieval and reranking | Microsoft Azure Architecture Center, *RAG information retrieval phase*: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval | Supports broad candidate retrieval followed by optional result merging/reranking/truncation; highlights precision/recall and latency trade-offs. Do not make reranking look mandatory. |
+| Failure modes and security | Microsoft Learn RAG guide above | Supports limitations: poor preparation/retrieval/prompt design can cause inaccurate answers; grounding does not eliminate hallucinations; uncontrolled access can expose sensitive indexed content; retrieval/reranking add latency and retrieved text consumes token budget. |
+
+### Claim-to-source reminders for the script
+
+- “RAG retrieves external information and supplies it to an LLM at answer time”: Lewis et al.; Microsoft Learn.
+- “Documents may be preprocessed, chunked, embedded and indexed”: GOV.UK; Microsoft Learn.
+- “At question time, the application retrieves relevant passages and combines them with the question before model generation”: Microsoft Learn.
+- “Reranking may be used to improve ordering/precision, but adds processing and latency”: Microsoft Azure Architecture Center.
+- “RAG can improve grounding but cannot guarantee correctness; data preparation, retrieval quality and access controls matter”: Microsoft Learn.
+
+The source register is a research starting point, not a substitute for checking the exact wording in the linked documents during final script approval.
