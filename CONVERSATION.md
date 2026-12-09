@@ -888,3 +888,10 @@ Created `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` with 
 RAG is selected as the first visual-engine acceptance test because it requires persistent objects and separate offline indexing / online retrieval-generation lanes. Tokenization is the second test for progressive transformation and ordered sequence. This does not establish final release order.
 
 No existing episodes/scripts were edited or deleted. No tests or render were run. No workflow was dispatched; no upload, schedule, state, secrets or OAuth settings changed.
+
+
+## 2026-12-09 — RAG storyboard contract and research register
+
+Added a v0.1 persistent storyboard contract and sample RAG sidecar (`docs/AINATION_STORYBOARD_CONTRACT_V0.1.md`, `storyboards/rag-architecture.json`). The sample defines fixed offline/online lanes, persistent objects, directed connectors, optional reranking and cue-driven reveal actions. Added a source register for RAG claims using Lewis et al. (NeurIPS 2020), Microsoft Learn, UK Government and Microsoft Azure Architecture Center materials.
+
+This remains a specification/sample, not renderer implementation. Next gate is schema/semantic validation, then an opt-in renderer adapter and render-only proof. Existing episode/script formats and default pipeline behaviour must remain unchanged.
