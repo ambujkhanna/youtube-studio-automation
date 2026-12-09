@@ -499,3 +499,14 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 3. Approve the first learning sequence and RAG pilot brief.
 4. Define the storyboard data contract and deterministic layout tests before adding renderer complexity.
 5. Render-only RAG proof; inspect the actual MP4 before further expansion.
+
+
+## 2026-12-09 — AInation content inventory and RAG storyboard brief
+
+- Inspected all numbered episode JSON entries ep002–ep048 (ep001 is represented in the episode README/pilot material), all eight long-form episode JSON files L01–L08, the episode/script README guidance, the 20 numbered AI-concepts scripts and the additional RAG/tokenization/SLM/local-inference drafts.
+- Added `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` with per-item initial dispositions, duplicate-topic warnings, a proposed professional engineering learning sequence, a RAG editorial gap list and a two-lane storyboard acceptance brief.
+- Key finding: current numbered Shorts and long-form library is largely broad AI literacy/consumer-facing content. The 20 custom AI-concept scripts are the strongest technical seed set, but remain short dialogue drafts rather than source-backed technical packages.
+- Repeated topics explicitly flagged include hallucinations, deepfakes, privacy, context/long-chat memory, RAG/PDF reading, agents and LLM/tokenization foundations.
+- Recommended visual-engine proof order: RAG first (offline indexing + online retrieval/generation lanes), tokenization second (progressive split and ordered token sequence). This is a visual-engine test order, not a final publishing sequence.
+- No existing content was changed or deleted. No tests, workflow dispatch or MP4 render was run. No state/secrets/OAuth/upload/schedule changes.
+- Pending owner review: inventory dispositions and proposed learning sequence. RAG sources and storyboard schema still need implementation/fact-check before rendering.
