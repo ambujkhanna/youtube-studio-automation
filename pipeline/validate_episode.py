@@ -5,11 +5,11 @@
 import json, os, sys
 
 TYPES = {"chat", "permission", "title", "big", "steps", "compare", "checklist", "summary", "poem", "gallery", "body", "cycle", "journey", "orbit",
-         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
+         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "architecture", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
 CAST = {"DAD", "TEEN"}
 LEGACY_ICONS = {"chat", "robot", "check", "sun", "train", "doc", "lock", "target", "search", "calendar", "mail", "suitcase",
                 "warn", "x", "user", "bulb", "shield", "coin", "eye", "book", "globe", "brain", "phone"}
-LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4, "tokens": 6}
+LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4, "tokens": 6, "architecture": 5}
 
 
 def cues(sc):
@@ -94,6 +94,11 @@ def check(path):
                 if sc.get("type") == key:
                     for fld in ("items", "rows", "lines"):
                         if len(sc.get(fld, [])) > n: errs.append(f"line {i}: {key} has more than {n} {fld}")
+            if sc.get("type") == "architecture":
+                items = sc.get("items", [])
+                if not 2 <= len(items) <= 5: errs.append(f"line {i}: architecture needs 2-5 nodes")
+                for node in items:
+                    if not node.get("label"): errs.append(f"line {i}: architecture node is missing label")
             if sc.get("type") == "body":
                 for part in sc.get("show", []) + [lb.get("at") for lb in sc.get("labels", [])]:
                     if part not in BODY_PARTS: errs.append(f"line {i}: body part '{part}' unknown (use {sorted(BODY_PARTS)})")
