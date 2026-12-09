@@ -440,15 +440,28 @@ for _name, _fn in scenes.BUILDERS.items():
     BUILD[_name] = (lambda f: (lambda i, t0, t1, sc: f(_E, i, t0, t1, sc)))(_fn)
 scenes.use_for_lists(BUILD, _E)  # lighter list boards: tiles (LIST_STYLE=classic = old rows)
 import stock  # real photos / NASA clips (roadmap R1); falls back to a big icon board
+import storyboard_runtime  # opt-in persistent storyboard sidecar adapter
 _E.BUILD_BIG = build_big
 for _n, _fn in stock.BUILDERS.items():
     BUILD[_n] = (lambda f: (lambda i, t0, t1, sc: f(_E, i, t0, t1, sc)))(_fn)
 _SCENE_EL = []  # (first element index, end index, scene end) per scene
+_STORYBOARD = None
+try:
+    import storyboard_runtime
+    _STORYBOARD = storyboard_runtime.load_for_episode(EP)
+    if _STORYBOARD:
+        print("storyboard sidecar:", _STORYBOARD.get("storyboard_id"))
+except Exception as _storyboard_error:
+    raise RuntimeError("storyboard sidecar could not be loaded/validated: " + str(_storyboard_error))
+
 for k in range(len(scene_starts)):
     i, t0, t1 = scene_window(k)
     sc = ELINES[i]["board"]
     _a = len(ELEMS)
-    BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
+    if _STORYBOARD and sc.get("type") == "architecture":
+        storyboard_runtime.build(_E, _STORYBOARD, LN, t0, t1, wt, el, BX, BY, BW, BH, skia)
+    else:
+        BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
     _SCENE_EL.append((_a, len(ELEMS), t1))
 # No empty board while the next picture waits for its cue word (owner, 2026-11-23, as on kids): a board stays until the
 # next board's first element appears, then they cross-fade. BOARD_BRIDGE=off = old behaviour.
