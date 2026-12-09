@@ -20,7 +20,7 @@ def plan_board(text, title="", auto_icon=None, kids=False):
         if entries: return {"type":"road_scene","title":"WHAT'S ON THE ROAD","mode":"traffic","items":entries[:4]}
     # RAG uses two distinct architecture views: offline indexing and online retrieval.
     if re.search(r"\b(rag|retrieval[- ]augmented generation|retrieval augmented)\b",s):
-        if re.search(r"\b(document|documents|chunk|chunking|embedding|index|vector database|ingestion)\w*\b",line):
+        if re.search(r"\b(document|documents|chunking|chunked|embedding|index|vector database|ingestion)\w*\b",line):
             return {"type":"architecture","title":"RAG · KNOWLEDGE INGESTION","caption":"OFFLINE INDEXING","items":[
                 {"label":"Documents","detail":"PDF · web · files","icon":"📄","cue":cue("documents") or cue("document")},
                 {"label":"Chunking","detail":"small passages","icon":"🧩","cue":cue("chunk") or cue("chunking")},
