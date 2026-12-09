@@ -228,3 +228,8 @@ Draft PR #38 is open. First CI: visual-engine checks passed; unit-tests failed d
 ### CI and render-path status — 2026-12-10
 
 PR #38 head `9c4df84788f7db187d749993c19d303e1e2657ba`: Growth engine tests passed (33/33 unit tests); Visual explanation engine checks passed. Workflow audit confirms `Dry run (render only, nothing uploaded)` selects `pipeline/daily.py --dry-run`, which exits before YouTube upload/social posting, and the workflow skips the persistent `save_state.py` commit step. The pipeline writes only ephemeral runner state during dry-run. Publishing secrets are present in the job environment, but dry-run code path does not invoke upload/post functions. No workflow was dispatched because the connected GitHub toolset has no workflow-dispatch operation. Next: use a supported GitHub Actions dispatch for the exact dry-run action only, download artifact, inspect every frame and phone-size crops. Never run normal/scheduled/publish-now actions.
+
+
+### 2026-12-10 — Latest implementation continuation
+
+PR #38 head advanced from 889b8a58edbdd1bd35c96ac014b519601bb7a624. Both CI checks were green on the previous head (33 unit tests and visual-engine validation). Static code review found connector arrowheads hidden under target cards and packet markers persisting at endpoints. Fixed edge anchoring and packet expiry; added regression tests. Recheck CI on the latest head. Workflow dry-run remains unexecuted; no publish-capable action was dispatched. Continue checking storyboard line mapping and workflow isolation before requesting an owner-triggered render.
