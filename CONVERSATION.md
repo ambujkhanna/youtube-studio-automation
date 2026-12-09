@@ -847,3 +847,15 @@ User confirmed AInation may use hand-drawn visual explanation together with form
 - Excluded dry-run-only `custom/state.json` mutation.
 - This is an integration baseline only. It does not yet meet the storyboard reference: fixed persistent object positions, drawing actions, multi-lane architecture layout and frame-level topology validation are still outstanding.
 - Keep both original PRs out of `main`; use the unified branch as the only active development track.
+
+
+## 2026-12-09T19:30:00+05:30 — Full repository and branch audit
+
+- User asked for an end-to-end repository/branch audit and a durable pending-task list, with PLAN/PROGRESS/handoff documentation maintained at each meaningful step.
+- Audited main at `0709a69b213b52f8d2c6f073184e9997e97979ab`, recursive tree (not truncated), all returned branches and PRs, branch comparisons, selected production/visual/subtitle modules, workflows and project docs.
+- Confirmed current user-selected strategy: professional technology audience; hybrid Shorts plus detailed technical videos. This supersedes the older casual/broad positioning as the strategic target, but config/playbook/content library have not yet been updated.
+- Confirmed `pipeline/subtitles.py` creates YouTube caption tracks; it is not the expressive on-screen kinetic caption feature. PR #25 was documentation-only; its design plan has been copied into `docs/TRANSCRIPT_STYLING_PLAN.md` on the unified branch.
+- Confirmed the visual planner is deterministic/rule-based. Existing RAG architecture output was rejected; no rendered MP4 review is recorded. PR #35 CI passed three workflows at the audited head but is not approved to merge.
+- Added `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md` with verified main capabilities, limitations, branch/PR table, validation snapshot, prioritized backlog and execution sequence.
+- Updated `PLAN.md`, `PROGRESS.md`, and `AGENT_HANDOVER.md` with the current strategy and next steps. Kept older historical entries rather than deleting project history.
+- No source pipeline implementation, publishing settings, secrets, upload, schedule or production state was changed during this audit. No branch was deleted and no PR was merged.
