@@ -567,3 +567,61 @@ def use_for_lists(BUILD, E):
         if len(sc.get("rows", [])) > 4 and old["summary"]: return old["summary"](i, t0, t1, sc)
         return build_tiles(E, i, t0, t1, sc)
     BUILD.update({"steps": steps, "checklist": checklist, "summary": summary})
+
+
+# ------------------------------------------------------------------ technical architecture (AInation)
+def build_architecture(E, i, t0, t1, sc):
+    """Phone-readable technical pipeline: labelled components connected by animated data packets."""
+    items = sc.get("items", [])[:5]
+    n = len(items)
+    if n < 2: return
+    top = _title(E, i, t0, t1, sc) + 34
+    start = E.cue_t(i, sc, t0 + 0.35)
+    times = [E.cue_t(i, it, start + k * 0.55) if it.get("cue") else start + k * 0.55 for k, it in enumerate(items)]
+    gap = 22
+    w = min(205, (E.BW - 100 - gap * (n - 1)) / n)
+    h = min(340, E.BY + E.BH - top - 120)
+    x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+    cy = top + (E.BY + E.BH - top) * 0.43
+    def draw(c, t, e):
+        current = max([k for k in range(n) if t >= times[k]] or [-1])
+        # Connectors are drawn first so cards sit cleanly above them.
+        midy = cy
+        for k in range(n - 1):
+            x1 = x0 + k * (w + gap) + w + 5
+            x2 = x0 + (k + 1) * (w + gap) - 8
+            c.drawLine(x1, midy, x2, midy, _p("#9AAAC0", 1, 7))
+            if current > k:
+                u = _smooth((t - times[k + 1] + 0.18) / 0.5)
+                c.drawLine(x1, midy, x1 + (x2 - x1) * u, midy, _p("#2878E8", 1, 8))
+            # Moving packet travels only after the destination component is introduced.
+            if t >= times[k] and t < times[k + 1] + 0.65:
+                u = _cl((t - times[k]) / max(0.25, times[k + 1] - times[k]))
+                px = x1 + (x2 - x1) * u
+                c.drawCircle(px, midy, 8, _p("#2878E8", 0.95, blur=5))
+        for k, it in enumerate(items):
+            if t < times[k] - 0.03: continue
+            x = x0 + k * (w + gap)
+            active = k == current
+            u = _back((t - times[k]) / 0.38)
+            a = 1.0 if active else 0.82
+            fill = "#EAF3FF" if active else "#F6F8FB"
+            if _studio(): fill = "#FFFFFF"
+            c.save()
+            c.translate(x + w / 2, cy); c.scale(0.92 + 0.08 * u, 0.92 + 0.08 * u)
+            c.translate(-(x + w / 2), -cy)
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p("#1F2D44", 0.10, blur=12))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p(fill, a))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p("#2878E8" if active else "#D5DEE9", 1, 5 if active else 2))
+            _icon(E, c, it.get("icon", "⚙️"), x + w / 2, cy - 55, min(1.65, w / 125), a)
+            _label(E, c, it.get("label", ""), x + w / 2, cy + 50, 36, w - 20, a=a, lines=2)
+            if it.get("detail"):
+                _label(E, c, it["detail"], x + w / 2, cy + 112, 24, w - 24, col="#53657D", a=a, lines=2)
+            c.restore()
+        if current >= 0:
+            E.big_text(c, sc.get("caption", "DATA FLOW"), E.BCX, min(E.BY + E.BH - 42, cy + h / 2 + 95),
+                       34, "#2878E8", E.BW - 80, lines=1, min_size=25)
+    E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+
+
+BUILDERS.update({"architecture": build_architecture})
