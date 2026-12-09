@@ -441,7 +441,8 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Added a reusable \`architecture\` board renderer: connected component cards, concise technical details, progressive reveals, highlighted active node and animated data packets.
 - [x] Added deterministic RAG planning for two distinct diagrams: offline document ingestion/indexing and online query/retrieval/generation.
 - [x] Added architecture schema validation, unit tests, documentation and the custom script \`scripts/what-is-rag.txt\`.
-- [ ] Run CI and fix any failures.
-- [ ] Render a dry-run MP4 and inspect the actual frames for legibility, pacing, narration/diagram synchronization and visual quality.
-- [ ] Open a PR for owner review. Do not merge until CI passes and the rendered output has been reviewed.
-- Safety: no daily workflow dispatch, upload, scheduling, publishing settings, secrets or channel variables were changed.
+- [x] GitHub Actions CI passed on the latest PR head: planner checks, visual-engine validation and existing unit tests.
+- [ ] Manually dispatch the Daily AInation Short workflow with action `Dry run (render only, nothing uploaded)` and script `scripts/what-is-rag.txt`; inspect the MP4 artifact for legibility, pacing and narration/diagram synchronization. The available GitHub connection can inspect runs but cannot dispatch workflows.
+- [x] Opened PR #32 for owner review. Do not merge until the rendered output has been reviewed.
+- [x] Updated the daily workflow so a render-only dry run does not commit episode state.
+- Safety: no daily workflow was dispatched; no upload, scheduling, publishing settings, secrets or channel variables were changed.
