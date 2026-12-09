@@ -223,3 +223,8 @@ Active branch: `feature/aination-storyboard-runtime`, based on the unified visua
 ### Storyboard adapter validation status — 2026-12-10
 
 Draft PR #38 is open. First CI: visual-engine checks passed; unit-tests failed due to a top-level Skia import in the validator module. The import was removed and a follow-up regression test was added, but GitHub did not expose a new run for the follow-up commit. Re-run CI before treating the adapter as validated. Cue phrases were checked against the 15 dialogue lines in the RAG script (25/25 match). Next: validate generated timing line IDs; get a fresh unit-test result; run render-only RAG MP4; inspect every frame and phone-size legibility. Do not merge or publish.
+
+
+### CI and render-path status — 2026-12-10
+
+PR #38 head `9c4df84788f7db187d749993c19d303e1e2657ba`: Growth engine tests passed (33/33 unit tests); Visual explanation engine checks passed. Workflow audit confirms `Dry run (render only, nothing uploaded)` selects `pipeline/daily.py --dry-run`, which exits before YouTube upload/social posting, and the workflow skips the persistent `save_state.py` commit step. The pipeline writes only ephemeral runner state during dry-run. Publishing secrets are present in the job environment, but dry-run code path does not invoke upload/post functions. No workflow was dispatched because the connected GitHub toolset has no workflow-dispatch operation. Next: use a supported GitHub Actions dispatch for the exact dry-run action only, download artifact, inspect every frame and phone-size crops. Never run normal/scheduled/publish-now actions.
