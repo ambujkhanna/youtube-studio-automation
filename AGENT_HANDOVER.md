@@ -251,3 +251,12 @@ Read `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` before c
 **RAG storyboard constraints:** separate offline indexing from online query/retrieval; keep persistent index visible; show application/orchestrator executing retrieval and context assembly; connect query/context to LLM; treat metadata filtering, reranking and source citations as optional/configuration-dependent; never invent similarity scores or vector IDs. Keep stable object positions/topology and progressive narration-synced reveal. Preserve Dad–Teen and AInation studio set.
 
 **Do not proceed to broad renderer refactor yet.** First fact-check/source-map the RAG script, write the storyboard data file/schema and topology tests, then render a single render-only pilot. No upload.
+
+
+### Storyboard sidecar status — 2026-12-09
+
+- Read `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` and `storyboards/rag-architecture.json`.
+- This is a proposed sidecar format, not live renderer functionality.
+- RAG sample action line IDs map to the existing 12 spoken lines as `L01`–`L12`; cue phrases must be checked against the exact source dialogue.
+- Before rendering, implement validator checks: unique IDs; all lane/object/connector references resolve; normalized bounds stay inside the canvas/board region; connector endpoints differ; action targets exist and match action type; line IDs/cues resolve; order is deterministic; required RAG lane/index/context/app-boundary invariants hold.
+- Then build only an opt-in adapter and one RAG render-only test. Do not refactor all existing scenes or alter default production behaviour.
