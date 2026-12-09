@@ -271,3 +271,22 @@ The initial three-channel/Shorts-only plan above is historical baseline context.
 - No visual-engine PR is merged to `main` on CI alone.
 
 Detailed task ownership, branch states and sequence are maintained in [the 2026-12-09 repository audit](docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md).
+
+
+---
+
+## Active plan update — 2026-12-09 (Asia/Kolkata)
+
+The October 2026 plan above is retained as historical foundation. The current AInation strategy is documented in `docs/AINATION_EDITORIAL_PLAYBOOK.md` and the detailed execution roadmap in `docs/END_TO_END_CHANNEL_IMPROVEMENT_PLAN_2026-12-09.md` (on the documentation PR branch).
+
+### Current execution sequence
+1. **Editorial foundation:** align the reference-only channel config and create the professional editorial playbook. Initial implementation is on `feature/aination-editorial-foundation`; content inventory and owner review remain open.
+2. **Content inventory and series:** audit the existing 48 Shorts, 8 long videos and 20 custom scripts; record retain/deepen/rewrite/combine/retire recommendations. Do not bulk-rewrite.
+3. **Storyboard contract:** define persistent object IDs, stable layout/topology, layers, connectors, draw/reveal/update actions and narration cues; add validation before renderer expansion.
+4. **RAG vertical slice:** produce a storyboard and render-only proof using separate offline-indexing and online-retrieval paths. Preserve earlier objects and show where the paths meet.
+5. **Tokenization proof:** validate the same storyboard model against whole-word → subword → illustrative IDs → sequence.
+6. **Kinetic captions:** implement as a separate timed overlay; preserve YouTube SRT generation.
+7. **Integrated visual review:** inspect full MP4s and obtain owner approval before PR #35 can be considered for merge.
+
+### Guardrails
+Keep Dad–Teen, AInation Studio identity and the existing environment. Free tools only; no new paid API, secrets/OAuth changes, public upload, schedule change, production-state mutation or renderer replacement without explicit approval/evidence. User merges PRs manually.
