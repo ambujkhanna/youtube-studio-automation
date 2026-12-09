@@ -19,4 +19,7 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_missing_action_target_rejected(self):
   d=copy.deepcopy(self.data); d["actions"][0]["target"]="missing"
   self.assertTrue(any("unknown object target" in e for e in storyboard_runtime.validate(d)))
+ def test_action_line_ids_and_orders_are_valid(self):
+  self.assertTrue(all(a["line_id"].startswith("L") and a["order"] > 0 for a in self.data["actions"]))
+  self.assertEqual(len({a["id"] for a in self.data["actions"]}),len(self.data["actions"]))
 if __name__=="__main__": unittest.main()
