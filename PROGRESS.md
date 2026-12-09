@@ -446,3 +446,14 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Opened PR #32 for owner review. Do not merge until the rendered output has been reviewed.
 - [x] Updated the daily workflow so a render-only dry run does not commit episode state.
 - Safety: no daily workflow was dispatched; no upload, scheduling, publishing settings, secrets or channel variables were changed.
+
+
+## 2026-12-09 — Unified AInation visual storytelling engine consolidation
+
+- Created `feature/visual-storytelling-engine` from the technical-architecture prototype branch.
+- Consolidated the staged tokenization renderer and planner modes into the same branch as the RAG architecture planner/renderer.
+- Preserved the tokenization sample script and documentation; combined regression coverage for RAG and tokenization.
+- Deliberately excluded `custom/state.json` from the tokenization branch because it contained a dry-run render record, not a production source change.
+- Both original feature PRs are being superseded by one consolidated PR; neither is being merged into `main`.
+- Important: this is consolidation of the two prototypes, not completion of the new storyboard-driven engine. The current token and RAG renderers remain interim scene builders. Persistent scene state, fixed-coordinate graph layouts, draw/reveal actions and formal multi-lane architecture rendering remain to be designed and implemented.
+- Next acceptance gate: CI plus actual render-only MP4 reviews for both tokenization and RAG. No publishing/upload workflow was dispatched.
