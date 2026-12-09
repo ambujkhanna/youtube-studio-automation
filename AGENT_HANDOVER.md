@@ -213,3 +213,8 @@ The user previously shared three external skill repositories:
 Their README/LICENSE files have been inspected; they are GitHub projects, not installed skills in this ChatGPT runtime. Do not claim they are in use. Review compatibility, dependencies, privacy, external API/key needs, and licensing before adapting them into the Windows project. Their detailed status is in CONVERSATION.md.
 
 No genuine video-generation/character-rigging/lip-sync renderer was available in the current ChatGPT session, so the user's requested new reference-matching sample video has not been generated. Do not fake it with still images. Evaluate real render/generation options, preserve ₹0 recurring spend unless approved, and require review of a genuine pilot before public publishing.
+
+
+## Current AInation continuation — 2026-12-10
+
+Active branch: `feature/aination-storyboard-runtime`, based on the unified visual engine branch. The user approved implementation of the storyboard runtime. Read `docs/AINATION_STORYBOARD_RUNTIME.md` and `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` first. Current adapter is opt-in and keeps legacy episode scenes as fallback. The RAG sidecar is the integration fixture. Do not merge, publish, dispatch workflows, or change production settings. Next gates: run CI/tests; verify generated timing line mapping; render-only RAG MP4; inspect all frames for continuity and phone readability; then update this handoff and request owner review.
