@@ -1,8 +1,33 @@
 # Project Progress
 
-**Last updated:** 2026-12-09T19:00:00+05:30
-**Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
-**Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
+**Last updated:** 2026-12-09T19:30:00+05:30
+**Current phase:** Repository audit and unified AInation professional-content/visual-engine roadmap.
+**Overall status:** Production automation and content libraries exist on `main`. The visual-engine integration is on `feature/visual-storytelling-engine` / PR #35; CI passed 3/3 at audited head, but user has not approved rendered output. Kinetic caption styling is design-only and has now been preserved on the unified branch. Professional channel strategy is confirmed but not yet fully reflected in config/playbook or existing content.
+
+## Current verified snapshot (2026-12-09)
+- Audited `main` at `0709a69b213b52f8d2c6f073184e9997e97979ab`; recursive tree was complete (not truncated).
+- Main contains daily Shorts and weekly long-form workflows, art/radar/analytics workflows, production modules, 48 numbered Shorts, 8 long-form episodes and 20 AI-concept scripts.
+- Main includes SRT caption-track generation/upload in `pipeline/subtitles.py`; it does **not** include the requested expressive on-screen kinetic caption renderer.
+- Current scene planner is deterministic/rule-based. It is not a general storyboard/semantic layout engine.
+- PR #35 contains consolidated RAG architecture + tokenization prototypes; its 3 CI workflows passed at head `8d2cc753da8a2fbfd0f8d877611de2931d5d4f7b`. No MP4 has been inspected/approved; do not merge.
+- PR #25 transcript styling was documentation-only. Its design has been copied to `docs/TRANSCRIPT_STYLING_PLAN.md` on the unified branch.
+- User confirmed: professional technology audience; hybrid Shorts + detailed technical videos.
+- Branch/PR inventory and ahead/behind comparisons are in `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md`.
+
+## Current top priorities
+1. Update channel config and create a professional AInation editorial playbook/content-depth rubric.
+2. Implement persistent storyboard state, fixed layout/topology and progressive drawing; make RAG the first visual acceptance case.
+3. Implement kinetic on-screen caption styling as a separate synchronized overlay layer.
+4. Render and inspect RAG + tokenization MP4s before PR #35 can merge.
+5. Reconcile growth/analytics PR #11 with roadmap PR #10; independently review weekly art PR #23.
+6. Audit workflow safety, dry-run behavior, API/privacy/cost and operational reliability.
+7. Clean obsolete branches only after unique commits and unmerged work are checked.
+
+## Update protocol
+After every meaningful work session, update `PROGRESS.md`, append rationale/outcomes to `CONVERSATION.md`, keep `PLAN.md` aligned with material strategic changes, and refresh `AGENT_HANDOVER.md` so another agent can resume without chat history. Never mark a task complete without repository evidence or an inspected output.
+
+---
+
 
 ## Current snapshot (verified 2026-11-10)
 - `pipeline/daily.py`, upload/render/QC modules, episode state, and daily/weekly GitHub Actions workflows are present on `main`.
