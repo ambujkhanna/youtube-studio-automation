@@ -30,13 +30,14 @@ class VisualPlannerTests(unittest.TestCase):
     def test_playing_example_uses_actual_subword_pieces(self):
         b=plan_board('Look! The word "playing" can be split into "play" and "ing".', "How Does AI Turn Text Into Tokens?", no_icon)
         self.assertEqual(b["type"], "tokens")
-        self.assertEqual([x["label"] for x in b["items"]], ["playing", "play", "ing"])
+        self.assertEqual(b["mode"], "split")
+        self.assertEqual(b["parts"], ["play", "ing"])
 
     def test_token_number_explanation_shows_illustrative_ids(self):
         b=plan_board("Exactly! Each token gets its own number.", "How Does AI Turn Text Into Tokens?", no_icon)
         self.assertEqual(b["type"], "tokens")
-        self.assertIn("ID 01", b["items"][0]["label"])
-        self.assertIn("ID 02", b["items"][1]["label"])
+        self.assertEqual(b["mode"], "ids")
+        self.assertEqual(b["ids"], ["ID 01*", "ID 02*"])
 
 
     def test_playing_is_planned_as_a_word_to_two_piece_transformation(self):
