@@ -506,42 +506,96 @@ def build_timeline(E, i, t0, t1, sc):
 
 
 def build_tokens(E, i, t0, t1, sc):
-    """Show a phrase splitting into readable token chunks, then recombining into an AI-ready sequence."""
+    """Animate text becoming subword tokens; preserve the existing AInation board style."""
+    mode = sc.get("mode", "chunks")
+    top = _title(E, i, t0, t1, sc) + 34
+    start = E.cue_t(i, sc, t0 + 0.35)
+    cy = top + (E.BY + E.BH - top) * 0.43
+
+    def card(c, x, y, w, h, label, active=False, detail=None):
+        fill = "#DCEBFF" if active else "#F1F4F8"
+        edge = "#2878E8" if active else "#CBD5E1"
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p("#1F2D44", 0.08, blur=9))
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p(fill, 1))
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p(edge, 1, 5 if active else 2))
+        E.big_text(c, label, x + w / 2, y - (12 if detail else 0), 48, NAVY, w - 24, lines=1, min_size=28)
+        if detail:
+            E.big_text(c, detail, x + w / 2, y + 43, 25, "#53657D", w - 20, lines=1, min_size=20)
+
+    if mode == "split":
+        source = sc.get("source", "playing")
+        parts = sc.get("parts", ["play", "ing"])[:2]
+        split_at = E.cue_t(i, {"cue": "split"}, start + 0.72)
+        part_at = E.cue_t(i, {"cue": "play"}, split_at + 0.48)
+        def draw(c, t, e):
+            whole_w = min(500, E.BW - 140)
+            if t < split_at:
+                u = _back((t - start) / 0.28)
+                card(c, E.BCX - whole_w / 2, cy, whole_w, 150, source, True)
+                E.big_text(c, "ONE WORD", E.BCX, cy + 118, 30, "#53657D", E.BW - 100, lines=1)
+            else:
+                u = _smooth((t - split_at) / 0.42)
+                gap, w, h = 30, min(300, (E.BW - 150) / 2), 150
+                total = 2 * w + gap
+                x0 = E.BCX - total / 2
+                # The single word gives way to two clearly separated subword pieces.
+                card(c, x0, cy, w, h, parts[0], True)
+                card(c, x0 + w + gap, cy, w, h, parts[1], True)
+                c.drawLine(x0 + w + 4, cy, x0 + w + gap - 4, cy, _p("#2878E8", 1, 6))
+                E.big_text(c, "ONE WORD  →  TWO PIECES", E.BCX, cy + 125, 30, "#53657D", E.BW - 80, lines=1, min_size=24)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
+    if mode == "ids":
+        parts = sc.get("parts", ["play", "ing"])[:2]
+        ids = sc.get("ids", ["ID 01*", "ID 02*"])[:2]
+        gap, w, h = 30, min(300, (E.BW - 150) / 2), 170
+        x0 = E.BCX - (2 * w + gap) / 2
+        def draw(c, t, e):
+            for k in range(2):
+                card(c, x0 + k * (w + gap), cy - 18, w, h, parts[k], True, ids[k])
+            E.big_text(c, "* ILLUSTRATIVE IDS", E.BCX, cy + 150, 27, "#53657D", E.BW - 80, lines=1, min_size=22)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
+    if mode == "sequence":
+        parts = sc.get("parts", ["play", "ing"])[:6]
+        n = len(parts)
+        gap = 22
+        w = min(245, (E.BW - 100 - gap * (n - 1)) / max(1, n))
+        x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+        times = [start + k * 0.38 for k in range(n)]
+        def draw(c, t, e):
+            current = max([k for k in range(n) if t >= times[k]] or [-1])
+            for k, part in enumerate(parts):
+                if k > current: continue
+                x = x0 + k * (w + gap)
+                card(c, x, cy, w, 142, part, k == current)
+                if k < current:
+                    E.big_text(c, "→", x + w + gap / 2, cy, 38, "#2878E8", gap, lines=1)
+            if current == n - 1:
+                E.big_text(c, "TOKEN SEQUENCE", E.BCX, cy + 125, 30, "#53657D", E.BW - 80, lines=1)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
     raw = sc.get("items") or [{"label": part} for part in sc.get("text", "I love AI").split()]
     items = raw[:6]
     n = len(items)
     if not n: return
-    top = _title(E, i, t0, t1, sc) + 34
-    # The first spoken cue starts the demonstration; subsequent chunks arrive in a deliberate sequence.
-    start = E.cue_t(i, sc, t0 + 0.35)
-    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
     gap = 18
     w = min(220, (E.BW - 100 - gap * (n - 1)) / n)
     h = 172
     x0 = E.BCX - (n * w + (n - 1) * gap) / 2
-    cy = top + (E.BY + E.BH - top) * 0.43
+    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
     def draw(c, t, e):
         current = max([k for k in range(n) if t >= times[k]] or [-1])
-        # A scanning beam makes the segmentation visibly progress instead of leaving a static icon.
         for k, it in enumerate(items):
             if t < times[k] - 0.04: continue
-            active = k == current
-            u = _back((t - times[k]) / 0.32)
             x = x0 + k * (w + gap)
-            fill = ("#DCEBFF" if active else "#F1F4F8") if not _studio() else "#FFFFFF"
-            edge = "#2878E8" if active else "#CBD5E1"
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p("#1F2D44", 0.08, blur=10))
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(fill, 1))
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(edge, 1, 5 if active else 2))
-            c.save(); c.translate(x + w / 2, cy); c.scale(0.88 + 0.12 * u, 0.88 + 0.12 * u)
-            E.big_text(c, it.get("label", ""), 0, 0, 48, NAVY, w - 24, lines=2, min_size=28)
-            c.restore()
-            if active:
-                c.drawCircle(x + w - 18, cy - h / 2 + 18, 9 + 3 * math.sin(t * 8), _p("#2ECC71"))
+            card(c, x, cy, w, h, it.get("label", ""), k == current)
         if current >= 0:
             x = x0 + current * (w + gap) + w / 2
             c.drawLine(x0 + w / 2, cy + h / 2 + 36, x, cy + h / 2 + 36, _p("#2F80ED", 1, 9))
-        # The chunks visually become one sequence after the final piece arrives.
         if t >= times[-1] + 0.35:
             E.big_text(c, "TOKENS → AI", E.BCX, cy + h / 2 + 132, 42, "#2878E8", E.BW - 80, lines=1, min_size=28)
     E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
