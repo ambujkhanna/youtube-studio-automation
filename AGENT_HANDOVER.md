@@ -1,9 +1,49 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-10-30T22:42:04+05:30 (2026-10-30T17:12:04Z)
+**Last updated:** 2026-12-09T19:30:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
-**Default branch:** main
-**Visibility:** Private
+**Default branch:** `main`
+**Active visual branch:** `feature/visual-storytelling-engine` (PR #35)
+**Scope:** AInation Studio only. CurioKids is maintained separately in `ambujkhanna/The-CurioKids-Club`.
+
+## Current authoritative status — read before acting
+1. [Repository audit and prioritized pending tasks](docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md) — branch/PR inventory, verified code status, blockers and execution order.
+2. [PLAN.md](PLAN.md) — strategic plan and delivery priorities.
+3. [PROGRESS.md](PROGRESS.md) — latest verified status and next actions.
+4. [CONVERSATION.md](CONVERSATION.md) — decisions and chronological history.
+5. [Transcript styling plan](docs/TRANSCRIPT_STYLING_PLAN.md) — user-approved expressive on-screen caption requirements.
+
+Older sections below this current snapshot contain historical assumptions and must not override the dated 2026-12-09 audit.
+
+## Current channel strategy
+- Position AInation as a professional AI and technology engineering knowledge channel.
+- Primary audience: technology professionals (engineers, architects, technical leads and engineering managers).
+- Format: hybrid — Shorts plus detailed technical videos.
+- Explain mechanisms, architecture, implementation choices, trade-offs, limitations and production concerns; avoid shallow definition-only coverage.
+- Five pillars: AI architecture/system design; AI engineering internals; building AI applications; enterprise AI/security; production AI engineering.
+- Preserve English/global reach and ₹0 additional recurring budget unless user explicitly approves a cost.
+
+## Visual and caption requirements
+- Conceptual topics: hand-drawn progressive visual storytelling inspired by the user's supplied storyboard.
+- Technical topics: formal, professional architecture/sequence/data-flow diagrams with layers, boundaries, branches, stable node order and accurate connectors.
+- Layout/topology must be independent of animation state; node order and positions must never change between frames unexpectedly.
+- On-screen dialogue captions need expressive typography, selected keyword emphasis and phrase-level timing. This is separate from uploaded YouTube SRT tracks.
+- RAG and tokenization are the first acceptance examples. Inspect actual MP4s and obtain user approval before merging PR #35.
+
+## Active branch/PR rules
+- Use only `feature/visual-storytelling-engine` for visual/caption engine work; PR #35 is the consolidated integration PR.
+- PR #32 and #34 are closed/superseded; do not revive them as parallel tracks.
+- PR #25's design is preserved in the unified branch; close/supersede it only after checking the file on branch.
+- PR #11/#10 growth/roadmap and PR #23 art discovery are separate workstreams. Audit/rebase them independently; do not mix into visual engine without a dependency.
+- Do not delete branches until unique commits and unmerged work are checked.
+- Do not merge based on CI alone; rendered MP4 review is mandatory for visual changes.
+- Never dispatch publishing/upload workflow as a render test. Do not expose secrets or modify publishing settings without explicit need/approval.
+
+## First next action
+Continue from the ordered checklist in `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md`. First translate the professional channel strategy into configuration/playbook, then implement the storyboard data model and kinetic caption renderer as separate layers on the unified branch.
+
+---
+
 
 ## Read this first
 
