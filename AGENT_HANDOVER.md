@@ -213,3 +213,32 @@ The user previously shared three external skill repositories:
 Their README/LICENSE files have been inspected; they are GitHub projects, not installed skills in this ChatGPT runtime. Do not claim they are in use. Review compatibility, dependencies, privacy, external API/key needs, and licensing before adapting them into the Windows project. Their detailed status is in CONVERSATION.md.
 
 No genuine video-generation/character-rigging/lip-sync renderer was available in the current ChatGPT session, so the user's requested new reference-matching sample video has not been generated. Do not fake it with still images. Evaluate real render/generation options, preserve ₹0 recurring spend unless approved, and require review of a genuine pilot before public publishing.
+
+
+---
+
+## Current handoff — 2026-12-09 (Asia/Kolkata)
+
+**Active implementation branch:** `feature/aination-editorial-foundation`  
+**Base:** `feature/visual-storytelling-engine` (PR #35; draft; not approved to merge)  
+**Documentation PRs:** #36 (AInation plan, based on the visual integration branch) and #37 (CurioKids plan in its own repository). Neither should be assumed merged.
+
+### What changed in this step
+- `channels/aination-studio/channel.config.json`: updated the reference-only editorial positioning, audience, hybrid format, five pillars and technical quality requirements. Preserved publishing and operational settings.
+- `docs/AINATION_EDITORIAL_PLAYBOOK.md`: new professional AI/technology editorial playbook.
+- No renderer or workflow code changed. No MP4 rendered or inspected. No state/secrets/OAuth/upload settings changed.
+
+### Resume instructions
+1. Read `docs/AINATION_EDITORIAL_PLAYBOOK.md`, `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md`, `docs/TECHNICAL_ARCHITECTURE_VISUALS.md` and `docs/TRANSCRIPT_STYLING_PLAN.md`.
+2. Review current RAG source script `scripts/what-is-rag.txt`; it is an initial draft and must be fact-checked and storyboarded before it is treated as production-ready.
+3. Audit existing content: 48 numbered Shorts, 8 long-form videos and 20 custom scripts. Produce a categorized inventory; do not mass-rewrite.
+4. Design the storyboard schema before expanding `pipeline/scenes.py`. Existing `pipeline/visual_planner.py` remains keyword/regex based; the current architecture renderer is a simple horizontal flow, not the desired persistent multi-lane visual system.
+5. Implement one small RAG vertical slice, run tests and a render-only workflow, inspect the MP4 end-to-end, and report concrete frame/timestamp issues. Do not claim visual acceptance until the owner reviews it.
+6. Keep PR #35 draft and do not merge to `main` without actual MP4 approval. Keep CurioKids work separate.
+
+### Known operational boundaries
+- `channel.config.json` is reference-only and is not consumed by the live pipeline.
+- Keep uploads Private; do not dispatch publishing actions as tests.
+- Do not change OAuth tokens, secrets, schedules, state files or social destinations.
+- No paid APIs or recurring spend without explicit approval.
+- CI success is not visual approval.
