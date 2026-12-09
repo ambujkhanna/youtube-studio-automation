@@ -876,3 +876,8 @@ PR #38 first CI run showed Visual explanation engine checks passing and Growth e
 ### 2026-12-10 — CI green and render workflow audited
 
 Latest PR #38 checks are green: 33 unit tests passed and visual-engine validation passed. Audited daily-short.yml and daily.py: the exact render-only dry-run input invokes `--dry-run`, returns before upload/social publishing and skips the workflow's state-commit step. Only temporary runner workspace state is written. The job exposes credentials and notification hooks, but no upload/post function is called by this dry-run path. The connected GitHub tools do not offer workflow dispatch, so no render was triggered. Next gate is a supported dispatch of the exact dry-run action, then artifact download and full-frame review.
+
+
+### 2026-12-10 — Runtime geometry review
+
+After the 33-test CI pass, a second static review identified two renderer defects: connector arrowheads terminated at node centres (and were covered by cards), and packet animations remained visible at their endpoints indefinitely. Both are fixed in PR #38 with helper-level regression tests. Latest commits require fresh CI and a render-only MP4; no workflow was dispatched and no publish occurred.
