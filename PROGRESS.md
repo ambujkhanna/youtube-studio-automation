@@ -524,3 +524,13 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - PR #38 description refreshed with the exact validation and dry-run safety caveats. PR remains draft and based on `feature/visual-storytelling-engine`.
 - Workflow dry-run still has notification side effects on failure/self-check, even though the normal YouTube upload/social-post path is bypassed. A human-triggered dry-run should use only the exact dry-run action and script `scripts/what-is-rag.txt`; do not use scheduled/publish-now/social-backfill actions.
 - No workflow dispatch was available through the connected GitHub tools, so the RAG MP4 and full-frame review remain blocked on a supported manual/dispatch path.
+
+
+## 2026-12-10 — Run #97 storyboard loader defect
+
+- Inspected run #97 job logs for commit `86a8905a4134b2b7ebba94f09d80b3fa22614f66`. The job used the render-only dry-run option, completed successfully, and skipped the state-commit step.
+- The expected `storyboard sidecar: aination-rag-architecture-v1` log line was absent. Root cause: `daily.py` launches `episode_engine.py` with working directory `pipeline/`, while `storyboard_runtime.load_for_episode()` resolved `storyboards/*.json` relative to the process working directory. The repository-level sidecar therefore was not found; the legacy scene builder remained active.
+- Fixed sidecar path resolution to anchor relative paths at the repository root derived from `__file__`.
+- Added a regression test that changes to an unrelated temporary working directory before loading the RAG sidecar.
+- Fix is on `feature/aination-storyboard-runtime`; CI status is pending. This does not yet establish visual acceptance; a fresh render-only MP4 and frame review are still required.
+- Caption typography is a separate incomplete workstream: run #97 did not include an implemented kinetic caption renderer. Do not describe PR #37's editorial foundation as caption implementation.
