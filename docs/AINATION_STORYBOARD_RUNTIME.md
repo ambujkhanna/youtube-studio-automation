@@ -1,6 +1,6 @@
 # AInation storyboard runtime integration
 
-Updated: 2026-12-10T00:00:00+05:30
+Updated: 2026-12-11T00:49:00+05:30
 
 The v0.1 sidecar is opt-in. Existing episode JSON and legacy board-scene rendering remain the default. A matching sidecar supplies stable object IDs, fixed authored positions, connector topology and ordered cue actions for one persistent board scene.
 
@@ -20,3 +20,9 @@ Acceptance limits: fixed normalized positions, persistent nodes/connectors, cue-
 - Directed connector endpoints now terminate at the node rectangle edges instead of node centres, keeping arrowheads visible outside the target card.
 - Data-packet markers now disappear after their 0.85-second travel animation instead of remaining parked at the destination.
 - Added pure helper tests for edge anchoring and packet expiry. CI on this revision is pending.
+## Renderer integration correction — 2026-12-11T00:49:00+05:30
+
+- Review found a second integration gate after the repository-root loader fix: `episode_engine.py` only invoked the sidecar renderer when a legacy scene happened to have `type=architecture`. The generated `scripts/what-is-rag.txt` episode does not author that scene type, so a successfully loaded RAG sidecar could still be ignored.
+- The renderer now treats a successfully matched episode sidecar as authoritative for that episode and renders it once across the episode timeline; episodes without a matching sidecar retain the existing scene builders.
+- Fixed the episode-number prefix regex (`ep014-` etc.) and added a regression test for numbered IDs.
+- This is a code-path correction only. It has not yet passed fresh CI or a new MP4 render; visual acceptance remains blocked on a supported owner-triggered dry-run.
