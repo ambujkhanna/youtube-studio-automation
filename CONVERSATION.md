@@ -895,3 +895,8 @@ After the 33-test CI pass, a second static review identified two renderer defect
 ## 2026-12-10 — Run #97 audit and loader fix
 
 Run #97 was confirmed as a render-only dry run. Its logs lacked the storyboard load marker because the runtime resolved `storyboards/*.json` from `pipeline/` (the renderer's working directory), not the repository root. The loader now anchors relative paths to the repository root and a regression test exercises loading from a separate temporary cwd. CI is pending; a fresh render-only artifact must still prove the sidecar is loaded and visually correct. Kinetic caption styling remains a separate, unimplemented feature; do not conflate it with PR #37's editorial foundation.
+
+
+## 2026-12-10 — Regression-test correction
+
+The first two CI runs after the loader fix failed in the newly added regression test (first indentation, then use of a nonexistent `unittest.mock.patch.chdir`). The test now uses `contextlib.chdir` and has corrected indentation in commit `16b9d42f71398d0fffcc2ab49024a09559e5de6e`. The visual-engine workflow passed on the prior head; the corrected unit-test run is not yet confirmed. Do not mark the fix CI-green until that run completes.
