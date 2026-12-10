@@ -459,7 +459,7 @@ for k in range(len(scene_starts)):
     i, t0, t1 = scene_window(k)
     sc = ELINES[i]["board"]
     _a = len(ELEMS)
-    if _STORYBOARD and sc.get("type") == "architecture":
+    if _STORYBOARD:
         if not _STORYBOARD_RENDERED:
             storyboard_runtime.build(_E, _STORYBOARD, LN, t0, DUR + 1, wt, el, BX, BY, BW, BH, skia)
             _STORYBOARD_RENDERED = True
