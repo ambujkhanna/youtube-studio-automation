@@ -534,3 +534,8 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added a regression test that changes to an unrelated temporary working directory before loading the RAG sidecar.
 - Fix is on `feature/aination-storyboard-runtime`; CI status is pending. This does not yet establish visual acceptance; a fresh render-only MP4 and frame review are still required.
 - Caption typography is a separate incomplete workstream: run #97 did not include an implemented kinetic caption renderer. Do not describe PR #37's editorial foundation as caption implementation.
+
+
+## 2026-12-10 — Regression-test correction
+
+The first two CI runs after the loader fix failed in the newly added regression test (first indentation, then use of a nonexistent `unittest.mock.patch.chdir`). The test now uses `contextlib.chdir` and has corrected indentation in commit `16b9d42f71398d0fffcc2ab49024a09559e5de6e`. The visual-engine workflow passed on the prior head; the corrected unit-test run is not yet confirmed. Do not mark the fix CI-green until that run completes.
