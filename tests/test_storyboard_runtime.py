@@ -32,10 +32,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_load_for_episode_is_independent_of_working_directory(self):
   import tempfile
   from unittest.mock import patch
+  from contextlib import chdir
   episode={"id":"s-what-is-rag","slug":"what-is-rag"}
   with tempfile.TemporaryDirectory() as other_dir:
    with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
-    with patch.chdir(other_dir):
+    with chdir(other_dir):
      self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
 
 if __name__=="__main__": unittest.main()
