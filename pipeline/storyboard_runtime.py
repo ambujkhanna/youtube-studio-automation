@@ -46,20 +46,36 @@ def validate(data):
     return errors
 
 def load_for_episode(episode):
-    explicit=os.environ.get("STORYBOARD") or episode.get("storyboard")
-    slug=str(episode.get("id") or episode.get("slug") or "").lower()
-    slug=re.sub(r"^(ep\d+[-_])","",slug)
-    if slug.startswith("s-"): slug=slug[2:]
-    candidates=[explicit] if explicit else []
-    if slug: candidates.append(os.path.join("storyboards",slug+".json"))
-    candidates.append(os.path.join("storyboards","rag-architecture.json"))
-    for path in candidates:
-        if path and os.path.isfile(path):
-            with open(path,encoding="utf-8") as f: data=json.load(f)
-            errors=validate(data)
-            if errors: raise ValueError("invalid storyboard: "+"; ".join(errors))
-            if data.get("episode_id") in (episode.get("id"),episode.get("slug"),slug,"what-is-rag"): return data
+    """Load a storyboard sidecar relative to the repository, not the process cwd.
+
+    The render pipeline launches episode_engine.py with cwd=pipeline/, so a
+    relative storyboards/<slug>.json path otherwise resolves to pipeline/storyboards.
+    """
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    explicit = os.environ.get("STORYBOARD") or episode.get("storyboard")
+    slug = str(episode.get("slug") or episode.get("id") or "").lower()
+    slug = re.sub(r"^(ep\\d+[-_])", "", slug)
+    if slug.startswith("s-"):
+        slug = slug[2:]
+    candidates = [explicit] if explicit else []
+    if slug:
+        candidates.append(os.path.join("storyboards", slug + ".json"))
+    candidates.append(os.path.join("storyboards", "rag-architecture.json"))
+    for candidate in candidates:
+        if not candidate:
+            continue
+        path = candidate if os.path.isabs(candidate) else os.path.join(repo_root, candidate)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        errors = validate(data)
+        if errors:
+            raise ValueError("invalid storyboard: " + "; ".join(errors))
+        if data.get("episode_id") in (episode.get("id"), episode.get("slug"), slug, "what-is-rag"):
+            return data
     return None
+
 
 def connector_anchors(source, target):
     """Return rectangle-edge endpoints for a directed connector (centres plus full sizes)."""
