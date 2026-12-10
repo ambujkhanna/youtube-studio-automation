@@ -54,7 +54,7 @@ def load_for_episode(episode):
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     explicit = os.environ.get("STORYBOARD") or episode.get("storyboard")
     slug = str(episode.get("slug") or episode.get("id") or "").lower()
-    slug = re.sub(r"^(ep\\d+[-_])", "", slug)
+    slug = re.sub(r"^(ep\d+[-_])", "", slug)
     if slug.startswith("s-"):
         slug = slug[2:]
     candidates = [explicit] if explicit else []
