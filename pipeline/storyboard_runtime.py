@@ -102,7 +102,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         if a.get("cue") and a["cue"].lower() not in lines[index]["text"].lower(): raise ValueError(f"{a['id']}: cue '{a['cue']}' is not in {a['line_id']}")
         actions.append((word_time(index,a.get("cue","").split()[0] if a.get("cue") else ""),a))
     actions.sort(key=lambda x:(x[0],x[1]["line_id"],x[1]["order"]))
-    if actions: t0=min(t0,actions[0][0])
+    if actions: t0=max(t0,actions[0][0])
     def paint(color,alpha=1,stroke=0):
         h=color.lstrip("#"); p=skia_module.Paint(AntiAlias=True,Color=skia_module.Color(int(h[:2],16),int(h[2:4],16),int(h[4:6],16),int(255*alpha)))
         if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
