@@ -251,6 +251,11 @@ Read this before continuing:
 - The run logs do not contain the expected storyboard-sidecar load message. Root cause is confirmed: `episode_engine.py` runs with `cwd=pipeline/`; the loader used cwd-relative `storyboards/...` paths, so it silently returned `None` and used legacy architecture scenes.
 - `pipeline/storyboard_runtime.py` now resolves relative sidecar paths from the repository root (`__file__`), independent of cwd.
 - `tests/test_storyboard_runtime.py` adds a regression test that changes to a temporary external working directory.
-- Latest test commit: `9f6f6999425b2f7965553163445fffe9da9648ac`. PR checks were still in progress at handoff; refresh them before further changes.
+- Latest test commit: `16b9d42f71398d0fffcc2ab49024a09559e5de6e`. Earlier CI attempts exposed indentation and test-helper mistakes in the regression test; those are corrected in this commit. Fresh CI has not yet been confirmed.
 - Next: verify both PR checks pass; then manually request/perform an explicitly render-only workflow run with `scripts/what-is-rag.txt`, verify the `storyboard sidecar: aination-rag-architecture-v1` log appears, and inspect the resulting MP4. Do not trigger the workflow yourself. Do not merge PRs.
 - Kinetic on-screen caption styling remains unimplemented. PR #37 is an editorial foundation/documentation/config change and is not a caption renderer. Treat caption styling as a separate follow-on task after the architecture path is proven.
+
+
+## 2026-12-10 — Regression-test correction
+
+The first two CI runs after the loader fix failed in the newly added regression test (first indentation, then use of a nonexistent `unittest.mock.patch.chdir`). The test now uses `contextlib.chdir` and has corrected indentation in commit `16b9d42f71398d0fffcc2ab49024a09559e5de6e`. The visual-engine workflow passed on the prior head; the corrected unit-test run is not yet confirmed. Do not mark the fix CI-green until that run completes.
