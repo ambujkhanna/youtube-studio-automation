@@ -36,6 +36,6 @@ class StoryboardRuntimeTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as other_dir:
    with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
     with patch.chdir(other_dir):
-    self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
+     self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
 
 if __name__=="__main__": unittest.main()
