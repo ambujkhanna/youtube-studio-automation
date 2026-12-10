@@ -1,6 +1,6 @@
 # AInation storyboard runtime integration
 
-Updated: 2026-12-11T00:49:00+05:30
+Updated: 2026-12-11T00:55:00+05:30
 
 The v0.1 sidecar is opt-in. Existing episode JSON and legacy board-scene rendering remain the default. A matching sidecar supplies stable object IDs, fixed authored positions, connector topology and ordered cue actions for one persistent board scene.
 
@@ -26,3 +26,4 @@ Acceptance limits: fixed normalized positions, persistent nodes/connectors, cue-
 - The renderer now treats a successfully matched episode sidecar as authoritative for that episode and renders it once across the episode timeline; episodes without a matching sidecar retain the existing scene builders.
 - Fixed the episode-number prefix regex (`ep014-` etc.) and added a regression test for numbered IDs.
 - This is a code-path correction only. It has not yet passed fresh CI or a new MP4 render; visual acceptance remains blocked on a supported owner-triggered dry-run.
+\n- Follow-up timing review: the sidecar board now begins at the first authored cue rather than at the first frame of the episode. The generated opening title scene is retained; the persistent diagram takes over when its first reveal cue is reached. This avoids an empty two-lane board replacing the opening title.\n
