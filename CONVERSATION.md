@@ -890,3 +890,8 @@ After the 33-test CI pass, a second static review identified two renderer defect
 - PR #38 description refreshed with the exact validation and dry-run safety caveats. PR remains draft and based on `feature/visual-storytelling-engine`.
 - Workflow dry-run still has notification side effects on failure/self-check, even though the normal YouTube upload/social-post path is bypassed. A human-triggered dry-run should use only the exact dry-run action and script `scripts/what-is-rag.txt`; do not use scheduled/publish-now/social-backfill actions.
 - No workflow dispatch was available through the connected GitHub tools, so the RAG MP4 and full-frame review remain blocked on a supported manual/dispatch path.
+
+
+## 2026-12-10 — Run #97 audit and loader fix
+
+Run #97 was confirmed as a render-only dry run. Its logs lacked the storyboard load marker because the runtime resolved `storyboards/*.json` from `pipeline/` (the renderer's working directory), not the repository root. The loader now anchors relative paths to the repository root and a regression test exercises loading from a separate temporary cwd. CI is pending; a fresh render-only artifact must still prove the sidecar is loaded and visually correct. Kinetic caption styling remains a separate, unimplemented feature; do not conflate it with PR #37's editorial foundation.
