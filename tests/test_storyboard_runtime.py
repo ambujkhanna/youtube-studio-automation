@@ -29,4 +29,14 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_packet_position_expires_after_flight(self):
   self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
   self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
+ def test_load_for_episode_is_independent_of_working_directory(self):
+  import tempfile
+  from unittest.mock import patch
+  episode={"id":"s-what-is-rag","slug":"what-is-rag"}
+  with tempfile.TemporaryDirectory() as other_dir:
+   with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
+    with patch("os.chdir"):
+     with patch("os.getcwd", return_value=other_dir):
+      self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
+
 if __name__=="__main__": unittest.main()
