@@ -463,8 +463,10 @@ for k in range(len(scene_starts)):
         if not _STORYBOARD_RENDERED:
             storyboard_runtime.build(_E, _STORYBOARD, LN, t0, DUR + 1, wt, el, BX, BY, BW, BH, skia)
             _STORYBOARD_RENDERED = True
-        # Later architecture board declarations belong to the same persistent sidecar;
-        # do not restart or duplicate the graph at each dialogue beat.
+        # Preserve the authored opening title scene; the persistent sidecar starts at its first cue.
+        if sc.get("type") == "title":
+            BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
+        # Later board declarations belong to the same persistent sidecar; do not restart it.
     else:
         BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
     _SCENE_EL.append((_a, len(ELEMS), t1))
