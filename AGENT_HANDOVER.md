@@ -273,3 +273,13 @@ The first two CI runs after the loader fix failed in the newly added regression 
 - No workflow was dispatched, no public upload/post occurred, no secrets/settings were changed, and no PR was merged.
 
 _Last updated: 2026-12-11T17:12:00+05:30_
+
+### CI confirmation — 2026-12-11
+
+- Latest tested head: 5c34df79ba23d8475b8cb77ed380460d5f3f8699.
+- Growth engine tests passed: run 48775365142, job 149949745203.
+- Visual explanation engine checks passed: run 48775365301, job 149949746097. This run checked Python syntax, the existing architecture renderer contract, the storyboard/caption layout tests and all episode JSON files.
+- CI path filters now include storyboard runtime, storyboard JSON, caption layout and finish renderer changes.
+- Do not mark visual acceptance complete yet. There is no MP4 rendered from this fixed head. The next required action is an owner-triggered render-only RAG run, then actual phone-size video review. Keep PR #38 draft and do not merge.
+
+_Last updated: 2026-12-11T17:20:00+05:30_
