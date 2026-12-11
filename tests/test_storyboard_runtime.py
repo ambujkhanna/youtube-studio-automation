@@ -26,6 +26,21 @@ class StoryboardRuntimeTests(unittest.TestCase):
   start,end=storyboard_runtime.connector_anchors((0,0,100,60),(200,0,80,40))
   self.assertEqual(start,(50,0))
   self.assertEqual(end,(160,0))
+ def test_rag_nodes_fit_inside_lanes_without_overlapping(self):
+  lanes={x["id"]:x["position"] for x in self.data["lanes"]}
+  for obj in self.data["objects"]:
+   p=obj["position"]; lane=lanes[obj["lane"]]
+   self.assertGreaterEqual(p["x"],lane["x"])
+   self.assertGreaterEqual(p["y"],lane["y"])
+   self.assertLessEqual(p["x"]+p["width"],lane["x"]+lane["width"])
+   self.assertLessEqual(p["y"]+p["height"],lane["y"]+lane["height"])
+  for i,a in enumerate(self.data["objects"]):
+   for b in self.data["objects"][i+1:]:
+    if a["lane"] != b["lane"]: continue
+    p,q=a["position"],b["position"]
+    overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
+    overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
+    self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
  def test_packet_position_expires_after_flight(self):
   self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
   self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
