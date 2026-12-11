@@ -554,3 +554,13 @@ The first two CI runs after the loader fix failed in the newly added regression 
 - Next gate: confirm both PR checks on the latest head; fix any failures; then have the owner trigger only the exact render-only RAG action and inspect the resulting MP4 before considering visual work accepted.
 
 _Last updated: 2026-12-11T17:12:00+05:30_
+
+### CI confirmation — visual and caption remediation
+
+- Latest tested PR head: 5c34df79ba23d8475b8cb77ed380460d5f3f8699.
+- Growth engine tests passed: run 48775365142, job 149949745203.
+- Visual explanation engine checks passed: run 48775365301, job 149949746097. This includes Python syntax checks, the existing architecture contract, the new storyboard/caption contract tests, and validation of every episode.
+- Updated CI path filters so changes to storyboard_runtime.py, caption_layout.py, finish.py and storyboards/** trigger the relevant test workflows.
+- Code-level validation is green. **Rendered visual acceptance is still pending**: no new MP4 has been produced from this fixed head. Obtain an owner-triggered render-only RAG run and inspect the resulting video before merge.
+
+_Last updated: 2026-12-11T17:20:00+05:30_
