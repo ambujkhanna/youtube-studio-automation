@@ -283,3 +283,14 @@ _Last updated: 2026-12-11T17:12:00+05:30_
 - Do not mark visual acceptance complete yet. There is no MP4 rendered from this fixed head. The next required action is an owner-triggered render-only RAG run, then actual phone-size video review. Keep PR #38 draft and do not merge.
 
 _Last updated: 2026-12-11T17:20:00+05:30_
+
+## 2026-12-11 — Second visual review and fixes
+
+- Reviewed run 48780142671 artifact `daily-short-102` (1080x1920, 24 fps, 89.73 sec, 2,153 frames) against the previous render. Inspection used a 0.5-second timeline extraction plus focused frame inspection; do not describe this as a literal human inspection of all 2,153 frames.
+- Root cause of blank board: `storyboard_runtime.build()` delayed its element start to the first action cue, L04 “documents”. It now starts after the authored opening title and displays a Retrieve → Generate overview until the first diagram node is revealed.
+- Widened RAG nodes within lane bounds and increased lane, node, detail and connector typography.
+- Caption output is uppercase and larger, wraps into two lines, uses bold text, a thick dark outline and consistent yellow active-word highlight; technical terms keep bold/italic emphasis.
+- Latest code head: `a9302531c3cd0e9df8b432e79956244db1720269`. CI passed: Visual explanation engine run 48785600053/job 149985012962; Growth engine tests run 48785599939/job 149985012503.
+- Mandatory next step: owner-triggered render-only RAG run from this exact head; inspect the MP4 for intro board visibility, diagram label readability, caption overflow and character overlap. Do not merge until this fresh MP4 is accepted. PR #38 remains draft/open.
+
+_Last updated: 2026-12-11T18:11:00+05:30_
