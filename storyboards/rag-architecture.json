@@ -25,20 +25,20 @@
       "id": "offline",
       "label": "OFFLINE · INDEXING",
       "position": {
-        "x": 0.08,
-        "y": 0.23,
-        "width": 0.84,
-        "height": 0.29
+        "x": 0.04,
+        "y": 0.22,
+        "width": 0.92,
+        "height": 0.31
       }
     },
     {
       "id": "online",
       "label": "ONLINE · QUESTION → ANSWER",
       "position": {
-        "x": 0.08,
-        "y": 0.56,
-        "width": 0.84,
-        "height": 0.42
+        "x": 0.04,
+        "y": 0.55,
+        "width": 0.92,
+        "height": 0.43
       }
     }
   ],
@@ -50,10 +50,10 @@
       "detail": "PDF · web · files",
       "lane": "offline",
       "position": {
-        "x": 0.1,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.05,
+        "y": 0.34,
+        "width": 0.17,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -64,10 +64,10 @@
       "detail": "meaningful passages",
       "lane": "offline",
       "position": {
-        "x": 0.31,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.29,
+        "y": 0.34,
+        "width": 0.17,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -78,10 +78,10 @@
       "detail": "document vectors",
       "lane": "offline",
       "position": {
-        "x": 0.52,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.53,
+        "y": 0.34,
+        "width": 0.17,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -92,10 +92,10 @@
       "detail": "vectors + metadata",
       "lane": "offline",
       "position": {
-        "x": 0.74,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.77,
+        "y": 0.34,
+        "width": 0.17,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -106,9 +106,9 @@
       "detail": "natural language",
       "lane": "online",
       "position": {
-        "x": 0.1,
+        "x": 0.05,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.17,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -120,9 +120,9 @@
       "detail": "compatible vector space",
       "lane": "online",
       "position": {
-        "x": 0.31,
+        "x": 0.29,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.17,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -134,9 +134,9 @@
       "detail": "search index",
       "lane": "online",
       "position": {
-        "x": 0.52,
+        "x": 0.53,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.17,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -148,10 +148,10 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 0.52,
-        "y": 0.79,
-        "width": 0.16,
-        "height": 0.07
+        "x": 0.53,
+        "y": 0.77,
+        "width": 0.17,
+        "height": 0.08
       },
       "initial_state": "hidden",
       "style": "optional"
@@ -163,9 +163,9 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 0.73,
+        "x": 0.77,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.17,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -177,10 +177,10 @@
       "detail": "assembles question + context",
       "lane": "online",
       "position": {
-        "x": 0.73,
-        "y": 0.79,
-        "width": 0.16,
-        "height": 0.07
+        "x": 0.77,
+        "y": 0.84,
+        "width": 0.17,
+        "height": 0.08
       },
       "initial_state": "hidden"
     },
@@ -191,9 +191,9 @@
       "detail": "generates response",
       "lane": "online",
       "position": {
-        "x": 0.1,
-        "y": 0.87,
-        "width": 0.2,
+        "x": 0.29,
+        "y": 0.84,
+        "width": 0.17,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -205,9 +205,9 @@
       "detail": "optional source references",
       "lane": "online",
       "position": {
-        "x": 0.4,
-        "y": 0.87,
-        "width": 0.2,
+        "x": 0.05,
+        "y": 0.84,
+        "width": 0.17,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -238,7 +238,7 @@
       "id": "c3",
       "from": "doc_embed",
       "to": "vector_index",
-      "label": "vectors + metadata",
+      "label": "vectors",
       "kind": "data",
       "lane": "offline",
       "initial_state": "hidden",
@@ -248,7 +248,7 @@
       "id": "c4",
       "from": "vector_index",
       "to": "retriever",
-      "label": "indexed candidates",
+      "label": "index",
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
@@ -268,7 +268,7 @@
       "id": "c6",
       "from": "query_embed",
       "to": "retriever",
-      "label": "query vector",
+      "label": "query vec",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -278,7 +278,7 @@
       "id": "c7",
       "from": "retriever",
       "to": "rerank",
-      "label": "candidate passages",
+      "label": "candidates",
       "kind": "optional",
       "lane": "online",
       "initial_state": "hidden",
@@ -288,7 +288,7 @@
       "id": "c8",
       "from": "rerank",
       "to": "context",
-      "label": "selected passages",
+      "label": "passages",
       "kind": "optional",
       "lane": "online",
       "initial_state": "hidden",
@@ -298,7 +298,7 @@
       "id": "c9",
       "from": "retriever",
       "to": "context",
-      "label": "selected passages",
+      "label": "top-K",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -308,7 +308,7 @@
       "id": "c10",
       "from": "user_query",
       "to": "app_boundary",
-      "label": "original question",
+      "label": "question",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -318,7 +318,7 @@
       "id": "c11",
       "from": "context",
       "to": "app_boundary",
-      "label": "retrieved context",
+      "label": "context",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -328,7 +328,7 @@
       "id": "c12",
       "from": "app_boundary",
       "to": "llm",
-      "label": "assembled prompt",
+      "label": "prompt",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -338,7 +338,7 @@
       "id": "c13",
       "from": "llm",
       "to": "answer",
-      "label": "generated response",
+      "label": "answer",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
