@@ -38,7 +38,7 @@ def validate(data):
         sid=stage.get("id","?")
         if sid in stage_ids: errors.append("duplicate visual stage id "+sid)
         stage_ids.add(sid)
-        if not re.fullmatch(r"L\\d{2,}",str(stage.get("line_id",""))): errors.append(f"{sid}: line_id must look like L02")
+        if not re.fullmatch(r"L\d{2,}",str(stage.get("line_id",""))): errors.append(f"{sid}: line_id must look like L02")
         if not stage.get("title"): errors.append(f"{sid}: title is required")
         if not 2 <= len(stage.get("cards",[])) <= 4: errors.append(f"{sid}: visual stage must have 2 to 4 cards")
         for card in stage.get("cards",[]):
