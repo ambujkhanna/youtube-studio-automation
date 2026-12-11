@@ -24,6 +24,17 @@ class CaptionLayoutTests(unittest.TestCase):
         self.assertTrue(all(len(caption_lines([w[0] for w in chunk], 18)) <= 2
                             for chunk in chunks))
 
+
+    def test_default_groups_allow_four_words_and_two_readable_lines(self):
+        timed = [
+            ("RETRIEVAL", 0.0, 0.3), ("AUGMENTED", 0.3, 0.6),
+            ("GENERATION", 0.6, 0.9), ("EXPLAINED", 0.9, 1.2),
+        ]
+        chunks = caption_chunks(timed)
+        self.assertEqual(len(chunks), 1)
+        self.assertLessEqual(len(caption_lines([w[0] for w in chunks[0]])), 2)
+        self.assertGreaterEqual(caption_font_size([w[0] for w in chunks[0]]), 60)
+
     def test_long_tokens_reduce_font_size(self):
         self.assertGreater(caption_font_size(["RAG", "WORKS"]),
                            caption_font_size(["ARCHITECTURE", "CONFIGURATION"]))
