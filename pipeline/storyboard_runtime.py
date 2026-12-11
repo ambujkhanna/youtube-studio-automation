@@ -105,6 +105,15 @@ def packet_position(source, target, elapsed, duration=.85):
     return (source[0]+(target[0]-source[0])*u,source[1]+(target[1]-source[1])*u)
 
 
+def stage_connector_anchors(source,target,width,height):
+    """Arrow endpoints on the card edges for the staged 2-column storyboard layout."""
+    x0,y0=source; x1,y1=target; dx=x1-x0; dy=y1-y0
+    if dx==0 and dy==0: return source,target
+    scale=min((width/2)/abs(dx) if dx else float("inf"),
+              (height/2)/abs(dy) if dy else float("inf"))
+    return (x0+dx*scale,y0+dy*scale),(x1-dx*scale,y1-dy*scale)
+
+
 def active_visual_stage(stage_times, timestamp):
     """Index of the latest visual stage whose cue has started, or None before the first cue."""
     active=[i for i,start in enumerate(stage_times) if timestamp >= start]
@@ -153,10 +162,12 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 centers=[(bx+bw*.28,by+bh*.47),(bx+bw*.72,by+bh*.47),(bx+bw*.50,by+bh*.78)]
             else:
                 centers=[(bx+bw*.28,by+bh*.44),(bx+bw*.72,by+bh*.44),(bx+bw*.72,by+bh*.76),(bx+bw*.28,by+bh*.76)]
-            # Draw connectors first so cards cover their endpoints cleanly.
+            card_w=bw*.405 if n>1 else bw*.8
+            card_h=bh*(.205 if n==4 else .235)
+            # Arrowheads stop at card edges instead of disappearing underneath the cards.
             links=[(0,1)] if n==2 else ([(0,1),(1,2)] if n==3 else [(0,1),(1,2),(2,3)])
             for a,b in links:
-                x0,y0=centers[a]; x1,y1=centers[b]
+                (x0,y0),(x1,y1)=stage_connector_anchors(centers[a],centers[b],card_w,card_h)
                 path=skia_module.Path(); path.moveTo(x0,y0); path.lineTo(x1,y1)
                 c.drawPath(path,paint(blue,.9,6))
                 ang=math.atan2(y1-y0,x1-x0); ah=18
@@ -164,8 +175,6 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 tri.lineTo(x1-ah*math.cos(ang-.52),y1-ah*math.sin(ang-.52))
                 tri.lineTo(x1-ah*math.cos(ang+.52),y1-ah*math.sin(ang+.52)); tri.close()
                 c.drawPath(tri,paint(blue))
-            card_w=bw*.405 if n>1 else bw*.8
-            card_h=bh*(.205 if n==4 else .235)
             fills=["#EAF3FF","#FFF2E8","#EAF8F0","#F5EEFF"]
             for k,(item,(cx,cy)) in enumerate(zip(cards,centers)):
                 x=cx-card_w/2; y=cy-card_h/2
