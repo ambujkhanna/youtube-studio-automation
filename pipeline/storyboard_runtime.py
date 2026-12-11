@@ -126,7 +126,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             p=lane["position"]; x,y,w,h=bx+p["x"]*bw,by+p["y"]*bh,p["width"]*bw,p["height"]*bh
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
-            E.big_text(c,lane["label"].upper(),x+w/2,y+30,21,"#38516F",w-32,lines=1,min_size=14)
+            E.big_text(c,lane["label"].upper(),x+w/2,y+34,27,"#38516F",w-32,lines=1,min_size=20)
         intro=data.get("intro",{})
         if intro and not visible_o:
             cy=by+bh*0.49
@@ -161,7 +161,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 chip=skia_module.RRect.MakeRectXY(
                     skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-10,chip_w,18),8,8)
                 c.drawRRect(chip,paint("#FFFFFF",.96))
-                E.big_text(c,label,lx,ly,10,"#53657D",chip_w-6,lines=1,min_size=8)
+                E.big_text(c,label,lx,ly,13,"#53657D",chip_w-6,lines=1,min_size=10)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             fill="#FFF5E6" if optional else ("#EAF2FF" if oid in active_o else "#FFFFFF")
