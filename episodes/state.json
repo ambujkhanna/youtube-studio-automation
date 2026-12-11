@@ -653,7 +653,7 @@
       "video_id": "tLSnRpuxOb8",
       "url": "https://www.youtube.com/shorts/tLSnRpuxOb8",
       "uploaded_at": "2026-12-09T03:15:49+05:30",
-      "thumbnail_checked": "2026-12-10T06:00+05:30 set"
+      "thumbnail_checked": "2026-12-11T08:29+05:30 set"
     },
     "ep040": {
       "voices": "chatterbox",
@@ -672,7 +672,27 @@
       "status": "uploaded",
       "video_id": "ux7UAyT32Dk",
       "url": "https://www.youtube.com/shorts/ux7UAyT32Dk",
-      "uploaded_at": "2026-12-10T05:59:56+05:30"
+      "uploaded_at": "2026-12-10T05:59:56+05:30",
+      "thumbnail_checked": "2026-12-11T08:29+05:30 set"
+    },
+    "ep041": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How to Learn a Language With AI",
+      "rendered_at": "2026-12-11T08:27:05+05:30",
+      "duration_s": 57.19,
+      "publish_at_ist": "2026-12-11T18:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1476144591164304), cover set",
+      "instagram": "posted (reel 18118337401856601) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "-usK_UeEZXc",
+      "url": "https://www.youtube.com/shorts/-usK_UeEZXc",
+      "uploaded_at": "2026-12-11T08:28:51+05:30"
     }
   }
 }
