@@ -32,6 +32,17 @@ def validate(data):
         if con.get("from")==con.get("to"): errors.append(f"{cid}: self-link is not allowed")
         if con.get("kind") not in CONNECTOR_KINDS: errors.append(f"{cid}: invalid connector kind")
         if con.get("lane")!="cross_lane" and con.get("lane") not in lanes: errors.append(f"{cid}: unknown lane")
+    stages=data.get("visual_stages",[])
+    stage_ids=set()
+    for stage in stages:
+        sid=stage.get("id","?")
+        if sid in stage_ids: errors.append("duplicate visual stage id "+sid)
+        stage_ids.add(sid)
+        if not re.fullmatch(r"L\\d{2,}",str(stage.get("line_id",""))): errors.append(f"{sid}: line_id must look like L02")
+        if not stage.get("title"): errors.append(f"{sid}: title is required")
+        if not 2 <= len(stage.get("cards",[])) <= 4: errors.append(f"{sid}: visual stage must have 2 to 4 cards")
+        for card in stage.get("cards",[]):
+            if not card.get("title"): errors.append(f"{sid}: every card needs a title")
     seen=set()
     for a in data["actions"]:
         aid=a.get("id","?")
@@ -94,6 +105,12 @@ def packet_position(source, target, elapsed, duration=.85):
     return (source[0]+(target[0]-source[0])*u,source[1]+(target[1]-source[1])*u)
 
 
+def active_visual_stage(stage_times, timestamp):
+    """Index of the latest visual stage whose cue has started, or None before the first cue."""
+    active=[i for i,start in enumerate(stage_times) if timestamp >= start]
+    return active[-1] if active else None
+
+
 def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
     objects={o["id"]:dict(o) for o in data["objects"]}; connectors={c["id"]:c for c in data["connectors"]}; actions=[]
     for a in data["actions"]:
@@ -108,6 +125,65 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         h=color.lstrip("#"); p=skia_module.Paint(AntiAlias=True,Color=skia_module.Color(int(h[:2],16),int(h[2:4],16),int(h[4:6],16),int(255*alpha)))
         if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
         return p
+    stages=data.get("visual_stages",[])
+    if stages:
+        stage_times=[]
+        for stage in stages:
+            index=int(stage["line_id"][1:])-1
+            if index<0 or index>=len(lines): raise ValueError(f"{stage['id']}: line_id outside episode timing")
+            cue=stage.get("cue","")
+            if cue and cue.lower() not in lines[index]["text"].lower():
+                raise ValueError(f"{stage['id']}: cue '{cue}' is not in {stage['line_id']}")
+            stage_times.append(word_time(index,cue.split()[0] if cue else ""))
+        def draw_stages(c,t,e):
+            idx=active_visual_stage(stage_times,t)
+            if idx is None: idx=0
+            stage=stages[idx]; cards=stage["cards"]; n=len(cards)
+            ink="#1E2D44"; blue="#1769C2"; muted="#53657D"
+            # A stable, high-contrast title band makes each visual chapter immediately legible.
+            c.drawRRect(skia_module.RRect.MakeRectXY(
+                skia_module.Rect.MakeXYWH(bx+bw*.035,by+bh*.055,bw*.93,bh*.18),18,18),
+                paint("#EAF2FB",1))
+            E.big_text(c,stage["title"].upper(),bx+bw*.50,by+bh*.115,34,ink,bw*.86,lines=2,min_size=25)
+            if stage.get("subtitle"):
+                E.big_text(c,stage["subtitle"],bx+bw*.50,by+bh*.255,21,muted,bw*.88,lines=2,min_size=17)
+            if n==2:
+                centers=[(bx+bw*.28,by+bh*.59),(bx+bw*.72,by+bh*.59)]
+            elif n==3:
+                centers=[(bx+bw*.28,by+bh*.47),(bx+bw*.72,by+bh*.47),(bx+bw*.50,by+bh*.78)]
+            else:
+                centers=[(bx+bw*.28,by+bh*.44),(bx+bw*.72,by+bh*.44),(bx+bw*.72,by+bh*.76),(bx+bw*.28,by+bh*.76)]
+            # Draw connectors first so cards cover their endpoints cleanly.
+            links=[(0,1)] if n==2 else ([(0,1),(1,2)] if n==3 else [(0,1),(1,2),(2,3)])
+            for a,b in links:
+                x0,y0=centers[a]; x1,y1=centers[b]
+                path=skia_module.Path(); path.moveTo(x0,y0); path.lineTo(x1,y1)
+                c.drawPath(path,paint(blue,.9,6))
+                ang=math.atan2(y1-y0,x1-x0); ah=18
+                tri=skia_module.Path(); tri.moveTo(x1,y1)
+                tri.lineTo(x1-ah*math.cos(ang-.52),y1-ah*math.sin(ang-.52))
+                tri.lineTo(x1-ah*math.cos(ang+.52),y1-ah*math.sin(ang+.52)); tri.close()
+                c.drawPath(tri,paint(blue))
+            card_w=bw*.405 if n>1 else bw*.8
+            card_h=bh*(.205 if n==4 else .235)
+            fills=["#EAF3FF","#FFF2E8","#EAF8F0","#F5EEFF"]
+            for k,(item,(cx,cy)) in enumerate(zip(cards,centers)):
+                x=cx-card_w/2; y=cy-card_h/2
+                rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,card_w,card_h),18,18)
+                c.drawRRect(rr,paint("#26364B",.13))
+                c.drawRRect(rr,paint(fills[k%len(fills)],1))
+                c.drawRRect(rr,paint("#8EA8C8",1,3))
+                c.drawCircle(x+32,y+30,19,paint(blue))
+                E.big_text(c,str(k+1),x+32,y+37,21,"#FFFFFF",32,lines=1,min_size=18)
+                E.big_text(c,item["title"].upper(),cx,cy-8,29,ink,card_w-34,lines=2,min_size=22)
+                if item.get("detail"):
+                    E.big_text(c,item["detail"],cx,cy+card_h*.25,19,muted,card_w-34,lines=2,min_size=15)
+            # Persistent progress marker: tells viewers this is one chapter in a sequence.
+            marker=f"{idx+1:02d} / {len(stages):02d}"
+            E.big_text(c,marker,bx+bw*.88,by+bh*.955,17,muted,90,lines=1,min_size=15)
+        add_element(t0,t1,draw_stages,None,(bx+bw/2,by+bh/2))
+        print("storyboard visual stages:",len(stages),"| first:",stages[0]["id"],"| last:",stages[-1]["id"])
+        return
     def draw(c,t,e):
         visible_o=set(); visible_c=set(); active_o=set(); active_c=set(); labels={i:o["label"] for i,o in objects.items()}; packets=[]
         for at,a in actions:
