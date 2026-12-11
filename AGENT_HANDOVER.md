@@ -308,3 +308,14 @@ _Last updated: 2026-12-11T18:11:00+05:30_
 - No workflow dispatch, public upload, or merge was performed in this session.
 
 _Last updated: 2026-12-11T18:31:00+05:30_
+
+
+### Latest code validation — 2026-12-11
+
+- Added edge-anchored connectors between staged cards; regression test confirms arrow endpoints stop at card edges.
+- Latest tested code head: `657cf94d9d1c731d144f54323e073d60cf5202fd`.
+- Visual explanation engine PASS: run 48847198450 (3 architecture tests, 15 storyboard tests, 4 caption tests, Python syntax and all-episode validation).
+- Growth engine PASS: run 48847198463 (46 unit tests).
+- Documentation-only commits followed the tested head. The sole outstanding gate is a fresh render-only RAG MP4 from the latest branch code, followed by actual phone-size visual review.
+
+_Last updated: 2026-12-11T18:33:00+05:30_
