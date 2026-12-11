@@ -590,3 +590,14 @@ _Last updated: 2026-12-11T18:11:00+05:30_
 - No render workflow was dispatched, no video was uploaded/published, and PR #38 remains draft/open.
 
 _Last updated: 2026-12-11T18:31:00+05:30_
+
+
+### Follow-up validation — staged arrow geometry
+
+- Added edge-to-edge arrow anchoring for the new staged cards so arrowheads remain visible between cards rather than disappearing under the card fill.
+- Added a regression test for staged arrow endpoints.
+- Latest tested code head: `657cf94d9d1c731d144f54323e073d60cf5202fd`.
+- Latest CI PASS: Visual explanation engine run 48847198450 (3 architecture, 15 storyboard, 4 caption tests; syntax and all-episode validation); Growth engine run 48847198463 (46 unit tests).
+- Documentation commits after the tested code head do not change runtime code. Fresh render-only MP4 remains the only outstanding acceptance gate.
+
+_Last updated: 2026-12-11T18:33:00+05:30_
