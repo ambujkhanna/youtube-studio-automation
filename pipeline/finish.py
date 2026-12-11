@@ -63,16 +63,16 @@ WORD_SEP = " \\h"  # a normal + a hard space: keeps a clear gap between outlined
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,M PLUS U SemiBold,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,300,1",
+       "Style: Cap,M PLUS U SemiBold,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,310,1",
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
        "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, centred under the board on the left
     ass = [l.replace("Style: Cap,M PLUS U SemiBold,70,", "Style: Cap,M PLUS U SemiBold,58,").replace(",1,4,2,2,80,80,300,1", ",1,3,2,2,40,800,24,1") for l in ass]
-HL = {"DAD": "&H00FFC04F&", "TEEN": "&H0000D6FF&"}  # BGR: yellow-ish / orange
+HL = {"DAD": "&H0000D6FF&", "TEEN": "&H0000D6FF&"}  # shared gold/yellow active-word highlight
 import theme as _TH
-if _TH.HL:  # studio looks: blue highlights; hook text white with a blue outline
-    HL = _TH.HL
+if _TH.HL:  # retain high-contrast yellow active-word highlighting in every studio look
+    HL = {"DAD": "&H0000D6FF&", "TEEN": "&H0000D6FF&"}
     ass = [l.replace("Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
 for ln in T["lines"]:
     words = []
@@ -81,12 +81,13 @@ for ln in T["lines"]:
             words[-1] = ["AInation", words[-1][1], w[2]]
         else:
             words.append(list(w))
-    chunks = caption_chunks(words, max_words=3, max_chars=18, max_lines=2)
+    words = [[w[0].upper(), w[1], w[2]] for w in words]
+    chunks = caption_chunks(words, max_words=4, max_chars=22, max_lines=2)
     for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
         token_text = [w[0] for w in ch]
-        rows = caption_lines(token_text, max_chars=18)
-        fs = caption_font_size(token_text, max_chars=18)
+        rows = caption_lines(token_text, max_chars=22)
+        fs = caption_font_size(token_text, max_chars=22)
         for wi, w in enumerate(ch):
             a = w[1] if wi else (ch[0][1] if ci else ch[0][1] - 0.05)
             b = ch[wi + 1][1] if wi + 1 < len(ch) else c_end
