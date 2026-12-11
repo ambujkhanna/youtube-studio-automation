@@ -102,7 +102,8 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         if a.get("cue") and a["cue"].lower() not in lines[index]["text"].lower(): raise ValueError(f"{a['id']}: cue '{a['cue']}' is not in {a['line_id']}")
         actions.append((word_time(index,a.get("cue","").split()[0] if a.get("cue") else ""),a))
     actions.sort(key=lambda x:(x[0],x[1]["line_id"],x[1]["order"]))
-    if actions: t0=max(t0,actions[0][0])
+    # Start after the authored opening title, not at the first late architecture cue.
+    if len(lines)>1: t0=max(t0,lines[1]["start"])
     def paint(color,alpha=1,stroke=0):
         h=color.lstrip("#"); p=skia_module.Paint(AntiAlias=True,Color=skia_module.Color(int(h[:2],16),int(h[2:4],16),int(h[4:6],16),int(255*alpha)))
         if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
@@ -126,6 +127,20 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
             E.big_text(c,lane["label"].upper(),x+w/2,y+30,21,"#38516F",w-32,lines=1,min_size=14)
+        intro=data.get("intro",{})
+        if intro and not visible_o:
+            cy=by+bh*0.49
+            card_w=bw*0.34; card_h=bh*0.22
+            for cx,label,detail,fill in (
+                (bx+bw*0.29,intro.get("left_title","RETRIEVE"),intro.get("left_detail","relevant knowledge"),"#EAF3FF"),
+                (bx+bw*0.71,intro.get("right_title","GENERATE"),intro.get("right_detail","grounded answer"),"#FFF2E8")):
+                rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(cx-card_w/2,cy-card_h/2,card_w,card_h),18,18)
+                c.drawRRect(rr,paint("#26364B",.12))
+                c.drawRRect(rr,paint(fill,.98))
+                c.drawRRect(rr,paint("#8EA8C8",1,3))
+                E.big_text(c,label,cx,cy-5,34,"#1E2D44",card_w-18,lines=1,min_size=24)
+                E.big_text(c,detail,cx,cy+34,20,"#53657D",card_w-18,lines=1,min_size=15)
+            E.big_text(c,"→",bx+bw/2,cy+4,44,"#1769C2",70,lines=1,min_size=36)
         for cid in visible_c:
             con=connectors[cid]
             if con["from"] not in geom or con["to"] not in geom: continue
@@ -153,8 +168,8 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             edge="#D97706" if optional else ("#1769C2" if oid in active_o else "#9CB1CA")
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-w/2,y-h/2,w,h),12,12)
             c.drawRRect(r,paint("#26364B",.12)); c.drawRRect(r,paint(fill)); c.drawRRect(r,paint(edge,1,3))
-            E.big_text(c,labels[oid],x,y-(8 if obj.get("detail") else 0),20,"#1E2D44",w-12,lines=2,min_size=13)
-            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+23,13,"#5A6B80",w-12,lines=1,min_size=10)
+            E.big_text(c,labels[oid],x,y-(12 if obj.get("detail") else 0),27,"#1E2D44",w-12,lines=2,min_size=19)
+            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+29,18,"#5A6B80",w-12,lines=1,min_size=14)
         for at,cid,label in packets:
             con=connectors[cid]
             if cid not in visible_c or con["from"] not in geom or con["to"] not in geom: continue
