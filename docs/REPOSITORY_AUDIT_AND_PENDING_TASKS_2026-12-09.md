@@ -209,3 +209,15 @@ Other PRs returned by the audit: #1–#4, #13–#14, #19, #21–#22, #26–#27 a
 - Preserve the user's current strategy: professional technology audience; Shorts plus detailed technical videos.
 - Keep CurioKids changes in its own repository.
 - After every meaningful step, update `PLAN.md`, `PROGRESS.md`, `CONVERSATION.md` and `AGENT_HANDOVER.md` (or explicitly record why a file did not need change).
+
+## Addendum — 2026-12-12: RAG render acceptance run
+
+- Actions run #48848866395 was checked against PR #38.
+- Verified: branch `feature/aination-storyboard-runtime`; SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`; exact match to PR #38 head at time checked; event `workflow_dispatch`.
+- The six-stage storyboard/caption implementation was last code-tested at `657cf94d9d1c731d144f54323e073d60cf5202fd`; commits after that point through the run SHA were documentation-only.
+- Dispatch inputs were not exposed by the available run metadata/log response. Action=render-only dry run and script=`scripts/what-is-rag.txt` remain expected values, not verified facts.
+- A one-time automated review was scheduled for 40 minutes after the owner's request. It must verify final run status, checkout SHA, dispatch inputs, sidecar/stage markers, artifact identity and full-timeline visual quality.
+- Acceptance checklist: six chapters render in order; no blank board gaps; diagram cards and arrows are legible; labels do not clip/overlap; captions match the intended bold/outlined/yellow-highlighted reference treatment; phrase timing and mobile safe margins are correct.
+- Until the MP4 is retrieved and inspected, visual acceptance remains pending and PR #38 must remain draft/open/unmerged.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
