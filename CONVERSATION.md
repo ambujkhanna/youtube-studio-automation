@@ -953,3 +953,13 @@ _Last updated: 2026-12-11T18:31:00+05:30_
 A final code review found that stage arrows were drawn centre-to-centre before the cards, which could hide the arrowheads beneath the destination cards. Added `stage_connector_anchors` to terminate each arrow at the card edges and added a regression test. On tested head `657cf94d9d1c731d144f54323e073d60cf5202fd`, Visual explanation engine CI passed (3 architecture, 15 storyboard and 4 caption tests, syntax and all-episode validation) and Growth engine CI passed 46 tests. Documentation-only commits followed. The fresh six-stage RAG render and visual acceptance remain outstanding.
 
 _Last updated: 2026-12-11T18:33:00+05:30_
+
+## 2026-12-12 — Owner-triggered RAG render run and scheduled review
+
+The owner asked to validate Actions run #48848866395 and then scheduled a frame-by-frame review 40 minutes later. Run metadata was checked against PR #38. It used branch `feature/aination-storyboard-runtime`, SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`, which exactly matched PR #38 head at the time of inspection; event was `workflow_dispatch`. The implementation code was last CI-tested at `657cf94d9d1c731d144f54323e073d60cf5202fd`, with later commits documentation-only.
+
+The available run metadata/log response did not expose the submitted workflow_dispatch input values, so the selected action and script were not conclusively verified. Expected values remain render-only dry run and `scripts/what-is-rag.txt`; these must be confirmed from logs before marking parameter validation complete.
+
+A one-time automated review was scheduled for 40 minutes after the user's request. The review must retrieve the MP4 artifact and audit the complete timeline, storyboard stages, board continuity, card/arrow geometry, text overflow, caption styling/timing and phone-screen legibility. No code, workflow, publishing or PR state was changed. PR #38 remains draft/open/unmerged; visual acceptance pending.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
