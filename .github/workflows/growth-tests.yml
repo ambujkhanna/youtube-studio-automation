@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "pipeline/growth.py"
+      - "pipeline/caption_layout.py"
+      - "pipeline/finish.py"
+      - "pipeline/storyboard_runtime.py"
+      - "storyboards/**"
       - "tests/**"
       - ".github/workflows/growth-tests.yml"
 
