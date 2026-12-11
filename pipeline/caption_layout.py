@@ -2,7 +2,7 @@
 
 Kept pure so layout rules can be unit-tested without importing the media encoder.
 """
-def caption_lines(words, max_chars=18):
+def caption_lines(words, max_chars=22):
     """Split a short word group into balanced, readable lines."""
     rows = []
     current = []
@@ -18,7 +18,7 @@ def caption_lines(words, max_chars=18):
     return rows
 
 
-def caption_chunks(words, max_words=3, max_chars=18, max_lines=2):
+def caption_chunks(words, max_words=4, max_chars=22, max_lines=2):
     """Group timed words without producing a caption wider than the safe area."""
     chunks = []
     current = []
@@ -35,13 +35,13 @@ def caption_chunks(words, max_words=3, max_chars=18, max_lines=2):
     return chunks
 
 
-def caption_font_size(words, max_chars=18):
+def caption_font_size(words, max_chars=22):
     """Reduce size for unusually long tokens while keeping ordinary captions bold."""
     longest = max((len(word) for word in words), default=0)
     if longest <= 12:
-        return 72
+        return 80
     if longest <= max_chars:
-        return 66
+        return 72
     if longest <= 24:
-        return 60
-    return 54
+        return 66
+    return 60
