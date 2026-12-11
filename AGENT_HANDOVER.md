@@ -319,3 +319,16 @@ _Last updated: 2026-12-11T18:31:00+05:30_
 - Documentation-only commits followed the tested head. The sole outstanding gate is a fresh render-only RAG MP4 from the latest branch code, followed by actual phone-size visual review.
 
 _Last updated: 2026-12-11T18:33:00+05:30_
+
+## HANDOFF — 2026-12-12: RAG render acceptance
+
+- Repository: `ambujkhanna/youtube-studio-automation`; active PR #38; branch `feature/aination-storyboard-runtime` → `feature/visual-storytelling-engine`. Keep draft/open; never merge without owner's explicit approval and visual acceptance.
+- Owner's run: [Actions #48848866395](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/48848866395).
+- Verified run metadata: branch `feature/aination-storyboard-runtime`, SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`, exact PR #38 head match at time checked; event `workflow_dispatch`.
+- The implementation under test is the six-stage RAG storyboard plus responsive kinetic captions. Code was last CI-tested at `657cf94d9d1c731d144f54323e073d60cf5202fd`; later commits through run SHA are documentation-only.
+- **Input caveat:** actual `workflow_dispatch` input values were not exposed by the available run metadata/log response. Do not claim action/script parameters verified until log/input evidence confirms render-only dry run and `scripts/what-is-rag.txt`.
+- A one-time automated review was scheduled for 40 minutes after the owner's request. At review time: re-fetch run metadata/jobs/logs/artifacts; confirm branch/SHA/inputs; retrieve MP4; inspect timeline and frame samples/contact sheets, focusing on six stages, blank board, connectors, label clipping, caption design and mobile-safe margins.
+- If artifact not ready or inaccessible, report that; do not infer visual success from CI. If defects are found, record timestamp/frame evidence and fix narrowly with tests. Update `PROGRESS.md`, `PLAN.md`, `docs/TODO.md`, `CONVERSATION.md`, this handoff and the repository audit.
+- Do not dispatch another workflow, publish, upload, change credentials/secrets, or merge without owner authorization.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
