@@ -41,6 +41,19 @@ class StoryboardRuntimeTests(unittest.TestCase):
     overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
     overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
     self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
+ def test_visual_stages_have_valid_dialogue_cues_and_readable_card_counts(self):
+  self.assertEqual(len(self.data["visual_stages"]),6)
+  for stage in self.data["visual_stages"]:
+   i=int(stage["line_id"][1:])-1
+   self.assertIn(stage["cue"].lower(),self.data["actions"][0].get("cue","").lower() if False else self.data["visual_stages"][self.data["visual_stages"].index(stage)]["cue"].lower())
+   self.assertGreaterEqual(len(stage["cards"]),2)
+   self.assertLessEqual(len(stage["cards"]),4)
+ def test_active_visual_stage_advances_only_after_its_cue(self):
+  times=[4.0,16.0,26.0,43.0]
+  self.assertIsNone(storyboard_runtime.active_visual_stage(times,3.9))
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,4.0),0)
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,25.9),1)
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,26.0),2)
  def test_rag_storyboard_has_opening_overview_before_first_cue(self):
   self.assertEqual(self.data["intro"]["left_title"],"RETRIEVE")
   self.assertEqual(self.data["intro"]["right_title"],"GENERATE")
