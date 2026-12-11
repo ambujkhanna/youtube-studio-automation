@@ -4,6 +4,7 @@ Usage: python finish.py <frames_dir> <fps_of_frames> <out.mp4>
 """
 import re, json, os, subprocess, sys
 import numpy as np, soundfile as sf
+from caption_layout import caption_chunks, caption_lines, caption_font_size
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
@@ -62,12 +63,12 @@ WORD_SEP = " \\h"  # a normal + a hard space: keeps a clear gap between outlined
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,M PLUS U SemiBold,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,330,1",
+       "Style: Cap,M PLUS U SemiBold,70,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,4,2,2,80,80,300,1",
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
        "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, centred under the board on the left
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,M PLUS U SemiBold,70,").replace(",1,5,2,2,60,60,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
+    ass = [l.replace("Style: Cap,M PLUS U SemiBold,70,", "Style: Cap,M PLUS U SemiBold,58,").replace(",1,4,2,2,80,80,300,1", ",1,3,2,2,40,800,24,1") for l in ass]
 HL = {"DAD": "&H00FFC04F&", "TEEN": "&H0000D6FF&"}  # BGR: yellow-ish / orange
 import theme as _TH
 if _TH.HL:  # studio looks: blue highlights; hook text white with a blue outline
@@ -80,26 +81,34 @@ for ln in T["lines"]:
             words[-1] = ["AInation", words[-1][1], w[2]]
         else:
             words.append(list(w))
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 3 or w[0][-1] in ".,!?" :
-            chunks.append(cur); cur = []
-    if cur: chunks.append(cur)
+    chunks = caption_chunks(words, max_words=3, max_chars=18, max_lines=2)
     for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
+        token_text = [w[0] for w in ch]
+        rows = caption_lines(token_text, max_chars=18)
+        fs = caption_font_size(token_text, max_chars=18)
         for wi, w in enumerate(ch):
             a = w[1] if wi else (ch[0][1] if ci else ch[0][1] - 0.05)
             b = ch[wi + 1][1] if wi + 1 < len(ch) else c_end
             parts = []
+            emphasis = {"RAG", "AI", "LLM", "VECTOR", "EMBEDDING", "RETRIEVAL", "CONTEXT", "CHUNK", "CHUNKS", "PROMPT", "MODEL", "AGENT"}
             for wj, w2 in enumerate(ch):
-                txt = w2[0] if w2[0] == "AInation" else w2[0].upper()
+                token = w2[0]
+                key = re.sub(r"[^A-Z0-9]", "", token.upper())
                 if wj == wi:
-                    parts.append(f"{{\\c{HL[ln['speaker']]}\\fscx108\\fscy108}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
+                    parts.append("{\\c" + HL[ln["speaker"]] + "\\fscx108\\fscy108\\b1\\i1}" + token + "{\\c&H00FFFFFF&\\fscx100\\fscy100\\b0\\i0}")
+                elif key in emphasis:
+                    parts.append("{\\b1\\i1}" + token + "{\\b0\\i0}")
                 else:
-                    parts.append(txt)
+                    parts.append(token)
+            rows_out, cursor = [], 0
+            for row in rows:
+                rows_out.append(WORD_SEP.join(parts[cursor:cursor + len(row)]))
+                cursor += len(row)
+            caption_text = "\\N".join(rows_out)
             pop = "{\\fad(40,0)}" if wi == 0 else ""
-            ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{pop}{WORD_SEP.join(parts)}")
+            pos = "{\\fs" + str(fs) + "}"
+            ass.append("Dialogue: 0," + ts(a) + "," + ts(b) + ",Cap,,0,0,0,," + pop + pos + caption_text)
 # --- opening hook: the episode's question in big bold letters for the first ~2.3 s (stops viewers scrolling past)
 def _hook_text():
     try:
