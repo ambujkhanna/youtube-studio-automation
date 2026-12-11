@@ -913,3 +913,11 @@ Caption styling is now implemented separately from YouTube subtitle tracks. Adde
 Changes are on feature/aination-storyboard-runtime / PR #38. CI for the latest head was pending/not yet visible at the time of this update. No render was dispatched, no video was published, and no PR was merged. Visual acceptance remains pending until the owner-triggered render-only RAG video is inspected.
 
 _Last updated: 2026-12-11T17:12:00+05:30_
+
+### 2026-12-11 — CI green for storyboard and caption fixes
+
+The CI workflows were expanded to include storyboard runtime, sidecar JSON and caption renderer changes. On PR head 5c34df79ba23d8475b8cb77ed380460d5f3f8699, Growth engine tests passed (run 48775365142, job 149949745203) and Visual explanation engine checks passed (run 48775365301, job 149949746097). The visual workflow passed Python syntax checks, the existing architecture renderer contract, the new storyboard/caption contract tests, and validation of every episode.
+
+This validates the code and test contracts, not the rendered appearance. A fresh render from this exact head is still required to confirm lane alignment, connector spacing, node readability and caption wrapping in the actual MP4. PR #38 remains draft/open/unmerged.
+
+_Last updated: 2026-12-11T17:20:00+05:30_
