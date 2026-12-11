@@ -120,12 +120,12 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; geom[oid]=(bx+(p["x"]+p["width"]/2)*bw,by+(p["y"]+p["height"]/2)*bh,max(92,p["width"]*bw),max(66,p["height"]*bh))
+            p=objects[oid]["position"]; geom[oid]=(bx+(p["x"]+p["width"]/2)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw),max(72,p["height"]*bh))
         for lane in data["lanes"]:
             p=lane["position"]; x,y,w,h=bx+p["x"]*bw,by+p["y"]*bh,p["width"]*bw,p["height"]*bh
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
-            E.big_text(c,lane["label"].upper(),x+12,y+27,23,"#38516F",w-24,lines=1,min_size=17)
+            E.big_text(c,lane["label"].upper(),x+w/2,y+30,21,"#38516F",w-32,lines=1,min_size=14)
         for cid in visible_c:
             con=connectors[cid]
             if con["from"] not in geom or con["to"] not in geom: continue
@@ -137,15 +137,24 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             path.lineTo(x1,y1); c.drawPath(path,paint(col,.95,5))
             ang=math.atan2(y1-y0,x1-x0); ah=14
             tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
-            if con.get("label"): E.big_text(c,con["label"],(x0+x1)/2,(y0+y1)/2-12,18,"#53657D",min(bw*.3,210),lines=1,min_size=13)
+            if con.get("label"):
+                # Compact opaque chips keep connector captions out of adjacent nodes.
+                lx=(x0+x1)/2 + con.get("label_dx",0)
+                ly=(y0+y1)/2 - 19 + con.get("label_dy",0)
+                label=con["label"]
+                chip_w=min(104,max(34,len(label)*7+12))
+                chip=skia_module.RRect.MakeRectXY(
+                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-12,chip_w,22),8,8)
+                c.drawRRect(chip,paint("#FFFFFF",.96))
+                E.big_text(c,label,lx,ly,12,"#53657D",chip_w-8,lines=1,min_size=10)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             fill="#FFF5E6" if optional else ("#EAF2FF" if oid in active_o else "#FFFFFF")
             edge="#D97706" if optional else ("#1769C2" if oid in active_o else "#9CB1CA")
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-w/2,y-h/2,w,h),12,12)
             c.drawRRect(r,paint("#26364B",.12)); c.drawRRect(r,paint(fill)); c.drawRRect(r,paint(edge,1,3))
-            E.big_text(c,labels[oid],x,y-(6 if obj.get("detail") else 0),23,"#1E2D44",w-10,lines=2,min_size=16)
-            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+23,16,"#5A6B80",w-10,lines=1,min_size=12)
+            E.big_text(c,labels[oid],x,y-(8 if obj.get("detail") else 0),20,"#1E2D44",w-12,lines=2,min_size=13)
+            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+23,13,"#5A6B80",w-12,lines=1,min_size=10)
         for at,cid,label in packets:
             con=connectors[cid]
             if cid not in visible_c or con["from"] not in geom or con["to"] not in geom: continue
