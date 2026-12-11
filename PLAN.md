@@ -285,3 +285,14 @@ Implement the v0.1 sidecar as an opt-in renderer adapter on `feature/aination-st
 - Still required before acceptance: green CI on the latest branch head, render-only RAG MP4, full-timeline/phone-size visual review, and any follow-up correction discovered in that render. Do not merge based on code/tests alone.
 
 _Last updated: 2026-12-11T17:12:00+05:30_
+
+
+### 2026-12-11 — RAG staged-storytelling implementation
+
+- The RAG sidecar now authors six separate visual chapters rather than relying on one accumulated architecture map.
+- The renderer draws a phone-oriented 2–4-card flow per chapter, with cue-based transitions and a persistent stage counter. Cue and stage contracts are covered by tests.
+- Captions use larger uppercase bold type, three-word/two-line grouping, a thick dark outline, yellow active-word emphasis and technical-term bold/italic treatment.
+- Latest code head `b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b` passed Visual explanation engine and Growth engine CI.
+- Remaining acceptance gate: run the RAG render-only workflow on that exact head; verify the log includes `storyboard visual stages: 6`; inspect all frames/scene transitions and phone crops; correct any visual defects; only then consider PR #38 ready for owner approval. Do not merge or publish before acceptance.
+
+_Last updated: 2026-12-11T18:31:00+05:30_
