@@ -576,3 +576,17 @@ _Last updated: 2026-12-11T17:20:00+05:30_
 - **Still pending:** render a fresh MP4 from this head and visually inspect the actual board intro, larger diagram labels and caption fit. The current successful render 48780142671 predates these latest fixes. PR #38 remains draft/open/unmerged.
 
 _Last updated: 2026-12-11T18:11:00+05:30_
+
+
+### 2026-12-11 — RAG visual storytelling redesign (latest)
+
+- Verified the supplied Actions run #48780142671 artifact. It rendered commit `589a4c21b983bf1a1ecb708a58caba4156cd85f6`, not the then-current PR code. At that commit the sidecar had no `intro` or `visual_stages` fields and the caption renderer still used the older smaller style. The blank board and caption mismatch in that MP4 therefore do not validate the later fixes.
+- Replaced the single accumulating RAG diagram presentation with six authored visual stages: concept overview; offline indexing; online retrieval; context assembly; answer generation; limitations/trade-offs. Each stage has 2–4 large cards, a concise explanation, clear connectors and a stage counter.
+- Added a staged renderer path to `pipeline/storyboard_runtime.py`, cue-to-dialogue validation, a visible first-stage fallback before the first cue, and an explicit log line reporting visual stage count and first/last stage IDs.
+- Increased kinetic caption size/weight, restricted groups to three words and two lines within a shorter safe width, retained uppercase styling, thick dark outline, yellow active-word highlighting and technical-term bold/italic emphasis.
+- Added staged-cue and stage-selection regression tests; updated caption layout tests. Latest tested code head: `b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b`.
+- CI PASS on that head: Visual explanation engine run 48846945519 (3 architecture tests, 14 storyboard tests, 4 caption tests, Python syntax, all-episode validation); Growth engine run 48846945462 (45 unit tests).
+- **Still pending:** a fresh render-only MP4 from this exact head and human visual acceptance at phone size. CI validates logic/contracts, not actual Skia rendering or visual appearance. Do not merge PR #38 until the new artifact is reviewed.
+- No render workflow was dispatched, no video was uploaded/published, and PR #38 remains draft/open.
+
+_Last updated: 2026-12-11T18:31:00+05:30_
