@@ -564,5 +564,145 @@
     "left_detail": "relevant knowledge",
     "right_title": "GENERATE",
     "right_detail": "grounded answer"
-  }
+  },
+  "visual_stages": [
+    {
+      "id": "overview",
+      "line_id": "L02",
+      "cue": "RAG",
+      "title": "RETRIEVAL-AUGMENTED GENERATION",
+      "subtitle": "Give an AI model access to relevant knowledge at answer time.",
+      "cards": [
+        {
+          "title": "YOUR DATA",
+          "detail": "Documents and trusted sources"
+        },
+        {
+          "title": "RETRIEVE",
+          "detail": "Find the most relevant information"
+        },
+        {
+          "title": "ADD CONTEXT",
+          "detail": "Supply evidence with the question"
+        },
+        {
+          "title": "GENERATE",
+          "detail": "The language model writes an answer"
+        }
+      ]
+    },
+    {
+      "id": "offline-indexing",
+      "line_id": "L04",
+      "cue": "documents",
+      "title": "STAGE 1 · OFFLINE INDEXING",
+      "subtitle": "Prepare your knowledge before anyone asks a question.",
+      "cards": [
+        {
+          "title": "SOURCE DOCUMENTS",
+          "detail": "PDFs · web pages · files"
+        },
+        {
+          "title": "EXTRACT & CHUNK",
+          "detail": "Split text into meaningful passages"
+        },
+        {
+          "title": "CREATE EMBEDDINGS",
+          "detail": "Convert each passage into a vector"
+        },
+        {
+          "title": "VECTOR INDEX",
+          "detail": "Store vectors with metadata"
+        }
+      ]
+    },
+    {
+      "id": "online-retrieval",
+      "line_id": "L08",
+      "cue": "query",
+      "title": "STAGE 2 · ONLINE RETRIEVAL",
+      "subtitle": "Turn the user's question into a search over indexed knowledge.",
+      "cards": [
+        {
+          "title": "USER QUESTION",
+          "detail": "A natural-language request"
+        },
+        {
+          "title": "QUERY EMBEDDING",
+          "detail": "Use the same embedding model"
+        },
+        {
+          "title": "VECTOR SEARCH",
+          "detail": "Find semantically similar chunks"
+        },
+        {
+          "title": "TOP-K RESULTS",
+          "detail": "Keep the most relevant passages"
+        }
+      ]
+    },
+    {
+      "id": "context-assembly",
+      "line_id": "L10",
+      "cue": "top-K",
+      "title": "STAGE 3 · BUILD THE CONTEXT",
+      "subtitle": "Select evidence and combine it with the original question.",
+      "cards": [
+        {
+          "title": "TOP-K PASSAGES",
+          "detail": "A limited set of candidates"
+        },
+        {
+          "title": "OPTIONAL RERANK",
+          "detail": "Reorder by relevance when used"
+        },
+        {
+          "title": "QUESTION + CONTEXT",
+          "detail": "The application assembles the prompt"
+        }
+      ]
+    },
+    {
+      "id": "answer-generation",
+      "line_id": "L12",
+      "cue": "large language model",
+      "title": "STAGE 4 · ANSWER GENERATION",
+      "subtitle": "The model answers using both the question and retrieved context.",
+      "cards": [
+        {
+          "title": "QUESTION + CONTEXT",
+          "detail": "Relevant evidence enters the prompt"
+        },
+        {
+          "title": "LANGUAGE MODEL",
+          "detail": "Generates a grounded response"
+        },
+        {
+          "title": "ANSWER + SOURCES",
+          "detail": "Return the answer and source references"
+        }
+      ]
+    },
+    {
+      "id": "tradeoffs",
+      "line_id": "L14",
+      "cue": "freshness",
+      "title": "WHAT RAG CAN — AND CAN'T — DO",
+      "subtitle": "Better access to knowledge is not a guarantee of correctness.",
+      "cards": [
+        {
+          "title": "FRESHER KNOWLEDGE",
+          "detail": "Update sources without retraining"
+        },
+        {
+          "title": "BETTER GROUNDING",
+          "detail": "Answers can cite retrieved evidence"
+        },
+        {
+          "title": "RETRIEVAL STILL MATTERS",
+          "detail": "Poor sources can still mislead"
+        }
+      ]
+    }
+  ]
 }
