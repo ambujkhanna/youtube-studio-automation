@@ -294,3 +294,17 @@ _Last updated: 2026-12-11T17:20:00+05:30_
 - Mandatory next step: owner-triggered render-only RAG run from this exact head; inspect the MP4 for intro board visibility, diagram label readability, caption overflow and character overlap. Do not merge until this fresh MP4 is accepted. PR #38 remains draft/open.
 
 _Last updated: 2026-12-11T18:11:00+05:30_
+
+
+## Latest continuation — 2026-12-11: RAG visual redesign
+
+- Active PR #38: `feature/aination-storyboard-runtime` into `feature/visual-storytelling-engine`. Keep draft/open; do not merge.
+- The user's run #48780142671 rendered old commit `589a4c21b983bf1a1ecb708a58caba4156cd85f6`. Its blank board/caption treatment is not a test of the later intro/caption code. The artifact was inspected directly.
+- Latest implementation replaces the dense persistent RAG map with six cue-driven visual stages: overview, offline indexing, online retrieval, context assembly, answer generation, and limitations/trade-offs. Each stage uses 2–4 large cards, explanatory subheading, directional arrows and a stage counter. The stage renderer has a first-stage fallback and emits a `storyboard visual stages: 6` log marker.
+- Caption renderer now uses large uppercase bold type, max three words per caption group, two lines, narrower width, thick dark outline, yellow active-word highlighting and technical-term bold/italic emphasis.
+- Latest tested head: `b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b`.
+- CI passed: Visual explanation engine run 48846945519 (3 architecture, 14 storyboard, 4 caption tests, syntax and all episode validation); Growth engine run 48846945462 (45 tests).
+- **Next mandatory step:** user-triggered render-only RAG run from this exact head. Verify sidecar and six-stage log markers, download artifact, inspect full timeline and phone-size frames. CI is not visual acceptance. Do not dispatch publish-capable workflows, merge, or publish.
+- No workflow dispatch, public upload, or merge was performed in this session.
+
+_Last updated: 2026-12-11T18:31:00+05:30_
