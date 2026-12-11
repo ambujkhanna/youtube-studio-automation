@@ -564,3 +564,15 @@ _Last updated: 2026-12-11T17:12:00+05:30_
 - Code-level validation is green. **Rendered visual acceptance is still pending**: no new MP4 has been produced from this fixed head. Obtain an owner-triggered render-only RAG run and inspect the resulting video before merge.
 
 _Last updated: 2026-12-11T17:20:00+05:30_
+
+### 2026-12-11 — Review of render run 48780142671 and second visual correction
+
+- Downloaded and inspected artifact `daily-short-102` (26.5 MB), 1080x1920, 24 fps, 89.73 sec, 2,153 frames. Compared against the earlier render file retained in the working session.
+- Confirmed the sidecar loads. The empty-board gap was caused by `storyboard_runtime.build()` moving the element start time to the first action cue (L04, “documents”), so the board did not draw during the opening explanation. The board now starts after the authored opening title and displays a Retrieve → Generate overview until the first architecture node appears.
+- Increased RAG lane, node, detail and connector typography and widened nodes within lane bounds.
+- Caption renderer now uses uppercase text, larger two-line groups, bold styling, a thick dark outline and a consistent yellow active-word highlight, closer to the owner's earlier reference. Technical terms retain bold/italic emphasis.
+- Latest code head: `a9302531c3cd0e9df8b432e79956244db1720269`.
+- CI passed on that head: Visual explanation engine run 48785600053 (job 149985012962); Growth engine tests run 48785599939 (job 149985012503).
+- **Still pending:** render a fresh MP4 from this head and visually inspect the actual board intro, larger diagram labels and caption fit. The current successful render 48780142671 predates these latest fixes. PR #38 remains draft/open/unmerged.
+
+_Last updated: 2026-12-11T18:11:00+05:30_
