@@ -63,7 +63,7 @@ WORD_SEP = " \\h"  # a normal + a hard space: keeps a clear gap between outlined
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,M PLUS U SemiBold,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,70,70,310,1",
+       "Style: Cap,M PLUS U Bold,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,64,64,300,1",
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
        "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
@@ -82,12 +82,12 @@ for ln in T["lines"]:
         else:
             words.append(list(w))
     words = [[w[0].upper(), w[1], w[2]] for w in words]
-    chunks = caption_chunks(words, max_words=4, max_chars=22, max_lines=2)
+    chunks = caption_chunks(words, max_words=3, max_chars=18, max_lines=2)
     for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
         token_text = [w[0] for w in ch]
-        rows = caption_lines(token_text, max_chars=22)
-        fs = caption_font_size(token_text, max_chars=22)
+        rows = caption_lines(token_text, max_chars=18)
+        fs = caption_font_size(token_text, max_chars=18)
         for wi, w in enumerate(ch):
             a = w[1] if wi else (ch[0][1] if ci else ch[0][1] - 0.05)
             b = ch[wi + 1][1] if wi + 1 < len(ch) else c_end
@@ -97,7 +97,7 @@ for ln in T["lines"]:
                 token = w2[0]
                 key = re.sub(r"[^A-Z0-9]", "", token.upper())
                 if wj == wi:
-                    parts.append("{\\c" + HL[ln["speaker"]] + "\\fscx108\\fscy108\\b1\\i1}" + token + "{\\c&H00FFFFFF&\\fscx100\\fscy100\\b0\\i0}")
+                    parts.append("{\\c" + HL[ln["speaker"]] + "\\fscx112\\fscy112\\b1\\i1}" + token + "{\\c&H00FFFFFF&\\fscx100\\fscy100\\b0\\i0}")
                 elif key in emphasis:
                     parts.append("{\\b1\\i1}" + token + "{\\b0\\i0}")
                 else:
