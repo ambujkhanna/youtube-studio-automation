@@ -140,13 +140,13 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             if con.get("label"):
                 # Compact opaque chips keep connector captions out of adjacent nodes.
                 lx=(x0+x1)/2 + con.get("label_dx",0)
-                ly=(y0+y1)/2 - 19 + con.get("label_dy",0)
+                ly=(y0+y1)/2 - 24 + con.get("label_dy",0)
                 label=con["label"]
-                chip_w=min(104,max(34,len(label)*7+12))
+                chip_w=min(46,max(28,len(label)*6+8))
                 chip=skia_module.RRect.MakeRectXY(
-                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-12,chip_w,22),8,8)
+                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-10,chip_w,18),8,8)
                 c.drawRRect(chip,paint("#FFFFFF",.96))
-                E.big_text(c,label,lx,ly,12,"#53657D",chip_w-8,lines=1,min_size=10)
+                E.big_text(c,label,lx,ly,10,"#53657D",chip_w-6,lines=1,min_size=8)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             fill="#FFF5E6" if optional else ("#EAF2FF" if oid in active_o else "#FFFFFF")
