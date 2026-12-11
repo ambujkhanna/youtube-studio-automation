@@ -921,3 +921,13 @@ The CI workflows were expanded to include storyboard runtime, sidecar JSON and c
 This validates the code and test contracts, not the rendered appearance. A fresh render from this exact head is still required to confirm lane alignment, connector spacing, node readability and caption wrapping in the actual MP4. PR #38 remains draft/open/unmerged.
 
 _Last updated: 2026-12-11T17:20:00+05:30_
+
+## 2026-12-11 — Review of run 48780142671 and follow-up fixes
+
+The 89.73-second, 1080x1920 output from run 48780142671 was downloaded directly from its Actions artifact and reviewed at 0.5-second intervals, alongside the prior render. The key regression was not a missing sidecar: the sidecar log marker was present. In `storyboard_runtime.build()`, the renderer advanced its element start time to the first storyboard action. Since the first action belongs to L04 (“documents”), the board stayed empty throughout the earlier definition and architecture-introduction dialogue.
+
+Fixed this by starting the persistent board after the authored opening title and showing an interim Retrieve → Generate overview until the first diagram object is revealed. Increased lane/node/detail/connector text sizing and widened nodes while retaining lane containment. Updated captions to uppercase, larger two-line groups, bold styling, dark outline and consistent yellow active-word highlighting, closer to the user's earlier visual reference.
+
+Latest code head `a9302531c3cd0e9df8b432e79956244db1720269` passed Visual explanation engine checks (run 48785600053) and Growth engine tests (run 48785599939). The latest MP4 is still required; these code changes have not yet been visually accepted in a render. PR #38 remains draft/open/unmerged.
+
+_Last updated: 2026-12-11T18:11:00+05:30_
