@@ -296,3 +296,19 @@ _Last updated: 2026-12-11T17:12:00+05:30_
 - Remaining acceptance gate: run the RAG render-only workflow on that exact head; verify the log includes `storyboard visual stages: 6`; inspect all frames/scene transitions and phone crops; correct any visual defects; only then consider PR #38 ready for owner approval. Do not merge or publish before acceptance.
 
 _Last updated: 2026-12-11T18:31:00+05:30_
+
+## CURRENT EXECUTION PLAN — 2026-12-12
+
+1. **RAG render acceptance — in progress:** inspect Actions run #48848866395 and confirm actual branch, exact SHA, render-only action, selected script and sidecar/stage log markers.
+2. **Artifact review — scheduled:** one-time automated review was scheduled for 40 minutes after the owner's request. Retrieve the MP4 from the run without asking the user to upload it if the GitHub artifact connector supports retrieval.
+3. **Full timeline/frame audit:** verify all six visual chapters; board presence from opening through transitions; no empty/blank states; correct card sequencing and visible arrowheads; no overlapping/clipped diagram labels; caption size, phrase grouping, active-word highlight, technical emphasis, timing and phone-safe margins. Use frame extraction/contact sheets plus targeted frame inspection; describe coverage honestly and do not claim manual visual inspection of every frame if sampling is used.
+4. **Fix only evidenced defects:** record timestamps and reproduce defects; make focused fixes on `feature/aination-storyboard-runtime`; add regression tests and update all handoff docs.
+5. **Re-render and re-review if required:** use render-only dry run; do not publish.
+6. **Owner acceptance then PR decision:** PR #38 stays draft/open until the MP4 is accepted. No merge based on CI alone.
+
+### Current verification facts
+- Run #48848866395: branch `feature/aination-storyboard-runtime`, SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`, exact match to PR #38 head at time checked.
+- Run event is `workflow_dispatch`.
+- Submitted workflow input values were not available in the run metadata/log response at the time checked; render-only action and `scripts/what-is-rag.txt` remain expected but not yet verified.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
