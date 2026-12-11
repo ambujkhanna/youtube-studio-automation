@@ -41,6 +41,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
     overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
     overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
     self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
+ def test_rag_storyboard_has_opening_overview_before_first_cue(self):
+  self.assertEqual(self.data["intro"]["left_title"],"RETRIEVE")
+  self.assertEqual(self.data["intro"]["right_title"],"GENERATE")
+  self.assertTrue(all(a["line_id"] != "L01" for a in self.data["actions"]))
+  self.assertEqual(self.data["actions"][0]["line_id"],"L04")
  def test_packet_position_expires_after_flight(self):
   self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
   self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
