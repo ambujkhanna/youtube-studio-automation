@@ -946,3 +946,10 @@ Latest tested code head: b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b. Visual workfl
 No new render was dispatched. A fresh render-only RAG MP4 from this exact head remains the mandatory visual acceptance gate. PR #38 remains draft/open/unmerged; no public upload or publish action was taken.
 
 _Last updated: 2026-12-11T18:31:00+05:30_
+
+
+### 2026-12-11 — Staged arrow visibility and final CI
+
+A final code review found that stage arrows were drawn centre-to-centre before the cards, which could hide the arrowheads beneath the destination cards. Added `stage_connector_anchors` to terminate each arrow at the card edges and added a regression test. On tested head `657cf94d9d1c731d144f54323e073d60cf5202fd`, Visual explanation engine CI passed (3 architecture, 15 storyboard and 4 caption tests, syntax and all-episode validation) and Growth engine CI passed 46 tests. Documentation-only commits followed. The fresh six-stage RAG render and visual acceptance remain outstanding.
+
+_Last updated: 2026-12-11T18:33:00+05:30_
