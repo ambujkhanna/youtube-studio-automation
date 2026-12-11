@@ -51,6 +51,10 @@ class StoryboardRuntimeTests(unittest.TestCase):
    self.assertIn(stage["cue"].lower(),dialogue[i].lower())
    self.assertGreaterEqual(len(stage["cards"]),2)
    self.assertLessEqual(len(stage["cards"]),4)
+ def test_staged_arrows_terminate_at_card_edges(self):
+  start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
+  self.assertEqual(start,(50,0))
+  self.assertEqual(end,(150,0))
  def test_active_visual_stage_advances_only_after_its_cue(self):
   times=[4.0,16.0,26.0,43.0]
   self.assertIsNone(storyboard_runtime.active_visual_stage(times,3.9))
