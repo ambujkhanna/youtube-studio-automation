@@ -42,10 +42,13 @@ class StoryboardRuntimeTests(unittest.TestCase):
     overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
     self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
  def test_visual_stages_have_valid_dialogue_cues_and_readable_card_counts(self):
+  script_path=os.path.join(os.path.dirname(__file__),"..","scripts","what-is-rag.txt")
+  with open(script_path,encoding="utf-8") as f: script=f.read().split("---",1)[1]
+  dialogue=[line.split(": ",1)[1] for line in script.splitlines() if line.startswith(("DAD: ","TEEN: "))]
   self.assertEqual(len(self.data["visual_stages"]),6)
   for stage in self.data["visual_stages"]:
    i=int(stage["line_id"][1:])-1
-   self.assertIn(stage["cue"].lower(),self.data["actions"][0].get("cue","").lower() if False else self.data["visual_stages"][self.data["visual_stages"].index(stage)]["cue"].lower())
+   self.assertIn(stage["cue"].lower(),dialogue[i].lower())
    self.assertGreaterEqual(len(stage["cards"]),2)
    self.assertLessEqual(len(stage["cards"]),4)
  def test_active_visual_stage_advances_only_after_its_cue(self):
