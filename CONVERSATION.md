@@ -931,3 +931,18 @@ Fixed this by starting the persistent board after the authored opening title and
 Latest code head `a9302531c3cd0e9df8b432e79956244db1720269` passed Visual explanation engine checks (run 48785600053) and Growth engine tests (run 48785599939). The latest MP4 is still required; these code changes have not yet been visually accepted in a render. PR #38 remains draft/open/unmerged.
 
 _Last updated: 2026-12-11T18:11:00+05:30_
+
+
+## 2026-12-11 — RAG findings reconciled and staged visual redesign implemented
+
+The user asked to finish the findings and pending tasks after the RAG output still showed an empty board and captions unlike the supplied reference. I downloaded and inspected the exact artifact from run #48780142671. GitHub logs show it checked out commit 589a4c21b983bf1a1ecb708a58caba4156cd85f6. Comparing that commit's files against the current PR branch proved the artifact predates the later intro-board and caption changes: the old sidecar had no intro overview, and the old caption renderer had smaller type. Therefore, that MP4 cannot be used to judge those later changes.
+
+The design issue was also real: the single accumulated 12-node architecture was too dense for a vertical phone screen. Replaced that presentation path with six distinct authored stages: RAG concept overview, offline indexing, online retrieval, context assembly, answer generation, and limitations/trade-offs. Each stage renders 2–4 larger cards with a heading, short explanation, directional connectors and a stage counter. Stage cues are checked against the script, and the first stage remains visible as a fallback before cue activation. Added an explicit log message for stage count and IDs.
+
+Caption layout now uses larger bold uppercase text, three words maximum per group, at most two lines, a narrower safe width, thick dark outline, yellow active-word highlighting, and technical-term bold/italic emphasis.
+
+Latest tested code head: b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b. Visual workflow run 48846945519 passed (Python syntax, 3 architecture tests, 14 storyboard tests, 4 caption tests and all-episode validation). Growth engine run 48846945462 passed 45 unit tests.
+
+No new render was dispatched. A fresh render-only RAG MP4 from this exact head remains the mandatory visual acceptance gate. PR #38 remains draft/open/unmerged; no public upload or publish action was taken.
+
+_Last updated: 2026-12-11T18:31:00+05:30_
