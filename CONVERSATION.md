@@ -1000,3 +1000,7 @@ Owner feedback: keep partial architecture elements from disappearing; if a compl
 
 
 CI follow-up: the first test edit had escaped newline literals and failed import. Corrected the file and updated geometry bounds for the wider virtual canvas. Latest PR #41 head d6a2006 passed visual-engine checks (17 storyboard tests, 4 caption tests, architecture tests, Python syntax, all 48 episode validations) and growth unit tests (48 tests). Visual acceptance is still pending a new dry-run MP4.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
