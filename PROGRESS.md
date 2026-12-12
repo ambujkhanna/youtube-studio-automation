@@ -658,3 +658,13 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Baseline run #48929263639 was rechecked: still `in_progress`, job `render-and-upload` in progress, no artifact listed. Run head branch/SHA match `feature/aination-narration-driven-visuals` / `6c8685816b6e55006e13b3bd76fa65393f858fe2`. Do not claim baseline render complete.
 - Existing PRs #35, #36, #37, #38 and #41 remain open/draft and unmerged. No workflow dispatch, upload, publishing, merge or default-branch change performed.
 - Remotion implementation is deliberately blocked on baseline artifact retrieval/review. Next: refresh run status/artifacts/logs; once complete, retrieve MP4 and assess before writing POC code.
+
+
+## 2026-12-12 — Remotion POC implementation started
+
+- Added isolated Remotion project under `experiments/remotion-rag-poc/`: package manifest, TypeScript config, Remotion entry/root and a 1080x1920, 24fps, 20-second RAG retrieval composition.
+- Scene progression: user query → query embedding → vector similarity search → top-K selection/context assembly → language-model input. The composition uses timed scene windows so previous scenes leave rather than accumulating into a crowded static board.
+- Added manual-only workflow `.github/workflows/remotion-rag-poc.yml` to install, typecheck, render and upload a seven-day preview artifact. It has no push/PR/schedule trigger and has NOT been dispatched.
+- Branch remains `experiment/remotion-rag-poc`; latest source commit is `9fc4f0eeddefde5fe93243279023c6fc1afc9a26`.
+- No PR opened, no merge, no production/default-branch edit, no publishing and no workflow run triggered.
+- Important limitation: this first composition is a visual-engine prototype with illustrative timing and no narration/audio track yet. It is not yet a narration-synchronized episode segment. Next gate is typecheck/render preview; then align exact scene boundaries to actual narration word/phrase timestamps and add the identical audio segment for fair comparison.
