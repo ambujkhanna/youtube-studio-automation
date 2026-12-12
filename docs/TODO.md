@@ -113,3 +113,11 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Render a new scripts/what-is-rag.txt dry run with uploads disabled.
 - [ ] Review the full video timeline, pan transitions and connector continuity; fix any remaining overlap/clipping.
 - [ ] Compare with a true Remotion POC render separately; the prior run #48974439691 used the Python renderer.
+
+## D. More expressive on-screen transcript styling (shared, 2026-12-05)
+Reference: owner-provided Un invest Instagram Reel screenshots.
+- [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
+- [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
+- [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
+- [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
+
