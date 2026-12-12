@@ -1,0 +1,41 @@
+name: Remotion RAG POC (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-poc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: experiments/remotion-rag-poc
+    steps:
+      - name: Checkout isolated experiment
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: experiments/remotion-rag-poc/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Render 20-second scene
+        run: npm run render
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-rag-retrieval-poc
+          path: experiments/remotion-rag-poc/out/rag-retrieval-poc.mp4
+          if-no-files-found: error
+          retention-days: 7
