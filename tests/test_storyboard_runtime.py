@@ -41,16 +41,17 @@ class StoryboardRuntimeTests(unittest.TestCase):
     overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
     overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
     self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
- def test_visual_stages_have_valid_dialogue_cues_and_readable_card_counts(self):
+ def test_rag_uses_narration_timed_visual_actions_not_static_stage_cards(self):
   script_path=os.path.join(os.path.dirname(__file__),"..","scripts","what-is-rag.txt")
   with open(script_path,encoding="utf-8") as f: script=f.read().split("---",1)[1]
   dialogue=[line.split(": ",1)[1] for line in script.splitlines() if line.startswith(("DAD: ","TEEN: "))]
-  self.assertEqual(len(self.data["visual_stages"]),6)
-  for stage in self.data["visual_stages"]:
-   i=int(stage["line_id"][1:])-1
-   self.assertIn(stage["cue"].lower(),dialogue[i].lower())
-   self.assertGreaterEqual(len(stage["cards"]),2)
-   self.assertLessEqual(len(stage["cards"]),4)
+  self.assertNotIn("visual_stages",self.data)
+  self.assertTrue(any(a["type"]=="hide_object" for a in self.data["actions"]))
+  self.assertTrue(any(a["type"]=="highlight_object" for a in self.data["actions"]))
+  for action in self.data["actions"]:
+   i=int(action["line_id"][1:])-1
+   self.assertIn(action["cue"].lower(),dialogue[i].lower())
+  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note") for a in self.data["actions"]))
  def test_staged_arrows_terminate_at_card_edges(self):
   start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
   self.assertEqual(start,(50,0))
