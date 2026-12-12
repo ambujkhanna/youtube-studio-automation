@@ -9,6 +9,7 @@ const C = {
 
 const clamp = {extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const};
 const fade = (f: number, a: number, b: number) => interpolate(f, [a,b], [0,1], clamp);
+const windowOpacity = (f: number, start: number, end: number) => interpolate(f, [start,start+18,end-18,end], [0,1,1,0], clamp);
 const rise = (f: number, at: number, distance = 70) => interpolate(f,[at,at+18],[distance,0],clamp);
 
 const Text: React.FC<{children: React.ReactNode; size?: number; color?: string; weight?: number; style?: React.CSSProperties}> =
@@ -31,7 +32,7 @@ const Header: React.FC<{stage:string;title:string;sub:string}> = ({stage,title,s
 export const RagRetrieval: React.FC = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const s1 = fade(f,0,18), s2 = fade(f,72,92), s3 = fade(f,168,188), s4 = fade(f,276,296), s5 = fade(f,378,398);
+  const s1 = windowOpacity(f,0,72), s2 = windowOpacity(f,72,168), s3 = windowOpacity(f,168,276), s4 = windowOpacity(f,276,378), s5 = windowOpacity(f,378,480);
   const section = f < 72 ? 0 : f < 168 ? 1 : f < 276 ? 2 : f < 378 ? 3 : 4;
   const pulse = 0.55 + 0.45*Math.sin(f/5);
   const queryX = interpolate(f,[168,220,260],[210,520,820],clamp);
