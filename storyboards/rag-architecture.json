@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "storyboard_id": "aination-rag-architecture-v1",
   "episode_id": "what-is-rag",
-  "title": "RAG: offline indexing and online answer generation",
+  "title": "RAG: one continuous architecture from indexing to grounded answer",
   "canvas": {
     "orientation": "portrait",
     "width": 1080,
@@ -18,26 +18,40 @@
       "y": 0.2,
       "width": 0.88,
       "height": 0.68
-    }
+    },
+    "virtual_width": 5.4,
+    "viewport_width": 1.8,
+    "continuity": "persistent-horizontal-pan",
+    "panel_width": 1.8
   },
   "lanes": [
     {
       "id": "offline",
       "label": "OFFLINE · INDEXING",
       "position": {
-        "x": 0.04,
+        "x": 0.02,
         "y": 0.22,
-        "width": 0.92,
+        "width": 1.8,
         "height": 0.31
       }
     },
     {
       "id": "online",
-      "label": "ONLINE · QUESTION → ANSWER",
+      "label": "ONLINE · RETRIEVAL",
       "position": {
-        "x": 0.04,
+        "x": 1.84,
         "y": 0.55,
-        "width": 0.92,
+        "width": 1.9,
+        "height": 0.43
+      }
+    },
+    {
+      "id": "generation",
+      "label": "GENERATION · GROUNDED ANSWER",
+      "position": {
+        "x": 3.66,
+        "y": 0.55,
+        "width": 1.7,
         "height": 0.43
       }
     }
@@ -50,9 +64,9 @@
       "detail": "PDF · web · files",
       "lane": "offline",
       "position": {
-        "x": 0.045,
+        "x": 0.05,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -64,9 +78,9 @@
       "detail": "meaningful passages",
       "lane": "offline",
       "position": {
-        "x": 0.28,
+        "x": 0.51,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -78,9 +92,9 @@
       "detail": "document vectors",
       "lane": "offline",
       "position": {
-        "x": 0.515,
+        "x": 0.97,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -92,9 +106,9 @@
       "detail": "vectors + metadata",
       "lane": "offline",
       "position": {
-        "x": 0.75,
+        "x": 1.43,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -106,9 +120,9 @@
       "detail": "natural language",
       "lane": "online",
       "position": {
-        "x": 0.045,
+        "x": 1.95,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -120,9 +134,9 @@
       "detail": "compatible vector space",
       "lane": "online",
       "position": {
-        "x": 0.28,
+        "x": 2.41,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -134,9 +148,9 @@
       "detail": "search index",
       "lane": "online",
       "position": {
-        "x": 0.515,
+        "x": 2.87,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -148,9 +162,9 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 0.53,
-        "y": 0.77,
-        "width": 0.17,
+        "x": 3.14,
+        "y": 0.78,
+        "width": 0.3,
         "height": 0.08
       },
       "initial_state": "hidden",
@@ -163,9 +177,9 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 0.75,
+        "x": 3.33,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -175,11 +189,11 @@
       "kind": "boundary",
       "label": "Application",
       "detail": "assembles question + context",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.75,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 3.92,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -189,11 +203,11 @@
       "kind": "model",
       "label": "Language model",
       "detail": "generates response",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.28,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 4.38,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -203,11 +217,11 @@
       "kind": "output",
       "label": "Answer",
       "detail": "optional source references",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.045,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 4.84,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -252,7 +266,8 @@
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.12
     },
     {
       "id": "c5",
@@ -310,9 +325,10 @@
       "to": "app_boundary",
       "label": "ask",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.22
     },
     {
       "id": "c11",
@@ -320,7 +336,7 @@
       "to": "app_boundary",
       "label": "ctx",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     },
@@ -330,7 +346,7 @@
       "to": "llm",
       "label": "join",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "elbow"
     },
@@ -340,7 +356,7 @@
       "to": "answer",
       "label": "ans",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     }
@@ -435,19 +451,21 @@
       "order": 45
     },
     {
+      "id": "pan_to_retrieval",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "pan_view",
+      "payload": {
+        "x": 1.8
+      },
+      "order": 0
+    },
+    {
       "id": "a08",
       "line_id": "L08",
       "cue": "query",
       "type": "reveal_object",
       "target": "user_query",
-      "order": 1
-    },
-    {
-      "id": "hide13",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_object",
-      "target": "source_docs",
       "order": 1
     },
     {
@@ -459,27 +477,11 @@
       "order": 2
     },
     {
-      "id": "hide14",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_object",
-      "target": "extract_chunk",
-      "order": 2
-    },
-    {
       "id": "a10",
       "line_id": "L08",
       "cue": "embedded",
       "type": "reveal_connector",
       "target": "c5",
-      "order": 3
-    },
-    {
-      "id": "hide15",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_object",
-      "target": "doc_embed",
       "order": 3
     },
     {
@@ -491,14 +493,6 @@
       "order": 4
     },
     {
-      "id": "hide16",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_connector",
-      "target": "c1",
-      "order": 4
-    },
-    {
       "id": "a12",
       "line_id": "L08",
       "cue": "retriever",
@@ -507,27 +501,11 @@
       "order": 5
     },
     {
-      "id": "hide17",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_connector",
-      "target": "c2",
-      "order": 5
-    },
-    {
       "id": "a13",
       "line_id": "L08",
       "cue": "similarity",
       "type": "reveal_connector",
       "target": "c6",
-      "order": 6
-    },
-    {
-      "id": "hide18",
-      "line_id": "L08",
-      "cue": "query",
-      "type": "hide_connector",
-      "target": "c3",
       "order": 6
     },
     {
@@ -643,19 +621,21 @@
       "order": 51
     },
     {
+      "id": "pan_to_generation",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "pan_view",
+      "payload": {
+        "x": 3.6
+      },
+      "order": 0
+    },
+    {
       "id": "a22",
       "line_id": "L12",
       "cue": "language model",
       "type": "reveal_object",
       "target": "llm",
-      "order": 1
-    },
-    {
-      "id": "hide19",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_object",
-      "target": "user_query",
       "order": 1
     },
     {
@@ -667,27 +647,11 @@
       "order": 2
     },
     {
-      "id": "hide20",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_object",
-      "target": "query_embed",
-      "order": 2
-    },
-    {
       "id": "a24",
       "line_id": "L12",
       "cue": "context",
       "type": "reveal_connector",
       "target": "c12",
-      "order": 3
-    },
-    {
-      "id": "hide21",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_object",
-      "target": "retriever",
       "order": 3
     },
     {
@@ -697,62 +661,6 @@
       "type": "reveal_connector",
       "target": "c13",
       "order": 4
-    },
-    {
-      "id": "hide22",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_object",
-      "target": "rerank",
-      "order": 4
-    },
-    {
-      "id": "hide23",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c4",
-      "order": 5
-    },
-    {
-      "id": "hide24",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c5",
-      "order": 6
-    },
-    {
-      "id": "hide25",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c6",
-      "order": 7
-    },
-    {
-      "id": "hide26",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c7",
-      "order": 8
-    },
-    {
-      "id": "hide27",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c8",
-      "order": 9
-    },
-    {
-      "id": "hide28",
-      "line_id": "L12",
-      "cue": "language model",
-      "type": "hide_connector",
-      "target": "c9",
-      "order": 10
     },
     {
       "id": "focus11",
@@ -783,10 +691,5 @@
     "noInventedMetrics": true,
     "noDirectModelToVectorStoreEdge": true
   },
-  "intro": {
-    "left_title": "RETRIEVE",
-    "left_detail": "relevant knowledge",
-    "right_title": "GENERATE",
-    "right_detail": "grounded answer"
-  }
+  "opening_label": "ONE CONNECTED RAG PIPELINE"
 }
