@@ -649,3 +649,12 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Removed `visual_stages` from `storyboards/rag-architecture.json`; sidecar now defines 53 narration-linked actions.
 - CI passed on latest commit: Visual explanation engine checks run #48928203126; Growth engine tests run #48928203204.
 - Rendered MP4 acceptance is still pending. No fresh dry-run has been started; current GitHub connection exposes read/download actions but no workflow-dispatch action. Do not claim final visual acceptance until an owner-triggered dry run is reviewed.
+
+
+## 2026-12-12 — Controlled Remotion pivot authorized
+
+- Owner approved controlled pivot: finish current RAG render, then build and compare a Remotion proof of concept.
+- Created isolated branch `experiment/remotion-rag-poc` from baseline branch head `6c8685816b6e55006e13b3bd76fa65393f858fe2`; initial commit `a7993ab35ca3e44d19bb2812ee9d2659171036f0` adds only the experiment specification.
+- Baseline run #48929263639 was rechecked: still `in_progress`, job `render-and-upload` in progress, no artifact listed. Run head branch/SHA match `feature/aination-narration-driven-visuals` / `6c8685816b6e55006e13b3bd76fa65393f858fe2`. Do not claim baseline render complete.
+- Existing PRs #35, #36, #37, #38 and #41 remain open/draft and unmerged. No workflow dispatch, upload, publishing, merge or default-branch change performed.
+- Remotion implementation is deliberately blocked on baseline artifact retrieval/review. Next: refresh run status/artifacts/logs; once complete, retrieve MP4 and assess before writing POC code.
