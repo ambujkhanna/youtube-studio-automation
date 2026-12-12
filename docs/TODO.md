@@ -91,3 +91,15 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Inspect actual MP4 at phone resolution and log timestamped findings.
 - [ ] Fix any visual defects and repeat render/review until accepted.
 - [ ] Update PR #41 from draft only after rendered output passes review.
+
+
+## 2026-12-12 — Continuous horizontal RAG architecture
+- [x] Replace destructive hide actions in the RAG sidecar with persistent nodes/connectors.
+- [x] Add virtual-canvas coordinates, viewport clipping and eased narration-cued horizontal pans.
+- [x] Arrange indexing, retrieval and generation as adjacent regions of one architecture.
+- [x] Remove opening Retrieve/Generate cards; use a simple title on the continuous canvas.
+- [x] Route cross-section connections overhead to avoid lane-heading and node collisions.
+- [ ] Run Python syntax and storyboard/visual-engine tests on the updated PR #41 head.
+- [ ] Render scripts/what-is-rag.txt in dry-run mode with uploads disabled.
+- [ ] Review the full timeline, pan transitions and connector continuity; fix remaining overlap/clipping.
+- [ ] Compare with a true Remotion POC render separately; run #48974439691 used the Python renderer.
