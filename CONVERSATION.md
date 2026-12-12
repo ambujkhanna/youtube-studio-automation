@@ -997,3 +997,6 @@ User rejected the static card storyboard: it did not follow narration, lacked me
 
 ## 2026-12-12 — RAG continuous horizontal storyboard decision
 User feedback after review of Actions run #48974439691: remove the behavior that deletes earlier diagram elements as narration advances. A complete architecture that is too complex for one phone screen should be presented as one persistent virtual canvas, with horizontal camera scrolling through consecutive views. Agreed: no replacement diagrams, no card-based stages, no hiding previous nodes/connectors. Current work adds a virtual canvas, clip viewport and cue-timed eased camera pans; visual acceptance remains pending until a new dry-run MP4 is reviewed.
+
+
+Follow-up implementation details: removed the opening Retrieve/Generate cards (single text heading only), adjusted lane extents to fit nodes, and routed the original-question-to-application connector overhead so it does not cross the query/retriever chain. Test and render acceptance still pending.
