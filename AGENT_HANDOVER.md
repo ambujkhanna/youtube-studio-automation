@@ -368,3 +368,12 @@ Implemented: `pipeline/storyboard_runtime.py` now renders cue-timed visual objec
 CI: Visual explanation engine run #48928203126 succeeded; Growth engine run #48928203204 succeeded. The prior failed runs were corrected (first by restoring the full validator/helper functions after an overly broad replacement, then by matching the application cue to the exact spoken word `assemble`). Do not treat earlier failed runs as latest status.
 
 Critical pending item: no new MP4 has been rendered for this revision. Trigger a render-only workflow run with `action = Dry run (render only, nothing uploaded)` and `script = scripts/what-is-rag.txt` on this exact branch/SHA. The connected GitHub actions do not expose workflow dispatch, so the repository owner must start that run. Then download the artifact, inspect frames across the entire timeline, report exact timestamps and fix/re-render as needed. Do not claim visual acceptance from CI.
+
+
+## Resume note — 2026-12-12: continuous horizontal RAG canvas
+- Continue on existing PR #41 head branch: feature/aination-narration-driven-visuals. Changes were mirrored from the isolated experiment branch to PR #41 to let its existing CI run; do not create another feature branch.
+- RAG storyboard now has one persistent virtual canvas with three horizontal regions (offline indexing, online retrieval, generation). At L08 "query" the camera pans to retrieval; at L12 "language model" it pans to generation. Previously revealed nodes/connectors are never hidden; they move offscreen only due to viewport movement.
+- Removed intro cards; opening is a simple heading. Cross-lane/index and original-question connectors use overhead routing to avoid collisions.
+- Latest PR #41 code commits: runtime a532427, sidecar 078cdba, tests 14545b4. Read live branch head before continuing because subsequent documentation commits may advance it.
+- Structural checks performed: no hide actions; 39 action cues all match dialogue; no same-lane object overlaps; all objects fit lane bounds. These are source-level checks, not execution tests.
+- Mandatory next steps: inspect CI on latest PR #41 head, then run a dry-run Daily AInation Short for scripts/what-is-rag.txt on that branch, retrieve MP4 and review full timeline/contact sheets and pan transitions. Do not call it accepted until the MP4 passes.
