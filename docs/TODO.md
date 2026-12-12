@@ -29,7 +29,6 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
 
-
 ## D. Channel growth roadmap (approved 2026-11-25)
 Plan: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md)
 
@@ -54,3 +53,11 @@ Plan: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md)
 - [ ] **Claude:** keep multilingual expansion out of scope unless the owner later requests it.
 
 **Guardrails:** no publishing/visibility/schedule changes, no upload-token changes, no paid SEO dependency, no automatic script/title/thumbnail edits. Respect Made for Kids feature restrictions on CurioKids.
+
+## D. More expressive on-screen transcript styling (shared, 2026-12-05)
+Reference: owner-provided Un invest Instagram Reel screenshots.
+- [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
+- [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
+- [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
+- [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
+

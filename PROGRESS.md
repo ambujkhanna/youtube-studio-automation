@@ -450,3 +450,24 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 
 - [x] Wired the review-only playlist planner into the read-only analytics workflow so the generated CSV/Markdown mapping is included in the analytics artifact after the next scheduled or manually approved analytics run.
 - [x] Restored the accidental default-branch workflow edits; verified the original workflow blob is back on `main`. Intended workflow integration exists only on the roadmap branch.
+
+## 2026-12-04 — AInation visual explanation engine
+- Started `feature/visual-explanation-engine` from current `main`.
+- Added a dedicated `tokens` animated scene: text chunks appear progressively, the active chunk is highlighted, a scan/progress line advances, and the final token sequence is shown. This directly supports explanations such as tokenization instead of relying on a static document/puzzle icon.
+- Registered `tokens` in the AInation episode validator and documented authoring guidance: visual beat target 2–4 seconds; avoid unchanged explanatory boards beyond 5 seconds except where the explanation warrants it.
+- Preserved Dad/Teen, classic room, camera style, existing scene builders and 3D icon handling.
+- Validation/rendering status: source-level change prepared; local renderer and GitHub Actions have not yet been run. A sample MP4 render is still required before calling the visual improvement verified.
+
+
+## 2026-12-04T18:45:00+05:30 (2026-12-04T13:15:00Z) — AInation topic-specific road graphics
+- Owner approved replacing generic green ticks/red crosses with meaningful illustrations and diagrams tied to the narration.
+- Added a dedicated `road_scene` design in the visual-engine branch: moving road/car, lane markings, detected road users and signs; hazard mode adds animated rain, wet-road highlights, roadworks cones/barricades and unexpected-hazard visuals.
+- Updated ep035 to use the existing self-driving-car hero artwork and the new road scenes for traffic detection and difficult conditions.
+- Added validator registration and authoring documentation. Pending: syntax/episode validation, workflow render, artifact inspection and owner visual approval. Do not merge until the preview is reviewed.
+
+
+## 2026-12-04 — Automatic visual planner
+- Added deterministic topic-aware scene selection to custom-script conversion. Explicit author hints retain priority; planner handles scripts without hints.
+- Scene families currently selected: road/traffic and driving hazards, water cycle, plant growth, tokenization, and input-process-output flows; conservative picture fallback otherwise.
+- This first version is rules-based, not general semantic understanding. Pending syntax/episode validation and representative planner tests; no render is claimed yet.
+
