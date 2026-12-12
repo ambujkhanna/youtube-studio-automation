@@ -26,6 +26,10 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] **Owner:** first weekly art run by hand (kids repo), tick `HF_TOKEN` on the Kaggle kernel after the first try (`docs/AUTOMATION_KAGGLE.md` §0); then `ART_WEEKLY=on`
 - [ ] **Owner:** look at "Audience by country" in the next analytics brief, then decide on Spanish (`ES_SHORTS`) and any other language
 - [ ] **Owner:** daily: make API uploads public in YouTube Studio until Google approves the API audit
+
+- [ ] **Owner:** remove obsolete remote branches identified in `docs/BRANCH_CLEANUP_AUDIT_2026-12-05.md` after review; preserve branches with open PRs or unique unmerged commits.
+- [ ] **Owner:** after reviewing PR #23, run `Weekly art run` from branch `fix/aination-weekly-art-discovery-2026-12` with `Review first (Artifacts only)`; inspect request counts and generated artifacts. Do not select `Install and commit`.
+
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
 
