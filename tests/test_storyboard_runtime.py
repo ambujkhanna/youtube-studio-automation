@@ -21,7 +21,7 @@ class StoryboardRuntimeTests(unittest.TestCase):
   d=copy.deepcopy(self.data); d["objects"].append(copy.deepcopy(d["objects"][0]))
   self.assertTrue(any("duplicate object id" in e for e in storyboard_runtime.validate(d)))
  def test_geometry_bounds_rejected(self):
-  d=copy.deepcopy(self.data); d["objects"][0]["position"]["x"]=.95
+  d=copy.deepcopy(self.data); d["objects"][0]["position"]["x"]=self.data["canvas"]["virtual_width"]
   self.assertTrue(any("outside normalized canvas" in e for e in storyboard_runtime.validate(d)))
  def test_missing_action_target_rejected(self):
   d=copy.deepcopy(self.data); d["actions"][0]["target"]="missing"
