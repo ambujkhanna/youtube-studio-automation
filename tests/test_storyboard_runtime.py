@@ -10,6 +10,13 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_unknown_endpoint_rejected(self):
   d=copy.deepcopy(self.data); d["connectors"][0]["to"]="missing"
   self.assertTrue(any("unknown connector endpoint" in e for e in storyboard_runtime.validate(d)))
+ def test_hide_actions_validate_object_and_connector_targets(self):
+  d=copy.deepcopy(self.data)
+  d["actions"].append({"id":"hide_test","line_id":"L08","cue":"query","type":"hide_object","target":"source_docs","order":99})
+  d["actions"].append({"id":"hide_link_test","line_id":"L08","cue":"query","type":"hide_connector","target":"c1","order":100})
+  self.assertEqual(storyboard_runtime.validate(d),[])
+  d["actions"][-1]["target"]="missing"
+  self.assertTrue(any("unknown connector target" in e for e in storyboard_runtime.validate(d)))
  def test_duplicate_object_rejected(self):
   d=copy.deepcopy(self.data); d["objects"].append(copy.deepcopy(d["objects"][0]))
   self.assertTrue(any("duplicate object id" in e for e in storyboard_runtime.validate(d)))
