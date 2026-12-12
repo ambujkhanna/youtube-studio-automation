@@ -793,6 +793,17 @@ Read first: the channel handoff (`TheCurioKidsClub_handoff.md` / `AInation_Studi
 - 2026-11-23 09:15 IST (03:45 UTC): ▶ CURRENT STATE snapshot added at the top of this file; HOW_IT_WORKS.md refreshed.
 
 
+
+## 2026-11-25 — Channel-specific YouTube growth roadmap
+
+The owner approved consolidating the growth recommendations into an execution plan and starting documentation work. Created `docs/GROWTH_ROADMAP.md` separately in each channel repository.
+
+Shared plan: baseline/data quality first; investigate impressions/CTR, Shorts Stayed to watch and retention-curve availability; separate Shorts/long-form and publication-age comparisons; enrich advisory topic/hook/history reports; validate with tests and render-only dry-runs. Recommendations remain human-reviewed and cannot automatically alter scripts, titles, thumbnails, queues, schedules or published videos.
+
+AInation-only scope: Dad–Teen demonstration-first hooks; practical AI topic pillars; verified demos/limitations; 40–55-second format as an experiment only; tutorial/project playlists and Related Video links; Instagram bio/link alignment. No multilingual expansion in this plan.
+
+This change is documentation-only on `docs/channel-growth-roadmap-2026-11`. Analytics implementation, baseline generation and dry-run validation remain pending. No publishing or production settings changed.
+
 ## 2026-12-04 — AInation visual explanation upgrade (in progress)
 - Owner approved improving graphical explanations based on the supplied AInation Short reference.
 - Reviewed the existing renderer: board scenes persist until the next board; `big` scenes can hold one icon/label across multiple dialogue lines. Existing animated scene infrastructure already supports lifecycle, flow and transform.
@@ -807,3 +818,4 @@ User rejected generic green ticks/red crosses in the AInation self-driving-car S
 
 ## 2026-12-04 — Automatic visual planner
 User approved moving beyond episode-specific scene additions to automatic visual planning for both AInation and CurioKids. Created `feature/automatic-visual-planner` in each repository. The converter calls an in-repo deterministic planner when no manual board hint is supplied. Each channel keeps its own renderer and asset style. This is an initial rules-based implementation, not yet a general LLM semantic planner; validation and tests are required before merge.
+

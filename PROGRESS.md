@@ -414,6 +414,43 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [ ] Safe Daily Short dry-run remains pending; select only `Dry run (render only, nothing uploaded)`, and for the previous episode-ID regression use `EP020`.
 
 
+## 2026-11-25 — Channel growth roadmap approved and documented
+
+- [x] Reviewed current `main` growth-engine code and documentation before planning.
+- [x] Created channel-specific `docs/GROWTH_ROADMAP.md` with priorities, experiments, measures, acceptance gates and safety boundaries.
+- [x] Updated `docs/GROWTH_ENGINE.md` to link the roadmap and record the delivery sequence.
+- [x] Updated `docs/TODO.md` with shared implementation tasks and channel-specific owner/assistant actions.
+- [x] Recorded this decision in `CONVERSATION.md` and the channel handoff.
+- [ ] Analytics metric gap investigation and implementation (next engineering phase; not started in this documentation-only change).
+- [ ] Baseline report, sample-data tests and safe render-only dry-run validation.
+
+**Important:** this is a documentation/planning change only. No analytics code, credentials, episode state, workflow, publishing schedule, video metadata or production behaviour was changed. No video was uploaded or published. Work is on branch `docs/channel-growth-roadmap-2026-11`; owner hand-push convention remains in force.
+
+
+## 2026-11-25 — Topic relevance and language playlist decision
+
+- [x] Confirmed one YouTube video can be included in multiple playlists; topic and language organisation are complementary, not mutually exclusive.
+- [x] Updated the growth roadmap and TODO to plan topic + language playlist mapping without duplicate uploads.
+- [x] Added a strict editorial topic-fit gate: search trends are discovery signals only; reject unrelated finance/market news (including gold-price movement topics), general news, gossip and other off-pillar subjects.
+- [ ] Build the concrete playlist-to-video mapping from the current published video inventory; owner review required before creating or changing live playlists in YouTube Studio.
+- [ ] Implement and test the topic-fit gate in the topic discovery/recommendation pipeline so off-channel trends cannot enter the suggested backlog.
+- No live playlist, video metadata, episode queue, publishing schedule, credential or workflow was changed. All documentation updates are on `docs/channel-growth-roadmap-2026-11`; `main` remains untouched.
+
+
+## 2026-11-25 — Growth implementation pass
+
+- [x] Added a strict editorial channel-fit gate to the topic radar. Search suggestions, Google/YouTube trend candidates, suggested trend angles and viewer comment requests must fit the channel vocabulary; unrelated finance/market terms are explicitly blocked, including gold-price and stock-market topics.
+- [x] Added regression tests for unrelated gold/stock/crypto topics and positive channel-fit examples.
+- [x] Added `pipeline/playlist_plan.py` to create a review-only topic + language playlist mapping from published episode state. Videos can appear in both dimensions; unknown topic classifications are sent to manual review rather than guessed.
+- [x] Added playlist planner tests and expanded the growth test workflow path filters.
+- [ ] Run and inspect CI results; fix any failures before marking implementation validated.
+- [ ] Generate the actual playlist assignment report from current published episode state and reconcile gaps against YouTube Analytics inventory.
+- [ ] Continue analytics enhancements (reach metrics, audience-retention report, format/age comparisons and historical opportunity report) after confirming the exact API/report support and safe credentials.
+- No YouTube write API was called. No live playlists, video metadata, upload state, schedules, credentials or publishing workflows were changed. All changes remain on `docs/channel-growth-roadmap-2026-11`.
+
+- [x] Wired the review-only playlist planner into the read-only analytics workflow so the generated CSV/Markdown mapping is included in the analytics artifact after the next scheduled or manually approved analytics run.
+- [x] Restored the accidental default-branch workflow edits; verified the original workflow blob is back on `main`. Intended workflow integration exists only on the roadmap branch.
+
 ## 2026-12-04 — AInation visual explanation engine
 - Started `feature/visual-explanation-engine` from current `main`.
 - Added a dedicated `tokens` animated scene: text chunks appear progressively, the active chunk is highlighted, a scan/progress line advances, and the final token sequence is shown. This directly supports explanations such as tokenization instead of relying on a static document/puzzle icon.
@@ -433,3 +470,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added deterministic topic-aware scene selection to custom-script conversion. Explicit author hints retain priority; planner handles scripts without hints.
 - Scene families currently selected: road/traffic and driving hazards, water cycle, plant growth, tokenization, and input-process-output flows; conservative picture fallback otherwise.
 - This first version is rules-based, not general semantic understanding. Pending syntax/episode validation and representative planner tests; no render is claimed yet.
+
+
+
+## 2026-12-12 — PR audit and radar regression fix
+- Fixed `pipeline/radar.py::_ok()` to normalize incoming topic text before checking the editorial allow/block lists. This preserves the finance/news exclusions and makes direct callers case-insensitive (including `ChatGPT`).
+- Validation: GitHub Actions run `48990840626` passed the full unit-test suite (28 tests) on commit `022ea93564bbdc33ded7bbac3fc958714b00708a`.
+- PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
+- Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
+- All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.

@@ -1,19 +1,4 @@
-"""Weekly topic and keyword radar + viewers' topic requests (roadmap R2 + R3, 2026-11-22). Same file in both channels.
 
-    python pipeline/radar.py                 # prints the report; in GitHub Actions also opens an issue
-    python pipeline/radar.py --no-issue      # report only
-
-What it combines (each part is skipped quietly if its login or network isn't available):
-  1. YouTube search suggestions (free, no key): channel seed phrases + "seed a".."seed z"; a phrase that appears
-     for many seeds and high in the lists = real demand.
-  2. Competition (YouTube Data API: search.list + videos.list) for the top candidates: views and age of the top 10
-     videos. Needs the upload login with the broad "youtube" scope (kids) or a YT_API_KEY secret (optional).
-  3. Our own search terms (YouTube Analytics, YT_ANALYTICS_REFRESH_TOKEN): the searches that already bring viewers.
-  4. Viewers' requests (R3): recent comments on our last 30 videos that ask for a topic. Only the request text is
-     shown (no names, no links, no emails/phone numbers). Never replies.
-Output: a markdown report (run summary + radar/latest.md artifact) and a GitHub issue "Topic radar YYYY-WW" with tick
-boxes (needs GITHUB_TOKEN with issues: write). Read-only towards YouTube. Repo variable RADAR=off turns it off.
-"""
 import datetime as dt, json, math, os, re, string, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -27,8 +12,7 @@ SEEDS = {
     False: ["how to use chatgpt", "ai for", "is ai", "ai tools for", "chatgpt vs", "how does ai", "can ai",
             "ai explained", "how to use ai", "ai safety"],
 }[KIDS]
-# a phrase must be about a real subject: kids = science / nature / body / everyday-world words (+ our own title words);
-# AInation = AI words. Keeps pop culture, celebrities and games out.
+
 TOPIC = set(("""animal animals plant plants tree trees leaf leaves flower flowers seed seeds bee bees bird birds fish whale
 shark dog dogs cat cats insect insects ant ants butterfly spider frog snake dinosaur dinosaurs elephant lion owl penguin
 body brain heart blood bones bone teeth tooth eyes eye ears ear nose tongue skin hair muscles stomach lungs sleep dream
@@ -39,12 +23,14 @@ colours air fire gravity energy electricity machine machines robot robots scienc
 seasons winter summer autumn spring day night food fruit vegetables milk egg eggs honey slime bubbles""").split()) if KIDS else set(
 """ai chatgpt gemini claude copilot llm llms gpt openai prompt prompts agent agents robot robots deepfake deepfakes
 machine learning neural automation chatbot chatbots algorithm data model models""".split())
-# kids: never suggest these (scary, adult, brand-led or not for children)
-BLOCK = set("""sex sexy porn nude kill killed killing death die dies dying dead murder blood gore gun guns war drug drugs
-alcohol beer rum weed vape smoke smoking suicide horror scary creepy fear 3am dating girlfriend boyfriend kiss hickey mate
-mating tiktok roblox minecraft fortnite gta skibidi mrbeast batman marvel trump biden election religion god woman stock
-market money crypto bitcoin juggalo goodbye rabies""".split()) if KIDS else set("porn nude sex onlyfans".split())
+
+BLOCK = set("""sex sexy porn nude kill killed killing death die dies dying dead murder blood gore gun guns
+war drug drugs alcohol beer rum weed vape smoke smoking suicide horror scary creepy fear 3am dating girlfriend boyfriend
+kiss hickey mate mating tiktok roblox minecraft fortnite gta skibidi mrbeast batman marvel trump biden election religion
+god woman stock market money crypto bitcoin juggalo goodbye rabies""".split()) if KIDS else set("porn nude sex onlyfans".split())
+
 NOISE = set("song lyrics meme tiktok reaction asmr prank challenge live stream download free apk mod hack crack".split())
+
 # Explicitly reject unrelated finance/news topics on BOTH channels, even if a trend headline contains an AI brand.
 OFF_CHANNEL = set("""gold price prices pricing stock stocks market markets share shares crypto bitcoin ethereum forex currency currencies
 exchange trading trader economy economic inflation recession interest rates bond bonds commodity commodities
@@ -75,7 +61,8 @@ _TITLE_WORDS = None
 
 def _ok(s):
     global _TITLE_WORDS
-    if _TITLE_WORDS is None:  # our own episode title words count as topic words too
+    s = _clean(s)  # normalize direct callers as well as pipeline callers
+    if _TITLE_WORDS is None:
         _TITLE_WORDS = {w for t in covered_titles() for w in t.split() if len(w) > 3} - STOP
     w = set(s.split())
     return len(s) >= 8 and len(w) >= 3 and not (w & BLOCK) and not (w & NOISE) and not (w & OFF_CHANNEL) and bool(w & (TOPIC | _TITLE_WORDS))
@@ -88,7 +75,8 @@ def demand():
     for seed, q in queries:
         for pos, s in enumerate(suggestions(q)):
             s = _clean(s)
-            if not _ok(s) or s == seed: continue
+            if not _ok(s) or s == seed:
+                continue
             score[s] = score.get(s, 0) + (10 - min(pos, 9))
             hits.setdefault(s, set()).add(q)
         time.sleep(0.15)
@@ -99,16 +87,21 @@ def covered_titles():
     out = []
     for d in ("episodes", "long", "custom"):
         p = os.path.join(ROOT, d)
-        if not os.path.isdir(p): continue
+        if not os.path.isdir(p):
+            continue
         for e in os.listdir(p):
             f = os.path.join(p, e, "episode.json")
             if os.path.exists(f):
-                try: out.append(_clean(json.load(open(f, encoding="utf-8")).get("title", "")))
-                except Exception: pass
-    try:  # videos made from scripts (incl. the automatic trend Shorts): only their state is kept in the repo
+                try:
+                    out.append(_clean(json.load(open(f, encoding="utf-8")).get("title", "")))
+                except Exception:
+                    pass
+    try:
         for r in json.load(open(os.path.join(ROOT, "custom", "state.json"), encoding="utf-8")).get("episodes", {}).values():
-            if isinstance(r, dict) and r.get("title"): out.append(_clean(r["title"]))
-            if isinstance(r, dict) and r.get("trend_topic"): out.append(_clean(r["trend_topic"]))
+            if isinstance(r, dict) and r.get("title"):
+                out.append(_clean(r["title"]))
+            if isinstance(r, dict) and r.get("trend_topic"):
+                out.append(_clean(r["trend_topic"]))
     except Exception:
         pass
     return out
@@ -120,10 +113,12 @@ STOP = set("a an the of to for in on and or is are do does why how what can you 
 
 def _covered(s, titles):
     w = set(s.split()) - STOP
-    if not w: return False
+    if not w:
+        return False
     for t in titles:
         tw = set(t.split()) - STOP
-        if tw and len(w & tw) / len(w) >= 0.6: return True
+        if tw and len(w & tw) / len(w) >= 0.6:
+            return True
     return False
 
 
@@ -135,12 +130,14 @@ def youtube():
         if os.environ.get("YT_API_KEY"):
             return build("youtube", "v3", developerKey=os.environ["YT_API_KEY"], cache_discovery=False)
         from google.oauth2.credentials import Credentials
-        if not os.environ.get("YT_REFRESH_TOKEN"): return None
+        if not os.environ.get("YT_REFRESH_TOKEN"):
+            return None
         creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
                             client_id=os.environ.get("YT_CLIENT_ID"), client_secret=os.environ.get("YT_CLIENT_SECRET"))
         return build("youtube", "v3", credentials=creds, cache_discovery=False)
     except Exception as e:
-        print("note: no YouTube Data API access:", str(e)[:100]); return None
+        print("note: no YouTube Data API access:", str(e)[:100])
+        return None
 
 
 def competition(yt, phrase):
@@ -148,27 +145,32 @@ def competition(yt, phrase):
     try:
         r = yt.search().list(q=phrase, part="id", type="video", maxResults=10, relevanceLanguage="en", safeSearch="strict").execute()
         ids = [i["id"]["videoId"] for i in r.get("items", [])]
-        if not ids: return (0, 0, 0.0)
+        if not ids:
+            return (0, 0, 0.0)
         v = yt.videos().list(id=",".join(ids), part="statistics,snippet").execute()
         views = sorted(int(x["statistics"].get("viewCount", 0)) for x in v.get("items", []))
         now = dt.datetime.now(dt.timezone.utc)
         old = sum(1 for x in v.get("items", []) if (now - dt.datetime.fromisoformat(x["snippet"]["publishedAt"].replace("Z", "+00:00"))).days > 365)
         return (views[len(views) // 2] if views else 0, views[-1] if views else 0, old / max(1, len(views)))
     except Exception as e:
-        print("note: competition check skipped:", str(e)[:120]); return None
+        print("note: competition check skipped:", str(e)[:120])
+        return None
 
 
 def our_search_terms(days=90):
     try:
-        sys.path.insert(0, HERE); import analytics
+        sys.path.insert(0, HERE)
+        import analytics
         svc = analytics.analytics_service()
-        end = dt.date.today(); start = end - dt.timedelta(days=days)
+        end = dt.date.today()
+        start = end - dt.timedelta(days=days)
         r = svc.reports().query(ids="channel==MINE", startDate=str(start), endDate=str(end), metrics="views",
                                 dimensions="insightTrafficSourceDetail", filters="insightTrafficSourceType==YT_SEARCH",
                                 maxResults=25, sort="-views").execute()
         return [(row[0], int(row[1])) for row in r.get("rows", [])]
-    except BaseException as e:  # analytics_service() exits when the login is missing
-        print("note: our search terms skipped:", str(e)[:120]); return []
+    except BaseException as e:
+        print("note: our search terms skipped:", str(e)[:120])
+        return []
 
 
 REQ = re.compile(r"(video (on|about)|make (a|one|more)|please (make|do|explain)|can you (make|do|explain)|next (video|topic|one)|"
@@ -177,7 +179,8 @@ REQ = re.compile(r"(video (on|about)|make (a|one|more)|please (make|do|explain)|
 
 def viewer_requests(yt, limit_videos=30):
     """Topic requests from recent comments on our videos (text only)."""
-    if yt is None: return []
+    if yt is None:
+        return []
     try:
         st = json.load(open(os.path.join(ROOT, "episodes", "state.json"), encoding="utf-8")).get("episodes", {})
     except Exception:
@@ -188,10 +191,11 @@ def viewer_requests(yt, limit_videos=30):
         try:
             r = yt.commentThreads().list(videoId=vid, part="snippet", maxResults=50, order="time", textFormat="plainText").execute()
         except Exception as e:
-            print("note: comments skipped:", str(e)[:100]); break
+            print("note: comments skipped:", str(e)[:100])
+            break
         for it in r.get("items", []):
             t = it["snippet"]["topLevelComment"]["snippet"].get("textDisplay", "")
-            t = re.sub(r"https?://\S+|\S+@\S+|\+?\d[\d \-]{7,}\d|@\w+", "", t).strip()  # no links, emails, phones, handles
+            t = re.sub(r"https?://\S+|\S+@\S+|\+?\d[\d \-]{7,}\d|@\w+", "", t).strip()
             if 10 <= len(t) <= 220 and REQ.search(t) and _ok(_clean(t)):
                 out.append(t.replace("\n", " "))
     return list(dict.fromkeys(out))[:30]
@@ -200,7 +204,7 @@ def viewer_requests(yt, limit_videos=30):
 # ------------------------------------------------------------------ report
 # ------------------------------------------------------------------ what is trending right now (owner, 2026-11-22)
 TREND_GEOS = [g.strip().upper() for g in os.environ.get("RADAR_GEOS", "IN,US,MX").split(",") if g.strip()]
-# extra subject words that show up in news trends (kids: sky events, weather, seasons, festivals; Spanish for Mexico)
+
 TREND_TOPIC = set(("""eclipse comet comets meteor asteroid aurora supermoon moon nasa isro spacex launch hurricane cyclone storm
 monsoon tornado earthquake volcano heatwave fog smog snowfall flood tsunami diwali holi christmas halloween fireworks
 dinosaur fossil zoo panda tiger pollution climate
@@ -216,10 +220,10 @@ def _words(t):
     return w | {x[:-2] for x in w if x.endswith("es") and len(x) > 4} | {x[:-1] for x in w if x.endswith("s") and len(x) > 3}
 
 
-# words too common in news/sport/celebrity names to mean a science topic on their own ("Minnesota Wild", "The Sun", "Star Wars")
 EXTRA_SUBJECTS = set("""octopus jellyfish dolphin turtle crab koala kangaroo cheetah gorilla monkey parrot eagle bat bats wolf fox bear
 camel zebra giraffe hippo crocodile shark coral microscope telescope chemistry physics biology planet atom atoms cell cells
 bacteria virus vaccine dna""".split()) if KIDS else set()
+
 GENERIC = set("""day night light star stars sun fire water air food spring summer winter autumn color colors colour colours energy
 machine machines sound rock rocks model models data agent agents eye eyes heart brain body sea earth day sky bird birds
 animal animals fish tree trees snow ice wind rain cloud clouds seasons science sleep dream dreams""".split())
@@ -242,7 +246,8 @@ def google_trends(geos=None):
             req = urllib.request.Request(f"https://trends.google.com/trending/rss?geo={g}", headers=UA)
             root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
         except Exception as e:
-            print(f"note: Google Trends {g} unavailable:", str(e)[:80]); continue
+            print(f"note: Google Trends {g} unavailable:", str(e)[:80])
+            continue
         for it in root.iter("item"):
             term = (it.findtext("title") or "").strip()
             traffic = (it.findtext("ht:approx_traffic", namespaces=ns) or "").strip()
@@ -253,13 +258,14 @@ def google_trends(geos=None):
 
 
 def trend_angles(term):
-    """Questions kids/viewers actually search about a trending subject (YouTube suggestions), e.g. 'why does an eclipse happen'."""
+    """Questions kids/viewers actually search about a trending subject (YouTube suggestions)."""
     qs = [f"why does {term}", f"how does {term}", f"what is {term}"] + ([f"{term} for kids"] if KIDS else [f"{term} explained"])
     seen = []
     for q in qs:
         for x in suggestions(q)[:4]:
             x = _clean(x)
-            if x and x not in seen and _ok(x): seen.append(x)
+            if x and x not in seen and _ok(x):
+                seen.append(x)
         time.sleep(0.15)
     return seen[:4]
 
@@ -268,26 +274,29 @@ TREND_CATS = {"27": "Education", "28": "Science & Technology", "15": "Pets & Ani
 
 
 def youtube_trending(yt, geos=None):
-    """YouTube's 'most popular' videos per country in our categories (Data API, 1 quota unit per call).
-    Returns [(geo, category, title, views, is_short, fits)] - for ideas only; never copy titles or content."""
+    """YouTube's 'most popular' videos per country in our categories in Data API."""
     global YT_CHART_ERR
     out, errs, calls = [], [], 0
-    if not yt: return out
+    if not yt:
+        return out
     for g in geos or TREND_GEOS:
         for cid, cname in TREND_CATS.items():
             calls += 1
             try:
                 r = yt.videos().list(part="snippet,statistics,contentDetails", chart="mostPopular", regionCode=g,
                                      videoCategoryId=cid, maxResults=25).execute()
-            except Exception as e:  # some countries have no chart for some categories
-                errs.append(str(e)); print(f"note: YouTube trending {g}/{cname}:", str(e)[:80]); continue
+            except Exception as e:
+                errs.append(str(e))
+                print(f"note: YouTube trending {g}/{cname}:", str(e)[:80])
+                continue
             for v in r.get("items", []):
-                t = v["snippet"]["title"]; views = int(v.get("statistics", {}).get("viewCount", 0) or 0)
+                t = v["snippet"]["title"]
+                views = int(v.get("statistics", {}).get("viewCount", 0) or 0)
                 d = v.get("contentDetails", {}).get("duration", "")
                 m_ = re.fullmatch(r"PT(?:(\d+)M)?(?:(\d+)S)?", d)
                 short = bool(m_) and int(m_.group(1) or 0) * 60 + int(m_.group(2) or 0) <= 180
                 out.append((g, cname, t, views, short, _fits(t, loose=True)))
-    if calls and len(errs) == calls:  # every chart failed: usually the upload-only login (no read access) or a bad key
+    if calls and len(errs) == calls:
         YT_CHART_ERR = ("the YouTube login can only upload, it can't read the charts" if any("insufficient" in e.lower() or "403" in e for e in errs)
                         else "YouTube refused every chart request: " + errs[0][:120])
     return out
@@ -302,21 +311,25 @@ def report():
     dm = demand()
     ranked = sorted(((s, v) for s, v in dm.items() if not _covered(s, titles)), key=lambda x: -x[1])
     cands, seen = [], []
-    for s_, v in ranked:  # merge near-duplicates ("why doesn't the moon spin" / "why does the moon not spin")
+    for s_, v in ranked:
         w = {x.replace("n't", "").replace("doesn", "does") for x in s_.split()} - STOP - {"not", "isn", "doesn", "don"}
-        if any(w and len(w & o) / len(w | o) >= 0.6 for o in seen): continue
-        seen.append(w); cands.append((s_, v))
-        if len(cands) >= 60: break
+        if any(w and len(w & o) / len(w | o) >= 0.6 for o in seen):
+            continue
+        seen.append(w)
+        cands.append((s_, v))
+        if len(cands) >= 60:
+            break
     yt = youtube()
-    import growth_signal  # what already works on OUR channel (analytics): ranks topics, never blocks one
+    import growth_signal
     rows = []
     for s, v in cands[:25]:
         comp = competition(yt, s) if yt else None
         if comp:
             med, top, old = comp
-            opp = v * (1 + old) * math.log10(med + 10) / math.log10(top + 100)  # demand, old results, beatable top
+            opp = v * (1 + old) * math.log10(med + 10) / math.log10(top + 100)
         else:
-            med = top = old = None; opp = v
+            med = top = old = None
+            opp = v
         gb = growth_signal.boost(s)
         rows.append((s, v, med, top, old, opp * (1 + gb), gb))
     rows.sort(key=lambda r: -r[5])
@@ -330,7 +343,8 @@ def report():
         f = lambda n: "–" if n is None else (f"{n/1e6:.1f}M" if n >= 1e6 else f"{n/1e3:.0f}k" if n >= 1e3 else str(n))
         md.append(f"| - [ ] | {s} | {v:.0f} | {f(med)} | {f(top)} | {'–' if old is None else f'{old:.0%}'} | {growth_signal.mark(gb)} |")
     more = [s for s, _ in cands[25:45]]
-    if more: md += ["", "**Also suggested:** " + ", ".join(more)]
+    if more:
+        md += ["", "**Also suggested:** " + ", ".join(more)]
     terms = our_search_terms()
     if terms:
         md += ["", "## Searches that already bring viewers to us (last 90 days)", ""] + [f"- {t} ({n} views)" for t, n in terms[:15]]
@@ -347,7 +361,7 @@ def report():
 
 
 def trends_md(yt, titles):
-    """Report sections: Google Trends + YouTube trending, only what fits the channel (kids: science/nature, never BLOCK words)."""
+    """Report sections: Google Trends + YouTube trending, only what fits the channel."""
     f = lambda n: f"{n/1e6:.1f}M" if n >= 1e6 else f"{n/1e3:.0f}k" if n >= 1e3 else str(n)
     md = []
     gt = google_trends()
@@ -359,7 +373,8 @@ def trends_md(yt, titles):
         md += ["| | Country | Trending search | Searches | Headline | Questions people ask |", "|---|---|---|---|---|---|"]
         seen = set()
         for g, term, traffic, head, _ in fit[:12]:
-            if term.lower() in seen: continue
+            if term.lower() in seen:
+                continue
             seen.add(term.lower())
             ang = "; ".join(trend_angles(term)) or "–"
             md.append(f"| - [ ] | {g} | **{term}** | {traffic or '–'} | {head[:90].replace('|', '/')} | {ang} |")
@@ -371,13 +386,14 @@ def trends_md(yt, titles):
         return md
     yv = youtube_trending(yt)
     keep = [x for x in yv if x[5]]  # both channels: only subjects that pass the strict channel-fit gate
-    keep.sort(key=lambda x: (not x[4], -x[3]))  # Shorts first, then by views
+    keep.sort(key=lambda x: (not x[4], -x[3]))
     if keep:
         md += ["Ideas only: look at the subject, never copy titles or content.", "",
                "| Country | Category | Video title | Views | Short? | Already covered? |", "|---|---|---|---|---|---|"]
         seen = set()
         for g, cat, t, views, short, _ in keep[:20]:
-            if t in seen: continue
+            if t in seen:
+                continue
             seen.add(t)
             md.append(f"| {g} | {cat} | {t[:80].replace('|', '/')} | {f(views)} | {'yes' if short else ''} | {'yes' if _covered(_clean(t), titles) else ''} |")
     elif YT_CHART_ERR:
@@ -390,7 +406,8 @@ def trends_md(yt, titles):
 def recent_alerts(days=7):
     """Text of trend-alert issues from the last `days` days (so the daily check never alerts the same trend twice)."""
     repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not (repo and tok): return ""
+    if not (repo and tok):
+        return ""
     since = (dt.datetime.utcnow() - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues?labels=trend-alert&state=all&since={since}&per_page=50",
                                  headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", **UA})
@@ -398,25 +415,32 @@ def recent_alerts(days=7):
         with urllib.request.urlopen(req, timeout=20) as r:
             return "\n".join((i.get("title") or "") + "\n" + (i.get("body") or "") for i in json.loads(r.read())).lower()
     except Exception as e:
-        print("note: could not read earlier trend alerts:", str(e)[:80]); return ""
+        print("note: could not read earlier trend alerts:", str(e)[:80])
+        return ""
 
 
 def trend_alert():
-    """Daily quick check (RADAR_TRENDS): a GitHub issue only when a NEW trend fits the channel. Returns the body or None."""
+    """Daily quick check (RADAR_TRENDS): a GitHub issue only when a NEW trend fits the channel."""
     name = "The CurioKids Club" if KIDS else "AInation Studio"
     old = recent_alerts()
     gt = [x for x in google_trends() if x[4] and x[1].lower() not in old]
-    yt = youtube(); titles = covered_titles(); yv, seen_t = [], set()
-    for x in (youtube_trending(yt) if yt else []):  # each video once, only fitting, not already covered by us, not alerted before
+    yt = youtube()
+    titles = covered_titles()
+    yv, seen_t = [], set()
+    for x in (youtube_trending(yt) if yt else []):
         if x[5] and x[2] not in seen_t and x[2].lower() not in old and not _covered(_clean(x[2]), titles):
-            seen_t.add(x[2]); yv.append(x)
+            seen_t.add(x[2])
+            yv.append(x)
     yv.sort(key=lambda x: (not x[4], -x[3]))
-    if YT_CHART_ERR: print("note: YouTube trending skipped -", YT_CHART_ERR, "- add the YT_API_KEY secret")
+    if YT_CHART_ERR:
+        print("note: YouTube trending skipped -", YT_CHART_ERR, "- add the YT_API_KEY secret")
     if not gt and not yv:
-        print("no new trend fits the channel today"); return None
+        print("no new trend fits the channel today")
+        return None
     terms = []
     for x in gt:
-        if x[1] not in terms: terms.append(x[1])
+        if x[1] not in terms:
+            terms.append(x[1])
     md = [f"# Trend alert {dt.date.today().isoformat()}: {', '.join(terms[:3]) or 'YouTube trending'} ({name})", "",
           "A trending subject fits the channel. A Short made in the next 1-3 days can ride the wave: "
           "write the script (or paste it in Run workflow → script) and publish with `Next video, publish now`.", ""]
@@ -434,31 +458,39 @@ def trend_alert():
 
 def open_issue(body, label="topic-radar"):
     repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not (repo and tok): print("note: no GITHUB_TOKEN/GITHUB_REPOSITORY: issue not opened"); return None
+    if not (repo and tok):
+        print("note: no GITHUB_TOKEN/GITHUB_REPOSITORY: issue not opened")
+        return None
     title = body.split("\n", 1)[0].lstrip("# ").strip()
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", method="POST",
                                  data=json.dumps({"title": title, "body": body[:60000], "labels": [label]}).encode(),
                                  headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", **UA})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
-            url = json.loads(r.read())["html_url"]; print("issue:", url); return url
+            url = json.loads(r.read())["html_url"]
+            print("issue:", url)
+            return url
     except Exception as e:
-        print("note: issue not opened:", str(e)[:120]); return None
+        print("note: issue not opened:", str(e)[:120])
+        return None
 
 
 def main(argv=None):
     argv = argv or sys.argv[1:]
     if os.environ.get("RADAR", "on").strip().lower() in ("off", "0", "no", "false"):
-        print("radar off (RADAR=off)"); return 0
-    if "--trends-only" in argv:  # the daily quick check
+        print("radar off (RADAR=off)")
+        return 0
+    if "--trends-only" in argv:
         if os.environ.get("RADAR_TRENDS", "on").strip().lower() in ("off", "0", "no", "false"):
-            print("daily trend check off (RADAR_TRENDS=off)"); return 0
+            print("daily trend check off (RADAR_TRENDS=off)")
+            return 0
         body = trend_alert()
         if body:
             if os.environ.get("GITHUB_STEP_SUMMARY"):
                 open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(body + "\n")
             print(body)
-            if "--no-issue" not in argv: open_issue(body, "trend-alert")
+            if "--no-issue" not in argv:
+                open_issue(body, "trend-alert")
         return 0
     body = report()
     os.makedirs(os.path.join(ROOT, "radar"), exist_ok=True)
@@ -466,7 +498,8 @@ def main(argv=None):
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(body + "\n")
     print(body)
-    if "--no-issue" not in argv: open_issue(body)
+    if "--no-issue" not in argv:
+        open_issue(body)
     return 0
 
 
