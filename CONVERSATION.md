@@ -1143,3 +1143,11 @@ The current RAG renderer is the later narration-driven continuous horizontal can
 The render-only workflow still injects publishing/notification secrets and retains write permissions at job scope, although the audited dry-run path skips the state-commit step and exits before media upload/post calls. No workflow was dispatched in this continuation.
 
 _Last updated: 2026-12-13T01:04:46+05:30_
+
+### CI confirmation and state-diff audit — 2026-12-13
+
+- The three code commits for the action-order fix are covered by successful checks on commit `22a8e6fcc7c6febe7f4625f431da3650d2ea3854`: unit-tests run `49017153620` (job `150769864981`), visual-engine validation run `49017153542` (job `150769864753`), and planner checks run `49017153702` (job `150769865384`). All completed successfully. Subsequent commits to this branch are documentation-only; latest PR #35 head is `86d0c4e6af06f2d07af7861e89ab5b1f88e5d8bd`.
+- Compared state files on the feature branch with `main`: `episodes/state.json` is identical. `custom/state.json` differs only by the `s-what-is-rag` record, marked uploaded with video ID `PjEXjXRYVq8` on the feature branch; it is absent from main. This reflects a separate scheduled upload/state sync, not an action in this continuation. Preserve it for owner review; do not edit or overwrite state files.
+- PR #35 remains open/draft. The feature branch is 234 commits ahead of main and 0 behind as of the last compare before the three code commits; refresh counts before any future integration discussion.
+
+_Last updated: 2026-12-13T01:20:00+05:30_
