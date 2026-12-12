@@ -133,6 +133,38 @@
       "video_id": "MSnUsYKg0oM",
       "url": "https://www.youtube.com/shorts/MSnUsYKg0oM",
       "uploaded_at": "2026-12-04T21:08:16+05:30"
+    },
+    "s-pasted-how-does-ai-turn-text-into-tokens": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.992,
+        "ok": true
+      },
+      "title": "How Does AI Turn Text Into Tokens? \ud83e\udd16",
+      "rendered_at": "2026-12-06T10:55:37+05:30",
+      "duration_s": 52.48,
+      "status": "rendered",
+      "note": "dry run"
+    },
+    "s-trend-2026-12-11-how-does-gpt-works": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "trend_topic": "how does gpt works",
+      "title": "How Does GPT Work? \ud83e\udd16",
+      "rendered_at": "2026-12-12T05:35:13+05:30",
+      "duration_s": 61.4,
+      "publish_at_ist": "2026-12-12T12:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1685467386380349), cover set",
+      "instagram": "posted (reel 18118029926575781) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "BJ4i6jyojbY",
+      "url": "https://www.youtube.com/shorts/BJ4i6jyojbY",
+      "uploaded_at": "2026-12-12T05:36:57+05:30"
     }
   }
 }
