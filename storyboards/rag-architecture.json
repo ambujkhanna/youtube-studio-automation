@@ -371,6 +371,22 @@
       "order": 3
     },
     {
+      "id": "focus01",
+      "line_id": "L04",
+      "cue": "documents",
+      "type": "highlight_object",
+      "target": "source_docs",
+      "order": 42
+    },
+    {
+      "id": "focus02",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "highlight_object",
+      "target": "extract_chunk",
+      "order": 43
+    },
+    {
       "id": "a04",
       "line_id": "L06",
       "cue": "embedding",
@@ -403,11 +419,35 @@
       "order": 4
     },
     {
+      "id": "focus03",
+      "line_id": "L06",
+      "cue": "embedding",
+      "type": "highlight_object",
+      "target": "doc_embed",
+      "order": 44
+    },
+    {
+      "id": "focus04",
+      "line_id": "L06",
+      "cue": "indexed",
+      "type": "highlight_object",
+      "target": "vector_index",
+      "order": 45
+    },
+    {
       "id": "a08",
       "line_id": "L08",
       "cue": "query",
       "type": "reveal_object",
       "target": "user_query",
+      "order": 1
+    },
+    {
+      "id": "hide13",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_object",
+      "target": "source_docs",
       "order": 1
     },
     {
@@ -419,11 +459,27 @@
       "order": 2
     },
     {
+      "id": "hide14",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_object",
+      "target": "extract_chunk",
+      "order": 2
+    },
+    {
       "id": "a10",
       "line_id": "L08",
       "cue": "embedded",
       "type": "reveal_connector",
       "target": "c5",
+      "order": 3
+    },
+    {
+      "id": "hide15",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_object",
+      "target": "doc_embed",
       "order": 3
     },
     {
@@ -435,11 +491,27 @@
       "order": 4
     },
     {
+      "id": "hide16",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_connector",
+      "target": "c1",
+      "order": 4
+    },
+    {
       "id": "a12",
       "line_id": "L08",
       "cue": "retriever",
       "type": "reveal_connector",
       "target": "c4",
+      "order": 5
+    },
+    {
+      "id": "hide17",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_connector",
+      "target": "c2",
       "order": 5
     },
     {
@@ -449,6 +521,38 @@
       "type": "reveal_connector",
       "target": "c6",
       "order": 6
+    },
+    {
+      "id": "hide18",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "hide_connector",
+      "target": "c3",
+      "order": 6
+    },
+    {
+      "id": "focus05",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "highlight_object",
+      "target": "user_query",
+      "order": 46
+    },
+    {
+      "id": "focus06",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "highlight_object",
+      "target": "query_embed",
+      "order": 47
+    },
+    {
+      "id": "focus07",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "highlight_object",
+      "target": "retriever",
+      "order": 48
     },
     {
       "id": "a14",
@@ -515,11 +619,43 @@
       "order": 8
     },
     {
+      "id": "focus08",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "highlight_object",
+      "target": "rerank",
+      "order": 49
+    },
+    {
+      "id": "focus09",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "highlight_object",
+      "target": "context",
+      "order": 50
+    },
+    {
+      "id": "focus10",
+      "line_id": "L10",
+      "cue": "application",
+      "type": "highlight_object",
+      "target": "app_boundary",
+      "order": 51
+    },
+    {
       "id": "a22",
       "line_id": "L12",
       "cue": "language model",
       "type": "reveal_object",
       "target": "llm",
+      "order": 1
+    },
+    {
+      "id": "hide19",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_object",
+      "target": "user_query",
       "order": 1
     },
     {
@@ -531,11 +667,27 @@
       "order": 2
     },
     {
+      "id": "hide20",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_object",
+      "target": "query_embed",
+      "order": 2
+    },
+    {
       "id": "a24",
       "line_id": "L12",
       "cue": "context",
       "type": "reveal_connector",
       "target": "c12",
+      "order": 3
+    },
+    {
+      "id": "hide21",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_object",
+      "target": "retriever",
       "order": 3
     },
     {
@@ -545,6 +697,78 @@
       "type": "reveal_connector",
       "target": "c13",
       "order": 4
+    },
+    {
+      "id": "hide22",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_object",
+      "target": "rerank",
+      "order": 4
+    },
+    {
+      "id": "hide23",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c4",
+      "order": 5
+    },
+    {
+      "id": "hide24",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c5",
+      "order": 6
+    },
+    {
+      "id": "hide25",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c6",
+      "order": 7
+    },
+    {
+      "id": "hide26",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c7",
+      "order": 8
+    },
+    {
+      "id": "hide27",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c8",
+      "order": 9
+    },
+    {
+      "id": "hide28",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "hide_connector",
+      "target": "c9",
+      "order": 10
+    },
+    {
+      "id": "focus11",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "highlight_object",
+      "target": "llm",
+      "order": 52
+    },
+    {
+      "id": "focus12",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "highlight_object",
+      "target": "answer",
+      "order": 53
     }
   ],
   "validation": {
@@ -564,145 +788,5 @@
     "left_detail": "relevant knowledge",
     "right_title": "GENERATE",
     "right_detail": "grounded answer"
-  },
-  "visual_stages": [
-    {
-      "id": "overview",
-      "line_id": "L02",
-      "cue": "RAG",
-      "title": "RETRIEVAL-AUGMENTED GENERATION",
-      "subtitle": "Give an AI model access to relevant knowledge at answer time.",
-      "cards": [
-        {
-          "title": "YOUR DATA",
-          "detail": "Documents and trusted sources"
-        },
-        {
-          "title": "RETRIEVE",
-          "detail": "Find the most relevant information"
-        },
-        {
-          "title": "ADD CONTEXT",
-          "detail": "Supply evidence with the question"
-        },
-        {
-          "title": "GENERATE",
-          "detail": "The language model writes an answer"
-        }
-      ]
-    },
-    {
-      "id": "offline-indexing",
-      "line_id": "L04",
-      "cue": "documents",
-      "title": "STAGE 1 · OFFLINE INDEXING",
-      "subtitle": "Prepare your knowledge before anyone asks a question.",
-      "cards": [
-        {
-          "title": "SOURCE DOCUMENTS",
-          "detail": "PDFs · web pages · files"
-        },
-        {
-          "title": "EXTRACT & CHUNK",
-          "detail": "Split text into meaningful passages"
-        },
-        {
-          "title": "CREATE EMBEDDINGS",
-          "detail": "Convert each passage into a vector"
-        },
-        {
-          "title": "VECTOR INDEX",
-          "detail": "Store vectors with metadata"
-        }
-      ]
-    },
-    {
-      "id": "online-retrieval",
-      "line_id": "L08",
-      "cue": "query",
-      "title": "STAGE 2 · ONLINE RETRIEVAL",
-      "subtitle": "Turn the user's question into a search over indexed knowledge.",
-      "cards": [
-        {
-          "title": "USER QUESTION",
-          "detail": "A natural-language request"
-        },
-        {
-          "title": "QUERY EMBEDDING",
-          "detail": "Use the same embedding model"
-        },
-        {
-          "title": "VECTOR SEARCH",
-          "detail": "Find semantically similar chunks"
-        },
-        {
-          "title": "TOP-K RESULTS",
-          "detail": "Keep the most relevant passages"
-        }
-      ]
-    },
-    {
-      "id": "context-assembly",
-      "line_id": "L10",
-      "cue": "top-K",
-      "title": "STAGE 3 · BUILD THE CONTEXT",
-      "subtitle": "Select evidence and combine it with the original question.",
-      "cards": [
-        {
-          "title": "TOP-K PASSAGES",
-          "detail": "A limited set of candidates"
-        },
-        {
-          "title": "OPTIONAL RERANK",
-          "detail": "Reorder by relevance when used"
-        },
-        {
-          "title": "QUESTION + CONTEXT",
-          "detail": "The application assembles the prompt"
-        }
-      ]
-    },
-    {
-      "id": "answer-generation",
-      "line_id": "L12",
-      "cue": "large language model",
-      "title": "STAGE 4 · ANSWER GENERATION",
-      "subtitle": "The model answers using both the question and retrieved context.",
-      "cards": [
-        {
-          "title": "QUESTION + CONTEXT",
-          "detail": "Relevant evidence enters the prompt"
-        },
-        {
-          "title": "LANGUAGE MODEL",
-          "detail": "Generates a grounded response"
-        },
-        {
-          "title": "ANSWER + SOURCES",
-          "detail": "Return the answer and source references"
-        }
-      ]
-    },
-    {
-      "id": "tradeoffs",
-      "line_id": "L14",
-      "cue": "freshness",
-      "title": "WHAT RAG CAN — AND CAN'T — DO",
-      "subtitle": "Better access to knowledge is not a guarantee of correctness.",
-      "cards": [
-        {
-          "title": "FRESHER KNOWLEDGE",
-          "detail": "Update sources without retraining"
-        },
-        {
-          "title": "BETTER GROUNDING",
-          "detail": "Answers can cite retrieved evidence"
-        },
-        {
-          "title": "RETRIEVAL STILL MATTERS",
-          "detail": "Poor sources can still mislead"
-        }
-      ]
-    }
-  ]
+  }
 }
