@@ -260,3 +260,19 @@ Read `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` before c
 - RAG sample action line IDs map to the existing 12 spoken lines as `L01`–`L12`; cue phrases must be checked against the exact source dialogue.
 - Before rendering, implement validator checks: unique IDs; all lane/object/connector references resolve; normalized bounds stay inside the canvas/board region; connector endpoints differ; action targets exist and match action type; line IDs/cues resolve; order is deterministic; required RAG lane/index/context/app-boundary invariants hold.
 - Then build only an opt-in adapter and one RAG render-only test. Do not refactor all existing scenes or alter default production behaviour.
+
+
+## Current handoff superseding earlier snapshots — 2026-12-12
+
+**Active visual integration branch:** `feature/visual-storytelling-engine` (PR #35 targets `main`; draft; do not merge to `main` without owner approval after actual MP4 review).
+
+**Completed cleanup:** PR #36 and PR #37 were squash-merged into `feature/visual-storytelling-engine` (commits `9af0f2c` and `55d75ca`). The plan, editorial playbook, content inventory, reference-only channel config, storyboard contract and sample are now preserved on the integration branch. Their PRs are closed. Their head branches remain because branch deletion is not exposed by the connected GitHub operations.
+
+**Remaining visual work:** PR #38 (persistent storyboard runtime) and PR #41 (narration-driven RAG visuals) remain nested implementation work. The reviewed run #107 artifact is a Python render, not a Remotion render; it showed diagram crowding/clipping and insufficient process animation. Do not claim Remotion validation. The dedicated manual Remotion POC workflow is on `experiment/remotion-rag-poc` and only typechecks/renders a 20-second POC; it is not a production renderer integration.
+
+**Next actions:**
+1. Review PR #35/#38/#41 dependency graph and current checks; keep one integration track and preserve the current head commits.
+2. Fix and validate the RAG layout and narration-driven animation; run the dedicated Remotion POC separately only when its purpose is clear.
+3. Inspect actual MP4 artifacts at phone resolution; CI or JSON validation is not visual acceptance.
+4. Audit growth/art PRs #10/#11/#23 separately; do not combine them with the visual engine.
+5. Do not merge to `main`, publish, change production workflows/settings/secrets/state, or delete branches without explicit owner approval.
