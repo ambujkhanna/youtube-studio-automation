@@ -547,3 +547,23 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - PR #23 remains open as a separate weekly-art-discovery change. Its branch is 20 commits behind `main`; inspect and port/rebase separately before any merge.
 - Open PR count in this AInation repository is now five: #11, #23, #35, #38 and #41. The three visual PRs are one dependency chain; growth and art discovery remain separate workstreams.
 - Branch count is still 14. PR #36/#37/#10 head branches remain after merge/closure. The connected GitHub operations available in this session do not expose branch deletion; do not claim the branches were deleted.
+
+
+## 2026-12-12 — Branch retirement audit
+
+The current branch inventory is 14 branches. The available GitHub connector exposes branch search/create but no branch-delete operation, so no branch has been deleted. Based on live commit comparisons against `feature/visual-storytelling-engine`:
+
+**Safe retirement candidates once a branch-delete action is available:**
+- `feature/technical-architecture-visuals` — fully contained in the integration branch (0 commits ahead; 29 behind).
+- `docs/aination-end-to-end-plan-2026-12` — its single documentation change is preserved by merged PR #36.
+- `feature/aination-editorial-foundation` — its editorial/config/inventory/storyboard changes are preserved by merged PR #37.
+
+**Keep for now:**
+- `feature/tokenization-visual-storytelling` — diverged; includes a `custom/state.json` change intentionally excluded from integration, so inspect before retirement.
+- `feature/visual-explanation-engine` — still contains unique episode/road-scene and renderer changes not shown as integrated.
+- `feat/kinetic-transcript-styling-2026-12` — its styling plan is preserved, but two unique commits remain to inspect.
+- `docs/channel-growth-roadmap-2026-11` — PR #10 is closed as superseded, but retain branch until unique historical changes are reconciled with PR #11.
+- `feat/shared-growth-audit-2026-11` and `fix/aination-weekly-art-discovery-2026-12` — active PR #11 and #23; keep until independently reviewed.
+- `experiment/remotion-rag-poc`, `feature/aination-storyboard-runtime`, `feature/aination-narration-driven-visuals` — active validation/dependency work; keep.
+
+Do not delete any branch based only on its name or PR closure. Recheck its head and preserved changes immediately before deletion.
