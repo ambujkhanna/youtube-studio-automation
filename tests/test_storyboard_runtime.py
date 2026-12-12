@@ -53,12 +53,12 @@ class StoryboardRuntimeTests(unittest.TestCase):
   with open(script_path,encoding="utf-8") as f: script=f.read().split("---",1)[1]
   dialogue=[line.split(": ",1)[1] for line in script.splitlines() if line.startswith(("DAD: ","TEEN: "))]
   self.assertNotIn("visual_stages",self.data)
-  self.assertTrue(any(a["type"]=="hide_object" for a in self.data["actions"]))
+  self.assertFalse(any(a["type"].startswith("hide_") for a in self.data["actions"]))\n  self.assertEqual(self.data["canvas"]["continuity"],"persistent-horizontal-pan")\n  self.assertEqual([a["payload"]["x"] for a in self.data["actions"] if a["type"]=="pan_view"],[1.8,3.6])\n  self.assertTrue(all(o["position"]["x"]+o["position"]["width"]<=self.data["canvas"]["virtual_width"] for o in self.data["objects"]))
   self.assertTrue(any(a["type"]=="highlight_object" for a in self.data["actions"]))
   for action in self.data["actions"]:
    i=int(action["line_id"][1:])-1
    self.assertIn(action["cue"].lower(),dialogue[i].lower())
-  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note") for a in self.data["actions"]))
+  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note","pan_view") for a in self.data["actions"]))
  def test_staged_arrows_terminate_at_card_edges(self):
   start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
   self.assertEqual(start,(50,0))
@@ -70,11 +70,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
   self.assertEqual(storyboard_runtime.active_visual_stage(times,25.9),1)
   self.assertEqual(storyboard_runtime.active_visual_stage(times,26.0),2)
  def test_rag_storyboard_has_opening_overview_before_first_cue(self):
-  self.assertEqual(self.data["intro"]["left_title"],"RETRIEVE")
-  self.assertEqual(self.data["intro"]["right_title"],"GENERATE")
+  self.assertEqual(self.data["opening_label"],"ONE CONNECTED RAG PIPELINE")
+  self.assertNotIn("intro",self.data)
   self.assertTrue(all(a["line_id"] != "L01" for a in self.data["actions"]))
   self.assertEqual(self.data["actions"][0]["line_id"],"L04")
- def test_packet_position_expires_after_flight(self):
+ def test_pan_view_actions_validate_virtual_canvas_bounds(self):\n  d=copy.deepcopy(self.data); d["actions"].append({"id":"bad_pan","line_id":"L08","cue":"query","type":"pan_view","payload":{"x":99},"order":999})\n  self.assertTrue(any("pan_view x is outside" in e for e in storyboard_runtime.validate(d)))\n def test_packet_position_expires_after_flight(self):
   self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
   self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
  def test_episode_number_prefix_is_removed_before_matching_sidecar(self):
