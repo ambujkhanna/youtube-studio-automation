@@ -10,7 +10,10 @@ def validate(data):
         if key not in data: errors.append("missing "+key)
     if errors: return errors
     if data["schema_version"]!="0.1": errors.append("unsupported schema_version")
-    virtual_width=float(data.get("canvas",{}).get("virtual_width",1.0))\n    viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))\n    if virtual_width < 1 or viewport_width <= 0 or viewport_width > virtual_width: errors.append("invalid virtual canvas/viewport width")\n    lanes={x.get("id"):x for x in data["lanes"]}
+    virtual_width=float(data.get("canvas",{}).get("virtual_width",1.0))
+    viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))
+    if virtual_width < 1 or viewport_width <= 0 or viewport_width > virtual_width: errors.append("invalid virtual canvas/viewport width")
+    lanes={x.get("id"):x for x in data["lanes"]}
     objects={x.get("id"):x for x in data["objects"]}
     connectors={x.get("id"):x for x in data["connectors"]}
     if len(lanes)!=len(data["lanes"]): errors.append("duplicate lane id")
@@ -51,7 +54,10 @@ def validate(data):
         if typ not in ACTION_TYPES: errors.append(f"{aid}: unsupported action type")
         if typ in ("reveal_object","hide_object","highlight_object","update_label") and target not in objects: errors.append(f"{aid}: unknown object target")
         if typ in ("reveal_connector","hide_connector","highlight_connector","send_packet") and target not in connectors: errors.append(f"{aid}: unknown connector target")
-        if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")\n        if typ=="pan_view":\n            px=a.get("payload",{}).get("x")\n            if not isinstance(px,(int,float)) or px<0 or px>max(0,virtual_width-viewport_width): errors.append(f"{aid}: pan_view x is outside the virtual canvas")
+        if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")
+        if typ=="pan_view":
+            px=a.get("payload",{}).get("x")
+            if not isinstance(px,(int,float)) or px<0 or px>max(0,virtual_width-viewport_width): errors.append(f"{aid}: pan_view x is outside the virtual canvas")
         if not re.fullmatch(r"L\d{2,}",str(a.get("line_id",""))): errors.append(f"{aid}: line_id must look like L04")
         if not isinstance(a.get("order"),int): errors.append(f"{aid}: order must be an integer")
     return errors
@@ -135,6 +141,18 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
         return p
     def draw(c,t,e):
+        c.save()
+        c.clipRect(skia_module.Rect.MakeXYWH(bx,by,bw,bh))
+        viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))
+        pan_events=[(at,a.get("payload",{}).get("x",0.0)) for at,a in actions if a.get("type")=="pan_view" and t>=at]
+        camera_x=0.0
+        if pan_events:
+            current_index=len(pan_events)-1
+            current_at,target_x=pan_events[current_index]
+            previous_x=pan_events[current_index-1][1] if current_index else 0.0
+            progress=max(0.0,min(1.0,(t-current_at)/0.9))
+            eased=progress*progress*(3-2*progress)
+            camera_x=previous_x+(target_x-previous_x)*eased
         visible_o=set(); visible_c=set(); active_o=set(); active_c=set(); labels={i:o["label"] for i,o in objects.items()}; packets=[]; first_seen_o={}; first_seen_c={}
         for at,a in actions:
             if t<at: continue
@@ -243,4 +261,5 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             x,y=pos
             pulse=1.0+0.35*max(0.0,1.0-(t-at)/.9)
             c.drawCircle(x,y,15*pulse,paint("#F59E0B",.22)); c.drawCircle(x,y,7*pulse,paint("#F59E0B"))
-        c.restore()\n    add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
+        c.restore()
+    add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
