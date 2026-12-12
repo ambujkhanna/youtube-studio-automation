@@ -2,6 +2,11 @@ import copy, json, os, sys, unittest
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),"..","pipeline"))
 import storyboard_runtime
 class StoryboardRuntimeTests(unittest.TestCase):
+ def test_channel_episode_state_files_are_valid_json(self):
+  root=os.path.join(os.path.dirname(__file__),"..")
+  for rel in ("custom/state.json","episodes/state.json"):
+   with self.subTest(path=rel):
+    with open(os.path.join(root,rel),encoding="utf-8") as f: json.load(f)
  @classmethod
  def setUpClass(cls):
   path=os.path.join(os.path.dirname(__file__),"..","storyboards","rag-architecture.json")
