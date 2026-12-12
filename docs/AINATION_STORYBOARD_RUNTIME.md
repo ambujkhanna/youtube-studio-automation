@@ -56,3 +56,9 @@ The RAG sidecar now uses a persistent virtual canvas rather than hiding the offl
 - Drawing is clipped to the board viewport; camera targets are validated against virtual canvas bounds.
 
 Implementation is not visually accepted until Python syntax/unit tests pass and a new render-only MP4 confirms continuity, readable labels, no clipping/overlap, and narration-synchronized camera movement.
+
+## Action-order invariant — 2026-12-13
+
+Actions within each dialogue line must have unique, strictly increasing `order` values in sidecar declaration order. This matters when multiple operations share the same spoken cue timestamp (for example, a camera pan and the first object reveal). The validator now enforces this rule. The RAG sidecar assigns the pan first, then the reveal and subsequent actions. Regression coverage rejects duplicate/non-increasing order values. This is a deterministic tie-breaker; actual visual acceptance still requires a fresh render of the current continuous-pan implementation.
+
+_Last updated: 2026-12-13T01:04:46+05:30_
