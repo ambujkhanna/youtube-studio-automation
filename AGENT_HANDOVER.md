@@ -377,3 +377,11 @@ Critical pending item: no new MP4 has been rendered for this revision. Trigger a
 - Latest implementation commits (same branch, sequential): `261d00f` runtime first draft, `ba8d3c8` storyboard layout, `fea819f` tests, `5cfe203` runtime correction (use latest branch head, not any earlier SHA).
 - **Validation pending:** check syntax, unit tests, lane containment and render output. Do not claim this works visually until a new artifact is generated and reviewed. Previous MP4 from run #48974439691 predates this change.
 - Next steps: (1) inspect current branch head and exact diffs; (2) run Python syntax + storyboard/caption/visual-engine tests; (3) trigger only a dry-run render (nothing uploaded); (4) extract a full-timeline contact sheet and inspect pan transitions, connectors crossing viewport edges, text safe margins and cue sync; (5) adjust until no node/connector disappears except by naturally moving off-screen with camera; (6) run dedicated Remotion POC separately if comparison remains useful. Keep all PRs unmerged.
+
+
+### Latest refinement — 2026-12-12
+- Removed intro cards from the RAG board; the opening uses a single text heading.
+- Added an overhead route for the original-question → application connector to avoid crossing the retrieval chain.
+- Adjusted lane bounds; the three horizontal sections remain one virtual canvas.
+- Current branch head must be read from GitHub before continuing; the last code writes were on experiment/remotion-rag-poc.
+- Do not mark this accepted yet. Tests and a fresh dry-run MP4 remain mandatory.
