@@ -221,3 +221,12 @@ Other PRs returned by the audit: #1–#4, #13–#14, #19, #21–#22, #26–#27 a
 - PR #35 remains the single root visual-engine PR to `main`, still draft. PR #38 and #41 remain nested implementation work and require actual MP4 validation. No visual PR was merged to `main`.
 - `main`, production workflows, publishing settings, secrets, OAuth, upload state and schedules were not changed. No workflow was dispatched and no MP4 was rendered in this cleanup step.
 - Next: audit PR #35/#38/#41 dependency and rendered-output acceptance; then separately reconcile older growth/art PRs #10/#11/#23. Do not mix those independent workstreams into the visual engine.
+
+
+## 2026-12-12 — Growth PR deduplication checkpoint
+
+- Closed PR #10 as superseded by the later, broader growth implementation in PR #11. The two PRs overlapped on the growth workflow, topic radar, playlist planner, roadmap and tests; PR #11 contains the expanded analytics/growth/reach-reporting implementation and broader regression coverage.
+- PR #10 was closed without merging. PR #11 remains open and must be independently rebased/reviewed; it is 40 commits behind `main` and contains substantial analytics/growth code, so it is not safe to merge as-is.
+- PR #23 remains open as a separate weekly-art-discovery change. Its branch is 20 commits behind `main`; inspect and port/rebase separately before any merge.
+- Open PR count in this AInation repository is now five: #11, #23, #35, #38 and #41. The three visual PRs are one dependency chain; growth and art discovery remain separate workstreams.
+- Branch count is still 14. PR #36/#37/#10 head branches remain after merge/closure. The connected GitHub operations available in this session do not expose branch deletion; do not claim the branches were deleted.
