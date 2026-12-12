@@ -116,3 +116,9 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Inspect the actual output and refine until horizontal pans and connector continuity are visually accepted.
 
 - [x] Record owner preference: keep YouTube development chat updates short and action-focused; expand only when asked.
+## D. More expressive on-screen transcript styling (shared, 2026-12-05)
+Reference: owner-provided Un invest Instagram Reel screenshots.
+- [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
+- [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
+- [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
+- [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
