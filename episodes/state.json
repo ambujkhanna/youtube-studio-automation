@@ -673,7 +673,7 @@
       "video_id": "ux7UAyT32Dk",
       "url": "https://www.youtube.com/shorts/ux7UAyT32Dk",
       "uploaded_at": "2026-12-10T05:59:56+05:30",
-      "thumbnail_checked": "2026-12-12T05:37+05:30 set"
+      "thumbnail_checked": "2026-12-12T08:22+05:30 set"
     },
     "ep041": {
       "voices": "chatterbox",
@@ -693,7 +693,26 @@
       "video_id": "-usK_UeEZXc",
       "url": "https://www.youtube.com/shorts/-usK_UeEZXc",
       "uploaded_at": "2026-12-11T08:28:51+05:30",
-      "thumbnail_checked": "2026-12-12T05:37+05:30 set"
+      "thumbnail_checked": "2026-12-12T08:21+05:30 set"
+    },
+    "ep042": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "How AI Reads Text in Photos",
+      "rendered_at": "2026-12-12T08:19:50+05:30",
+      "duration_s": 60.05,
+      "publish_at_ist": "2026-12-12T17:55+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1141522825456469), cover set",
+      "instagram": "posted (reel 18121985908814739) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "Ft8GSk9NANI",
+      "url": "https://www.youtube.com/shorts/Ft8GSk9NANI",
+      "uploaded_at": "2026-12-12T08:21:32+05:30"
     }
   }
 }
