@@ -127,3 +127,11 @@ PR #10 was reopened by the owner. **Do not close it yet.** A static comparison o
 
 ### Review protocol
 Use blunt assumption checks, opposing-case review, pros/cons or SWOT where useful, source/CI/artifact fact-checking, and first-principles acceptance criteria. Keep chat responses concise. A green pipeline status is not visual acceptance; a successful Python render is not a Remotion validation; a roadmap marked implemented is not complete while its acceptance gates remain open.
+
+## D. More expressive on-screen transcript styling (shared, 2026-12-05)
+Reference: owner-provided Un invest Instagram Reel screenshots.
+- [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
+- [ ] Preserve channel-specific branding, character identity, readability, safe margins, and subtitle timing; provide sensible automatic styling when scripts contain no explicit emphasis hints.
+- [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
+- [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
+
