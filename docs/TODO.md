@@ -114,3 +114,5 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [x] Growth engine unit tests passed (48).
 - [ ] Render-only MP4 on feature/aination-narration-driven-visuals with script scripts/what-is-rag.txt.
 - [ ] Inspect the actual output and refine until horizontal pans and connector continuity are visually accepted.
+
+- [x] Record owner preference: keep YouTube development chat updates short and action-focused; expand only when asked.
