@@ -77,3 +77,17 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
 - Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
 
+
+
+## Narration-driven RAG visual acceptance (2026-12-12)
+
+- [x] Remove static `visual_stages` card rendering for RAG.
+- [x] Add cue-timed illustrated object reveals and focus highlighting.
+- [x] Add hide-object/hide-connector actions for obsolete information.
+- [x] Animate data pulses on newly revealed connectors.
+- [x] Add tests for narration cue mapping and hide-action validation.
+- [x] Pass visual-engine CI and growth unit tests on `ace52e59e10bda004d744d63694bbe90e476913a`.
+- [ ] Run render-only dry run for `scripts/what-is-rag.txt` on the new branch.
+- [ ] Inspect actual MP4 at phone resolution and log timestamped findings.
+- [ ] Fix any visual defects and repeat render/review until accepted.
+- [ ] Update PR #41 from draft only after rendered output passes review.
