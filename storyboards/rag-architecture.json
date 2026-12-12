@@ -326,7 +326,7 @@
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead"
     },
     {
       "id": "c11",
