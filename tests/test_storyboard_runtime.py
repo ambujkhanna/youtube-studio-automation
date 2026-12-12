@@ -70,8 +70,8 @@ class StoryboardRuntimeTests(unittest.TestCase):
   self.assertEqual(storyboard_runtime.active_visual_stage(times,25.9),1)
   self.assertEqual(storyboard_runtime.active_visual_stage(times,26.0),2)
  def test_rag_storyboard_has_opening_overview_before_first_cue(self):
-  self.assertEqual(self.data["intro"]["left_title"],"RETRIEVE")
-  self.assertEqual(self.data["intro"]["right_title"],"GENERATE")
+  self.assertEqual(self.data["opening_label"],"ONE CONNECTED RAG PIPELINE")
+  self.assertNotIn("intro",self.data)
   self.assertTrue(all(a["line_id"] != "L01" for a in self.data["actions"]))
   self.assertEqual(self.data["actions"][0]["line_id"],"L04")
  def test_pan_view_actions_validate_virtual_canvas_bounds(self):\n  d=copy.deepcopy(self.data); d["actions"].append({"id":"bad_pan","line_id":"L08","cue":"query","type":"pan_view","payload":{"x":99},"order":999})\n  self.assertTrue(any("pan_view x is outside" in e for e in storyboard_runtime.validate(d)))\n def test_packet_position_expires_after_flight(self):
