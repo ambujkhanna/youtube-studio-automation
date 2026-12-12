@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-12T19:20:00+05:30
+**Last updated:** 2026-12-12T19:25:00+05:30
 **Current phase:** Repository audit and unified AInation professional-content/visual-engine roadmap.
 **Overall status:** Production automation and content libraries exist on `main`. The visual-engine integration is on `feature/visual-storytelling-engine` / PR #35; CI passed 3/3 at audited head, but user has not approved rendered output. Kinetic caption styling is design-only and has now been preserved on the unified branch. Professional channel strategy is confirmed but not yet fully reflected in config/playbook or existing content.
 
@@ -677,3 +677,10 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Updated storyboard contract tests to enforce no hide actions, pan positions and virtual-canvas bounds.
 - **Not yet validated:** remote Python syntax/unit tests and a new Daily AInation dry-run MP4. Existing run #48974439691 is the pre-change baseline and must not be described as containing horizontal panning.
 - Preserve current PR isolation; do not merge to `main`. Next: validate tests, inspect generated MP4 frame-by-frame/contact sheets, adjust collision/safe-area/layout issues, then run the dedicated Remotion workflow separately for a fair renderer comparison.
+
+
+### Horizontal RAG canvas implementation refinement
+- Removed the opening Retrieve/Generate cards and replaced them with a simple continuous-pipeline heading.
+- Added a dedicated overhead connector route for the original question so it does not cross query embedding/retrieval nodes.
+- Corrected lane widths to contain all node bounds.
+- Still pending: executable CI/test confirmation and a new dry-run render. No merge or production publishing change.
