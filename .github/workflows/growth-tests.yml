@@ -8,6 +8,8 @@ on:
       - "pipeline/finish.py"
       - "pipeline/storyboard_runtime.py"
       - "storyboards/**"
+      - "pipeline/radar.py"
+      - "pipeline/playlist_plan.py"
       - "tests/**"
       - ".github/workflows/growth-tests.yml"
 
