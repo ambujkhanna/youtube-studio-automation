@@ -386,3 +386,7 @@ Critical pending item: no new MP4 has been rendered for this revision. Trigger a
 - A literal-newline syntax defect in the first test edit was caught and corrected; subsequent CI is green.
 - Next required action is a render-only Daily AInation Short using script scripts/what-is-rag.txt on this branch. Use action Dry run (render only, nothing uploaded), board style default, leave episode empty. Do not publish.
 - Retrieve the generated MP4 and inspect pan continuity, node/connector persistence, phone readability, narration sync, clipping and transitions before declaring success.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
