@@ -537,3 +537,16 @@ Use blunt assumption checks, opposing-case review, pros/cons or SWOT where usefu
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+## Current authoritative handoff — 2026-12-13
+
+- PR #35 is still open/draft into `main`; its head before the latest action-order fix was `6bb8cf7c4f34840a06e4366581e7ef478745d6be`, 234 commits ahead of main and 0 behind. Keep it draft; do not merge.
+- PRs #36, #37, #38 and #41 are now merged into the feature branch chain. Those merges happened outside this continuation. PR #38's head branch is no longer the active branch; continue on `feature/visual-storytelling-engine` under PR #35.
+- The active RAG implementation is the narration-driven persistent horizontal canvas from PR #41: object/connector reveals, highlights and camera pans. Do not use the earlier six-static-stage design as the acceptance target.
+- Run #103 rendered SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`, before the pan-based redesign. It is not visual acceptance for the current code. The artifact expires 2026-12-25 UTC.
+- This continuation found duplicate action order values for L08/L12. Validator, RAG sidecar and regression test were fixed in commits `a9120181`, `06a83f82`, `22a8e6fc`. Verify CI on the new head before proceeding.
+- No current-pan MP4 has been reviewed. A new owner-triggered render-only RAG run is required. Inspect the full timeline and pan transitions; do not claim literal every-frame inspection unless actually performed.
+- Dry-run workflow is not yet fully isolated: secrets are injected into the render step, workflow permission includes `contents: write`, and failure/self-check/QC notification paths remain. Prepare a separate hardening proposal; do not change publishing paths or dispatch workflows.
+- Never merge/close PRs, publish/upload/schedule, change secrets/OAuth/settings/billing, or mutate production state. Preserve AInation separation from CurioKids and the professional technical audience.
+
+_Last updated: 2026-12-13T01:04:46+05:30_
