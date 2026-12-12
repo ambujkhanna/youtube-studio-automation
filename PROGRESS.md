@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-09T19:30:00+05:30
+**Last updated:** 2026-12-12T19:20:00+05:30
 **Current phase:** Repository audit and unified AInation professional-content/visual-engine roadmap.
 **Overall status:** Production automation and content libraries exist on `main`. The visual-engine integration is on `feature/visual-storytelling-engine` / PR #35; CI passed 3/3 at audited head, but user has not approved rendered output. Kinetic caption styling is design-only and has now been preserved on the unified branch. Professional channel strategy is confirmed but not yet fully reflected in config/playbook or existing content.
 
@@ -668,3 +668,12 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Branch remains `experiment/remotion-rag-poc`; latest source commit is `9fc4f0eeddefde5fe93243279023c6fc1afc9a26`.
 - No PR opened, no merge, no production/default-branch edit, no publishing and no workflow run triggered.
 - Important limitation: this first composition is a visual-engine prototype with illustrative timing and no narration/audio track yet. It is not yet a narration-synchronized episode segment. Next gate is typecheck/render preview; then align exact scene boundaries to actual narration word/phrase timestamps and add the identical audio segment for fair comparison.
+
+
+## Continuous RAG storyboard revision — 2026-12-12
+- User rejected diagram elements disappearing when narration moves to the next phase. New requirement: retain one complete connected architecture; use horizontal camera scrolling across consecutive viewports when it is too wide for one screen.
+- Updated `pipeline/storyboard_runtime.py` on `experiment/remotion-rag-poc` to support a virtual canvas, viewport clipping, and eased `pan_view` actions. The camera moves across the same canvas; revealed objects/connectors are persistent and are not hidden at phase boundaries.
+- Updated `storyboards/rag-architecture.json`: three continuous horizontal regions (offline indexing, online retrieval, generation); two narration-cued horizontal pans (L08 query → retrieval, L12 language model → generation); removed all hide-object/hide-connector actions.
+- Updated storyboard contract tests to enforce no hide actions, pan positions and virtual-canvas bounds.
+- **Not yet validated:** remote Python syntax/unit tests and a new Daily AInation dry-run MP4. Existing run #48974439691 is the pre-change baseline and must not be described as containing horizontal panning.
+- Preserve current PR isolation; do not merge to `main`. Next: validate tests, inspect generated MP4 frame-by-frame/contact sheets, adjust collision/safe-area/layout issues, then run the dedicated Remotion workflow separately for a fair renderer comparison.
