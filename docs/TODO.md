@@ -91,3 +91,13 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Inspect actual MP4 at phone resolution and log timestamped findings.
 - [ ] Fix any visual defects and repeat render/review until accepted.
 - [ ] Update PR #41 from draft only after rendered output passes review.
+
+
+## Controlled renderer evaluation — 2026-12-12
+
+- [ ] Finish baseline RAG Actions run #48929263639; confirm actual job conclusion, checkout SHA, dry-run/script/default-board inputs and artifact.
+- [ ] Review baseline MP4 and record full-timeline sampling plus frame-level automated QC; do not claim exhaustive human review unless all frames are inspected.
+- [ ] Build 15–20s Remotion proof of concept under `experiments/remotion-rag-poc/` only after baseline review.
+- [ ] Compare identical narration, 1080x1920, 24fps and same RAG concept against Python/Skia baseline.
+- [ ] Check Remotion license eligibility and ensure no paid dependency/service is introduced.
+- [ ] Keep PRs #35/#36/#37/#38/#41 unmerged until owner accepts evidence.
