@@ -32,6 +32,108 @@ def validate(data):
         if con.get("from")==con.get("to"): errors.append(f"{cid}: self-link is not allowed")
         if con.get("kind") not in CONNECTOR_KINDS: errors.append(f"{cid}: invalid connector kind")
         if con.get("lane")!="cross_lane" and con.get("lane") not in lanes: errors.append(f"{cid}: unknown lane")
+    stages=data.get("visual_stages",[])
+    stage_ids=set()
+    for stage in stages:
+        sid=stage.get("id","?")
+        if sid in stage_ids: errors.append("duplicate visual stage id "+sid)
+        stage_ids.add(sid)
+        if not re.fullmatch(r"L\d{2,}",str(stage.get("line_id",""))): errors.append(f"{sid}: line_id must look like L02")
+        if not stage.get("title"): errors.append(f"{sid}: title is required")
+        if not 2 <= len(stage.get("cards",[])) <= 4: errors.append(f"{sid}: visual stage must have 2 to 4 cards")
+        for card in stage.get("cards",[]):
+            if not card.get("title"): errors.append(f"{sid}: every card needs a title")
+    seen=set()
+    for a in data["actions"]:
+        aid=a.get("id","?")
+        if aid in seen: errors.append("duplicate action id "+aid)
+        seen.add(aid); typ=a.get("type"); target=a.get("target")
+        if typ not in ACTION_TYPES: errors.append(f"{aid}: unsupported action type")
+        if typ in ("reveal_object","hide_object","highlight_object","update_label") and target not in objects: errors.append(f"{aid}: unknown object target")
+        if typ in ("reveal_connector","hide_connector","highlight_connector","send_packet") and target not in connectors: errors.append(f"{aid}: unknown connector target")
+        if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")
+        if not re.fullmatch(r"L\d{2,}",str(a.get("line_id",""))): errors.append(f"{aid}: line_id must look like L04")
+        if not isinstance(a.get("order"),int): errors.append(f"{aid}: order must be an integer")
+    return errors
+
+def load_for_episode(episode):
+    """Load a storyboard sidecar relative to the repository, not the process cwd.
+
+    The render pipeline launches episode_engine.py with cwd=pipeline/, so a
+    relative storyboards/<slug>.json path otherwise resolves to pipeline/storyboards.
+    """
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    explicit = os.environ.get("STORYBOARD") or episode.get("storyboard")
+    slug = str(episode.get("slug") or episode.get("id") or "").lower()
+    slug = re.sub(r"^(ep\d+[-_])", "", slug)
+    if slug.startswith("s-"):
+        slug = slug[2:]
+    candidates = [explicit] if explicit else []
+    if slug:
+        candidates.append(os.path.join("storyboards", slug + ".json"))
+    candidates.append(os.path.join("storyboards", "rag-architecture.json"))
+    for candidate in candidates:
+        if not candidate:
+            continue
+        path = candidate if os.path.isabs(candidate) else os.path.join(repo_root, candidate)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        errors = validate(data)
+        if errors:
+            raise ValueError("invalid storyboard: " + "; ".join(errors))
+        if data.get("episode_id") in (episode.get("id"), episode.get("slug"), slug, "what-is-rag"):
+            return data
+    return None
+
+
+def connector_anchors(source, target):
+    """Return rectangle-edge endpoints for a directed connector (centres plus full sizes)."""
+    x0,y0,w0,h0=source; x1,y1,w1,h1=target
+    dx,dy=x1-x0,y1-y0
+    if dx==0 and dy==0: return (x0,y0),(x1,y1)
+    scale0=min((w0/2)/abs(dx) if dx else float("inf"),(h0/2)/abs(dy) if dy else float("inf"))
+    scale1=min((w1/2)/abs(dx) if dx else float("inf"),(h1/2)/abs(dy) if dy else float("inf"))
+    return (x0+dx*scale0,y0+dy*scale0),(x1-dx*scale1,y1-dy*scale1)
+
+
+def packet_position(source, target, elapsed, duration=.85):
+    """Return a packet position while in flight; None once its animation has finished."""
+    if elapsed < 0 or elapsed > duration: return None
+    u=max(0.0,min(1.0,elapsed/duration))
+    return (source[0]+(target[0]-source[0])*u,source[1]+(target[1]-source[1])*u)
+
+
+def stage_connector_anchors(source,target,width,height):
+    """Arrow endpoints on the card edges for the staged 2-column storyboard layout."""
+    x0,y0=source; x1,y1=target; dx=x1-x0; dy=y1-y0
+    if dx==0 and dy==0: return source,target
+    scale=min((width/2)/abs(dx) if dx else float("inf"),
+              (height/2)/abs(dy) if dy else float("inf"))
+    return (x0+dx*scale,y0+dy*scale),(x1-dx*scale,y1-dy*scale)
+
+
+def active_visual_stage(stage_times, timestamp):
+    """Index of the latest visual stage whose cue has started, or None before the first cue."""
+    active=[i for i,start in enumerate(stage_times) if timestamp >= start]
+    return active[-1] if active else None
+
+
+def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
+    objects={o["id"]:dict(o) for o in data["objects"]}; connectors={c["id"]:c for c in data["connectors"]}; actions=[]
+    for a in data["actions"]:
+        index=int(a["line_id"][1:])-1
+        if index<0 or index>=len(lines): raise ValueError(f"{a['id']}: line_id outside episode timing")
+        if a.get("cue") and a["cue"].lower() not in lines[index]["text"].lower(): raise ValueError(f"{a['id']}: cue '{a['cue']}' is not in {a['line_id']}")
+        actions.append((word_time(index,a.get("cue","").split()[0] if a.get("cue") else ""),a))
+    actions.sort(key=lambda x:(x[0],x[1]["line_id"],x[1]["order"]))
+    # Start after the authored opening title, not at the first late architecture cue.
+    if len(lines)>1: t0=max(t0,lines[1]["start"])
+    def paint(color,alpha=1,stroke=0):
+        h=color.lstrip("#"); p=skia_module.Paint(AntiAlias=True,Color=skia_module.Color(int(h[:2],16),int(h[2:4],16),int(h[4:6],16),int(255*alpha)))
+        if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
+        return p
     def draw(c,t,e):
         visible_o=set(); visible_c=set(); active_o=set(); active_c=set(); labels={i:o["label"] for i,o in objects.items()}; packets=[]; first_seen_o={}; first_seen_c={}
         for at,a in actions:
@@ -97,41 +199,29 @@ def validate(data):
                 E.big_text(c,label,lx,ly,13,"#53657D",chip_w-6,lines=1,min_size=10)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
-            # Narration-synchronised entrance: each object fades/scales in at its spoken cue.
-            age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24)
-            scale=.84+.16*alpha
-            icon_y=y-12
-            icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
+            age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24); scale=.84+.16*alpha
+            icon_y=y-12; icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
             c.drawCircle(x,icon_y,31*scale,paint("#EAF3F7",alpha))
-            # Purpose-built visual metaphors replace the old grid of bordered text cards.
             if obj["kind"]=="document":
                 for off in (-9,0,9):
                     rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-15*scale+off*scale,icon_y-19*scale,25*scale,34*scale),3,3)
                     c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,2))
             elif obj["kind"]=="process":
-                c.drawCircle(x,icon_y,17*scale,paint(icon_color,alpha,4))
-                c.drawCircle(x,icon_y,6*scale,paint(icon_color,alpha))
+                c.drawCircle(x,icon_y,17*scale,paint(icon_color,alpha,4)); c.drawCircle(x,icon_y,6*scale,paint(icon_color,alpha))
                 for ang in (0,math.pi/2,math.pi,3*math.pi/2):
-                    x1=x+23*scale*math.cos(ang); y1=icon_y+23*scale*math.sin(ang)
-                    x2=x+29*scale*math.cos(ang); y2=icon_y+29*scale*math.sin(ang)
-                    path=skia_module.Path(); path.moveTo(x1,y1); path.lineTo(x2,y2); c.drawPath(path,paint(icon_color,alpha,4))
+                    path=skia_module.Path(); path.moveTo(x+23*scale*math.cos(ang),icon_y+23*scale*math.sin(ang)); path.lineTo(x+29*scale*math.cos(ang),icon_y+29*scale*math.sin(ang)); c.drawPath(path,paint(icon_color,alpha,4))
             elif obj["kind"]=="model":
                 pts=[(-13,-7),(0,-17),(14,-5),(-10,12),(9,13),(0,0)]
-                for ax,ay in pts:
-                    c.drawCircle(x+ax*scale,icon_y+ay*scale,5*scale,paint(icon_color,alpha))
-                for a,b in ((0,1),(1,2),(0,3),(3,5),(5,2),(5,4),(2,4)):
-                    path=skia_module.Path(); path.moveTo(x+pts[a][0]*scale,icon_y+pts[a][1]*scale); path.lineTo(x+pts[b][0]*scale,icon_y+pts[b][1]*scale)
-                    c.drawPath(path,paint(icon_color,alpha,2))
+                for ax,ay in pts: c.drawCircle(x+ax*scale,icon_y+ay*scale,5*scale,paint(icon_color,alpha))
+                for aa,bb in ((0,1),(1,2),(0,3),(3,5),(5,2),(5,4),(2,4)):
+                    path=skia_module.Path(); path.moveTo(x+pts[aa][0]*scale,icon_y+pts[aa][1]*scale); path.lineTo(x+pts[bb][0]*scale,icon_y+pts[bb][1]*scale); c.drawPath(path,paint(icon_color,alpha,2))
             elif obj["kind"]=="store":
-                oval=skia_module.Rect.MakeXYWH(x-22*scale,icon_y-17*scale,44*scale,13*scale)
-                c.drawOval(oval,paint(icon_color,alpha,3))
-                path=skia_module.Path(); path.moveTo(x-22*scale,icon_y-10*scale); path.lineTo(x-22*scale,icon_y+17*scale); path.moveTo(x+22*scale,icon_y-10*scale); path.lineTo(x+22*scale,icon_y+17*scale)
-                c.drawPath(path,paint(icon_color,alpha,3))
+                c.drawOval(skia_module.Rect.MakeXYWH(x-22*scale,icon_y-17*scale,44*scale,13*scale),paint(icon_color,alpha,3))
+                path=skia_module.Path(); path.moveTo(x-22*scale,icon_y-10*scale); path.lineTo(x-22*scale,icon_y+17*scale); path.moveTo(x+22*scale,icon_y-10*scale); path.lineTo(x+22*scale,icon_y+17*scale); c.drawPath(path,paint(icon_color,alpha,3))
                 c.drawOval(skia_module.Rect.MakeXYWH(x-22*scale,icon_y+10*scale,44*scale,13*scale),paint(icon_color,alpha,3))
             elif obj["kind"] in ("actor","data"):
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-24*scale,icon_y-17*scale,48*scale,32*scale),9,9)
                 c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3))
-                tail=skia_module.Path(); tail.moveTo(x-8*scale,icon_y+15*scale); tail.lineTo(x-15*scale,icon_y+24*scale); tail.lineTo(x+1*scale,icon_y+15*scale); c.drawPath(tail,paint(icon_color,alpha,3))
                 for dx in (-10,0,10): c.drawCircle(x+dx*scale,icon_y-1*scale,2.5*scale,paint(icon_color,alpha))
             elif obj["kind"]=="output":
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-24*scale,icon_y-17*scale,48*scale,32*scale),9,9)
@@ -140,13 +230,9 @@ def validate(data):
                     path=skia_module.Path(); path.moveTo(x-13*scale,icon_y+yy*scale); path.lineTo(x+13*scale,icon_y+yy*scale); c.drawPath(path,paint("#D97706",alpha,2))
             elif obj["kind"]=="boundary":
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-25*scale,icon_y-18*scale,50*scale,36*scale),7,7)
-                c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3))
-                c.drawCircle(x,icon_y,7*scale,paint(icon_color,alpha))
-            # Labels sit in open space below the illustration; no enclosing card or paragraph.
-            label_color="#D97706" if optional else "#1E2D44"
-            E.big_text(c,labels[oid].upper(),x,y+30,23,label_color,w-8,lines=2,min_size=17)
-            if obj.get("detail"):
-                E.big_text(c,obj["detail"],x,y+55,15,"#5A6B80",w-8,lines=1,min_size=12)
+                c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3)); c.drawCircle(x,icon_y,7*scale,paint(icon_color,alpha))
+            E.big_text(c,labels[oid].upper(),x,y+30,23,"#D97706" if optional else "#1E2D44",w-8,lines=2,min_size=17)
+            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+55,15,"#5A6B80",w-8,lines=1,min_size=12)
         for at,cid,label in packets:
             if t-at > .9: continue
             con=connectors[cid]
