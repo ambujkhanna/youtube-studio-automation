@@ -34,6 +34,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_action_line_ids_and_orders_are_valid(self):
   self.assertTrue(all(a["line_id"].startswith("L") and a["order"] > 0 for a in self.data["actions"]))
   self.assertEqual(len({a["id"] for a in self.data["actions"]}),len(self.data["actions"]))
+ def test_duplicate_or_non_increasing_action_order_is_rejected(self):
+  d=copy.deepcopy(self.data)
+  target=next(a for a in d["actions"] if a["line_id"]=="L08" and a["id"]=="a08")
+  target["order"]=1
+  self.assertTrue(any("action order must be unique and increasing" in e for e in storyboard_runtime.validate(d)))
  def test_connector_anchors_touch_node_edges_not_centres(self):
   start,end=storyboard_runtime.connector_anchors((0,0,100,60),(200,0,80,40))
   self.assertEqual(start,(50,0))
