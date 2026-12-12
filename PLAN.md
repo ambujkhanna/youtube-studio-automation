@@ -327,3 +327,15 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
 - Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
 
+
+
+## 2026-12-12 — Next execution plan: narration-driven RAG visuals
+
+1. Keep PR #41 draft and separate from PR #38; do not merge either yet.
+2. Trigger Daily AInation Short manually with `action = Dry run (render only, nothing uploaded)`, `script = scripts/what-is-rag.txt`, and the intended board style after confirming branch `feature/aination-narration-driven-visuals` and latest SHA `ace52e59e10bda004d744d63694bbe90e476913a`.
+3. Download the generated MP4 artifact directly from that run.
+4. Extract full-timeline frames/contact sheets and inspect transitions, cue alignment, animation motion, object hiding, board density, caption overlap, text readability and phone-safe margins.
+5. Fix concrete defects, rerun CI and render again until the video demonstrates narration-synchronised animation rather than static slides.
+6. Only after visual acceptance, update handoff and consider PR dependency/merge sequencing.
+
+Current blockers: workflow dispatch is not exposed by the connected GitHub actions; an owner-triggered dry run is required. CI is green but is not a substitute for MP4 review.
