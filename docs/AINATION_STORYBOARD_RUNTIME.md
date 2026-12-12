@@ -27,3 +27,17 @@ Acceptance limits: fixed normalized positions, persistent nodes/connectors, cue-
 - Fixed the episode-number prefix regex (`ep014-` etc.) and added a regression test for numbered IDs.
 - This is a code-path correction only. It has not yet passed fresh CI or a new MP4 render; visual acceptance remains blocked on a supported owner-triggered dry-run.
 \n- Follow-up timing review: the sidecar board now begins at the first authored cue rather than at the first frame of the episode. The generated opening title scene is retained; the persistent diagram takes over when its first reveal cue is reached. This avoids an empty two-lane board replacing the opening title.\n\n\n## Latest code validation — 2026-12-11T01:03:00+05:30\n\nThe latest code-bearing revision passed both PR workflows: 37 unit tests passed and Visual explanation engine checks passed. The workflow has not been rendered after the sidecar auto-selection and cue-start fixes. Do not treat CI as visual acceptance.\n
+
+## Narration-driven visual storytelling — 2026-12-12
+
+The RAG episode no longer uses the six static stage-card layouts. Its storyboard is now an event timeline tied to exact dialogue cues:
+
+- Objects reveal at the spoken cue, with a short fade/scale entrance.
+- Connectors reveal only at their authored cue; a moving data pulse travels along each newly revealed connector.
+- A single active object receives visual emphasis as the explanation moves through the architecture.
+- Hide-object and hide-connector actions remove obsolete detail when the narration moves from offline indexing to online retrieval and then answer generation.
+- Node cards are replaced by compact vector illustrations (documents, chunk/process, embedding network, vector store, question/context bubbles, application boundary and answer output), with concise labels beneath.
+- The storyboard keeps the authored positions and explicit connector topology; it does not infer edges from adjacency.
+- Static visual_stages cards have been removed from the RAG sidecar.
+
+Acceptance remains blocked until the workflow runs tests and a new MP4 is rendered. Review the output at phone resolution for actual animation, cue alignment, collisions, board/caption interference, and timing. Do not claim visual acceptance from unit tests alone.
