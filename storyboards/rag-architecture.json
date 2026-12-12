@@ -466,7 +466,7 @@
       "cue": "query",
       "type": "reveal_object",
       "target": "user_query",
-      "order": 1
+      "order": 2
     },
     {
       "id": "a09",
@@ -474,7 +474,7 @@
       "cue": "embedded",
       "type": "reveal_object",
       "target": "query_embed",
-      "order": 2
+      "order": 3
     },
     {
       "id": "a10",
@@ -482,7 +482,7 @@
       "cue": "embedded",
       "type": "reveal_connector",
       "target": "c5",
-      "order": 3
+      "order": 4
     },
     {
       "id": "a11",
@@ -490,7 +490,7 @@
       "cue": "retriever",
       "type": "reveal_object",
       "target": "retriever",
-      "order": 4
+      "order": 5
     },
     {
       "id": "a12",
@@ -498,7 +498,7 @@
       "cue": "retriever",
       "type": "reveal_connector",
       "target": "c4",
-      "order": 5
+      "order": 6
     },
     {
       "id": "a13",
@@ -506,7 +506,7 @@
       "cue": "similarity",
       "type": "reveal_connector",
       "target": "c6",
-      "order": 6
+      "order": 7
     },
     {
       "id": "focus05",
@@ -514,7 +514,7 @@
       "cue": "query",
       "type": "highlight_object",
       "target": "user_query",
-      "order": 46
+      "order": 8
     },
     {
       "id": "focus06",
@@ -522,7 +522,7 @@
       "cue": "embedded",
       "type": "highlight_object",
       "target": "query_embed",
-      "order": 47
+      "order": 9
     },
     {
       "id": "focus07",
@@ -530,7 +530,7 @@
       "cue": "retriever",
       "type": "highlight_object",
       "target": "retriever",
-      "order": 48
+      "order": 10
     },
     {
       "id": "a14",
@@ -636,7 +636,7 @@
       "cue": "language model",
       "type": "reveal_object",
       "target": "llm",
-      "order": 1
+      "order": 2
     },
     {
       "id": "a23",
@@ -644,7 +644,7 @@
       "cue": "generates",
       "type": "reveal_object",
       "target": "answer",
-      "order": 2
+      "order": 3
     },
     {
       "id": "a24",
@@ -652,7 +652,7 @@
       "cue": "context",
       "type": "reveal_connector",
       "target": "c12",
-      "order": 3
+      "order": 4
     },
     {
       "id": "a25",
@@ -660,7 +660,7 @@
       "cue": "generates",
       "type": "reveal_connector",
       "target": "c13",
-      "order": 4
+      "order": 5
     },
     {
       "id": "focus11",
@@ -668,7 +668,7 @@
       "cue": "language model",
       "type": "highlight_object",
       "target": "llm",
-      "order": 52
+      "order": 6
     },
     {
       "id": "focus12",
@@ -676,7 +676,7 @@
       "cue": "generates",
       "type": "highlight_object",
       "target": "answer",
-      "order": 53
+      "order": 7
     }
   ],
   "validation": {
