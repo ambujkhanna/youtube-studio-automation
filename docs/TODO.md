@@ -33,6 +33,31 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
 
+## D. Channel growth roadmap (approved 2026-11-25)
+Plan: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md)
+
+### Shared foundation — both channels
+- [ ] **Claude:** baseline latest successful analytics; report metric availability and video/episode metadata coverage.
+- [ ] **Claude:** investigate/add eligible impressions and impressions CTR metrics; document API/report limitations.
+- [ ] **Claude:** investigate/add Shorts Stayed to watch / Viewed vs. swiped away where available; do not fabricate if API access is unavailable.
+- [ ] **Claude:** investigate audience-retention curve availability; document gaps if unavailable.
+- [ ] **Claude:** separate Shorts and long-form comparisons and account for publication age.
+- [ ] **Claude:** enrich growth brief with topic-pillar, search, retention and subscriber-conversion insights only where supported by data.
+- [x] **Claude:** enforce strict channel-fit filtering across search suggestions, Google/YouTube trends, trend angles and viewer requests; reject unrelated finance/market/news/gossip and off-pillar trends. Added regression tests; CI validation pending.
+- [ ] **Claude:** add advisory script/content quality checks for opening hook, first frame, purposeful visual progression, payoff and factual/editorial quality.
+- [ ] **Claude:** create historical-video opportunity report; suggestions only, no automatic metadata edits.
+- [ ] **Claude + owner:** validate sample reports, tests and explicit render-only dry-runs; owner reviews before any production behaviour changes.
+
+### AInation Studio-specific tasks
+- [ ] **Claude:** retain Dad–Teen format; evaluate demonstration-first openings and the 40–55-second experiment.
+- [ ] **Owner:** review Instagram bio/channel link and update it to reflect practical Dad–Teen AI explainers.
+- [x] **Claude:** add `pipeline/playlist_plan.py` to generate a review-only topic + language playlist assignment from published episode state; unmatched topics go to manual review and videos can appear in multiple playlists. Inventory generation and CI validation pending.
+- [ ] **Owner:** review and create/approve the playlist set in YouTube Studio; no live playlist changes until owner review.
+- [ ] **Claude:** identify eligible Shorts ↔ tutorial/project matches for Related Video recommendations; owner applies links in Studio.
+- [ ] **Claude:** keep multilingual expansion out of scope unless the owner later requests it.
+
+**Guardrails:** no publishing/visibility/schedule changes, no upload-token changes, no paid SEO dependency, no automatic script/title/thumbnail edits. Respect Made for Kids feature restrictions on CurioKids.
+
 ## D. More expressive on-screen transcript styling (shared, 2026-12-05)
 Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
@@ -40,3 +65,11 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
 - [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
 
+
+
+## 2026-12-12 — PR audit and radar regression fix
+- Fixed `pipeline/radar.py::_ok()` to normalize incoming topic text before checking the editorial allow/block lists. This preserves the finance/news exclusions and makes direct callers case-insensitive (including `ChatGPT`).
+- Validation: GitHub Actions run `48990840626` passed the full unit-test suite (28 tests) on commit `022ea93564bbdc33ded7bbac3fc958714b00708a`.
+- PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
+- Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
+- All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
