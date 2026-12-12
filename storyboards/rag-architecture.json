@@ -266,7 +266,8 @@
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.12
     },
     {
       "id": "c5",
@@ -326,7 +327,8 @@
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "overhead"
+      "route": "overhead",
+      "route_offset": 0.22
     },
     {
       "id": "c11",
