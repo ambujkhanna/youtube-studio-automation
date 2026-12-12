@@ -429,3 +429,13 @@ Use blunt assumption checks, opposing-case review, pros/cons or SWOT where usefu
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+## 2026-12-13 — Execution checkpoint and action-order invariant
+
+The current RAG design is the narration-driven continuous horizontal canvas introduced in PR #41, not the earlier six-stage card version. The #103 render was generated from `bb9b494d51f1a4beec411a0c9233e89d124886dc`; later runtime and sidecar changes mean it cannot be used as visual acceptance for the current design. PR #35 remains open/draft and 234 commits ahead of main; do not merge before current-render acceptance and owner review.
+
+A code audit found duplicate per-line action orders for the L08 and L12 pan/reveal pairs. The storyboard validator now enforces strictly increasing action order per dialogue line, the RAG fixture has unique order values, and a regression test covers the invariant (commits `a9120181`, `06a83f82`, `22a8e6fc`). Fresh CI for these commits is pending.
+
+Next: verify CI; obtain a fresh owner-triggered RAG dry-run on the latest head; inspect the current pan-based MP4; then review PR #35's accumulated diff and workflow safety. Do not dispatch, publish, merge, or change production state.
+
+_Last updated: 2026-12-13T01:04:46+05:30_
