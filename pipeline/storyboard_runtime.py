@@ -1,7 +1,7 @@
 """Opt-in renderer for AInation persistent storyboard sidecars (contract v0.1)."""
 import json, os, re, math
 KINDS={"document","process","model","store","actor","data","boundary","output","note"}
-ACTION_TYPES={"reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note"}
+ACTION_TYPES={"reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note","pan_view"}
 CONNECTOR_KINDS={"data","control","reference","optional"}
 
 def validate(data):
@@ -10,6 +10,9 @@ def validate(data):
         if key not in data: errors.append("missing "+key)
     if errors: return errors
     if data["schema_version"]!="0.1": errors.append("unsupported schema_version")
+    virtual_width=float(data.get("canvas",{}).get("virtual_width",1.0))
+    viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))
+    if virtual_width < 1 or viewport_width <= 0 or viewport_width > virtual_width: errors.append("invalid virtual canvas/viewport width")
     lanes={x.get("id"):x for x in data["lanes"]}
     objects={x.get("id"):x for x in data["objects"]}
     connectors={x.get("id"):x for x in data["connectors"]}
@@ -24,7 +27,7 @@ def validate(data):
         if obj.get("lane") not in lanes: errors.append(f"{oid}: unknown lane")
         p=obj.get("position",{}); vals=[p.get(k) for k in ("x","y","width","height")]
         if not all(isinstance(v,(int,float)) for v in vals): errors.append(f"{oid}: position values must be numeric")
-        elif p["width"]<=0 or p["height"]<=0 or p["x"]<0 or p["y"]<0 or p["x"]+p["width"]>1 or p["y"]+p["height"]>1: errors.append(f"{oid}: position is outside normalized canvas")
+        elif p["width"]<=0 or p["height"]<=0 or p["x"]<0 or p["y"]<0 or p["x"]+p["width"]>virtual_width or p["y"]+p["height"]>1: errors.append(f"{oid}: position is outside normalized canvas")
         if not obj.get("label"): errors.append(f"{oid}: label is required")
     for con in data["connectors"]:
         cid=con.get("id","?")
@@ -52,6 +55,9 @@ def validate(data):
         if typ in ("reveal_object","hide_object","highlight_object","update_label") and target not in objects: errors.append(f"{aid}: unknown object target")
         if typ in ("reveal_connector","hide_connector","highlight_connector","send_packet") and target not in connectors: errors.append(f"{aid}: unknown connector target")
         if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")
+        if typ=="pan_view":
+            px=a.get("payload",{}).get("x")
+            if not isinstance(px,(int,float)) or px<0 or px>max(0,virtual_width-viewport_width): errors.append(f"{aid}: pan_view x is outside the virtual canvas")
         if not re.fullmatch(r"L\d{2,}",str(a.get("line_id",""))): errors.append(f"{aid}: line_id must look like L04")
         if not isinstance(a.get("order"),int): errors.append(f"{aid}: order must be an integer")
     return errors
@@ -135,6 +141,18 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         if stroke: p.setStyle(skia_module.Paint.kStroke_Style); p.setStrokeWidth(stroke); p.setStrokeCap(skia_module.Paint.kRound_Cap)
         return p
     def draw(c,t,e):
+        c.save()
+        c.clipRect(skia_module.Rect.MakeXYWH(bx,by,bw,bh))
+        viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))
+        pan_events=[(at,a.get("payload",{}).get("x",0.0)) for at,a in actions if a.get("type")=="pan_view" and t>=at]
+        camera_x=0.0
+        if pan_events:
+            current_index=len(pan_events)-1
+            current_at,target_x=pan_events[current_index]
+            previous_x=pan_events[current_index-1][1] if current_index else 0.0
+            progress=max(0.0,min(1.0,(t-current_at)/0.9))
+            eased=progress*progress*(3-2*progress)
+            camera_x=previous_x+(target_x-previous_x)*eased
         visible_o=set(); visible_c=set(); active_o=set(); active_c=set(); labels={i:o["label"] for i,o in objects.items()}; packets=[]; first_seen_o={}; first_seen_c={}
         for at,a in actions:
             if t<at: continue
@@ -156,41 +174,32 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; geom[oid]=(bx+(p["x"]+p["width"]/2)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw),max(72,p["height"]*bh))
+            p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw/viewport_width),max(72,p["height"]*bh))
         for lane in data["lanes"]:
-            p=lane["position"]; x,y,w,h=bx+p["x"]*bw,by+p["y"]*bh,p["width"]*bw,p["height"]*bh
+            p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
             E.big_text(c,lane["label"].upper(),x+w/2,y+34,27,"#38516F",w-32,lines=1,min_size=20)
-        intro=data.get("intro",{})
-        if intro and not visible_o:
-            cy=by+bh*0.49
-            card_w=bw*0.34; card_h=bh*0.22
-            for cx,label,detail,fill in (
-                (bx+bw*0.29,intro.get("left_title","RETRIEVE"),intro.get("left_detail","relevant knowledge"),"#EAF3FF"),
-                (bx+bw*0.71,intro.get("right_title","GENERATE"),intro.get("right_detail","grounded answer"),"#FFF2E8")):
-                rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(cx-card_w/2,cy-card_h/2,card_w,card_h),18,18)
-                c.drawRRect(rr,paint("#26364B",.12))
-                c.drawRRect(rr,paint(fill,.98))
-                c.drawRRect(rr,paint("#8EA8C8",1,3))
-                E.big_text(c,label,cx,cy-5,34,"#1E2D44",card_w-18,lines=1,min_size=24)
-                E.big_text(c,detail,cx,cy+34,20,"#53657D",card_w-18,lines=1,min_size=15)
-            E.big_text(c,"→",bx+bw/2,cy+4,44,"#1769C2",70,lines=1,min_size=36)
+        if not visible_o:
+            E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
             con=connectors[cid]
             if con["from"] not in geom or con["to"] not in geom: continue
             (x0,y0),(x1,y1)=connector_anchors(geom[con["from"]],geom[con["to"]])
             col="#D97706" if con.get("kind")=="optional" else ("#1769C2" if cid in active_c else "#70849D")
             path=skia_module.Path(); path.moveTo(x0,y0)
+            route_y=None
             if con.get("route")=="elbow":
                 mid=(y0+y1)/2; path.lineTo(x0,mid); path.lineTo(x1,mid)
+            elif con.get("route")=="overhead":
+                route_y=min(y0,y1)-bh*con.get("route_offset",.14); path.lineTo(x0,route_y); path.lineTo(x1,route_y)
             path.lineTo(x1,y1); c.drawPath(path,paint(col,.95,5))
             ang=math.atan2(y1-y0,x1-x0); ah=14
             tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
             if con.get("label"):
                 # Compact opaque chips keep connector captions out of adjacent nodes.
                 lx=(x0+x1)/2 + con.get("label_dx",0)
-                ly=(y0+y1)/2 - 24 + con.get("label_dy",0)
+                ly=(route_y-24 if route_y is not None else (y0+y1)/2 - 24) + con.get("label_dy",0)
                 label=con["label"]
                 chip_w=min(46,max(28,len(label)*6+8))
                 chip=skia_module.RRect.MakeRectXY(
@@ -243,4 +252,5 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             x,y=pos
             pulse=1.0+0.35*max(0.0,1.0-(t-at)/.9)
             c.drawCircle(x,y,15*pulse,paint("#F59E0B",.22)); c.drawCircle(x,y,7*pulse,paint("#F59E0B"))
+        c.restore()
     add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
