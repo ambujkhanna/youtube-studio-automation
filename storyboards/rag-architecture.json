@@ -1,0 +1,695 @@
+{
+  "schema_version": "0.1",
+  "storyboard_id": "aination-rag-architecture-v1",
+  "episode_id": "what-is-rag",
+  "title": "RAG: one continuous architecture from indexing to grounded answer",
+  "canvas": {
+    "orientation": "portrait",
+    "width": 1080,
+    "height": 1920,
+    "safe_margin": {
+      "top": 0.08,
+      "right": 0.07,
+      "bottom": 0.08,
+      "left": 0.07
+    },
+    "board_region": {
+      "x": 0.06,
+      "y": 0.2,
+      "width": 0.88,
+      "height": 0.68
+    },
+    "virtual_width": 5.4,
+    "viewport_width": 1.8,
+    "continuity": "persistent-horizontal-pan",
+    "panel_width": 1.8
+  },
+  "lanes": [
+    {
+      "id": "offline",
+      "label": "OFFLINE · INDEXING",
+      "position": {
+        "x": 0.02,
+        "y": 0.22,
+        "width": 1.8,
+        "height": 0.31
+      }
+    },
+    {
+      "id": "online",
+      "label": "ONLINE · RETRIEVAL",
+      "position": {
+        "x": 1.84,
+        "y": 0.55,
+        "width": 1.9,
+        "height": 0.43
+      }
+    },
+    {
+      "id": "generation",
+      "label": "GENERATION · GROUNDED ANSWER",
+      "position": {
+        "x": 3.66,
+        "y": 0.55,
+        "width": 1.7,
+        "height": 0.43
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "source_docs",
+      "kind": "document",
+      "label": "Source documents",
+      "detail": "PDF · web · files",
+      "lane": "offline",
+      "position": {
+        "x": 0.05,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "extract_chunk",
+      "kind": "process",
+      "label": "Extract + chunk",
+      "detail": "meaningful passages",
+      "lane": "offline",
+      "position": {
+        "x": 0.51,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "doc_embed",
+      "kind": "model",
+      "label": "Embedding model",
+      "detail": "document vectors",
+      "lane": "offline",
+      "position": {
+        "x": 0.97,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "vector_index",
+      "kind": "store",
+      "label": "Vector index",
+      "detail": "vectors + metadata",
+      "lane": "offline",
+      "position": {
+        "x": 1.43,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "user_query",
+      "kind": "actor",
+      "label": "User question",
+      "detail": "natural language",
+      "lane": "online",
+      "position": {
+        "x": 1.95,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.1
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "query_embed",
+      "kind": "model",
+      "label": "Query embedding",
+      "detail": "compatible vector space",
+      "lane": "online",
+      "position": {
+        "x": 2.41,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.1
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "retriever",
+      "kind": "process",
+      "label": "Retriever",
+      "detail": "search index",
+      "lane": "online",
+      "position": {
+        "x": 2.87,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.1
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "rerank",
+      "kind": "process",
+      "label": "Filter / rerank",
+      "detail": "optional stage",
+      "lane": "online",
+      "position": {
+        "x": 3.14,
+        "y": 0.78,
+        "width": 0.3,
+        "height": 0.08
+      },
+      "initial_state": "hidden",
+      "style": "optional"
+    },
+    {
+      "id": "context",
+      "kind": "data",
+      "label": "Selected context",
+      "detail": "top relevant passages",
+      "lane": "online",
+      "position": {
+        "x": 3.33,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.1
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "app_boundary",
+      "kind": "boundary",
+      "label": "Application",
+      "detail": "assembles question + context",
+      "lane": "generation",
+      "position": {
+        "x": 3.92,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.08
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "llm",
+      "kind": "model",
+      "label": "Language model",
+      "detail": "generates response",
+      "lane": "generation",
+      "position": {
+        "x": 4.38,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.08
+      },
+      "initial_state": "hidden"
+    },
+    {
+      "id": "answer",
+      "kind": "output",
+      "label": "Answer",
+      "detail": "optional source references",
+      "lane": "generation",
+      "position": {
+        "x": 4.84,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.08
+      },
+      "initial_state": "hidden"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c1",
+      "from": "source_docs",
+      "to": "extract_chunk",
+      "label": "text",
+      "kind": "data",
+      "lane": "offline",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c2",
+      "from": "extract_chunk",
+      "to": "doc_embed",
+      "label": "chunk",
+      "kind": "data",
+      "lane": "offline",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c3",
+      "from": "doc_embed",
+      "to": "vector_index",
+      "label": "vec",
+      "kind": "data",
+      "lane": "offline",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c4",
+      "from": "vector_index",
+      "to": "retriever",
+      "label": "index",
+      "kind": "data",
+      "lane": "cross_lane",
+      "initial_state": "hidden",
+      "route": "overhead",
+      "route_offset": 0.12
+    },
+    {
+      "id": "c5",
+      "from": "user_query",
+      "to": "query_embed",
+      "label": "ask",
+      "kind": "data",
+      "lane": "online",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c6",
+      "from": "query_embed",
+      "to": "retriever",
+      "label": "qvec",
+      "kind": "data",
+      "lane": "online",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c7",
+      "from": "retriever",
+      "to": "rerank",
+      "label": "topK",
+      "kind": "optional",
+      "lane": "online",
+      "initial_state": "hidden",
+      "route": "elbow"
+    },
+    {
+      "id": "c8",
+      "from": "rerank",
+      "to": "context",
+      "label": "pass",
+      "kind": "optional",
+      "lane": "online",
+      "initial_state": "hidden",
+      "route": "elbow"
+    },
+    {
+      "id": "c9",
+      "from": "retriever",
+      "to": "context",
+      "label": "topK",
+      "kind": "data",
+      "lane": "online",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c10",
+      "from": "user_query",
+      "to": "app_boundary",
+      "label": "ask",
+      "kind": "data",
+      "lane": "cross_lane",
+      "initial_state": "hidden",
+      "route": "overhead",
+      "route_offset": 0.22
+    },
+    {
+      "id": "c11",
+      "from": "context",
+      "to": "app_boundary",
+      "label": "ctx",
+      "kind": "data",
+      "lane": "cross_lane",
+      "initial_state": "hidden",
+      "route": "straight"
+    },
+    {
+      "id": "c12",
+      "from": "app_boundary",
+      "to": "llm",
+      "label": "join",
+      "kind": "data",
+      "lane": "cross_lane",
+      "initial_state": "hidden",
+      "route": "elbow"
+    },
+    {
+      "id": "c13",
+      "from": "llm",
+      "to": "answer",
+      "label": "ans",
+      "kind": "data",
+      "lane": "cross_lane",
+      "initial_state": "hidden",
+      "route": "straight"
+    }
+  ],
+  "actions": [
+    {
+      "id": "a01",
+      "line_id": "L04",
+      "cue": "documents",
+      "type": "reveal_object",
+      "target": "source_docs",
+      "order": 1
+    },
+    {
+      "id": "a02",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "reveal_object",
+      "target": "extract_chunk",
+      "order": 2
+    },
+    {
+      "id": "a03",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "reveal_connector",
+      "target": "c1",
+      "order": 3
+    },
+    {
+      "id": "focus01",
+      "line_id": "L04",
+      "cue": "documents",
+      "type": "highlight_object",
+      "target": "source_docs",
+      "order": 42
+    },
+    {
+      "id": "focus02",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "highlight_object",
+      "target": "extract_chunk",
+      "order": 43
+    },
+    {
+      "id": "a04",
+      "line_id": "L06",
+      "cue": "embedding",
+      "type": "reveal_object",
+      "target": "doc_embed",
+      "order": 1
+    },
+    {
+      "id": "a05",
+      "line_id": "L06",
+      "cue": "vector",
+      "type": "reveal_connector",
+      "target": "c2",
+      "order": 2
+    },
+    {
+      "id": "a06",
+      "line_id": "L06",
+      "cue": "metadata",
+      "type": "reveal_object",
+      "target": "vector_index",
+      "order": 3
+    },
+    {
+      "id": "a07",
+      "line_id": "L06",
+      "cue": "indexed",
+      "type": "reveal_connector",
+      "target": "c3",
+      "order": 4
+    },
+    {
+      "id": "focus03",
+      "line_id": "L06",
+      "cue": "embedding",
+      "type": "highlight_object",
+      "target": "doc_embed",
+      "order": 44
+    },
+    {
+      "id": "focus04",
+      "line_id": "L06",
+      "cue": "indexed",
+      "type": "highlight_object",
+      "target": "vector_index",
+      "order": 45
+    },
+    {
+      "id": "pan_to_retrieval",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "pan_view",
+      "payload": {
+        "x": 1.8
+      },
+      "order": 1
+    },
+    {
+      "id": "a08",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "reveal_object",
+      "target": "user_query",
+      "order": 2
+    },
+    {
+      "id": "a09",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "reveal_object",
+      "target": "query_embed",
+      "order": 3
+    },
+    {
+      "id": "a10",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "reveal_connector",
+      "target": "c5",
+      "order": 4
+    },
+    {
+      "id": "a11",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "reveal_object",
+      "target": "retriever",
+      "order": 5
+    },
+    {
+      "id": "a12",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "reveal_connector",
+      "target": "c4",
+      "order": 6
+    },
+    {
+      "id": "a13",
+      "line_id": "L08",
+      "cue": "similarity",
+      "type": "reveal_connector",
+      "target": "c6",
+      "order": 7
+    },
+    {
+      "id": "focus05",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "highlight_object",
+      "target": "user_query",
+      "order": 8
+    },
+    {
+      "id": "focus06",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "highlight_object",
+      "target": "query_embed",
+      "order": 9
+    },
+    {
+      "id": "focus07",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "highlight_object",
+      "target": "retriever",
+      "order": 10
+    },
+    {
+      "id": "a14",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "reveal_object",
+      "target": "rerank",
+      "order": 1
+    },
+    {
+      "id": "a15",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "reveal_connector",
+      "target": "c7",
+      "order": 2
+    },
+    {
+      "id": "a16",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_object",
+      "target": "context",
+      "order": 3
+    },
+    {
+      "id": "a17",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c8",
+      "order": 4
+    },
+    {
+      "id": "a18",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c9",
+      "order": 5
+    },
+    {
+      "id": "a19",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_object",
+      "target": "app_boundary",
+      "order": 6
+    },
+    {
+      "id": "a20",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c10",
+      "order": 7
+    },
+    {
+      "id": "a21",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c11",
+      "order": 8
+    },
+    {
+      "id": "focus08",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "highlight_object",
+      "target": "rerank",
+      "order": 49
+    },
+    {
+      "id": "focus09",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "highlight_object",
+      "target": "context",
+      "order": 50
+    },
+    {
+      "id": "focus10",
+      "line_id": "L10",
+      "cue": "assemble",
+      "type": "highlight_object",
+      "target": "app_boundary",
+      "order": 51
+    },
+    {
+      "id": "pan_to_generation",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "pan_view",
+      "payload": {
+        "x": 3.6
+      },
+      "order": 1
+    },
+    {
+      "id": "a22",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "reveal_object",
+      "target": "llm",
+      "order": 2
+    },
+    {
+      "id": "a23",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "reveal_object",
+      "target": "answer",
+      "order": 3
+    },
+    {
+      "id": "a24",
+      "line_id": "L12",
+      "cue": "context",
+      "type": "reveal_connector",
+      "target": "c12",
+      "order": 4
+    },
+    {
+      "id": "a25",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "reveal_connector",
+      "target": "c13",
+      "order": 5
+    },
+    {
+      "id": "focus11",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "highlight_object",
+      "target": "llm",
+      "order": 6
+    },
+    {
+      "id": "focus12",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "highlight_object",
+      "target": "answer",
+      "order": 7
+    }
+  ],
+  "validation": {
+    "requirePersistentObjects": true,
+    "requireSeparateOfflineOnlineLanes": true,
+    "requireIndexCrossLaneRead": true,
+    "requireQuestionAndContextJoin": true,
+    "requireApplicationBoundary": true,
+    "optionalObjectIds": [
+      "rerank"
+    ],
+    "noInventedMetrics": true,
+    "noDirectModelToVectorStoreEdge": true
+  },
+  "opening_label": "ONE CONNECTED RAG PIPELINE"
+}

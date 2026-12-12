@@ -1,0 +1,22 @@
+TITLE: What Is RAG? How AI Uses Your Data 🤖
+COVER: HOW RAG WORKS
+HASHTAGS: #RAG #GenerativeAI #AIArchitecture #LLM #AInationstudio
+DESCRIPTION: A professional, visual explanation of Retrieval-Augmented Generation: document ingestion, embeddings, vector search, retrieval and grounded LLM answers.
+TAGS: RAG, Retrieval Augmented Generation, AI Architecture, Embeddings, Vector Database, Semantic Search, LLM, Generative AI
+TITLE_BOARD: 📚 Your data -> 🤖 Grounded AI
+---
+DAD: What is RAG, and how does it help an AI answer with your own data?
+TEEN: RAG stands for Retrieval-Augmented Generation. It retrieves relevant external knowledge and supplies it to a language model at answer time.
+DAD: Walk me through the architecture. Where does the data start?
+TEEN: First, an ingestion pipeline loads documents, extracts text, and splits it into smaller, meaningful chunks.
+DAD: How does the system make those chunks searchable?
+TEEN: An embedding model converts each chunk into a numerical vector. The vector and its metadata are indexed in a vector database.
+DAD: Now a user asks a question. What happens?
+TEEN: The query is embedded using the same model, then a retriever runs similarity search to find the most relevant chunks.
+DAD: Does it send every matching document to the model?
+TEEN: No. It selects a limited top-K set. Some systems rerank those results, then assemble the best passages into the prompt as context.
+DAD: And who actually writes the answer?
+TEEN: The large language model generates it using the question and retrieved context. The application can also return source references for verification.
+DAD: So RAG is like giving the model a relevant technical library?
+TEEN: Exactly. It can improve freshness and grounding without retraining the model, but poor retrieval or misleading sources can still produce incorrect answers.
+DAD: That is a much clearer architecture. Subscribe to AI Nation Studio, and share this with a friend!
