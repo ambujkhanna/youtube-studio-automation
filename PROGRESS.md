@@ -669,3 +669,11 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 
 ## Chat response preference — YouTube work only
 Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
+
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.
