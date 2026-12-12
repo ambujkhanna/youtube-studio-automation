@@ -225,11 +225,11 @@ Other PRs returned by the audit: #1–#4, #13–#14, #19, #21–#22, #26–#27 a
 
 ## 2026-12-12 — Growth PR deduplication checkpoint
 
-- Closed PR #10 as superseded by the later, broader growth implementation in PR #11. The two PRs overlapped on the growth workflow, topic radar, playlist planner, roadmap and tests; PR #11 contains the expanded analytics/growth/reach-reporting implementation and broader regression coverage.
-- PR #10 was closed without merging. PR #11 remains open and must be independently rebased/reviewed; it is 40 commits behind `main` and contains substantial analytics/growth code, so it is not safe to merge as-is.
+- PR #10 was reopened by the owner. Do not close until a requirement-by-requirement comparison and validation are complete.
+- PR #10 remains open and unmerged. PR #11 remains open and must be independently rebased/reviewed; it is 40 commits behind `main` and contains substantial analytics/growth code, so it is not safe to merge as-is.
 - PR #23 remains open as a separate weekly-art-discovery change. Its branch is 20 commits behind `main`; inspect and port/rebase separately before any merge.
 - Open PR count in this AInation repository is now five: #11, #23, #35, #38 and #41. The three visual PRs are one dependency chain; growth and art discovery remain separate workstreams.
-- Branch count is still 14. PR #36/#37/#10 head branches remain after merge/closure. The connected GitHub operations available in this session do not expose branch deletion; do not claim the branches were deleted.
+- Branch count is still 14. PR #36/#37 head branches remain after merge; PR #10 head branch remains active. The connected GitHub operations available in this session do not expose branch deletion; do not claim the branches were deleted.
 
 
 ## 2026-12-12 — Branch retirement audit
@@ -245,8 +245,23 @@ The current branch inventory is 14 branches. The available GitHub connector expo
 - `feature/tokenization-visual-storytelling` — diverged; includes a `custom/state.json` change intentionally excluded from integration, so inspect before retirement.
 - `feature/visual-explanation-engine` — still contains unique episode/road-scene and renderer changes not shown as integrated.
 - `feat/kinetic-transcript-styling-2026-12` — its styling plan is preserved, but two unique commits remain to inspect.
-- `docs/channel-growth-roadmap-2026-11` — PR #10 is closed as superseded, but retain branch until unique historical changes are reconciled with PR #11.
+- `docs/channel-growth-roadmap-2026-11` — PR #10 is reopened; retain until all requirements and historical notes are reconciled with PR #11.
 - `feat/shared-growth-audit-2026-11` and `fix/aination-weekly-art-discovery-2026-12` — active PR #11 and #23; keep until independently reviewed.
 - `experiment/remotion-rag-poc`, `feature/aination-storyboard-runtime`, `feature/aination-narration-driven-visuals` — active validation/dependency work; keep.
 
 Do not delete any branch based only on its name or PR closure. Recheck its head and preserved changes immediately before deletion.
+
+
+## 2026-12-12 — Corrected PR #10 / #11 reconciliation
+
+PR #10 was reopened by the owner. **Do not close it yet.** A static comparison of the current branch files shows:
+
+- Topic radar: PR #10's filtering implementation is present in PR #11; PR #11 adds input normalization for direct callers. The radar test file is identical.
+- Playlist planner: PR #11 contains the same AInation topic groups with expanded vocabulary, explicit manual-review handling and brand/product false-positive guards. Its tests add positive AI-topic and negative brand-term cases beyond PR #10.
+- Growth test workflow: identical between the two branches.
+- Growth roadmap: PR #11 has a substantially expanded roadmap and records analytics implementation/validation, owner language policy and remaining manual tasks. It is not evidence that every roadmap item is completed.
+- PR #10 also has handoff/conversation log edits not represented as the same files in PR #11; these are historical status notes and must be checked for any still-relevant facts before retirement.
+
+**Conclusion:** the core code scope of PR #10 appears carried forward and improved in PR #11, but the roadmap is not fully achieved and this was a static file comparison, not a fresh CI run or live analytics/artifact validation. Both branches are stale relative to `main` (PR #10 branch: 49 commits behind; PR #11 branch: 40 commits behind; both diverged). PR #10's own description says fresh CI and full-inventory playlist report were pending. PR #11's validation notes include historical passing runs but also a later branch-freshness correction and unresolved Reach Basic API/runtime limitation.
+
+**Next gate before closing #10:** reconcile any still-relevant handoff/conversation facts, port any missing requirement, rebase the chosen growth branch onto current `main`, run the full growth test suite on the resulting head, generate/review the playlist report from current state, and verify analytics artifacts/known API limitations. Only then decide whether #10 is superseded and can close without losing required work. No PR closure or merge performed in this checkpoint.
