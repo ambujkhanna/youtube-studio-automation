@@ -997,3 +997,6 @@ User rejected the static card storyboard: it did not follow narration, lacked me
 
 ## 2026-12-12 — Continuous horizontal RAG canvas
 Owner feedback: keep partial architecture elements from disappearing; if a complete architecture is too complex for one screen, use consecutive screens with a continuous horizontal scrolling animation. Implementation now retains all revealed objects/connectors on one virtual canvas and pans the viewport at narration cues. Opening cards removed; cross-lane paths rerouted overhead. Structural checks passed (cue phrases, lane containment, no same-lane node overlap, no hide actions); actual CI and render review remain pending.
+
+
+CI follow-up: the first test edit had escaped newline literals and failed import. Corrected the file and updated geometry bounds for the wider virtual canvas. Latest PR #41 head d6a2006 passed visual-engine checks (17 storyboard tests, 4 caption tests, architecture tests, Python syntax, all 48 episode validations) and growth unit tests (48 tests). Visual acceptance is still pending a new dry-run MP4.
