@@ -339,3 +339,10 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 6. Only after visual acceptance, update handoff and consider PR dependency/merge sequencing.
 
 Current blockers: workflow dispatch is not exposed by the connected GitHub actions; an owner-triggered dry run is required. CI is green but is not a substitute for MP4 review.
+
+
+## Visual-engine direction update — 2026-12-12
+
+For complex technical architectures, use one persistent virtual canvas rather than replacing one partial diagram with another. If the full architecture cannot fit legibly on a phone screen, divide it into consecutive horizontal viewport regions and animate a smooth camera pan across the same canvas. Previously revealed nodes/connectors remain in the diagram; they may move outside the current viewport but must not be deleted. Avoid stage cards as a substitute for the actual architecture.
+
+RAG is the acceptance case: offline indexing → online retrieval → grounded answer generation. Horizontal pans must be cue-synchronized; connector paths must remain continuous across viewport boundaries; no label or arrow may overlap or clip. Do not promote the renderer until tests and a new dry-run MP4 pass owner review.
