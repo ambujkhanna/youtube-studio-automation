@@ -39,7 +39,7 @@ Authoritative detailed checklist: [Repository audit and pending tasks](REPOSITOR
 - [ ] **Storyboard engine:** persistent scene objects, stable IDs/coordinates, fixed topology, progressive drawing and professional architecture/sequence layouts.
 - [ ] **Kinetic captions:** implement expressive on-screen typography, semantic keyword highlighting and phrase-level synchronization (distinct from YouTube SRT tracks); design preserved in [TRANSCRIPT_STYLING_PLAN.md](TRANSCRIPT_STYLING_PLAN.md).
 - [ ] **Acceptance:** render RAG and tokenization MP4s; inspect frame continuity, legibility, narration sync and technical correctness; owner approval before PR #35 merge.
-- [ ] **Growth:** reconcile/rebase PR #11 and roadmap PR #10; validate analytics, playlist planning and reach reporting.
+- [ ] **Growth:** PR #10 closed as superseded by PR #11 (2026-12-12); rebase/review PR #11 independently and validate analytics, playlist planning and reach reporting.
 - [ ] **Art discovery:** rebase/review PR #23 and validate weekly-art output in artifact/review mode.
 - [ ] **Operations:** audit workflow triggers, permissions, dry-run safety, publishing privacy, credentials, cost and end-to-end reliability.
 - [ ] **Branch hygiene:** archive/delete superseded branches only after checking unique commits and preserving unmerged work.
@@ -55,3 +55,12 @@ Authoritative detailed checklist: [Repository audit and pending tasks](REPOSITOR
 - PR #35 remains the single root visual-engine PR to `main`, still draft. PR #38 and #41 remain nested implementation work and require actual MP4 validation. No visual PR was merged to `main`.
 - `main`, production workflows, publishing settings, secrets, OAuth, upload state and schedules were not changed. No workflow was dispatched and no MP4 was rendered in this cleanup step.
 - Next: audit PR #35/#38/#41 dependency and rendered-output acceptance; then separately reconcile older growth/art PRs #10/#11/#23. Do not mix those independent workstreams into the visual engine.
+
+
+## 2026-12-12 — Growth PR deduplication checkpoint
+
+- Closed PR #10 as superseded by the later, broader growth implementation in PR #11. The two PRs overlapped on the growth workflow, topic radar, playlist planner, roadmap and tests; PR #11 contains the expanded analytics/growth/reach-reporting implementation and broader regression coverage.
+- PR #10 was closed without merging. PR #11 remains open and must be independently rebased/reviewed; it is 40 commits behind `main` and contains substantial analytics/growth code, so it is not safe to merge as-is.
+- PR #23 remains open as a separate weekly-art-discovery change. Its branch is 20 commits behind `main`; inspect and port/rebase separately before any merge.
+- Open PR count in this AInation repository is now five: #11, #23, #35, #38 and #41. The three visual PRs are one dependency chain; growth and art discovery remain separate workstreams.
+- Branch count is still 14. PR #36/#37/#10 head branches remain after merge/closure. The connected GitHub operations available in this session do not expose branch deletion; do not claim the branches were deleted.
