@@ -637,7 +637,7 @@
     {
       "id": "focus10",
       "line_id": "L10",
-      "cue": "application",
+      "cue": "assembles",
       "type": "highlight_object",
       "target": "app_boundary",
       "order": 51
