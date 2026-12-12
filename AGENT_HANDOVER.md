@@ -377,3 +377,12 @@ Critical pending item: no new MP4 has been rendered for this revision. Trigger a
 - Latest PR #41 code commits: runtime a532427, sidecar 078cdba, tests 14545b4. Read live branch head before continuing because subsequent documentation commits may advance it.
 - Structural checks performed: no hide actions; 39 action cues all match dialogue; no same-lane object overlaps; all objects fit lane bounds. These are source-level checks, not execution tests.
 - Mandatory next steps: inspect CI on latest PR #41 head, then run a dry-run Daily AInation Short for scripts/what-is-rag.txt on that branch, retrieve MP4 and review full timeline/contact sheets and pan transitions. Do not call it accepted until the MP4 passes.
+
+
+### CI result — 2026-12-12
+- Latest PR #41 tested head: d6a2006dc1c4dbda10f22b8186dc4e171d7efbbc.
+- Visual explanation engine checks passed (syntax, architecture contract, storyboard runtime 17 tests, caption layout 4 tests, all 48 episode validations): run 48981992244.
+- Growth engine unit tests passed (48 tests): run 48981991990.
+- A literal-newline syntax defect in the first test edit was caught and corrected; subsequent CI is green.
+- Next required action is a render-only Daily AInation Short using script scripts/what-is-rag.txt on this branch. Use action Dry run (render only, nothing uploaded), board style default, leave episode empty. Do not publish.
+- Retrieve the generated MP4 and inspect pan continuity, node/connector persistence, phone readability, narration sync, clipping and transitions before declaring success.
