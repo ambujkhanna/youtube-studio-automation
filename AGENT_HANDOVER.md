@@ -357,3 +357,44 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Refreshed integration dependencies: PR #35 remains draft/open to `main`; its feature branch is 33 commits ahead and 2 commits behind current `main` (diverged from merge base `0709a69b213b52f8d2c6f073184e9997e97979ab`). Do not merge until the two main-only commits and workflow changes are reviewed/reconciled. PR #36 remains 1 commit ahead of the feature base; PR #37 remains 21 commits ahead. Both still target `feature/visual-storytelling-engine`, so they remain dependent on the PR #35 feature foundation. PR #38 is layered on that same feature foundation. Keep this chain explicit; no retarget, rebase, merge or close action was taken.
 - CI for the latest runtime code-bearing head `657cf94d9d1c731d144f54323e073d60cf5202fd` is confirmed green: Growth engine run 48847198463 and Visual explanation engine run 48847198450. Three later commits through render SHA `bb9b494d` are documentation-only; 12 later commits through current head are also documentation-only. No code rerun is required solely for these doc commits.
 - Next engineering action: add automated frame-by-frame image analysis to the artifact review process (detect unexpected large frame deltas/flicker and out-of-safe-area overlays), without dispatching another render. Then prepare a small, isolated render-workflow hardening proposal: move credential injection behind non-dry-run conditions and suppress failure notifications for explicitly requested dry runs. Do not change workflow behavior or production paths without verifying all callers and tests. No workflow was dispatched in this refresh; no publishing, upload, production-state mutation, merge or PR metadata change was performed.
+
+
+## Handoff — 2026-12-12 narration-driven RAG redesign
+
+Work is on `feature/aination-narration-driven-visuals`, PR #41 (draft), stacked on `feature/aination-storyboard-runtime` / PR #38. Latest SHA: `ace52e59e10bda004d744d63694bbe90e476913a`.
+
+Implemented: `pipeline/storyboard_runtime.py` now renders cue-timed visual objects instead of the six static stage cards. The RAG sidecar has 53 actions, including reveal/highlight/hide actions. Objects use compact vector illustrations; connector reveals trigger short moving data pulses. `visual_stages` was removed. Tests cover action cues and hide-target validation.
+
+CI: Visual explanation engine run #48928203126 succeeded; Growth engine run #48928203204 succeeded. The prior failed runs were corrected (first by restoring the full validator/helper functions after an overly broad replacement, then by matching the application cue to the exact spoken word `assemble`). Do not treat earlier failed runs as latest status.
+
+Critical pending item: no new MP4 has been rendered for this revision. Trigger a render-only workflow run with `action = Dry run (render only, nothing uploaded)` and `script = scripts/what-is-rag.txt` on this exact branch/SHA. The connected GitHub actions do not expose workflow dispatch, so the repository owner must start that run. Then download the artifact, inspect frames across the entire timeline, report exact timestamps and fix/re-render as needed. Do not claim visual acceptance from CI.
+
+
+## Resume note — 2026-12-12: continuous horizontal RAG canvas
+- Continue on existing PR #41 head branch: feature/aination-narration-driven-visuals. Changes were mirrored from the isolated experiment branch to PR #41 to let its existing CI run; do not create another feature branch.
+- RAG storyboard now has one persistent virtual canvas with three horizontal regions (offline indexing, online retrieval, generation). At L08 "query" the camera pans to retrieval; at L12 "language model" it pans to generation. Previously revealed nodes/connectors are never hidden; they move offscreen only due to viewport movement.
+- Removed intro cards; opening is a simple heading. Cross-lane/index and original-question connectors use overhead routing to avoid collisions.
+- Latest PR #41 code commits: runtime a532427, sidecar 078cdba, tests 14545b4. Read live branch head before continuing because subsequent documentation commits may advance it.
+- Structural checks performed: no hide actions; 39 action cues all match dialogue; no same-lane object overlaps; all objects fit lane bounds. These are source-level checks, not execution tests.
+- Mandatory next steps: inspect CI on latest PR #41 head, then run a dry-run Daily AInation Short for scripts/what-is-rag.txt on that branch, retrieve MP4 and review full timeline/contact sheets and pan transitions. Do not call it accepted until the MP4 passes.
+
+
+### CI result — 2026-12-12
+- Latest PR #41 tested head: d6a2006dc1c4dbda10f22b8186dc4e171d7efbbc.
+- Visual explanation engine checks passed (syntax, architecture contract, storyboard runtime 17 tests, caption layout 4 tests, all 48 episode validations): run 48981992244.
+- Growth engine unit tests passed (48 tests): run 48981991990.
+- A literal-newline syntax defect in the first test edit was caught and corrected; subsequent CI is green.
+- Next required action is a render-only Daily AInation Short using script scripts/what-is-rag.txt on this branch. Use action Dry run (render only, nothing uploaded), board style default, leave episode empty. Do not publish.
+- Retrieve the generated MP4 and inspect pan continuity, node/connector persistence, phone readability, narration sync, clipping and transitions before declaring success.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
+
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.

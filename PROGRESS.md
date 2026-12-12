@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-09T19:30:00+05:30
+**Last updated:** 2026-12-12T19:31:00+05:30
 **Current phase:** Repository audit and unified AInation professional-content/visual-engine roadmap.
 **Overall status:** Production automation and content libraries exist on `main`. The visual-engine integration is on `feature/visual-storytelling-engine` / PR #35; CI passed 3/3 at audited head, but user has not approved rendered output. Kinetic caption styling is design-only and has now been preserved on the unified branch. Professional channel strategy is confirmed but not yet fully reflected in config/playbook or existing content.
 
@@ -638,3 +638,42 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Refreshed integration dependencies: PR #35 remains draft/open to `main`; its feature branch is 33 commits ahead and 2 commits behind current `main` (diverged from merge base `0709a69b213b52f8d2c6f073184e9997e97979ab`). Do not merge until the two main-only commits and workflow changes are reviewed/reconciled. PR #36 remains 1 commit ahead of the feature base; PR #37 remains 21 commits ahead. Both still target `feature/visual-storytelling-engine`, so they remain dependent on the PR #35 feature foundation. PR #38 is layered on that same feature foundation. Keep this chain explicit; no retarget, rebase, merge or close action was taken.
 - CI for the latest runtime code-bearing head `657cf94d9d1c731d144f54323e073d60cf5202fd` is confirmed green: Growth engine run 48847198463 and Visual explanation engine run 48847198450. Three later commits through render SHA `bb9b494d` are documentation-only; 12 later commits through current head are also documentation-only. No code rerun is required solely for these doc commits.
 - Next engineering action: add automated frame-by-frame image analysis to the artifact review process (detect unexpected large frame deltas/flicker and out-of-safe-area overlays), without dispatching another render. Then prepare a small, isolated render-workflow hardening proposal: move credential injection behind non-dry-run conditions and suppress failure notifications for explicitly requested dry runs. Do not change workflow behavior or production paths without verifying all callers and tests. No workflow was dispatched in this refresh; no publishing, upload, production-state mutation, merge or PR metadata change was performed.
+
+
+## 2026-12-12 — Narration-driven RAG visual redesign
+
+- Branch: `feature/aination-narration-driven-visuals` (stacked on `feature/aination-storyboard-runtime`).
+- PR: #41, draft, open.
+- Latest code/storyboard commit: `ace52e59e10bda004d744d63694bbe90e476913a`.
+- Replaced static six-stage RAG card renderer with cue-timed object reveals, focused highlights, hide actions, illustrated object glyphs, and animated data pulses.
+- Removed `visual_stages` from `storyboards/rag-architecture.json`; sidecar now defines 53 narration-linked actions.
+- CI passed on latest commit: Visual explanation engine checks run #48928203126; Growth engine tests run #48928203204.
+- Rendered MP4 acceptance is still pending. No fresh dry-run has been started; current GitHub connection exposes read/download actions but no workflow-dispatch action. Do not claim final visual acceptance until an owner-triggered dry run is reviewed.
+
+
+## Continuous horizontal RAG storyboard — 2026-12-12
+- User feedback: earlier parts of the architecture must not disappear when narration advances. If the whole system is too wide for a phone, use multiple consecutive viewport regions on one canvas with a horizontal camera slide.
+- Implemented on PR #41 head branch: persistent objects/connectors, virtual canvas (5.4 units), viewport (1.8 units), cue-timed pans at L08 and L12, viewport clipping, pan bounds validation, card-free opening and overhead connector routes.
+- RAG sidecar contains no hide-object/hide-connector actions. All 39 remaining actions were checked against the script's dialogue cues; no cue mismatches found. Object/lane containment and same-lane overlap checks found no violations.
+- Still pending: actual Python syntax/unit-test run, a new render-only MP4 and detailed visual acceptance. No PR merged and no publishing settings changed.
+
+
+### Validation update — 2026-12-12
+- PR #41 head: d6a2006dc1c4dbda10f22b8186dc4e171d7efbbc.
+- Visual explanation engine checks passed: Python syntax; technical architecture tests; 17 storyboard runtime tests; 4 caption-layout tests; validation of all 48 episode JSON files. Actions run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/48981992244
+- Growth engine unit tests passed (48 tests): https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/48981991990
+- An earlier test run exposed literal newline escape characters in the newly edited test file; corrected before the successful checks. A geometry test was also updated to use the new virtual-canvas width.
+- Structural checks: no hide actions in the RAG sidecar; all 39 cues map to the dialogue; no same-lane node overlaps; all nodes fit their lane bounds.
+- Still pending: owner-triggered render-only dry run and actual MP4 inspection. Passing CI is not visual acceptance.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
+
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.

@@ -327,3 +327,30 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
 - Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
 
+
+
+## 2026-12-12 — Next execution plan: narration-driven RAG visuals
+
+1. Keep PR #41 draft and separate from PR #38; do not merge either yet.
+2. Trigger Daily AInation Short manually with `action = Dry run (render only, nothing uploaded)`, `script = scripts/what-is-rag.txt`, and the intended board style after confirming branch `feature/aination-narration-driven-visuals` and latest SHA `ace52e59e10bda004d744d63694bbe90e476913a`.
+3. Download the generated MP4 artifact directly from that run.
+4. Extract full-timeline frames/contact sheets and inspect transitions, cue alignment, animation motion, object hiding, board density, caption overlap, text readability and phone-safe margins.
+5. Fix concrete defects, rerun CI and render again until the video demonstrates narration-synchronised animation rather than static slides.
+6. Only after visual acceptance, update handoff and consider PR dependency/merge sequencing.
+
+Current blockers: workflow dispatch is not exposed by the connected GitHub actions; an owner-triggered dry run is required. CI is green but is not a substitute for MP4 review.
+
+
+## Visual-engine direction update — 2026-12-12
+
+For complex technical architectures, use one persistent virtual canvas rather than replacing one partial diagram with another. If the full architecture cannot fit legibly on a phone screen, divide it into consecutive horizontal viewport regions and animate a smooth camera pan across the same canvas. Previously revealed nodes/connectors remain in the diagram; they may move outside the current viewport but must not be deleted. Avoid stage cards as a substitute for the actual architecture.
+
+RAG is the acceptance case: offline indexing → online retrieval → grounded answer generation. Horizontal pans must be cue-synchronized; connector paths must remain continuous across viewport boundaries; no label or arrow may overlap or clip. Do not promote the renderer until tests and a new dry-run MP4 pass owner review.
+
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.

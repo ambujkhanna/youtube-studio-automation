@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "storyboard_id": "aination-rag-architecture-v1",
   "episode_id": "what-is-rag",
-  "title": "RAG: offline indexing and online answer generation",
+  "title": "RAG: one continuous architecture from indexing to grounded answer",
   "canvas": {
     "orientation": "portrait",
     "width": 1080,
@@ -18,26 +18,40 @@
       "y": 0.2,
       "width": 0.88,
       "height": 0.68
-    }
+    },
+    "virtual_width": 5.4,
+    "viewport_width": 1.8,
+    "continuity": "persistent-horizontal-pan",
+    "panel_width": 1.8
   },
   "lanes": [
     {
       "id": "offline",
       "label": "OFFLINE · INDEXING",
       "position": {
-        "x": 0.04,
+        "x": 0.02,
         "y": 0.22,
-        "width": 0.92,
+        "width": 1.8,
         "height": 0.31
       }
     },
     {
       "id": "online",
-      "label": "ONLINE · QUESTION → ANSWER",
+      "label": "ONLINE · RETRIEVAL",
       "position": {
-        "x": 0.04,
+        "x": 1.84,
         "y": 0.55,
-        "width": 0.92,
+        "width": 1.9,
+        "height": 0.43
+      }
+    },
+    {
+      "id": "generation",
+      "label": "GENERATION · GROUNDED ANSWER",
+      "position": {
+        "x": 3.66,
+        "y": 0.55,
+        "width": 1.7,
         "height": 0.43
       }
     }
@@ -50,9 +64,9 @@
       "detail": "PDF · web · files",
       "lane": "offline",
       "position": {
-        "x": 0.045,
+        "x": 0.05,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -64,9 +78,9 @@
       "detail": "meaningful passages",
       "lane": "offline",
       "position": {
-        "x": 0.28,
+        "x": 0.51,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -78,9 +92,9 @@
       "detail": "document vectors",
       "lane": "offline",
       "position": {
-        "x": 0.515,
+        "x": 0.97,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -92,9 +106,9 @@
       "detail": "vectors + metadata",
       "lane": "offline",
       "position": {
-        "x": 0.75,
+        "x": 1.43,
         "y": 0.34,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.11
       },
       "initial_state": "hidden"
@@ -106,9 +120,9 @@
       "detail": "natural language",
       "lane": "online",
       "position": {
-        "x": 0.045,
+        "x": 1.95,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -120,9 +134,9 @@
       "detail": "compatible vector space",
       "lane": "online",
       "position": {
-        "x": 0.28,
+        "x": 2.41,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -134,9 +148,9 @@
       "detail": "search index",
       "lane": "online",
       "position": {
-        "x": 0.515,
+        "x": 2.87,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -148,9 +162,9 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 0.53,
-        "y": 0.77,
-        "width": 0.17,
+        "x": 3.14,
+        "y": 0.78,
+        "width": 0.3,
         "height": 0.08
       },
       "initial_state": "hidden",
@@ -163,9 +177,9 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 0.75,
+        "x": 3.33,
         "y": 0.65,
-        "width": 0.2,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -175,11 +189,11 @@
       "kind": "boundary",
       "label": "Application",
       "detail": "assembles question + context",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.75,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 3.92,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -189,11 +203,11 @@
       "kind": "model",
       "label": "Language model",
       "detail": "generates response",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.28,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 4.38,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -203,11 +217,11 @@
       "kind": "output",
       "label": "Answer",
       "detail": "optional source references",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.045,
-        "y": 0.84,
-        "width": 0.2,
+        "x": 4.84,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -252,7 +266,8 @@
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.12
     },
     {
       "id": "c5",
@@ -310,9 +325,10 @@
       "to": "app_boundary",
       "label": "ask",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.22
     },
     {
       "id": "c11",
@@ -320,7 +336,7 @@
       "to": "app_boundary",
       "label": "ctx",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     },
@@ -330,7 +346,7 @@
       "to": "llm",
       "label": "join",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "elbow"
     },
@@ -340,7 +356,7 @@
       "to": "answer",
       "label": "ans",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     }
@@ -369,6 +385,22 @@
       "type": "reveal_connector",
       "target": "c1",
       "order": 3
+    },
+    {
+      "id": "focus01",
+      "line_id": "L04",
+      "cue": "documents",
+      "type": "highlight_object",
+      "target": "source_docs",
+      "order": 42
+    },
+    {
+      "id": "focus02",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "highlight_object",
+      "target": "extract_chunk",
+      "order": 43
     },
     {
       "id": "a04",
@@ -401,6 +433,32 @@
       "type": "reveal_connector",
       "target": "c3",
       "order": 4
+    },
+    {
+      "id": "focus03",
+      "line_id": "L06",
+      "cue": "embedding",
+      "type": "highlight_object",
+      "target": "doc_embed",
+      "order": 44
+    },
+    {
+      "id": "focus04",
+      "line_id": "L06",
+      "cue": "indexed",
+      "type": "highlight_object",
+      "target": "vector_index",
+      "order": 45
+    },
+    {
+      "id": "pan_to_retrieval",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "pan_view",
+      "payload": {
+        "x": 1.8
+      },
+      "order": 1
     },
     {
       "id": "a08",
@@ -449,6 +507,30 @@
       "type": "reveal_connector",
       "target": "c6",
       "order": 6
+    },
+    {
+      "id": "focus05",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "highlight_object",
+      "target": "user_query",
+      "order": 46
+    },
+    {
+      "id": "focus06",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "highlight_object",
+      "target": "query_embed",
+      "order": 47
+    },
+    {
+      "id": "focus07",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "highlight_object",
+      "target": "retriever",
+      "order": 48
     },
     {
       "id": "a14",
@@ -515,6 +597,40 @@
       "order": 8
     },
     {
+      "id": "focus08",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "highlight_object",
+      "target": "rerank",
+      "order": 49
+    },
+    {
+      "id": "focus09",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "highlight_object",
+      "target": "context",
+      "order": 50
+    },
+    {
+      "id": "focus10",
+      "line_id": "L10",
+      "cue": "assemble",
+      "type": "highlight_object",
+      "target": "app_boundary",
+      "order": 51
+    },
+    {
+      "id": "pan_to_generation",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "pan_view",
+      "payload": {
+        "x": 3.6
+      },
+      "order": 1
+    },
+    {
       "id": "a22",
       "line_id": "L12",
       "cue": "language model",
@@ -545,6 +661,22 @@
       "type": "reveal_connector",
       "target": "c13",
       "order": 4
+    },
+    {
+      "id": "focus11",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "highlight_object",
+      "target": "llm",
+      "order": 52
+    },
+    {
+      "id": "focus12",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "highlight_object",
+      "target": "answer",
+      "order": 53
     }
   ],
   "validation": {
@@ -559,150 +691,5 @@
     "noInventedMetrics": true,
     "noDirectModelToVectorStoreEdge": true
   },
-  "intro": {
-    "left_title": "RETRIEVE",
-    "left_detail": "relevant knowledge",
-    "right_title": "GENERATE",
-    "right_detail": "grounded answer"
-  },
-  "visual_stages": [
-    {
-      "id": "overview",
-      "line_id": "L02",
-      "cue": "RAG",
-      "title": "RETRIEVAL-AUGMENTED GENERATION",
-      "subtitle": "Give an AI model access to relevant knowledge at answer time.",
-      "cards": [
-        {
-          "title": "YOUR DATA",
-          "detail": "Documents and trusted sources"
-        },
-        {
-          "title": "RETRIEVE",
-          "detail": "Find the most relevant information"
-        },
-        {
-          "title": "ADD CONTEXT",
-          "detail": "Supply evidence with the question"
-        },
-        {
-          "title": "GENERATE",
-          "detail": "The language model writes an answer"
-        }
-      ]
-    },
-    {
-      "id": "offline-indexing",
-      "line_id": "L04",
-      "cue": "documents",
-      "title": "STAGE 1 · OFFLINE INDEXING",
-      "subtitle": "Prepare your knowledge before anyone asks a question.",
-      "cards": [
-        {
-          "title": "SOURCE DOCUMENTS",
-          "detail": "PDFs · web pages · files"
-        },
-        {
-          "title": "EXTRACT & CHUNK",
-          "detail": "Split text into meaningful passages"
-        },
-        {
-          "title": "CREATE EMBEDDINGS",
-          "detail": "Convert each passage into a vector"
-        },
-        {
-          "title": "VECTOR INDEX",
-          "detail": "Store vectors with metadata"
-        }
-      ]
-    },
-    {
-      "id": "online-retrieval",
-      "line_id": "L08",
-      "cue": "query",
-      "title": "STAGE 2 · ONLINE RETRIEVAL",
-      "subtitle": "Turn the user's question into a search over indexed knowledge.",
-      "cards": [
-        {
-          "title": "USER QUESTION",
-          "detail": "A natural-language request"
-        },
-        {
-          "title": "QUERY EMBEDDING",
-          "detail": "Use the same embedding model"
-        },
-        {
-          "title": "VECTOR SEARCH",
-          "detail": "Find semantically similar chunks"
-        },
-        {
-          "title": "TOP-K RESULTS",
-          "detail": "Keep the most relevant passages"
-        }
-      ]
-    },
-    {
-      "id": "context-assembly",
-      "line_id": "L10",
-      "cue": "top-K",
-      "title": "STAGE 3 · BUILD THE CONTEXT",
-      "subtitle": "Select evidence and combine it with the original question.",
-      "cards": [
-        {
-          "title": "TOP-K PASSAGES",
-          "detail": "A limited set of candidates"
-        },
-        {
-          "title": "OPTIONAL RERANK",
-          "detail": "Reorder by relevance when used"
-        },
-        {
-          "title": "QUESTION + CONTEXT",
-          "detail": "The application assembles the prompt"
-        }
-      ]
-    },
-    {
-      "id": "answer-generation",
-      "line_id": "L12",
-      "cue": "large language model",
-      "title": "STAGE 4 · ANSWER GENERATION",
-      "subtitle": "The model answers using both the question and retrieved context.",
-      "cards": [
-        {
-          "title": "QUESTION + CONTEXT",
-          "detail": "Relevant evidence enters the prompt"
-        },
-        {
-          "title": "LANGUAGE MODEL",
-          "detail": "Generates a grounded response"
-        },
-        {
-          "title": "ANSWER + SOURCES",
-          "detail": "Return the answer and source references"
-        }
-      ]
-    },
-    {
-      "id": "tradeoffs",
-      "line_id": "L14",
-      "cue": "freshness",
-      "title": "WHAT RAG CAN — AND CAN'T — DO",
-      "subtitle": "Better access to knowledge is not a guarantee of correctness.",
-      "cards": [
-        {
-          "title": "FRESHER KNOWLEDGE",
-          "detail": "Update sources without retraining"
-        },
-        {
-          "title": "BETTER GROUNDING",
-          "detail": "Answers can cite retrieved evidence"
-        },
-        {
-          "title": "RETRIEVAL STILL MATTERS",
-          "detail": "Poor sources can still mislead"
-        }
-      ]
-    }
-  ]
+  "opening_label": "ONE CONNECTED RAG PIPELINE"
 }

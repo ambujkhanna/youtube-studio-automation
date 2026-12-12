@@ -77,6 +77,45 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
 - Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
 
+
+
+## Narration-driven RAG visual acceptance (2026-12-12)
+
+- [x] Remove static `visual_stages` card rendering for RAG.
+- [x] Add cue-timed illustrated object reveals and focus highlighting.
+- [x] Add hide-object/hide-connector actions for obsolete information.
+- [x] Animate data pulses on newly revealed connectors.
+- [x] Add tests for narration cue mapping and hide-action validation.
+- [x] Pass visual-engine CI and growth unit tests on `ace52e59e10bda004d744d63694bbe90e476913a`.
+- [ ] Run render-only dry run for `scripts/what-is-rag.txt` on the new branch.
+- [ ] Inspect actual MP4 at phone resolution and log timestamped findings.
+- [ ] Fix any visual defects and repeat render/review until accepted.
+- [ ] Update PR #41 from draft only after rendered output passes review.
+
+
+## 2026-12-12 — Continuous horizontal RAG architecture
+- [x] Replace destructive hide actions in the RAG sidecar with persistent nodes/connectors.
+- [x] Add virtual-canvas coordinates, viewport clipping and eased narration-cued horizontal pans.
+- [x] Arrange indexing, retrieval and generation as adjacent regions of one architecture.
+- [x] Remove opening Retrieve/Generate cards; use a simple title on the continuous canvas.
+- [x] Route cross-section connections overhead to avoid lane-heading and node collisions.
+- [ ] Run Python syntax and storyboard/visual-engine tests on the updated PR #41 head.
+- [ ] Render scripts/what-is-rag.txt in dry-run mode with uploads disabled.
+- [ ] Review the full timeline, pan transitions and connector continuity; fix remaining overlap/clipping.
+- [ ] Compare with a true Remotion POC render separately; run #48974439691 used the Python renderer.
+
+
+## 2026-12-12 — CI passed for continuous horizontal RAG storyboard
+- [x] Python syntax check passed.
+- [x] Technical architecture renderer contract tests passed.
+- [x] Storyboard runtime tests passed (17).
+- [x] Caption layout tests passed (4).
+- [x] All 48 episode JSON files validated.
+- [x] Growth engine unit tests passed (48).
+- [ ] Render-only MP4 on feature/aination-narration-driven-visuals with script scripts/what-is-rag.txt.
+- [ ] Inspect the actual output and refine until horizontal pans and connector continuity are visually accepted.
+
+- [x] Record owner preference: keep YouTube development chat updates short and action-focused; expand only when asked.
 ## D. More expressive on-screen transcript styling (shared, 2026-12-05)
 Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] **Claude:** design and implement a reusable, topic-aware transcript styling system in both channels: mix complementary font styles, emphasize important keywords with colour/highlight treatments, and reveal or accent phrase-level text in sync with dialogue.
@@ -84,3 +123,10 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
 - [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
 
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.

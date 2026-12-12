@@ -988,3 +988,19 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Refreshed integration dependencies: PR #35 remains draft/open to `main`; its feature branch is 33 commits ahead and 2 commits behind current `main` (diverged from merge base `0709a69b213b52f8d2c6f073184e9997e97979ab`). Do not merge until the two main-only commits and workflow changes are reviewed/reconciled. PR #36 remains 1 commit ahead of the feature base; PR #37 remains 21 commits ahead. Both still target `feature/visual-storytelling-engine`, so they remain dependent on the PR #35 feature foundation. PR #38 is layered on that same feature foundation. Keep this chain explicit; no retarget, rebase, merge or close action was taken.
 - CI for the latest runtime code-bearing head `657cf94d9d1c731d144f54323e073d60cf5202fd` is confirmed green: Growth engine run 48847198463 and Visual explanation engine run 48847198450. Three later commits through render SHA `bb9b494d` are documentation-only; 12 later commits through current head are also documentation-only. No code rerun is required solely for these doc commits.
 - Next engineering action: add automated frame-by-frame image analysis to the artifact review process (detect unexpected large frame deltas/flicker and out-of-safe-area overlays), without dispatching another render. Then prepare a small, isolated render-workflow hardening proposal: move credential injection behind non-dry-run conditions and suppress failure notifications for explicitly requested dry runs. Do not change workflow behavior or production paths without verifying all callers and tests. No workflow was dispatched in this refresh; no publishing, upload, production-state mutation, merge or PR metadata change was performed.
+
+
+## 2026-12-12 — User feedback and implementation update
+
+User rejected the static card storyboard: it did not follow narration, lacked meaningful graphical animation, and did not use board whitespace effectively. User also correctly flagged that generic images in a prior assistant summary were not actual MP4 frames. The redesign therefore replaces static stage cards with cue-driven object reveals, focus, hide actions and animated connector pulses. PR #41 is draft on `feature/aination-narration-driven-visuals`; CI is green on `ace52e59e10bda004d744d63694bbe90e476913a`. MP4 review remains pending because a fresh dry-run has not yet been triggered.
+
+
+## 2026-12-12 — Continuous horizontal RAG canvas
+Owner feedback: keep partial architecture elements from disappearing; if a complete architecture is too complex for one screen, use consecutive screens with a continuous horizontal scrolling animation. Implementation now retains all revealed objects/connectors on one virtual canvas and pans the viewport at narration cues. Opening cards removed; cross-lane paths rerouted overhead. Structural checks passed (cue phrases, lane containment, no same-lane node overlap, no hide actions); actual CI and render review remain pending.
+
+
+CI follow-up: the first test edit had escaped newline literals and failed import. Corrected the file and updated geometry bounds for the wider virtual canvas. Latest PR #41 head d6a2006 passed visual-engine checks (17 storyboard tests, 4 caption tests, architecture tests, Python syntax, all 48 episode validations) and growth unit tests (48 tests). Visual acceptance is still pending a new dry-run MP4.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
