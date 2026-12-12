@@ -188,15 +188,18 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             (x0,y0),(x1,y1)=connector_anchors(geom[con["from"]],geom[con["to"]])
             col="#D97706" if con.get("kind")=="optional" else ("#1769C2" if cid in active_c else "#70849D")
             path=skia_module.Path(); path.moveTo(x0,y0)
+            route_y=None
             if con.get("route")=="elbow":
                 mid=(y0+y1)/2; path.lineTo(x0,mid); path.lineTo(x1,mid)
+            elif con.get("route")=="overhead":
+                route_y=min(y0,y1)-bh*.14; path.lineTo(x0,route_y); path.lineTo(x1,route_y)
             path.lineTo(x1,y1); c.drawPath(path,paint(col,.95,5))
             ang=math.atan2(y1-y0,x1-x0); ah=14
             tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
             if con.get("label"):
                 # Compact opaque chips keep connector captions out of adjacent nodes.
                 lx=(x0+x1)/2 + con.get("label_dx",0)
-                ly=(y0+y1)/2 - 24 + con.get("label_dy",0)
+                ly=(route_y-24 if route_y is not None else (y0+y1)/2 - 24) + con.get("label_dy",0)
                 label=con["label"]
                 chip_w=min(46,max(28,len(label)*6+8))
                 chip=skia_module.RRect.MakeRectXY(
