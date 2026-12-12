@@ -482,3 +482,47 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Both original feature PRs are being superseded by one consolidated PR; neither is being merged into `main`.
 - Important: this is consolidation of the two prototypes, not completion of the new storyboard-driven engine. The current token and RAG renderers remain interim scene builders. Persistent scene state, fixed-coordinate graph layouts, draw/reveal actions and formal multi-lane architecture rendering remain to be designed and implemented.
 - Next acceptance gate: CI plus actual render-only MP4 reviews for both tokenization and RAG. No publishing/upload workflow was dispatched.
+
+
+## 2026-12-09 (Asia/Kolkata) — AInation editorial foundation started
+
+- Created branch `feature/aination-editorial-foundation` from the current `feature/visual-storytelling-engine` integration branch (33 commits ahead of `main`, 0 behind at branch comparison).
+- Updated `channels/aination-studio/channel.config.json` to reflect the confirmed professional AI/technology engineering audience, hybrid Shorts + detailed-video format, five content pillars, technical-depth requirements and evidence-led editorial rules. Existing publishing/privacy, metadata, budget and voice/brand settings were preserved. The config remains reference-only; live pipeline behaviour does not consume it.
+- Added `docs/AINATION_EDITORIAL_PLAYBOOK.md` with the channel promise, audience, pillars, repeatable formats, technical-depth rubric, visual direction, research standards, idea scoring and approval gates.
+- This is a strategy/documentation foundation only. No production renderer, script library, workflow, publishing setting, secret, credential or state file was changed.
+- Not yet complete: audit/inventory of all 48 numbered Shorts, 8 long-form episodes and 20 custom scripts; first-series selection; storyboard schema; RAG pilot storyboard; rendered MP4 review.
+- No local test suite or MP4 render was run in this step. Do not treat the visual engine as accepted.
+
+### Next actions
+1. Review the editorial playbook and confirm the positioning/depth rubric.
+2. Inventory existing content (retain/deepen/rewrite/combine/retire with rationale) and map it to the five pillars.
+3. Approve the first learning sequence and RAG pilot brief.
+4. Define the storyboard data contract and deterministic layout tests before adding renderer complexity.
+5. Render-only RAG proof; inspect the actual MP4 before further expansion.
+
+
+## 2026-12-09 — AInation content inventory and RAG storyboard brief
+
+- Inspected all numbered episode JSON entries ep002–ep048 (ep001 is represented in the episode README/pilot material), all eight long-form episode JSON files L01–L08, the episode/script README guidance, the 20 numbered AI-concepts scripts and the additional RAG/tokenization/SLM/local-inference drafts.
+- Added `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` with per-item initial dispositions, duplicate-topic warnings, a proposed professional engineering learning sequence, a RAG editorial gap list and a two-lane storyboard acceptance brief.
+- Key finding: current numbered Shorts and long-form library is largely broad AI literacy/consumer-facing content. The 20 custom AI-concept scripts are the strongest technical seed set, but remain short dialogue drafts rather than source-backed technical packages.
+- Repeated topics explicitly flagged include hallucinations, deepfakes, privacy, context/long-chat memory, RAG/PDF reading, agents and LLM/tokenization foundations.
+- Recommended visual-engine proof order: RAG first (offline indexing + online retrieval/generation lanes), tokenization second (progressive split and ordered token sequence). This is a visual-engine test order, not a final publishing sequence.
+- No existing content was changed or deleted. No tests, workflow dispatch or MP4 render was run. No state/secrets/OAuth/upload/schedule changes.
+- Pending owner review: inventory dispositions and proposed learning sequence. RAG sources and storyboard schema still need implementation/fact-check before rendering.
+
+
+## 2026-12-09 — RAG storyboard contract drafted
+
+- Added `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md`: explicit persistent object, directed connector, fixed lane/layout and narration-cued action contract; migration and acceptance rules included.
+- Added `storyboards/rag-architecture.json`: first two-lane RAG storyboard draft with offline indexing and online retrieval/generation objects, cross-lane index lookup, context assembly boundary and optional reranking. Cue actions were aligned to the existing 12-line `scripts/what-is-rag.txt`.
+- Added an initial research source register to the content inventory: original Lewis et al. NeurIPS paper, Microsoft Learn RAG guide, UK Government RAG workflow note and Microsoft Azure Architecture Center retrieval/reranking guide.
+- Important limitation: storyboard JSON is a proposal/example only. The current production renderer does not consume it. No schema validator, renderer adapter, CI test or MP4 render has been implemented yet.
+- Next: validate storyboard semantics (IDs, lanes, geometry, connector endpoints, action cue/line mapping and required RAG invariants); then implement a small adapter behind an opt-in path. Do not replace existing architecture renderer yet.
+
+
+### RAG storyboard draft consistency check — 2026-12-09
+
+- Parsed the JSON sample and checked unique IDs, lane references, normalized object bounds, connector endpoint references, action targets and action cue text against the current 15 spoken lines in `scripts/what-is-rag.txt`.
+- Result: 12 objects, 13 connectors and 25 actions; no errors in those manual structural/cue checks.
+- This was an inline consistency check only, not a committed reusable validator or CI test. It does not establish visual layout quality or renderer compatibility.

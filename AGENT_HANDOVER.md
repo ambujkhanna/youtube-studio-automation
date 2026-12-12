@@ -213,3 +213,50 @@ The user previously shared three external skill repositories:
 Their README/LICENSE files have been inspected; they are GitHub projects, not installed skills in this ChatGPT runtime. Do not claim they are in use. Review compatibility, dependencies, privacy, external API/key needs, and licensing before adapting them into the Windows project. Their detailed status is in CONVERSATION.md.
 
 No genuine video-generation/character-rigging/lip-sync renderer was available in the current ChatGPT session, so the user's requested new reference-matching sample video has not been generated. Do not fake it with still images. Evaluate real render/generation options, preserve ₹0 recurring spend unless approved, and require review of a genuine pilot before public publishing.
+
+
+---
+
+## Current handoff — 2026-12-09 (Asia/Kolkata)
+
+**Active implementation branch:** `feature/aination-editorial-foundation`  
+**Base:** `feature/visual-storytelling-engine` (PR #35; draft; not approved to merge)  
+**Documentation PRs:** #36 (AInation plan, based on the visual integration branch) and #37 (CurioKids plan in its own repository). Neither should be assumed merged.
+
+### What changed in this step
+- `channels/aination-studio/channel.config.json`: updated the reference-only editorial positioning, audience, hybrid format, five pillars and technical quality requirements. Preserved publishing and operational settings.
+- `docs/AINATION_EDITORIAL_PLAYBOOK.md`: new professional AI/technology editorial playbook.
+- No renderer or workflow code changed. No MP4 rendered or inspected. No state/secrets/OAuth/upload settings changed.
+
+### Resume instructions
+1. Read `docs/AINATION_EDITORIAL_PLAYBOOK.md`, `docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md`, `docs/TECHNICAL_ARCHITECTURE_VISUALS.md` and `docs/TRANSCRIPT_STYLING_PLAN.md`.
+2. Review current RAG source script `scripts/what-is-rag.txt`; it is an initial draft and must be fact-checked and storyboarded before it is treated as production-ready.
+3. Audit existing content: 48 numbered Shorts, 8 long-form videos and 20 custom scripts. Produce a categorized inventory; do not mass-rewrite.
+4. Design the storyboard schema before expanding `pipeline/scenes.py`. Existing `pipeline/visual_planner.py` remains keyword/regex based; the current architecture renderer is a simple horizontal flow, not the desired persistent multi-lane visual system.
+5. Implement one small RAG vertical slice, run tests and a render-only workflow, inspect the MP4 end-to-end, and report concrete frame/timestamp issues. Do not claim visual acceptance until the owner reviews it.
+6. Keep PR #35 draft and do not merge to `main` without actual MP4 approval. Keep CurioKids work separate.
+
+### Known operational boundaries
+- `channel.config.json` is reference-only and is not consumed by the live pipeline.
+- Keep uploads Private; do not dispatch publishing actions as tests.
+- Do not change OAuth tokens, secrets, schedules, state files or social destinations.
+- No paid APIs or recurring spend without explicit approval.
+- CI success is not visual approval.
+
+
+### Content audit handoff — 2026-12-09
+
+Read `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md` before choosing the next content task. The audit inspected episode JSON ep002–ep048, long L01–L08 and the numbered concept scripts. It did not fact-check every catalogue episode or inspect their rendered MP4s.
+
+**RAG storyboard constraints:** separate offline indexing from online query/retrieval; keep persistent index visible; show application/orchestrator executing retrieval and context assembly; connect query/context to LLM; treat metadata filtering, reranking and source citations as optional/configuration-dependent; never invent similarity scores or vector IDs. Keep stable object positions/topology and progressive narration-synced reveal. Preserve Dad–Teen and AInation studio set.
+
+**Do not proceed to broad renderer refactor yet.** First fact-check/source-map the RAG script, write the storyboard data file/schema and topology tests, then render a single render-only pilot. No upload.
+
+
+### Storyboard sidecar status — 2026-12-09
+
+- Read `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` and `storyboards/rag-architecture.json`.
+- This is a proposed sidecar format, not live renderer functionality.
+- RAG sample action line IDs map to the existing 12 spoken lines as `L01`–`L12`; cue phrases must be checked against the exact source dialogue.
+- Before rendering, implement validator checks: unique IDs; all lane/object/connector references resolve; normalized bounds stay inside the canvas/board region; connector endpoints differ; action targets exist and match action type; line IDs/cues resolve; order is deterministic; required RAG lane/index/context/app-boundary invariants hold.
+- Then build only an opt-in adapter and one RAG render-only test. Do not refactor all existing scenes or alter default production behaviour.
