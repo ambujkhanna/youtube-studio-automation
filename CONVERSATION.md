@@ -993,3 +993,7 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 ## 2026-12-12 — User feedback and implementation update
 
 User rejected the static card storyboard: it did not follow narration, lacked meaningful graphical animation, and did not use board whitespace effectively. User also correctly flagged that generic images in a prior assistant summary were not actual MP4 frames. The redesign therefore replaces static stage cards with cue-driven object reveals, focus, hide actions and animated connector pulses. PR #41 is draft on `feature/aination-narration-driven-visuals`; CI is green on `ace52e59e10bda004d744d63694bbe90e476913a`. MP4 review remains pending because a fresh dry-run has not yet been triggered.
+
+
+## 2026-12-12 — Continuous horizontal RAG canvas
+Owner feedback: keep partial architecture elements from disappearing; if a complete architecture is too complex for one screen, use consecutive screens with a continuous horizontal scrolling animation. Implementation now retains all revealed objects/connectors on one virtual canvas and pans the viewport at narration cues. Opening cards removed; cross-lane paths rerouted overhead. Structural checks passed (cue phrases, lane containment, no same-lane node overlap, no hide actions); actual CI and render review remain pending.
