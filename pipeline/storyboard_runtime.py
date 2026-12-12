@@ -180,20 +180,8 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
             E.big_text(c,lane["label"].upper(),x+w/2,y+34,27,"#38516F",w-32,lines=1,min_size=20)
-        intro=data.get("intro",{})
-        if intro and not visible_o:
-            cy=by+bh*0.49
-            card_w=bw*0.34; card_h=bh*0.22
-            for cx,label,detail,fill in (
-                (bx+bw*0.29,intro.get("left_title","RETRIEVE"),intro.get("left_detail","relevant knowledge"),"#EAF3FF"),
-                (bx+bw*0.71,intro.get("right_title","GENERATE"),intro.get("right_detail","grounded answer"),"#FFF2E8")):
-                rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(cx-card_w/2,cy-card_h/2,card_w,card_h),18,18)
-                c.drawRRect(rr,paint("#26364B",.12))
-                c.drawRRect(rr,paint(fill,.98))
-                c.drawRRect(rr,paint("#8EA8C8",1,3))
-                E.big_text(c,label,cx,cy-5,34,"#1E2D44",card_w-18,lines=1,min_size=24)
-                E.big_text(c,detail,cx,cy+34,20,"#53657D",card_w-18,lines=1,min_size=15)
-            E.big_text(c,"→",bx+bw/2,cy+4,44,"#1769C2",70,lines=1,min_size=36)
+        if not visible_o:
+            E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
             con=connectors[cid]
             if con["from"] not in geom or con["to"] not in geom: continue
