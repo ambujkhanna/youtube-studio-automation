@@ -1,7 +1,7 @@
 """Opt-in renderer for AInation persistent storyboard sidecars (contract v0.1)."""
 import json, os, re, math
 KINDS={"document","process","model","store","actor","data","boundary","output","note"}
-ACTION_TYPES={"reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note"}
+ACTION_TYPES={"reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note","pan_view"}
 CONNECTOR_KINDS={"data","control","reference","optional"}
 
 def validate(data):
@@ -10,7 +10,7 @@ def validate(data):
         if key not in data: errors.append("missing "+key)
     if errors: return errors
     if data["schema_version"]!="0.1": errors.append("unsupported schema_version")
-    lanes={x.get("id"):x for x in data["lanes"]}
+    virtual_width=float(data.get("canvas",{}).get("virtual_width",1.0))\n    viewport_width=float(data.get("canvas",{}).get("viewport_width",1.0))\n    if virtual_width < 1 or viewport_width <= 0 or viewport_width > virtual_width: errors.append("invalid virtual canvas/viewport width")\n    lanes={x.get("id"):x for x in data["lanes"]}
     objects={x.get("id"):x for x in data["objects"]}
     connectors={x.get("id"):x for x in data["connectors"]}
     if len(lanes)!=len(data["lanes"]): errors.append("duplicate lane id")
@@ -24,7 +24,7 @@ def validate(data):
         if obj.get("lane") not in lanes: errors.append(f"{oid}: unknown lane")
         p=obj.get("position",{}); vals=[p.get(k) for k in ("x","y","width","height")]
         if not all(isinstance(v,(int,float)) for v in vals): errors.append(f"{oid}: position values must be numeric")
-        elif p["width"]<=0 or p["height"]<=0 or p["x"]<0 or p["y"]<0 or p["x"]+p["width"]>1 or p["y"]+p["height"]>1: errors.append(f"{oid}: position is outside normalized canvas")
+        elif p["width"]<=0 or p["height"]<=0 or p["x"]<0 or p["y"]<0 or p["x"]+p["width"]>virtual_width or p["y"]+p["height"]>1: errors.append(f"{oid}: position is outside normalized canvas")
         if not obj.get("label"): errors.append(f"{oid}: label is required")
     for con in data["connectors"]:
         cid=con.get("id","?")
@@ -51,7 +51,7 @@ def validate(data):
         if typ not in ACTION_TYPES: errors.append(f"{aid}: unsupported action type")
         if typ in ("reveal_object","hide_object","highlight_object","update_label") and target not in objects: errors.append(f"{aid}: unknown object target")
         if typ in ("reveal_connector","hide_connector","highlight_connector","send_packet") and target not in connectors: errors.append(f"{aid}: unknown connector target")
-        if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")
+        if typ=="show_note" and not a.get("payload",{}).get("text"): errors.append(f"{aid}: show_note needs payload.text")\n        if typ=="pan_view":\n            px=a.get("payload",{}).get("x")\n            if not isinstance(px,(int,float)) or px<0 or px>max(0,virtual_width-viewport_width): errors.append(f"{aid}: pan_view x is outside the virtual canvas")
         if not re.fullmatch(r"L\d{2,}",str(a.get("line_id",""))): errors.append(f"{aid}: line_id must look like L04")
         if not isinstance(a.get("order"),int): errors.append(f"{aid}: order must be an integer")
     return errors
@@ -156,9 +156,9 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; geom[oid]=(bx+(p["x"]+p["width"]/2)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw),max(72,p["height"]*bh))
+            p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw/viewport_width),max(72,p["height"]*bh))
         for lane in data["lanes"]:
-            p=lane["position"]; x,y,w,h=bx+p["x"]*bw,by+p["y"]*bh,p["width"]*bw,p["height"]*bh
+            p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
             E.big_text(c,lane["label"].upper(),x+w/2,y+34,27,"#38516F",w-32,lines=1,min_size=20)
@@ -243,4 +243,4 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             x,y=pos
             pulse=1.0+0.35*max(0.0,1.0-(t-at)/.9)
             c.drawCircle(x,y,15*pulse,paint("#F59E0B",.22)); c.drawCircle(x,y,7*pulse,paint("#F59E0B"))
-    add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
+        c.restore()\n    add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
