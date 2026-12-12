@@ -46,11 +46,17 @@ def validate(data):
         if not 2 <= len(stage.get("cards",[])) <= 4: errors.append(f"{sid}: visual stage must have 2 to 4 cards")
         for card in stage.get("cards",[]):
             if not card.get("title"): errors.append(f"{sid}: every card needs a title")
-    seen=set()
+    seen=set(); last_order_by_line={}
     for a in data["actions"]:
         aid=a.get("id","?")
         if aid in seen: errors.append("duplicate action id "+aid)
         seen.add(aid); typ=a.get("type"); target=a.get("target")
+        line_id=a.get("line_id"); order=a.get("order")
+        if isinstance(order,int):
+            previous=last_order_by_line.get(line_id)
+            if previous is not None and order <= previous:
+                errors.append(f"{line_id}: action order must be unique and increasing")
+            last_order_by_line[line_id]=order
         if typ not in ACTION_TYPES: errors.append(f"{aid}: unsupported action type")
         if typ in ("reveal_object","hide_object","highlight_object","update_label") and target not in objects: errors.append(f"{aid}: unknown object target")
         if typ in ("reveal_connector","hide_connector","highlight_connector","send_packet") and target not in connectors: errors.append(f"{aid}: unknown connector target")
