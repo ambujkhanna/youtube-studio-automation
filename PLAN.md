@@ -339,3 +339,15 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 6. Only after visual acceptance, update handoff and consider PR dependency/merge sequencing.
 
 Current blockers: workflow dispatch is not exposed by the connected GitHub actions; an owner-triggered dry run is required. CI is green but is not a substitute for MP4 review.
+
+
+## CONTROLLED PIVOT — Remotion RAG proof of concept (2026-12-12)
+
+1. Finish and retrieve baseline run #48929263639 on `feature/aination-narration-driven-visuals`; verify actual SHA, action/script inputs and artifact before judging it. It was still in progress at last check; do not claim completion.
+2. Review baseline MP4 on the full timeline and record timestamped strengths/defects. Preserve current Python/Skia output as comparison baseline.
+3. Only after baseline review, implement an isolated 15–20 second Remotion/React RAG online-retrieval scene under `experiments/remotion-rag-poc/`, branch `experiment/remotion-rag-poc`.
+4. Compare identical narration/audio, 1080x1920, 24 fps and same factual sequence. Evaluate sync, explanatory clarity, actual motion, technical accuracy, mobile readability, continuity, render time, memory, artifact size and licensing.
+5. Keep all existing PRs #35, #36, #37, #38 and #41 open and unmerged. No production/default-branch or publishing-workflow changes.
+6. Make a renderer decision only after side-by-side MP4 evidence and owner playback.
+
+POC specification: `experiments/remotion-rag-poc/README.md`.
