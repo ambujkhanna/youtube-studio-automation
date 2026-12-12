@@ -41,3 +41,18 @@ The RAG episode no longer uses the six static stage-card layouts. Its storyboard
 - Static visual_stages cards have been removed from the RAG sidecar.
 
 Acceptance remains blocked until the workflow runs tests and a new MP4 is rendered. Review the output at phone resolution for actual animation, cue alignment, collisions, board/caption interference, and timing. Do not claim visual acceptance from unit tests alone.
+
+
+## Continuous horizontal RAG canvas — 2026-12-12
+
+The RAG sidecar now uses a persistent virtual canvas rather than hiding the offline diagram when online retrieval begins.
+
+- Virtual canvas width: 5.4 normalized units; viewport width: 1.8 units.
+- Three adjacent regions: offline indexing, online retrieval, and answer generation.
+- Narration cues L08 ("query") and L12 ("language model") trigger eased horizontal camera pans.
+- Previously revealed nodes/connectors remain in the scene graph and move off-screen only because the viewport pans. The RAG sidecar has no hide-object or hide-connector actions.
+- Opening cards were removed; a simple heading appears before the first visual reveal.
+- The original-question-to-application and index-to-retriever connectors use overhead routing to avoid node/heading collisions.
+- Drawing is clipped to the board viewport; camera targets are validated against virtual canvas bounds.
+
+Implementation is not visually accepted until Python syntax/unit tests pass and a new render-only MP4 confirms continuity, readable labels, no clipping/overlap, and narration-synchronized camera movement.
