@@ -880,3 +880,11 @@ _Last updated: 2026-12-13T01:04:46+05:30_
 - PR #35 remains open/draft. The feature branch is 234 commits ahead of main and 0 behind as of the last compare before the three code commits; refresh counts before any future integration discussion.
 
 _Last updated: 2026-12-13T01:20:00+05:30_
+
+### Final refresh — 2026-12-13
+
+- PR #35 head is now `bc30e118d278b2fbbb6f0f843f3e88e0fbc70311` (documentation-only commits after the tested code head); PR remains open/draft. Live compare: 243 commits ahead of `main`, 0 behind. This supersedes the earlier 234-ahead estimate recorded above.
+- Unit test log for code head `22a8e6fcc7c6febe7f4625f431da3650d2ea3854` confirms 61 tests passed, including the new action-order regression. Visual-engine and planner checks also passed on that exact code head.
+- No current continuous-pan MP4 is available for acceptance. Do not merge PR #35 until a fresh render of the current code is reviewed by the owner.
+
+_Last updated: 2026-12-13T01:24:00+05:30_
