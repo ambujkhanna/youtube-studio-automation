@@ -1,0 +1,106 @@
+import copy, json, os, sys, unittest
+sys.path.insert(0,os.path.join(os.path.dirname(__file__),"..","pipeline"))
+import storyboard_runtime
+class StoryboardRuntimeTests(unittest.TestCase):
+ def test_channel_episode_state_files_are_valid_json(self):
+  root=os.path.join(os.path.dirname(__file__),"..")
+  for rel in ("custom/state.json","episodes/state.json"):
+   with self.subTest(path=rel):
+    with open(os.path.join(root,rel),encoding="utf-8") as f: json.load(f)
+ @classmethod
+ def setUpClass(cls):
+  path=os.path.join(os.path.dirname(__file__),"..","storyboards","rag-architecture.json")
+  with open(path,encoding="utf-8") as f: cls.data=json.load(f)
+ def test_rag_sidecar_validates(self): self.assertEqual(storyboard_runtime.validate(self.data),[])
+ def test_unknown_endpoint_rejected(self):
+  d=copy.deepcopy(self.data); d["connectors"][0]["to"]="missing"
+  self.assertTrue(any("unknown connector endpoint" in e for e in storyboard_runtime.validate(d)))
+ def test_hide_actions_validate_object_and_connector_targets(self):
+  d=copy.deepcopy(self.data)
+  d["actions"].append({"id":"hide_test","line_id":"L08","cue":"query","type":"hide_object","target":"source_docs","order":99})
+  d["actions"].append({"id":"hide_link_test","line_id":"L08","cue":"query","type":"hide_connector","target":"c1","order":100})
+  self.assertEqual(storyboard_runtime.validate(d),[])
+  d["actions"][-1]["target"]="missing"
+  self.assertTrue(any("unknown connector target" in e for e in storyboard_runtime.validate(d)))
+ def test_duplicate_object_rejected(self):
+  d=copy.deepcopy(self.data); d["objects"].append(copy.deepcopy(d["objects"][0]))
+  self.assertTrue(any("duplicate object id" in e for e in storyboard_runtime.validate(d)))
+ def test_geometry_bounds_rejected(self):
+  d=copy.deepcopy(self.data); d["objects"][0]["position"]["x"]=self.data["canvas"]["virtual_width"]
+  self.assertTrue(any("outside normalized canvas" in e for e in storyboard_runtime.validate(d)))
+ def test_missing_action_target_rejected(self):
+  d=copy.deepcopy(self.data); d["actions"][0]["target"]="missing"
+  self.assertTrue(any("unknown object target" in e for e in storyboard_runtime.validate(d)))
+ def test_action_line_ids_and_orders_are_valid(self):
+  self.assertTrue(all(a["line_id"].startswith("L") and a["order"] > 0 for a in self.data["actions"]))
+  self.assertEqual(len({a["id"] for a in self.data["actions"]}),len(self.data["actions"]))
+ def test_connector_anchors_touch_node_edges_not_centres(self):
+  start,end=storyboard_runtime.connector_anchors((0,0,100,60),(200,0,80,40))
+  self.assertEqual(start,(50,0))
+  self.assertEqual(end,(160,0))
+ def test_rag_nodes_fit_inside_lanes_without_overlapping(self):
+  lanes={x["id"]:x["position"] for x in self.data["lanes"]}
+  for obj in self.data["objects"]:
+   p=obj["position"]; lane=lanes[obj["lane"]]
+   self.assertGreaterEqual(p["x"],lane["x"])
+   self.assertGreaterEqual(p["y"],lane["y"])
+   self.assertLessEqual(p["x"]+p["width"],lane["x"]+lane["width"])
+   self.assertLessEqual(p["y"]+p["height"],lane["y"]+lane["height"])
+  for i,a in enumerate(self.data["objects"]):
+   for b in self.data["objects"][i+1:]:
+    if a["lane"] != b["lane"]: continue
+    p,q=a["position"],b["position"]
+    overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
+    overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
+    self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
+ def test_rag_uses_narration_timed_visual_actions_not_static_stage_cards(self):
+  script_path=os.path.join(os.path.dirname(__file__),"..","scripts","what-is-rag.txt")
+  with open(script_path,encoding="utf-8") as f: script=f.read().split("---",1)[1]
+  dialogue=[line.split(": ",1)[1] for line in script.splitlines() if line.startswith(("DAD: ","TEEN: "))]
+  self.assertNotIn("visual_stages",self.data)
+  self.assertFalse(any(a["type"].startswith("hide_") for a in self.data["actions"]))
+  self.assertEqual(self.data["canvas"]["continuity"],"persistent-horizontal-pan")
+  self.assertEqual([a["payload"]["x"] for a in self.data["actions"] if a["type"]=="pan_view"],[1.8,3.6])
+  self.assertTrue(all(o["position"]["x"]+o["position"]["width"]<=self.data["canvas"]["virtual_width"] for o in self.data["objects"]))
+  self.assertTrue(any(a["type"]=="highlight_object" for a in self.data["actions"]))
+  for action in self.data["actions"]:
+   i=int(action["line_id"][1:])-1
+   self.assertIn(action["cue"].lower(),dialogue[i].lower())
+  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note","pan_view") for a in self.data["actions"]))
+ def test_staged_arrows_terminate_at_card_edges(self):
+  start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
+  self.assertEqual(start,(50,0))
+  self.assertEqual(end,(150,0))
+ def test_active_visual_stage_advances_only_after_its_cue(self):
+  times=[4.0,16.0,26.0,43.0]
+  self.assertIsNone(storyboard_runtime.active_visual_stage(times,3.9))
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,4.0),0)
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,25.9),1)
+  self.assertEqual(storyboard_runtime.active_visual_stage(times,26.0),2)
+ def test_rag_storyboard_has_opening_overview_before_first_cue(self):
+  self.assertEqual(self.data["opening_label"],"ONE CONNECTED RAG PIPELINE")
+  self.assertNotIn("intro",self.data)
+  self.assertTrue(all(a["line_id"] != "L01" for a in self.data["actions"]))
+  self.assertEqual(self.data["actions"][0]["line_id"],"L04")
+ def test_pan_view_actions_validate_virtual_canvas_bounds(self):
+  d=copy.deepcopy(self.data); d["actions"].append({"id":"bad_pan","line_id":"L08","cue":"query","type":"pan_view","payload":{"x":99},"order":999})
+  self.assertTrue(any("pan_view x is outside" in e for e in storyboard_runtime.validate(d)))
+ def test_packet_position_expires_after_flight(self):
+  self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
+  self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
+ def test_episode_number_prefix_is_removed_before_matching_sidecar(self):
+  from unittest.mock import patch
+  episode={"id":"ep014-s-what-is-rag","slug":"ep014-s-what-is-rag"}
+  with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
+   self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
+ def test_load_for_episode_is_independent_of_working_directory(self):
+  import tempfile
+  from unittest.mock import patch
+  from contextlib import chdir
+  episode={"id":"s-what-is-rag","slug":"what-is-rag"}
+  with tempfile.TemporaryDirectory() as other_dir:
+   with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
+    with chdir(other_dir):
+     self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
+
+if __name__=="__main__": unittest.main()

@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "storyboard_id": "aination-rag-architecture-v1",
   "episode_id": "what-is-rag",
-  "title": "RAG: offline indexing and online answer generation",
+  "title": "RAG: one continuous architecture from indexing to grounded answer",
   "canvas": {
     "orientation": "portrait",
     "width": 1080,
@@ -18,27 +18,41 @@
       "y": 0.2,
       "width": 0.88,
       "height": 0.68
-    }
+    },
+    "virtual_width": 5.4,
+    "viewport_width": 1.8,
+    "continuity": "persistent-horizontal-pan",
+    "panel_width": 1.8
   },
   "lanes": [
     {
       "id": "offline",
       "label": "OFFLINE · INDEXING",
       "position": {
-        "x": 0.08,
-        "y": 0.23,
-        "width": 0.84,
-        "height": 0.29
+        "x": 0.02,
+        "y": 0.22,
+        "width": 1.8,
+        "height": 0.31
       }
     },
     {
       "id": "online",
-      "label": "ONLINE · QUESTION → ANSWER",
+      "label": "ONLINE · RETRIEVAL",
       "position": {
-        "x": 0.08,
-        "y": 0.56,
-        "width": 0.84,
-        "height": 0.29
+        "x": 1.84,
+        "y": 0.55,
+        "width": 1.9,
+        "height": 0.43
+      }
+    },
+    {
+      "id": "generation",
+      "label": "GENERATION · GROUNDED ANSWER",
+      "position": {
+        "x": 3.66,
+        "y": 0.55,
+        "width": 1.7,
+        "height": 0.43
       }
     }
   ],
@@ -50,10 +64,10 @@
       "detail": "PDF · web · files",
       "lane": "offline",
       "position": {
-        "x": 0.1,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.05,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -64,10 +78,10 @@
       "detail": "meaningful passages",
       "lane": "offline",
       "position": {
-        "x": 0.31,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.51,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -78,10 +92,10 @@
       "detail": "document vectors",
       "lane": "offline",
       "position": {
-        "x": 0.52,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 0.97,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -92,10 +106,10 @@
       "detail": "vectors + metadata",
       "lane": "offline",
       "position": {
-        "x": 0.74,
-        "y": 0.32,
-        "width": 0.16,
-        "height": 0.1
+        "x": 1.43,
+        "y": 0.34,
+        "width": 0.38,
+        "height": 0.11
       },
       "initial_state": "hidden"
     },
@@ -106,9 +120,9 @@
       "detail": "natural language",
       "lane": "online",
       "position": {
-        "x": 0.1,
+        "x": 1.95,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -120,9 +134,9 @@
       "detail": "compatible vector space",
       "lane": "online",
       "position": {
-        "x": 0.31,
+        "x": 2.41,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -134,9 +148,9 @@
       "detail": "search index",
       "lane": "online",
       "position": {
-        "x": 0.52,
+        "x": 2.87,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -148,10 +162,10 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 0.52,
-        "y": 0.79,
-        "width": 0.16,
-        "height": 0.07
+        "x": 3.14,
+        "y": 0.78,
+        "width": 0.3,
+        "height": 0.08
       },
       "initial_state": "hidden",
       "style": "optional"
@@ -163,9 +177,9 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 0.73,
+        "x": 3.33,
         "y": 0.65,
-        "width": 0.16,
+        "width": 0.38,
         "height": 0.1
       },
       "initial_state": "hidden"
@@ -175,12 +189,12 @@
       "kind": "boundary",
       "label": "Application",
       "detail": "assembles question + context",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.73,
-        "y": 0.79,
-        "width": 0.16,
-        "height": 0.07
+        "x": 3.92,
+        "y": 0.65,
+        "width": 0.38,
+        "height": 0.08
       },
       "initial_state": "hidden"
     },
@@ -189,11 +203,11 @@
       "kind": "model",
       "label": "Language model",
       "detail": "generates response",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.1,
-        "y": 0.87,
-        "width": 0.2,
+        "x": 4.38,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -203,11 +217,11 @@
       "kind": "output",
       "label": "Answer",
       "detail": "optional source references",
-      "lane": "online",
+      "lane": "generation",
       "position": {
-        "x": 0.4,
-        "y": 0.87,
-        "width": 0.2,
+        "x": 4.84,
+        "y": 0.65,
+        "width": 0.38,
         "height": 0.08
       },
       "initial_state": "hidden"
@@ -228,7 +242,7 @@
       "id": "c2",
       "from": "extract_chunk",
       "to": "doc_embed",
-      "label": "chunks",
+      "label": "chunk",
       "kind": "data",
       "lane": "offline",
       "initial_state": "hidden",
@@ -238,7 +252,7 @@
       "id": "c3",
       "from": "doc_embed",
       "to": "vector_index",
-      "label": "vectors + metadata",
+      "label": "vec",
       "kind": "data",
       "lane": "offline",
       "initial_state": "hidden",
@@ -248,17 +262,18 @@
       "id": "c4",
       "from": "vector_index",
       "to": "retriever",
-      "label": "indexed candidates",
+      "label": "index",
       "kind": "data",
       "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.12
     },
     {
       "id": "c5",
       "from": "user_query",
       "to": "query_embed",
-      "label": "question",
+      "label": "ask",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -268,7 +283,7 @@
       "id": "c6",
       "from": "query_embed",
       "to": "retriever",
-      "label": "query vector",
+      "label": "qvec",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -278,7 +293,7 @@
       "id": "c7",
       "from": "retriever",
       "to": "rerank",
-      "label": "candidate passages",
+      "label": "topK",
       "kind": "optional",
       "lane": "online",
       "initial_state": "hidden",
@@ -288,7 +303,7 @@
       "id": "c8",
       "from": "rerank",
       "to": "context",
-      "label": "selected passages",
+      "label": "pass",
       "kind": "optional",
       "lane": "online",
       "initial_state": "hidden",
@@ -298,7 +313,7 @@
       "id": "c9",
       "from": "retriever",
       "to": "context",
-      "label": "selected passages",
+      "label": "topK",
       "kind": "data",
       "lane": "online",
       "initial_state": "hidden",
@@ -308,19 +323,20 @@
       "id": "c10",
       "from": "user_query",
       "to": "app_boundary",
-      "label": "original question",
+      "label": "ask",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
-      "route": "elbow"
+      "route": "overhead",
+      "route_offset": 0.22
     },
     {
       "id": "c11",
       "from": "context",
       "to": "app_boundary",
-      "label": "retrieved context",
+      "label": "ctx",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     },
@@ -328,9 +344,9 @@
       "id": "c12",
       "from": "app_boundary",
       "to": "llm",
-      "label": "assembled prompt",
+      "label": "join",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "elbow"
     },
@@ -338,9 +354,9 @@
       "id": "c13",
       "from": "llm",
       "to": "answer",
-      "label": "generated response",
+      "label": "ans",
       "kind": "data",
-      "lane": "online",
+      "lane": "cross_lane",
       "initial_state": "hidden",
       "route": "straight"
     }
@@ -369,6 +385,22 @@
       "type": "reveal_connector",
       "target": "c1",
       "order": 3
+    },
+    {
+      "id": "focus01",
+      "line_id": "L04",
+      "cue": "documents",
+      "type": "highlight_object",
+      "target": "source_docs",
+      "order": 42
+    },
+    {
+      "id": "focus02",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "highlight_object",
+      "target": "extract_chunk",
+      "order": 43
     },
     {
       "id": "a04",
@@ -401,6 +433,32 @@
       "type": "reveal_connector",
       "target": "c3",
       "order": 4
+    },
+    {
+      "id": "focus03",
+      "line_id": "L06",
+      "cue": "embedding",
+      "type": "highlight_object",
+      "target": "doc_embed",
+      "order": 44
+    },
+    {
+      "id": "focus04",
+      "line_id": "L06",
+      "cue": "indexed",
+      "type": "highlight_object",
+      "target": "vector_index",
+      "order": 45
+    },
+    {
+      "id": "pan_to_retrieval",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "pan_view",
+      "payload": {
+        "x": 1.8
+      },
+      "order": 1
     },
     {
       "id": "a08",
@@ -449,6 +507,30 @@
       "type": "reveal_connector",
       "target": "c6",
       "order": 6
+    },
+    {
+      "id": "focus05",
+      "line_id": "L08",
+      "cue": "query",
+      "type": "highlight_object",
+      "target": "user_query",
+      "order": 46
+    },
+    {
+      "id": "focus06",
+      "line_id": "L08",
+      "cue": "embedded",
+      "type": "highlight_object",
+      "target": "query_embed",
+      "order": 47
+    },
+    {
+      "id": "focus07",
+      "line_id": "L08",
+      "cue": "retriever",
+      "type": "highlight_object",
+      "target": "retriever",
+      "order": 48
     },
     {
       "id": "a14",
@@ -515,6 +597,40 @@
       "order": 8
     },
     {
+      "id": "focus08",
+      "line_id": "L10",
+      "cue": "rerank",
+      "type": "highlight_object",
+      "target": "rerank",
+      "order": 49
+    },
+    {
+      "id": "focus09",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "highlight_object",
+      "target": "context",
+      "order": 50
+    },
+    {
+      "id": "focus10",
+      "line_id": "L10",
+      "cue": "assemble",
+      "type": "highlight_object",
+      "target": "app_boundary",
+      "order": 51
+    },
+    {
+      "id": "pan_to_generation",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "pan_view",
+      "payload": {
+        "x": 3.6
+      },
+      "order": 1
+    },
+    {
       "id": "a22",
       "line_id": "L12",
       "cue": "language model",
@@ -545,6 +661,22 @@
       "type": "reveal_connector",
       "target": "c13",
       "order": 4
+    },
+    {
+      "id": "focus11",
+      "line_id": "L12",
+      "cue": "language model",
+      "type": "highlight_object",
+      "target": "llm",
+      "order": 52
+    },
+    {
+      "id": "focus12",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "highlight_object",
+      "target": "answer",
+      "order": 53
     }
   ],
   "validation": {
@@ -558,5 +690,6 @@
     ],
     "noInventedMetrics": true,
     "noDirectModelToVectorStoreEdge": true
-  }
+  },
+  "opening_label": "ONE CONNECTED RAG PIPELINE"
 }

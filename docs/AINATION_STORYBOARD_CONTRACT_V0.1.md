@@ -1,6 +1,6 @@
 # AInation storyboard contract — persistent visual scenes
 
-**Status:** v0.1 proposal + RAG example. Not yet consumed by the production renderer.  
+**Status:** v0.1 sidecar adapter implemented on feature branch; CI passed on the prior revision, and rendered-MP4 acceptance remains pending.  
 **Design goal:** make visual meaning explicit and testable before rendering. The storyboard is an independent sidecar; existing `episode.json` scripts continue to work unchanged.
 
 ## 1. Design principles
@@ -107,3 +107,8 @@ The model must not be depicted as directly querying the vector store unless a sp
 4. Only then consider extending tokenization to the same contract.
 5. Keep old scenes and planner as fallback until the new path is proven.
 
+
+
+## Implementation note — 2026-12-10
+
+Connector geometry was hardened so directed arrows attach to node rectangle edges, and animated packet markers expire after their travel duration. These are implementation details within the v0.1 contract; a rendered MP4 is still required to validate the actual appearance.

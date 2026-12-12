@@ -6,6 +6,12 @@ on:
       - "pipeline/scenes.py"
       - "pipeline/episode_engine.py"
       - "pipeline/validate_episode.py"
+      - "pipeline/storyboard_runtime.py"
+      - "pipeline/caption_layout.py"
+      - "pipeline/finish.py"
+      - "storyboards/**"
+      - "tests/test_storyboard_runtime.py"
+      - "tests/test_caption_layout.py"
       - "tests/test_visual_architecture.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
@@ -24,8 +30,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check Python syntax
-        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py
+        run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py pipeline/storyboard_runtime.py pipeline/caption_layout.py pipeline/finish.py
       - name: Test technical architecture renderer contract
         run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_architecture.py' -v
+      - name: Test storyboard and caption layout contracts
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_storyboard_runtime.py' -v && PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_caption_layout.py' -v
       - name: Validate every episode
         run: python pipeline/validate_episode.py episodes/*/episode.json

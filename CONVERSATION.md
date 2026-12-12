@@ -861,6 +861,149 @@ User confirmed AInation may use hand-drawn visual explanation together with form
 - No source pipeline implementation, publishing settings, secrets, upload, schedule or production state was changed during this audit. No branch was deleted and no PR was merged.
 
 
+## 2026-12-10 — User approved storyboard runtime implementation
+
+User explicitly approved proceeding after the Run #93 full-frame review. The earlier contact sheets were only sampled QA; the later full-frame sweep showed a largely static Dad–Teen composition and small board text. Run #93 remains a baseline, not an acceptance pass.
+
+Created `feature/aination-storyboard-runtime` from the unified visual engine head, leaving PR #35/#36/#37 untouched. Added the opt-in v0.1 storyboard sidecar adapter, persistent object/connector rendering, fixed authored positions, cue-based reveal, optional styling, packet animation, validator tests, RAG fixture and runtime docs. Verified the 25 authored action cues occur in their mapped script lines. CI, generated timing alignment, render-only MP4 and full-frame visual acceptance remain pending. No publishing or merge is authorized.
+
+
+### 2026-12-10 — First CI feedback on storyboard adapter
+
+PR #38 first CI run showed Visual explanation engine checks passing and Growth engine tests failing because the new sidecar module imported Skia at module import time, while the unit-test job does not install the rendering dependency. Removed that import and pass Skia into the rendering function. Also tightened multi-word cue timing, made the sidecar render persist across repeated architecture board declarations, and extended the online lane to contain the answer-generation nodes. Added a further validator regression test. Follow-up commits did not produce a new CI run in the available GitHub run results; therefore the fix remains unverified by CI. No MP4 render or visual acceptance claim is made.
+
+
+### 2026-12-10 — CI green and render workflow audited
+
+Latest PR #38 checks are green: 33 unit tests passed and visual-engine validation passed. Audited daily-short.yml and daily.py: the exact render-only dry-run input invokes `--dry-run`, returns before upload/social publishing and skips the workflow's state-commit step. Only temporary runner workspace state is written. The job exposes credentials and notification hooks, but no upload/post function is called by this dry-run path. The connected GitHub tools do not offer workflow dispatch, so no render was triggered. Next gate is a supported dispatch of the exact dry-run action, then artifact download and full-frame review.
+
+
+### 2026-12-10 — Runtime geometry review
+
+After the 33-test CI pass, a second static review identified two renderer defects: connector arrowheads terminated at node centres (and were covered by cards), and packet animations remained visible at their endpoints indefinitely. Both are fixed in PR #38 with helper-level regression tests. Latest commits require fresh CI and a render-only MP4; no workflow was dispatched and no publish occurred.
+
+
+### CI confirmation — 2026-12-10
+
+- Code commit `b08cd90a420edd8f1b485091a58caa397dcaf850` triggered fresh PR CI: Growth engine tests passed with 35/35 unit tests, including connector-anchor and packet-expiry regressions; Visual explanation engine checks passed.
+- Later commits only update documentation and PR metadata; the tested runtime code is unchanged. Latest branch head is `5f72b575d5a2a539020f651c17ddbc5b986e27a3`.
+- PR #38 description refreshed with the exact validation and dry-run safety caveats. PR remains draft and based on `feature/visual-storytelling-engine`.
+- Workflow dry-run still has notification side effects on failure/self-check, even though the normal YouTube upload/social-post path is bypassed. A human-triggered dry-run should use only the exact dry-run action and script `scripts/what-is-rag.txt`; do not use scheduled/publish-now/social-backfill actions.
+- No workflow dispatch was available through the connected GitHub tools, so the RAG MP4 and full-frame review remain blocked on a supported manual/dispatch path.
+
+
+## 2026-12-10 — Run #97 audit and loader fix
+
+Run #97 was confirmed as a render-only dry run. Its logs lacked the storyboard load marker because the runtime resolved `storyboards/*.json` from `pipeline/` (the renderer's working directory), not the repository root. The loader now anchors relative paths to the repository root and a regression test exercises loading from a separate temporary cwd. CI is pending; a fresh render-only artifact must still prove the sidecar is loaded and visually correct. Kinetic caption styling remains a separate, unimplemented feature; do not conflate it with PR #37's editorial foundation.
+
+
+## 2026-12-10 — Regression-test correction
+
+The first two CI runs after the loader fix failed in the newly added regression test (first indentation, then use of a nonexistent `unittest.mock.patch.chdir`). The test now uses `contextlib.chdir` and has corrected indentation in commit `16b9d42f71398d0fffcc2ab49024a09559e5de6e`. The visual-engine workflow passed on the prior head; the corrected unit-test run is not yet confirmed. Do not mark the fix CI-green until that run completes.
+\n\n## 2026-12-11 — Sidecar selection root-cause correction\n\nA deeper read of `script2episode.py` and `episode_engine.py` found that the repository-root path fix alone did not guarantee the storyboard appeared. The RAG script converter creates ordinary planned scene types, while the renderer previously invoked the sidecar only when a scene type was exactly `architecture`. This would still bypass the RAG sidecar even after it loaded. Changed the renderer so a successfully matched sidecar is authoritative for that episode; non-matching episodes keep legacy scene rendering. Also fixed numbered episode prefix normalization and added a regression test. Changes are on `feature/aination-storyboard-runtime` in commits `cdee0ae3`, `af3b9c0b`, and `2127f979`. Prior CI was green at `294540e5`; fresh CI and an actual RAG render are still required. No workflow was dispatched, no publish occurred and no PR was merged.\n\n### 2026-12-11 — Preserve the title and cue-based storyboard start\n\nRefined the sidecar integration after noticing that registering it at the first episode scene would replace the title card with empty lane panels before the first reveal. The storyboard element now starts at the first authored action timestamp, and the regular title scene is still rendered. Commits: `6e1a3a0e` and `70bc7b7a`. Fresh CI is pending; no render or publish was run.\n\n\n### 2026-12-11 — Latest code validation\n\nThe latest code-bearing storyboard revision (`70bc7b7a494c2a15d50c9f56a7d6b5d343557ce2`) passed both PR workflows: 37 unit tests passed and visual-engine validation passed. Later commits update documentation only. The latest branch head is `ccafba1bfbd4cbac9b84c6f8d1d8d10e109ac928`. No render was started: the connected GitHub actions do not expose workflow dispatch, and the owner boundary forbids dispatching a workflow that is not explicitly owner-triggered. The next gate remains an exact render-only RAG run and MP4 review.\n
+
+## 2026-12-11 — RAG storyboard and caption defect fixes
+
+The owner supplied a second RAG render showing that the sidecar was now visible but still had clipped lane headings, overlapping connector annotations, crowded node labels and captions extending beyond the portrait frame. The root cause of the lane-heading clipping was identified in pipeline/storyboard_runtime.py: the renderer passed x + 12 to a helper that centers text around the supplied x-coordinate, rather than centering the label in the lane. Fixed that and rebalanced the offline/online node geometry.
+
+Connector labels are now short, compact chips with bounded width; node text and details use smaller mobile-oriented sizing. Added lane containment and pairwise overlap checks for the RAG fixture.
+
+Caption styling is now implemented separately from YouTube subtitle tracks. Added pipeline/caption_layout.py for width-aware word grouping, two-line wrapping and responsive font sizing. pipeline/finish.py now uses natural casing, bold/italic emphasis for selected technical vocabulary, and retains speaker-specific active-word colors. Added dedicated unit tests.
+
+Changes are on feature/aination-storyboard-runtime / PR #38. CI for the latest head was pending/not yet visible at the time of this update. No render was dispatched, no video was published, and no PR was merged. Visual acceptance remains pending until the owner-triggered render-only RAG video is inspected.
+
+_Last updated: 2026-12-11T17:12:00+05:30_
+
+### 2026-12-11 — CI green for storyboard and caption fixes
+
+The CI workflows were expanded to include storyboard runtime, sidecar JSON and caption renderer changes. On PR head 5c34df79ba23d8475b8cb77ed380460d5f3f8699, Growth engine tests passed (run 48775365142, job 149949745203) and Visual explanation engine checks passed (run 48775365301, job 149949746097). The visual workflow passed Python syntax checks, the existing architecture renderer contract, the new storyboard/caption contract tests, and validation of every episode.
+
+This validates the code and test contracts, not the rendered appearance. A fresh render from this exact head is still required to confirm lane alignment, connector spacing, node readability and caption wrapping in the actual MP4. PR #38 remains draft/open/unmerged.
+
+_Last updated: 2026-12-11T17:20:00+05:30_
+
+## 2026-12-11 — Review of run 48780142671 and follow-up fixes
+
+The 89.73-second, 1080x1920 output from run 48780142671 was downloaded directly from its Actions artifact and reviewed at 0.5-second intervals, alongside the prior render. The key regression was not a missing sidecar: the sidecar log marker was present. In `storyboard_runtime.build()`, the renderer advanced its element start time to the first storyboard action. Since the first action belongs to L04 (“documents”), the board stayed empty throughout the earlier definition and architecture-introduction dialogue.
+
+Fixed this by starting the persistent board after the authored opening title and showing an interim Retrieve → Generate overview until the first diagram object is revealed. Increased lane/node/detail/connector text sizing and widened nodes while retaining lane containment. Updated captions to uppercase, larger two-line groups, bold styling, dark outline and consistent yellow active-word highlighting, closer to the user's earlier visual reference.
+
+Latest code head `a9302531c3cd0e9df8b432e79956244db1720269` passed Visual explanation engine checks (run 48785600053) and Growth engine tests (run 48785599939). The latest MP4 is still required; these code changes have not yet been visually accepted in a render. PR #38 remains draft/open/unmerged.
+
+_Last updated: 2026-12-11T18:11:00+05:30_
+
+
+## 2026-12-11 — RAG findings reconciled and staged visual redesign implemented
+
+The user asked to finish the findings and pending tasks after the RAG output still showed an empty board and captions unlike the supplied reference. I downloaded and inspected the exact artifact from run #48780142671. GitHub logs show it checked out commit 589a4c21b983bf1a1ecb708a58caba4156cd85f6. Comparing that commit's files against the current PR branch proved the artifact predates the later intro-board and caption changes: the old sidecar had no intro overview, and the old caption renderer had smaller type. Therefore, that MP4 cannot be used to judge those later changes.
+
+The design issue was also real: the single accumulated 12-node architecture was too dense for a vertical phone screen. Replaced that presentation path with six distinct authored stages: RAG concept overview, offline indexing, online retrieval, context assembly, answer generation, and limitations/trade-offs. Each stage renders 2–4 larger cards with a heading, short explanation, directional connectors and a stage counter. Stage cues are checked against the script, and the first stage remains visible as a fallback before cue activation. Added an explicit log message for stage count and IDs.
+
+Caption layout now uses larger bold uppercase text, three words maximum per group, at most two lines, a narrower safe width, thick dark outline, yellow active-word highlighting, and technical-term bold/italic emphasis.
+
+Latest tested code head: b9b2e6d7c49e98dcad6a8d3821b6efc435fc264b. Visual workflow run 48846945519 passed (Python syntax, 3 architecture tests, 14 storyboard tests, 4 caption tests and all-episode validation). Growth engine run 48846945462 passed 45 unit tests.
+
+No new render was dispatched. A fresh render-only RAG MP4 from this exact head remains the mandatory visual acceptance gate. PR #38 remains draft/open/unmerged; no public upload or publish action was taken.
+
+_Last updated: 2026-12-11T18:31:00+05:30_
+
+
+### 2026-12-11 — Staged arrow visibility and final CI
+
+A final code review found that stage arrows were drawn centre-to-centre before the cards, which could hide the arrowheads beneath the destination cards. Added `stage_connector_anchors` to terminate each arrow at the card edges and added a regression test. On tested head `657cf94d9d1c731d144f54323e073d60cf5202fd`, Visual explanation engine CI passed (3 architecture, 15 storyboard and 4 caption tests, syntax and all-episode validation) and Growth engine CI passed 46 tests. Documentation-only commits followed. The fresh six-stage RAG render and visual acceptance remain outstanding.
+
+_Last updated: 2026-12-11T18:33:00+05:30_
+
+## 2026-12-12 — Owner-triggered RAG render run and scheduled review
+
+The owner asked to validate Actions run #48848866395 and then scheduled a frame-by-frame review 40 minutes later. Run metadata was checked against PR #38. It used branch `feature/aination-storyboard-runtime`, SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`, which exactly matched PR #38 head at the time of inspection; event was `workflow_dispatch`. The implementation code was last CI-tested at `657cf94d9d1c731d144f54323e073d60cf5202fd`, with later commits documentation-only.
+
+The available run metadata/log response did not expose the submitted workflow_dispatch input values, so the selected action and script were not conclusively verified. Expected values remain render-only dry run and `scripts/what-is-rag.txt`; these must be confirmed from logs before marking parameter validation complete.
+
+A one-time automated review was scheduled for 40 minutes after the user's request. The review must retrieve the MP4 artifact and audit the complete timeline, storyboard stages, board continuity, card/arrow geometry, text overflow, caption styling/timing and phone-screen legibility. No code, workflow, publishing or PR state was changed. PR #38 remains draft/open/unmerged; visual acceptance pending.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
+
+
+## 2026-12-12 — Render #48848866395 completed and visually reviewed
+
+- Run completed SUCCESS (job `render-and-upload`); branch `feature/aination-storyboard-runtime`; exact SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`. Checkout log confirms the same SHA and branch.
+- Dispatch inputs confirmed in logs: `ACTION=Dry run (render only, nothing uploaded)`; `SCRIPT_IN=scripts/what-is-rag.txt`; episode empty. Renderer logged sidecar `aination-rag-architecture-v1` and `storyboard visual stages: 6 | first: overview | last: tradeoffs`.
+- Render/QC passed; log explicitly says `Rendered + QC passed (not uploaded)`. No public upload occurred.
+- Downloaded artifact `daily-short-103` (artifact ID `16558233087`, 27,720,325-byte ZIP; expires 2026-12-25 18:50:28 UTC). MP4: 1080x1920, 24 fps, 89.728 sec, 2,153 video frames.
+- Visual review: generated 1-fps contact sheets spanning the full 89.7-second timeline (about 90 sampled frames) and inspected full-resolution key frames at 0, 4, 8, 42, 52, 68, 74 and 78 seconds. This is systematic timeline sampling plus focused frame inspection, not literal human inspection of all 2,153 frames.
+- All six boards are visible in sequence: overview (01/06), offline indexing (02/06), online retrieval (03/06), build context (04/06), answer generation (05/06), limits/trade-offs (06/06). The initial board is blank at the opening animation frame (0s) and has its title/content visible by ~4s; no sustained blank-board gap was observed during the explanation.
+- Diagram cards and blue connectors/arrows are visible in inspected frames; stage counter is present. No obvious card overlap, arrowhead occlusion, clipped board labels or caption overflow in inspected samples. Captions use bold uppercase text, dark outline, yellow italic active-word emphasis, generally two-line phrase groups; they remain inside horizontal safe margins in reviewed frames.
+- Positive change versus earlier render: staged boards are no longer one dense persistent map; distinct chapters are presented, with legible full-resolution labels. Intro board appears during the opening after its short reveal animation.
+- Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
+- Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
+
+
+
+## 2026-12-12 — Repository state and dependency refresh
+
+- Re-verified PR #38: open, draft, mergeable; head `9291c1d925211d5c73994932095a409f37ad2438`; base `feature/visual-storytelling-engine` at `4823f624e447516e74306d1337fc1ae290bb4a13`. PR #38 remains 116 commits ahead of its base, with no base-branch drift.
+- Re-verified owner render run #103 / Actions run [48848866395](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/48848866395): successful on branch `feature/aination-storyboard-runtime`, render SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`. Logs explicitly show `ACTION=Dry run (render only, nothing uploaded)`, `SCRIPT_IN=scripts/what-is-rag.txt`, the expected sidecar and six-stage markers, and `Rendered + QC passed (not uploaded)`. Artifact `daily-short-103` is present and unexpired through 2026-12-25 18:50:28 UTC. The commit range from render SHA to current PR head contains documentation-only changes; no runtime code changed after this render.
+- Existing visual review is a first acceptance pass based on 1-fps full-timeline sampling plus eight full-resolution key frames, not exhaustive human review of all 2,153 frames. Six stages, connector visibility and caption safe margins looked sound in inspected samples. Residual work: automated all-frame transient/flicker checks and a human owner playback/approval. Small architecture labels remain less comfortable on small phones than the large dialogue captions.
+- Refreshed integration dependencies: PR #35 remains draft/open to `main`; its feature branch is 33 commits ahead and 2 commits behind current `main` (diverged from merge base `0709a69b213b52f8d2c6f073184e9997e97979ab`). Do not merge until the two main-only commits and workflow changes are reviewed/reconciled. PR #36 remains 1 commit ahead of the feature base; PR #37 remains 21 commits ahead. Both still target `feature/visual-storytelling-engine`, so they remain dependent on the PR #35 feature foundation. PR #38 is layered on that same feature foundation. Keep this chain explicit; no retarget, rebase, merge or close action was taken.
+- CI for the latest runtime code-bearing head `657cf94d9d1c731d144f54323e073d60cf5202fd` is confirmed green: Growth engine run 48847198463 and Visual explanation engine run 48847198450. Three later commits through render SHA `bb9b494d` are documentation-only; 12 later commits through current head are also documentation-only. No code rerun is required solely for these doc commits.
+- Next engineering action: add automated frame-by-frame image analysis to the artifact review process (detect unexpected large frame deltas/flicker and out-of-safe-area overlays), without dispatching another render. Then prepare a small, isolated render-workflow hardening proposal: move credential injection behind non-dry-run conditions and suppress failure notifications for explicitly requested dry runs. Do not change workflow behavior or production paths without verifying all callers and tests. No workflow was dispatched in this refresh; no publishing, upload, production-state mutation, merge or PR metadata change was performed.
+
+
+## 2026-12-12 — User feedback and implementation update
+
+User rejected the static card storyboard: it did not follow narration, lacked meaningful graphical animation, and did not use board whitespace effectively. User also correctly flagged that generic images in a prior assistant summary were not actual MP4 frames. The redesign therefore replaces static stage cards with cue-driven object reveals, focus, hide actions and animated connector pulses. PR #41 is draft on `feature/aination-narration-driven-visuals`; CI is green on `ace52e59e10bda004d744d63694bbe90e476913a`. MP4 review remains pending because a fresh dry-run has not yet been triggered.
+
+
+## 2026-12-12 — Continuous horizontal RAG canvas
+Owner feedback: keep partial architecture elements from disappearing; if a complete architecture is too complex for one screen, use consecutive screens with a continuous horizontal scrolling animation. Implementation now retains all revealed objects/connectors on one virtual canvas and pans the viewport at narration cues. Opening cards removed; cross-lane paths rerouted overhead. Structural checks passed (cue phrases, lane containment, no same-lane node overlap, no hide actions); actual CI and render review remain pending.
+
+
+CI follow-up: the first test edit had escaped newline literals and failed import. Corrected the file and updated geometry bounds for the wider virtual canvas. Latest PR #41 head d6a2006 passed visual-engine checks (17 storyboard tests, 4 caption tests, architecture tests, Python syntax, all 48 episode validations) and growth unit tests (48 tests). Visual acceptance is still pending a new dry-run MP4.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
 ---
 
 ## 2026-12-09 (Asia/Kolkata) — AInation editorial foundation

@@ -44,6 +44,78 @@ Authoritative detailed checklist: [Repository audit and pending tasks](REPOSITOR
 - [ ] **Operations:** audit workflow triggers, permissions, dry-run safety, publishing privacy, credentials, cost and end-to-end reliability.
 - [ ] **Branch hygiene:** archive/delete superseded branches only after checking unique commits and preserving unmerged work.
 
+## AInation — immediate RAG visual acceptance (2026-12-12)
+
+Run under review: [Actions #48848866395](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/48848866395). Detailed state: [repository audit](REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md), current execution plan in root `PLAN.md`.
+
+- [x] Verify run branch and commit: `feature/aination-storyboard-runtime`, `bb9b494d51f1a4beec411a0c9233e89d124886dc`; exact match to PR #38 head at time checked.
+- [x] Confirm workflow event is `workflow_dispatch`.
+- [ ] **Verify actual dispatch inputs from logs:** action must be render-only dry run; script must be `scripts/what-is-rag.txt`. Run metadata did not expose these values.
+- [ ] Confirm checkout log SHA and sidecar marker `aination-rag-architecture-v1`.
+- [ ] Confirm `storyboard visual stages: 6` log marker and all expected render/QC completion messages.
+- [ ] Retrieve the MP4 artifact directly from Actions; confirm it corresponds to the same run/commit.
+- [ ] Complete full-timeline frame audit: all six stages, blank board intervals, stage transitions, card layout, arrow visibility, text clipping/overlap, captions, timing and portrait safe areas.
+- [ ] Record timestamped evidence and fix any confirmed defect with regression tests.
+- [ ] Re-render and repeat review if code changes are needed.
+- [ ] Owner accepts final MP4; only then decide whether PR #38 is ready for review/merge. Do not merge automatically.
+
+A one-time automated review was scheduled for 40 minutes after the owner's request. The scheduler is a reminder/review task, not proof that the artifact has already been inspected.
+
+_Last updated: 2026-12-12T16:00:00+05:30_
+
+
+## 2026-12-12 — Render #48848866395 completed and visually reviewed
+
+- Run completed SUCCESS (job `render-and-upload`); branch `feature/aination-storyboard-runtime`; exact SHA `bb9b494d51f1a4beec411a0c9233e89d124886dc`. Checkout log confirms the same SHA and branch.
+- Dispatch inputs confirmed in logs: `ACTION=Dry run (render only, nothing uploaded)`; `SCRIPT_IN=scripts/what-is-rag.txt`; episode empty. Renderer logged sidecar `aination-rag-architecture-v1` and `storyboard visual stages: 6 | first: overview | last: tradeoffs`.
+- Render/QC passed; log explicitly says `Rendered + QC passed (not uploaded)`. No public upload occurred.
+- Downloaded artifact `daily-short-103` (artifact ID `16558233087`, 27,720,325-byte ZIP; expires 2026-12-25 18:50:28 UTC). MP4: 1080x1920, 24 fps, 89.728 sec, 2,153 video frames.
+- Visual review: generated 1-fps contact sheets spanning the full 89.7-second timeline (about 90 sampled frames) and inspected full-resolution key frames at 0, 4, 8, 42, 52, 68, 74 and 78 seconds. This is systematic timeline sampling plus focused frame inspection, not literal human inspection of all 2,153 frames.
+- All six boards are visible in sequence: overview (01/06), offline indexing (02/06), online retrieval (03/06), build context (04/06), answer generation (05/06), limits/trade-offs (06/06). The initial board is blank at the opening animation frame (0s) and has its title/content visible by ~4s; no sustained blank-board gap was observed during the explanation.
+- Diagram cards and blue connectors/arrows are visible in inspected frames; stage counter is present. No obvious card overlap, arrowhead occlusion, clipped board labels or caption overflow in inspected samples. Captions use bold uppercase text, dark outline, yellow italic active-word emphasis, generally two-line phrase groups; they remain inside horizontal safe margins in reviewed frames.
+- Positive change versus earlier render: staged boards are no longer one dense persistent map; distinct chapters are presented, with legible full-resolution labels. Intro board appears during the opening after its short reveal animation.
+- Residual review caveats: one-second sampling cannot rule out single-frame flicker or transient defects between samples; perform frame-by-frame automated image-difference/edge checks if strict exhaustive QC is required. Small board text may still be less comfortable on a small phone than the large captions, though it is readable at native 1080x1920 in inspected frames. No definite blocking visual defect found.
+- Recommendation: this render meets the first visual acceptance pass. Keep PR #38 draft/open pending owner playback/approval; do not merge automatically. No code, workflow, publishing configuration or PR state was changed by this review.
+
+
+
+## Narration-driven RAG visual acceptance (2026-12-12)
+
+- [x] Remove static `visual_stages` card rendering for RAG.
+- [x] Add cue-timed illustrated object reveals and focus highlighting.
+- [x] Add hide-object/hide-connector actions for obsolete information.
+- [x] Animate data pulses on newly revealed connectors.
+- [x] Add tests for narration cue mapping and hide-action validation.
+- [x] Pass visual-engine CI and growth unit tests on `ace52e59e10bda004d744d63694bbe90e476913a`.
+- [ ] Run render-only dry run for `scripts/what-is-rag.txt` on the new branch.
+- [ ] Inspect actual MP4 at phone resolution and log timestamped findings.
+- [ ] Fix any visual defects and repeat render/review until accepted.
+- [ ] Update PR #41 from draft only after rendered output passes review.
+
+
+## 2026-12-12 — Continuous horizontal RAG architecture
+- [x] Replace destructive hide actions in the RAG sidecar with persistent nodes/connectors.
+- [x] Add virtual-canvas coordinates, viewport clipping and eased narration-cued horizontal pans.
+- [x] Arrange indexing, retrieval and generation as adjacent regions of one architecture.
+- [x] Remove opening Retrieve/Generate cards; use a simple title on the continuous canvas.
+- [x] Route cross-section connections overhead to avoid lane-heading and node collisions.
+- [ ] Run Python syntax and storyboard/visual-engine tests on the updated PR #41 head.
+- [ ] Render scripts/what-is-rag.txt in dry-run mode with uploads disabled.
+- [ ] Review the full timeline, pan transitions and connector continuity; fix remaining overlap/clipping.
+- [ ] Compare with a true Remotion POC render separately; run #48974439691 used the Python renderer.
+
+
+## 2026-12-12 — CI passed for continuous horizontal RAG storyboard
+- [x] Python syntax check passed.
+- [x] Technical architecture renderer contract tests passed.
+- [x] Storyboard runtime tests passed (17).
+- [x] Caption layout tests passed (4).
+- [x] All 48 episode JSON files validated.
+- [x] Growth engine unit tests passed (48).
+- [ ] Render-only MP4 on feature/aination-narration-driven-visuals with script scripts/what-is-rag.txt.
+- [ ] Inspect the actual output and refine until horizontal pans and connector continuity are visually accepted.
+
+- [x] Record owner preference: keep YouTube development chat updates short and action-focused; expand only when asked.
 
 ## 2026-12-12 — Branch and PR reduction checkpoint
 
@@ -135,3 +207,10 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Add optional script-level emphasis/style hints without making them mandatory; validate fallback behaviour for existing scripts.
 - [ ] Render and review dry-run examples from both channels before enabling the new treatment by default.
 
+
+## 2026-12-12 — Branch audit: custom episode state integrity
+- Audit found `custom/state.json` malformed at the boundary between the RAG episode and `s-trend-2026-12-11-how-does-gpt-works`: the previous episode object was not closed before the next key.
+- Fixed the missing `},` on this branch and independently parsed the complete `custom/state.json` successfully. `episodes/state.json` also parses successfully.
+- Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
+- The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
+- PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.
