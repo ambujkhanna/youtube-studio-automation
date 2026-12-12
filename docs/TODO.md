@@ -103,3 +103,14 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Render scripts/what-is-rag.txt in dry-run mode with uploads disabled.
 - [ ] Review the full timeline, pan transitions and connector continuity; fix remaining overlap/clipping.
 - [ ] Compare with a true Remotion POC render separately; run #48974439691 used the Python renderer.
+
+
+## 2026-12-12 — CI passed for continuous horizontal RAG storyboard
+- [x] Python syntax check passed.
+- [x] Technical architecture renderer contract tests passed.
+- [x] Storyboard runtime tests passed (17).
+- [x] Caption layout tests passed (4).
+- [x] All 48 episode JSON files validated.
+- [x] Growth engine unit tests passed (48).
+- [ ] Render-only MP4 on feature/aination-narration-driven-visuals with script scripts/what-is-rag.txt.
+- [ ] Inspect the actual output and refine until horizontal pans and connector continuity are visually accepted.
