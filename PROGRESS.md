@@ -665,3 +665,7 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - An earlier test run exposed literal newline escape characters in the newly edited test file; corrected before the successful checks. A geometry test was also updated to use the new virtual-canvas width.
 - Structural checks: no hide actions in the RAG sidecar; all 39 cues map to the dialogue; no same-lane node overlaps; all nodes fit their lane bounds.
 - Still pending: owner-triggered render-only dry run and actual MP4 inspection. Passing CI is not visual acceptance.
+
+
+## Chat response preference — YouTube work only
+Keep ChatGPT conversation replies short and brief by default. Give only the action/status, important blocker, and the next required step. Do not provide lengthy explanations, implementation detail, or repeated summaries unless the owner explicitly asks for an explanation. This preference applies only to YouTube channel development and improvement conversations; it does not apply to unrelated topics.
