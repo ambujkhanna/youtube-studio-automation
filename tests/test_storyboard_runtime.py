@@ -58,7 +58,7 @@ class StoryboardRuntimeTests(unittest.TestCase):
   for action in self.data["actions"]:
    i=int(action["line_id"][1:])-1
    self.assertIn(action["cue"].lower(),dialogue[i].lower())
-  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note") for a in self.data["actions"]))
+  self.assertTrue(all(a["type"] in ("reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note","pan_view") for a in self.data["actions"]))
  def test_staged_arrows_terminate_at_card_edges(self):
   start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
   self.assertEqual(start,(50,0))
