@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-09T19:30:00+05:30
+**Last updated:** 2026-12-12T19:27:00+05:30
 **Current phase:** Repository audit and unified AInation professional-content/visual-engine roadmap.
 **Overall status:** Production automation and content libraries exist on `main`. The visual-engine integration is on `feature/visual-storytelling-engine` / PR #35; CI passed 3/3 at audited head, but user has not approved rendered output. Kinetic caption styling is design-only and has now been preserved on the unified branch. Professional channel strategy is confirmed but not yet fully reflected in config/playbook or existing content.
 
@@ -649,3 +649,10 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - Removed `visual_stages` from `storyboards/rag-architecture.json`; sidecar now defines 53 narration-linked actions.
 - CI passed on latest commit: Visual explanation engine checks run #48928203126; Growth engine tests run #48928203204.
 - Rendered MP4 acceptance is still pending. No fresh dry-run has been started; current GitHub connection exposes read/download actions but no workflow-dispatch action. Do not claim final visual acceptance until an owner-triggered dry run is reviewed.
+
+
+## Continuous horizontal RAG storyboard — 2026-12-12
+- User feedback: earlier parts of the architecture must not disappear when narration advances. If the whole system is too wide for a phone, use multiple consecutive viewport regions on one canvas with a horizontal camera slide.
+- Implemented on PR #41 head branch: persistent objects/connectors, virtual canvas (5.4 units), viewport (1.8 units), cue-timed pans at L08 and L12, viewport clipping, pan bounds validation, card-free opening and overhead connector routes.
+- RAG sidecar contains no hide-object/hide-connector actions. All 39 remaining actions were checked against the script's dialogue cues; no cue mismatches found. Object/lane containment and same-lane overlap checks found no violations.
+- Still pending: actual Python syntax/unit-test run, a new render-only MP4 and detailed visual acceptance. No PR merged and no publishing settings changed.
