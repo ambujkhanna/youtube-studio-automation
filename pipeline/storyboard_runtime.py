@@ -192,7 +192,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             if con.get("route")=="elbow":
                 mid=(y0+y1)/2; path.lineTo(x0,mid); path.lineTo(x1,mid)
             elif con.get("route")=="overhead":
-                route_y=min(y0,y1)-bh*.14; path.lineTo(x0,route_y); path.lineTo(x1,route_y)
+                route_y=min(y0,y1)-bh*con.get("route_offset",.14); path.lineTo(x0,route_y); path.lineTo(x1,route_y)
             path.lineTo(x1,y1); c.drawPath(path,paint(col,.95,5))
             ang=math.atan2(y1-y0,x1-x0); ah=14
             tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
