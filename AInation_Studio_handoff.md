@@ -23,3 +23,16 @@
 | 2026-11-23 07:15 IST (01:45 UTC) | AInation | Owner: focus B + G, explain E; more languages only if data shows the audience. Built: (1) audience by country in analytics (+ growth brief), and Spanish/trend Shorts now mapped in analytics (were 'unknown'); (2) B weekly Kaggle art run: art_queue.py (missing icons/pictures for the next 7 days + wanted w_grass), tools/kaggle/auto/art_auto.py (FLUX 4-bit + rembg on Kaggle), art_install.py (checks, keeps best of 2, never overwrites), weekly-art.yml (Fri 22:13 UTC when ART_WEEKLY=on; review via Artifacts unless ART_AUTO_COMMIT=on); 'grass' switches to house:w_grass once it exists. Owner added KAGGLE secrets in both repos. (3) G: TREND_CHECK_MODEL for a hybrid (14B writes, 7B checks); 14B timing: ~3 min to write + ~45-80 s per checked line on CPU here. (4) AInation BOARD_BRIDGE. (5) docs/PLATFORMS.md (E: Threads, Pinterest, LinkedIn, Bluesky advice). |
 | 2026-11-23 08:30 IST (03:00 UTC) | AInation | Owner chose option 2 (private 'core' repos + public runner repos; runs stay free) as a PLAN to execute later: docs/PRIVATE_CODE_PLAN.md. Also planned: Pinterest for kids (docs/PINTEREST_PLAN.md). Task list: docs/TODO.md. Added LICENSE (All rights reserved) + README notice. 14B trend model tested: slower (7m43s) and not better -> keep 7B (docs). |
 | 2026-11-23 09:15 IST (03:45 UTC) | AInation | Owner asked whether the MD files are up to date: added a ▶ CURRENT STATE snapshot at the top of CONVERSATION.md (old 'Open items' section marked superseded) and refreshed docs/HOW_IT_WORKS.md (art run, country data, topic ranking, spotlight) + the presentation page. |
+
+
+## 2026-12-12 handoff — controlled Remotion pivot
+
+Owner decision: finish current RAG render first, then build a small Remotion POC and compare it with existing Python/Skia. Do not merge PRs #35, #36, #37, #38 or #41.
+
+- Experiment branch: `experiment/remotion-rag-poc`.
+- Branch base: `feature/aination-narration-driven-visuals` at `6c8685816b6e55006e13b3bd76fa65393f858fe2`.
+- First commit: `a7993ab35ca3e44d19bb2812ee9d2659171036f0` (specification only).
+- Spec: `experiments/remotion-rag-poc/README.md`.
+- Baseline run #48929263639 was still running at last check; artifact unavailable. First action is to refresh run status and retrieve the MP4 after completion. Do not start Remotion rendering before the baseline is captured/reviewed.
+- Keep the POC isolated from daily production workflow and publishing. Python remains orchestration/TTS/audio/timing; Remotion is only the experimental visual layer; FFmpeg final mux as needed.
+- Validate licensing before using Remotion beyond evaluation. Official current licensing: individuals and organizations up to three people may qualify for free use; larger organizations may require a paid company license. Confirm the actual operator/entity; don't assume eligibility.
