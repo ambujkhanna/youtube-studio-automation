@@ -354,3 +354,72 @@ RAG is the acceptance case: offline indexing → online retrieval → grounded a
 - Added `test_channel_episode_state_files_are_valid_json` to `tests/test_storyboard_runtime.py` so both state files are checked by the visual-engine test suite.
 - The new test commit is `f191bc1935d8af1b650ae0ff4e2dd99eda514f9f`; no Actions run or commit status is visible for this head yet. Treat CI as pending, not passed.
 - PR #41 remains open/draft and 36 commits ahead / 1 behind PR #38. Rebase/integration and rendered-output validation remain pending. No merge or publishing action was taken.
+---
+
+## Active plan update — 2026-12-09 (Asia/Kolkata)
+
+The October 2026 plan above is retained as historical foundation. The AInation editorial playbook and detailed execution roadmap are now preserved on `feature/visual-storytelling-engine` after PRs #36 and #37 were squash-merged into that integration branch.
+
+### Current execution sequence
+1. **Editorial foundation:** align the reference-only channel config and create the professional editorial playbook. Initial implementation is on `feature/aination-editorial-foundation`; content inventory and owner review remain open.
+2. **Content inventory and series:** audit the existing 48 Shorts, 8 long videos and 20 custom scripts; record retain/deepen/rewrite/combine/retire recommendations. Do not bulk-rewrite.
+3. **Storyboard contract:** define persistent object IDs, stable layout/topology, layers, connectors, draw/reveal/update actions and narration cues; add validation before renderer expansion.
+4. **RAG vertical slice:** produce a storyboard and render-only proof using separate offline-indexing and online-retrieval paths. Preserve earlier objects and show where the paths meet.
+5. **Tokenization proof:** validate the same storyboard model against whole-word → subword → illustrative IDs → sequence.
+6. **Kinetic captions:** implement as a separate timed overlay; preserve YouTube SRT generation.
+7. **Integrated visual review:** inspect full MP4s and obtain owner approval before PR #35 can be considered for merge.
+
+### Guardrails
+Keep Dad–Teen, AInation Studio identity and the existing environment. Free tools only; no new paid API, secrets/OAuth changes, public upload, schedule change, production-state mutation or renderer replacement without explicit approval/evidence. User merges PRs manually.
+
+
+### Content audit milestone — 2026-12-09
+
+The first inventory is recorded in `docs/AINATION_CONTENT_INVENTORY_AND_RAG_STORYBOARD_2026-12-09.md`. It covers numbered Shorts, long-form episodes and custom scripts, identifies overlap and proposes a technical learning sequence. Preserve existing content; use the dispositions as editorial recommendations, not automatic deletion/rewrite instructions.
+
+**Next implementation gate:** fact-check and source-map the existing RAG draft, then create a persistent two-lane storyboard data contract (offline ingestion/indexing and online retrieval/generation). Add stable object IDs, fixed lane positions, connector endpoints, narration actions and topology validation before extending renderer behaviour. Render only after the storyboard contract is testable.
+
+
+### Storyboard contract milestone — 2026-12-09
+
+A v0.1 sidecar contract and RAG sample now exist at `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` and `storyboards/rag-architecture.json`. They are not yet used by the renderer. The next coding step is a validator for stable IDs, lane references, normalized geometry, connector endpoints, action ordering, cue-to-line matching and RAG invariants. Only after those tests pass should a minimal render adapter be implemented behind an opt-in path. Keep the current renderer as fallback.
+
+
+## 2026-12-12 — Branch and PR reduction checkpoint
+
+- Completed the first low-risk consolidation step on the existing `feature/visual-storytelling-engine` integration branch; no new branch was created.
+- Squash-merged PR #36 (documentation-only AInation end-to-end plan) into `feature/visual-storytelling-engine`: commit `9af0f2ca9833887df47fd748d7bc5fa077a8194a`.
+- Squash-merged PR #37 (AInation editorial foundation, content inventory, reference-only channel config and RAG storyboard specification) into `feature/visual-storytelling-engine`: commit `55d75ca1afec895f25b944718c0f54fdc5ce741d`.
+- PRs #36 and #37 are now merged/closed. Their source branches remain on GitHub because this GitHub connection does not expose a branch-delete operation; preserve them until branch-retirement can be completed safely.
+- The channel config and RAG storyboard JSON were parsed successfully. The sample contains 12 objects, 13 connectors and 25 actions. This is structural JSON validation only; it does not validate renderer compatibility or visual output.
+- PR #35 remains the single root visual-engine PR to `main`, still draft. PR #38 and #41 remain nested implementation work and require actual MP4 validation. No visual PR was merged to `main`.
+- `main`, production workflows, publishing settings, secrets, OAuth, upload state and schedules were not changed. No workflow was dispatched and no MP4 was rendered in this cleanup step.
+- Next: audit PR #35/#38/#41 dependency and rendered-output acceptance; then separately reconcile older growth/art PRs #10/#11/#23. Do not mix those independent workstreams into the visual engine.
+
+
+## 2026-12-12 — Critical plan, pipeline and growth-PR review (/roast /devil /proscons /swot /factcheck /firstprinciples)
+
+### Findings: AInation visual pipeline
+- Run #48974439691 / artifact `daily-short-107` used branch `experiment/remotion-rag-poc`, commit `e9ef639988b3af66d9a2bdaa52841cec260cc3a6`, but executed the Python `episode_engine.py` + `finish.py` path. It is **not** evidence of a successful Remotion render.
+- The prior review sampled 90 points at one-second intervals across the 89.728-second, 1080x1920 video; it did **not** inspect every one of the 2,153 frames. Do not describe it as exhaustive frame-by-frame inspection.
+- Verdict remains **not approved**: architecture coverage and captions improved, but the diagram is undersized, paths/labels overlap around 46–55s, lower labels clip around 65–70s, and the visual sequence mostly reveals static elements rather than animating the data/process. Hosts still dominate technical content.
+- The dedicated Remotion POC must be run independently and compared with the Python baseline using identical narration, script, vertical resolution and duration. Do not use the Daily Short workflow as proof of Remotion execution. No production-renderer decision until the Remotion artifact is inspected.
+
+### Findings: growth roadmap and PR #10/#11
+- Current PR #10 head: `069d89d1d0f82a859d0fb02e64d1dce3eaa546eb`; PR #11 head: `5503e6ff51cec296a12c144db321d3d26be60569`. Both are open/draft, GitHub reports `mergeable=false`, and neither head has a pull-request workflow run or combined status returned by the current check.
+- Branch comparisons: #10 is 23 ahead / 49 behind `main`; #11 is 107 ahead / 40 behind. Both diverged. Historical CI run IDs in #11's description are not fresh validation of its current head.
+- Requirement comparison: topic-radar tests and growth-test workflow are identical; #11 includes #10's radar filtering plus input normalization. #11's playlist planner expands #10's vocabulary and adds explicit manual-review/brand false-positive guards; its tests are a superset. #11's roadmap preserves the substantive AInation direction from #10 (Dad–Teen, 6 AI pillars, demonstration-first hooks, 40–55s as an experiment, topic/language playlists, related videos, Instagram bridge, verification/safety, no auto-publishing) and adds analytics/audit work.
+- PR #10's remaining unique file changes are historical entries in `AInation_Studio_handoff.md`, `CONVERSATION.md` and progress notes; no missing functional requirement was identified in the reviewed source files. These notes have been recorded in the integration-branch handoff/audit trail. This is a static file-level reconciliation, not runtime proof.
+- **Brutal correction:** PR #11's roadmap status says implementation/artifacts/CI are validated, but that wording overstates completion. Live Reach Basic remains unavailable (latest documented errors: HTTP 403 SERVICE_DISABLED, later HTTP 400 INVALID_ARGUMENT); playlist CSVs need regeneration after classifier fixes; publish timestamps need owner verification; Instagram review and controlled hook tests are pending; render-only checks are pending. Latest cited analytics are November 2026, not a current December baseline.
+- **Devil's advocate:** closing #10 now would be defensible only as duplicate-PR cleanup, but it risks hiding an incomplete validation story and unique historical approvals. Keep it open until #11 is rebased/ported cleanly, tested on its new head, and current-inventory outputs are inspected.
+
+### Decision and next execution order
+1. Keep #10 open; do not merge either growth PR into `main`.
+2. Treat #11 as the candidate consolidation branch, but do not merge it as-is. Rebase/port onto current `main` and resolve conflicts before any CI claims.
+3. Run growth tests on the resulting exact head; record commit SHA and workflow run. Generate the playlist plan from current episode state and inspect manual-review/false-positive rows.
+4. Generate fresh read-only analytics artifacts; label unavailable metrics honestly. Validate publish timestamps against YouTube before trusting age cohorts. No YouTube write actions.
+5. Only after those gates, close #10 as superseded if no unique requirement or history remains unpreserved.
+6. Separately, run the dedicated Remotion POC and inspect its own artifact. Fix diagram safe-area/scale/overlap first, then add narration-synchronized process animation. Keep visual-engine acceptance separate from growth-PR work.
+
+### Review protocol
+Use blunt assumption checks, opposing-case review, pros/cons or SWOT where useful, source/CI/artifact fact-checking, and first-principles acceptance criteria. Keep chat responses concise. A green pipeline status is not visual acceptance; a successful Python render is not a Remotion validation; a roadmap marked implemented is not complete while its acceptance gates remain open.
