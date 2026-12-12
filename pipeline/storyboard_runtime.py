@@ -1,7 +1,7 @@
 """Opt-in renderer for AInation persistent storyboard sidecars (contract v0.1)."""
 import json, os, re, math
 KINDS={"document","process","model","store","actor","data","boundary","output","note"}
-ACTION_TYPES={"reveal_object","reveal_connector","highlight_object","highlight_connector","send_packet","update_label","show_note"}
+ACTION_TYPES={"reveal_object","reveal_connector","hide_object","hide_connector","highlight_object","highlight_connector","send_packet","update_label","show_note"}
 CONNECTOR_KINDS={"data","control","reference","optional"}
 
 def validate(data):
@@ -39,11 +39,17 @@ def validate(data):
             typ,target=a["type"],a.get("target")
             if typ=="reveal_object":
                 visible_o.add(target); first_seen_o.setdefault(target,at)
+            elif typ=="hide_object":
+                visible_o.discard(target); active_o.discard(target)
             elif typ=="reveal_connector":
                 visible_c.add(target); first_seen_c.setdefault(target,at)
                 packets.append((at,target,connectors[target].get("label","DATA")))
-            elif typ=="highlight_object": active_o.add(target)
-            elif typ=="highlight_connector": active_c.add(target)
+            elif typ=="hide_connector":
+                visible_c.discard(target); active_c.discard(target)
+            elif typ=="highlight_object":
+                active_o.clear(); active_o.add(target)
+            elif typ=="highlight_connector":
+                active_c.clear(); active_c.add(target)
             elif typ=="update_label": labels[target]=a.get("payload",{}).get("label",labels[target])
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
