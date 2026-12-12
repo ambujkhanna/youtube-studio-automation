@@ -101,3 +101,15 @@ _Last updated: 2026-12-12T16:00:00+05:30_
 - [ ] Compare identical narration, 1080x1920, 24fps and same RAG concept against Python/Skia baseline.
 - [ ] Check Remotion license eligibility and ensure no paid dependency/service is introduced.
 - [ ] Keep PRs #35/#36/#37/#38/#41 unmerged until owner accepts evidence.
+
+
+## 2026-12-12 — Continuous horizontal RAG architecture
+- [x] Replace destructive hide actions in the RAG sidecar with persistent nodes/connectors.
+- [x] Add virtual-canvas coordinates, clipped viewport and eased narration-cued horizontal pans.
+- [x] Arrange indexing, retrieval and generation as adjacent regions of one architecture.
+- [x] Remove opening Retrieve/Generate cards; use a simple title on the continuous canvas.
+- [x] Route the original-question-to-application path overhead to avoid crossing retrieval nodes.
+- [ ] Run Python syntax and storyboard/visual-engine tests on the updated branch.
+- [ ] Render a new scripts/what-is-rag.txt dry run with uploads disabled.
+- [ ] Review the full video timeline, pan transitions and connector continuity; fix any remaining overlap/clipping.
+- [ ] Compare with a true Remotion POC render separately; the prior run #48974439691 used the Python renderer.
