@@ -689,10 +689,5 @@
     "noInventedMetrics": true,
     "noDirectModelToVectorStoreEdge": true
   },
-  "intro": {
-    "left_title": "RETRIEVE",
-    "left_detail": "relevant knowledge",
-    "right_title": "GENERATE",
-    "right_detail": "grounded answer"
-  }
+  "opening_label": "ONE CONNECTED RAG PIPELINE"
 }
