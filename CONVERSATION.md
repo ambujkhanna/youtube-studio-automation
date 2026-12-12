@@ -1133,3 +1133,13 @@ PR #10 was reopened by the owner. **Do not close it yet.** A static comparison o
 
 ### Review protocol
 Use blunt assumption checks, opposing-case review, pros/cons or SWOT where useful, source/CI/artifact fact-checking, and first-principles acceptance criteria. Keep chat responses concise. A green pipeline status is not visual acceptance; a successful Python render is not a Remotion validation; a roadmap marked implemented is not complete while its acceptance gates remain open.
+
+## 2026-12-13 — Verified continuation checkpoint
+
+The live repository state differs materially from the earlier 2026-12-10 task snapshot. PR #35 remains the only open integration PR and is still draft; PRs #36/#37/#38/#41 were merged into the feature branch chain on 2026-12-12 by actions outside this continuation. No merge or close action was taken here.
+
+The current RAG renderer is the later narration-driven continuous horizontal canvas, not the earlier six-stage card layout. Run #103 rendered an earlier SHA and cannot accept the later redesign. A fresh render is still required. A code-contract issue was fixed: L08 and L12 had duplicate per-line action order numbers for the pan and first reveal actions. The validator now rejects duplicate/non-increasing action order; the sidecar and regression test were updated (commits `a9120181`, `06a83f82`, `22a8e6fc`). CI for these latest commits is pending.
+
+The render-only workflow still injects publishing/notification secrets and retains write permissions at job scope, although the audited dry-run path skips the state-commit step and exits before media upload/post calls. No workflow was dispatched in this continuation.
+
+_Last updated: 2026-12-13T01:04:46+05:30_
