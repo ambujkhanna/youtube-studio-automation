@@ -351,3 +351,10 @@ Current blockers: workflow dispatch is not exposed by the connected GitHub actio
 6. Make a renderer decision only after side-by-side MP4 evidence and owner playback.
 
 POC specification: `experiments/remotion-rag-poc/README.md`.
+
+
+## Visual-engine direction update — 2026-12-12
+
+For complex technical architectures, use one persistent virtual canvas rather than replacing one partial diagram with another. If the full architecture cannot fit legibly on a phone screen, divide it into consecutive horizontal viewport regions and animate a smooth camera pan across the same canvas. Previously revealed nodes and connectors remain in the diagram; they may move outside the current viewport but must not be deleted. Avoid stage cards as a substitute for the actual architecture.
+
+RAG is the acceptance case: offline indexing → online retrieval → grounded answer generation. The horizontal pan must be cue-synchronized, connector paths must remain continuous across viewport boundaries, and no label/arrow may overlap or clip. Do not promote this renderer change until tests and a newly rendered dry-run MP4 pass owner review.
