@@ -61,6 +61,7 @@ _TITLE_WORDS = None
 
 def _ok(s):
     global _TITLE_WORDS
+    s = _clean(s)  # normalize direct callers as well as pipeline callers
     if _TITLE_WORDS is None:
         _TITLE_WORDS = {w for t in covered_titles() for w in t.split() if len(w) > 3} - STOP
     w = set(s.split())
