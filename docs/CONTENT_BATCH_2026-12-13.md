@@ -140,3 +140,14 @@ Do not claim the planned visuals are fully validated until MP4 frames have been 
 - Workflow run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49075195398
 - Result: success. The repository's `pipeline/validate_episode.py` returned OK for EP049–EP088; the workflow also enforced exactly 12 dialogue lines, 160–205 spoken words and 3–4 boards.
 - All 40 episode files passed. Render-only MP4 review remains outstanding.
+
+
+## Render and TTS compatibility audit — 2026-12-13
+- PR validation already parsed and checked all 40 EP049–EP088 files.
+- Run [49121323760](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49121323760) used the explicit Dry run action on branch `content/aination-40-technical-episodes`, commit `d4895124`.
+- EP050 rendered and passed automated QC; artifact `daily-short-111` was created. No YouTube upload occurred.
+- The workflow recorded EP050 as `status: rendered` / `note: dry run` in `episodes/state.json`; it was not marked uploaded.
+- Static audit found two non-ASCII em dashes in spoken dialogue (EP061 and EP079) and a redundant nested `board.board` object in EP053. All three defects were corrected.
+- The validator now rejects non-ASCII dialogue (to protect the English TTS phonemizer path) and nested board objects. Unicode display labels, arrows and emoji remain allowed in visual fields.
+- EP050 emitted three non-fatal weighted word-timing fallback notices; rendering and QC still passed. These are timing-alignment fallbacks, not JSON/special-character failures.
+- EP050 is the only new episode rendered so far. The other 39 still need render validation; representative samples EP049, EP061, EP070 and EP083 remain required before merge.
