@@ -1,0 +1,19 @@
+TITLE: Context Engineering: What an AI Model Actually Sees 🧠
+COVER: CONTEXT ENGINEERING
+HASHTAGS: #AI #ContextEngineering #LLM #AIEngineering
+DESCRIPTION: Learn how applications assemble the context that guides an LLM response.
+TAGS: context engineering, prompt context, context window, AI systems
+TITLE_BOARD: 🧠 System + History + Tools + Data
+---
+DAD: People keep talking about context engineering. Isn't that just writing a better prompt?
+TEEN: Prompting is one part. Context engineering is the system design that selects and arranges everything the model sees for a task. | 🧠 Context assembly
+DAD: What can be included?
+TEEN: System instructions, the user's request, conversation history, retrieved documents, tool results and structured state. | 🧩 Context components
+DAD: Should we send the whole history every time?
+TEEN: Not necessarily. The application can summarise, retrieve relevant memories, remove stale details and prioritise important instructions. | 🗂️ Context selection
+DAD: Why does ordering matter?
+TEEN: Conflicting or buried information can reduce reliability. Clear boundaries help distinguish trusted instructions from untrusted content.
+DAD: So context is an engineering resource?
+TEEN: Exactly. Teams manage relevance, token budget, privacy and freshness, not just the wording of one prompt.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

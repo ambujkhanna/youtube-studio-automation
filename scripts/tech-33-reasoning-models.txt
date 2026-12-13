@@ -1,0 +1,19 @@
+TITLE: Reasoning Models: Why More Thinking Can Cost More 🧮
+COVER: REASONING MODELS
+HASHTAGS: #AI #ReasoningModels #LLM #AIResearch
+DESCRIPTION: Understand test-time compute and why reasoning can trade speed for stronger problem solving.
+TAGS: reasoning models, test time compute, inference, AI reasoning
+TITLE_BOARD: 🧮 Problem → Compute → Answer
+---
+DAD: Some AI models spend more time solving a difficult problem. What are they doing differently?
+TEEN: Reasoning-focused systems can use additional inference-time computation to explore steps, check alternatives or refine a solution. | 🧮 Extra inference compute
+DAD: Is that the same as training the model again?
+TEEN: No. Training changes model parameters. Test-time compute uses more computation while answering a particular request. | ⚙️ Training vs inference
+DAD: Why might that help?
+TEEN: Hard maths, coding or planning tasks may benefit from exploring intermediate steps before producing a final answer.
+DAD: Is more thinking always better?
+TEEN: No. It can increase latency and cost, and the model can still make mistakes. Simple tasks may not need it.
+DAD: How should a system choose?
+TEEN: Use task difficulty, budgets and evaluation results to decide when deeper reasoning is worth the extra compute.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

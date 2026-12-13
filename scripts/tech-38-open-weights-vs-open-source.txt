@@ -1,0 +1,19 @@
+TITLE: Open-Weight vs Open-Source AI: Not the Same Thing 📦
+COVER: OPEN WEIGHTS vs OSS
+HASHTAGS: #AI #OpenSourceAI #OpenWeights #LLM
+DESCRIPTION: Understand what model weights reveal and what an open-source AI release may still omit.
+TAGS: open weights, open source AI, model license, AI transparency
+TITLE_BOARD: 📦 Weights + Code + Data + License
+---
+DAD: A company says its AI model is open. Does that mean everything is available?
+TEEN: Not necessarily. Open weights means the trained parameter files can be downloaded under stated terms. | 📦 Model weights
+DAD: What else would a fully open release include?
+TEEN: Ideally, it also documents code, training data or data information, training methods, evaluation and a licence that permits defined uses. | 📚 Release components
+DAD: Why does the distinction matter?
+TEEN: Weights alone may not let you reproduce training, inspect the data or understand every limitation.
+DAD: Can I use any open-weight model commercially?
+TEEN: Check its actual licence. Some releases have restrictions, acceptable-use terms or different rights for different components. | ⚖️ Licence terms
+DAD: So 'open' needs careful inspection?
+TEEN: Exactly. Check what is downloadable, what is documented, what rights are granted and what remains unavailable.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
