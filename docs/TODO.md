@@ -2,6 +2,35 @@
 
 **Same file in both repos.** Newest tasks first. Tick a box when done and add the date. Detailed steps are in the linked plans.
 
+**Last updated:** 2026-12-13T10:32:00+05:30
+
+## Current authoritative integration status — 2026-12-13
+
+- **Single visual-engine PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`. PR is open and draft; do not merge automatically.
+- **Current PR head:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. GitHub reports 247 commits ahead and 1 behind `main`; the branches have diverged. Do not describe the branch as fully up to date with main.
+- **Consolidation:** the work previously developed through PRs #38 and #41 has been integrated into #35's feature branch. Continue visual-engine work on #35 only; do not treat #38/#41 as active parallel implementation tracks.
+- **Owner's conflict-resolution instruction:** during conflict resolution the owner explicitly accepted **both the incoming and current versions**. Record this as an intentional keep-both resolution, not as one side being discarded. Do not later “clean up” either side on the assumption that one was accidental. If a specific duplicate or semantic conflict is discovered, inspect the actual code and ask before removing either behavior.
+- **Latest CI:** all three workflows passed on the exact current head `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`: Visual explanation engine checks (run `49017291399`), Automatic visual planner checks (run `49017291452`), and Growth engine tests (run `49017291335`). These are code/CI checks, not visual acceptance.
+- **RAG direction:** the current design is the narration-driven continuous horizontal canvas: offline indexing, online retrieval and answer generation are adjacent regions; narration cues drive camera pans; revealed nodes/connectors persist in the scene graph. This supersedes the earlier six-static-card and hide-obsolete-node variants as the current acceptance target. Preserve the earlier decisions as history, not as active requirements.
+- **State integrity:** preserve the feature-branch `custom/state.json` RAG upload record for owner review. Do not overwrite it with the `main` version.
+- **Still pending:** render-only MP4 from the current code, inspect the actual timeline/pan transitions at phone resolution, confirm caption/board interaction and legibility, and obtain owner approval. No visual acceptance can be inferred from green CI.
+- **Separate regression noted in prior review:** long-form caption font/margin override logic in `pipeline/finish.py` needs a code-level fix and its own test/verification; documentation updates do not resolve it.
+- **Safe boundaries:** do not merge/close PRs, dispatch publishing workflows, upload, schedule, or change production settings/secrets/OAuth without explicit approval.
+
+This snapshot supersedes older dated branch counts, dependency-chain descriptions and “PR #38/#41 still active” statements elsewhere in the historical log. Older entries remain for chronology and must not be treated as current status.
+
+## Current PR #35 acceptance checklist — 2026-12-13
+
+- [x] Consolidate the visual-engine implementation into PR #35; keep #38/#41 as historical source PRs, not active parallel work.
+- [x] Owner accepted both incoming and current versions in conflict resolution; preserve both intentionally.
+- [x] Run all three CI workflows on current PR #35 head `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f` (runs `49017291399`, `49017291452`, `49017291335`).
+- [ ] Fix long-form caption styling override mismatch in `pipeline/finish.py` and add/adjust regression coverage.
+- [ ] Run a render-only RAG MP4 using the current PR #35 head, with uploads/publishing disabled.
+- [ ] Inspect the rendered timeline, narration-cued camera pans, connector continuity, label/caption overlap and phone-size legibility.
+- [ ] Obtain owner approval of the current MP4 before merging PR #35.
+
+
+
 ## A. Keep the code private, runs stay free (owner chose option 2, 2026-11-23)
 Plan: [`docs/PRIVATE_CODE_PLAN.md`](PRIVATE_CODE_PLAN.md)
 - [x] `LICENSE` "All rights reserved" notice added (2026-11-23)
