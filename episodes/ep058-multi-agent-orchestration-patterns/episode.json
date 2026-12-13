@@ -1,0 +1,147 @@
+{
+  "id": "ep058",
+  "slug": "multi-agent-orchestration-patterns",
+  "status": "ready",
+  "title": "Multi-Agent Systems: Supervisor, Handoff and Parallel",
+  "cover_text": "MULTI-AGENT FLOW",
+  "description": "Compare supervisor, handoff and parallel-agent patterns, including when coordination costs outweigh the benefits.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "multi agent orchestration",
+    "supervisor agent",
+    "agent handoff parallel agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Should every AI system use multiple agents?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Why would a company use a team of AI agents instead of one capable agent?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "users",
+          "label": "USERS"
+        },
+        "right": {
+          "icon": "network",
+          "label": "NETWORK"
+        },
+        "mid": "→",
+        "subtitle": "Coordination patterns matter"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A team can split research, coding and review into specialist roles. But it needs an orchestration pattern to coordinate their work."
+    },
+    {
+      "who": "DAD",
+      "text": "What does a supervisor do?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A supervisor receives the goal, assigns subtasks, checks specialist results and decides what to do next.",
+      "board": {
+        "type": "flow",
+        "title": "SUPERVISOR",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧭",
+            "label": "Coordinator",
+            "cue": "supervisor"
+          },
+          {
+            "icon": "🔎",
+            "label": "Research",
+            "cue": "research"
+          },
+          {
+            "icon": "💻",
+            "label": "Coding",
+            "cue": "coding"
+          },
+          {
+            "icon": "🧪",
+            "label": "Review",
+            "cue": "review"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "And a handoff pattern?"
+    },
+    {
+      "who": "TEEN",
+      "text": "One agent transfers control and task context to another specialist. For example, a planner hands a prepared task to a booking agent."
+    },
+    {
+      "who": "DAD",
+      "text": "Can agents work at the same time?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. Parallel agents handle independent subtasks, then a coordinator combines the results. It can reduce waiting but creates more coordination.",
+      "board": {
+        "type": "flow",
+        "title": "PARALLEL WORK",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧩",
+            "label": "Split task",
+            "cue": "split"
+          },
+          {
+            "icon": "👥",
+            "label": "Work together",
+            "cue": "parallel"
+          },
+          {
+            "icon": "📦",
+            "label": "Combine",
+            "cue": "combine"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So more agents always mean better answers?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Duplicate work, conflicting outputs, extra latency and token cost can outweigh the benefit. Start with one agent and measure before adding more."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time someone proposes an agent team, ask what each extra agent contributes."
+    }
+  ]
+}

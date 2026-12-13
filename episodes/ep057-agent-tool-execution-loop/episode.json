@@ -1,0 +1,147 @@
+{
+  "id": "ep057",
+  "slug": "agent-tool-execution-loop",
+  "status": "ready",
+  "title": "Inside an Agent Run: Tool Calls, Results and Stop Rules",
+  "cover_text": "AGENT CONTROL LOOP",
+  "description": "Understand how a production agent executes a tool call, observes the result, handles errors and decides when to stop.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI agent execution loop",
+    "tool calling lifecycle",
+    "agent runtime"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What happens between an agent's decisions?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An agent says it will check a database. How do we know it actually did the work?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "brain",
+          "label": "BRAIN"
+        },
+        "right": {
+          "icon": "database",
+          "label": "DATABASE"
+        },
+        "mid": "→",
+        "subtitle": "Follow the execution, not the promise"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "The model proposes a tool call with arguments. The application validates that request before anything is executed.",
+      "board": {
+        "type": "flow",
+        "title": "TOOL EXECUTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Propose",
+            "cue": "proposes"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Validate",
+            "cue": "validates"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Execute",
+            "cue": "executed"
+          },
+          {
+            "icon": "📩",
+            "label": "Observe",
+            "cue": "result"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does the model see after the tool runs?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The host returns the tool result to the model as new context. The model can then decide whether it has enough information or needs another action."
+    },
+    {
+      "who": "DAD",
+      "text": "What if the database call fails?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The runtime should return an error, apply bounded retries where safe, and avoid repeating non-idempotent actions that may already have succeeded."
+    },
+    {
+      "who": "DAD",
+      "text": "How does the agent know when to stop?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use explicit stop conditions: goal achieved, step budget reached, time or cost limit hit, or human approval required.",
+      "board": {
+        "type": "flow",
+        "title": "STOP CONDITIONS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🎯",
+            "label": "Goal met",
+            "cue": "goal"
+          },
+          {
+            "icon": "⏱️",
+            "label": "Budget hit",
+            "cue": "budget"
+          },
+          {
+            "icon": "👤",
+            "label": "Human review",
+            "cue": "human"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So the model is not running the whole system alone?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Correct. The model suggests decisions; the runtime owns execution, state, retries, policy and stopping. That boundary is central to reliability."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent claims a task is done, look for the tool result that proves it."
+    }
+  ]
+}

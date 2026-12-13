@@ -1,0 +1,153 @@
+{
+  "id": "ep051",
+  "slug": "mcp-jsonrpc-lifecycle",
+  "status": "ready",
+  "title": "MCP Lifecycle: Initialize, Discover, Call",
+  "cover_text": "MCP LIFECYCLE",
+  "description": "Follow an MCP connection through initialization, capability discovery, JSON-RPC requests and tool results.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP lifecycle",
+    "JSON-RPC explained",
+    "tools list tools call"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How does an MCP tool call really travel?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An AI connects to an MCP server. Can it call a tool immediately?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "plug",
+          "label": "PLUG"
+        },
+        "right": {
+          "icon": "server",
+          "label": "SERVER"
+        },
+        "mid": "→",
+        "subtitle": "The connection has a lifecycle"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "First the client initializes. Both sides establish protocol compatibility and exchange the capabilities they support.",
+      "board": {
+        "type": "flow",
+        "title": "CONNECTION SETUP",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🤝",
+            "label": "Initialize",
+            "cue": "initializes"
+          },
+          {
+            "icon": "📋",
+            "label": "Capabilities",
+            "cue": "capabilities"
+          },
+          {
+            "icon": "🟢",
+            "label": "Ready",
+            "cue": "ready"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does the client learn which tools exist?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It sends a tools-list request. The server returns tool names, descriptions and input schemas that tell the host what arguments are expected."
+    },
+    {
+      "who": "DAD",
+      "text": "What carries these messages?"
+    },
+    {
+      "who": "TEEN",
+      "text": "MCP uses JSON-RPC. A request includes a method and parameters, while a response carries either a result or an error.",
+      "board": {
+        "type": "big",
+        "icon": "🧾",
+        "text": "JSON-RPC = method + parameters",
+        "cue": "method"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then the model chooses a tool?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The model can propose a call, but the host validates it. The client sends tools-call with structured arguments, and the server executes it."
+    },
+    {
+      "who": "DAD",
+      "text": "What if the server fails?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The response can contain an error. The host should surface it or decide whether a safe retry makes sense; it must not pretend the action succeeded.",
+      "board": {
+        "type": "flow",
+        "title": "TOOL CALL",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Choose",
+            "cue": "chooses"
+          },
+          {
+            "icon": "📨",
+            "label": "Request",
+            "cue": "sends"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Execute",
+            "cue": "executes"
+          },
+          {
+            "icon": "📩",
+            "label": "Result/error",
+            "cue": "response"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent uses a tool, remember: initialize, discover, call, then inspect the result."
+    }
+  ]
+}

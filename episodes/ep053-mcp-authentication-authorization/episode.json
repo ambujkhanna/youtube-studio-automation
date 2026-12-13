@@ -1,0 +1,154 @@
+{
+  "id": "ep053",
+  "slug": "mcp-authentication-authorization",
+  "status": "ready",
+  "title": "MCP Security: Authentication vs Authorization",
+  "cover_text": "ACCESS ≠ PERMISSION",
+  "description": "Learn why signing in to an MCP server does not grant every tool unlimited permission.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP security",
+    "authentication vs authorization",
+    "OAuth scopes AI"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "If I sign in, are all tool calls safe?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "I signed in to an MCP server. Does that mean its tools are now safe to use?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "key",
+          "label": "KEY"
+        },
+        "right": {
+          "icon": "shield",
+          "label": "SHIELD"
+        },
+        "mid": "→",
+        "subtitle": "Identity is not permission"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Authentication proves which user or service connected. Authorization decides which actions that identity is allowed to perform.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "AUTHENTICATION",
+          "items": [
+            {
+              "text": "Model proposes",
+              "icon": "brain",
+              "cue": "model"
+            }
+          ]
+        },
+        "right": {
+          "label": "AUTHORIZATION",
+          "items": [
+            {
+              "text": "App controls",
+              "icon": "lock",
+              "cue": "application"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does scoped access mean?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A calendar integration may need permission to read events, but not delete them. Give it only the scopes required for its task.",
+      "board": {
+        "type": "big",
+        "icon": "🔐",
+        "text": "Least privilege",
+        "cue": "least"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What about a tool that sends money?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Treat that as high impact. Show the exact recipient and amount, require approval, and enforce the rule outside the language model.",
+      "board": {
+        "type": "flow",
+        "title": "SAFE ACTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🪪",
+            "label": "Identity",
+            "cue": "identity"
+          },
+          {
+            "icon": "🔒",
+            "label": "Scope check",
+            "cue": "scope"
+          },
+          {
+            "icon": "👤",
+            "label": "Approval",
+            "cue": "approval"
+          },
+          {
+            "icon": "💳",
+            "label": "Execute",
+            "cue": "execute"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Can the model decide to grant itself more access?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It should not. Trusted application code and the server enforce policy. The model can request an action, but cannot be its own permission system."
+    },
+    {
+      "who": "DAD",
+      "text": "What should teams keep for investigations?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Audit which identity called which tool, the scope used and the outcome. Redact tokens and avoid logging unnecessary personal data."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an app asks for access, check the permission, not just the login."
+    }
+  ]
+}

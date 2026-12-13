@@ -1,0 +1,153 @@
+{
+  "id": "ep049",
+  "slug": "mcp-host-client-server",
+  "status": "ready",
+  "title": "MCP Architecture: Host, Client and Server",
+  "cover_text": "MCP LAYERS",
+  "description": "Understand how an AI application connects to external tools through the Model Context Protocol.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP architecture",
+    "MCP host client server",
+    "Model Context Protocol"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Who actually talks to the server?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "When an AI assistant uses a calendar tool, who is actually talking to the calendar server?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "brain",
+          "label": "BRAIN"
+        },
+        "right": {
+          "icon": "server",
+          "label": "SERVER"
+        },
+        "mid": "→",
+        "subtitle": "MCP has three roles"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "The host is the AI application. It owns the user experience and the model, but it does not need to implement every integration itself.",
+      "board": {
+        "type": "big",
+        "icon": "brain",
+        "text": "Host = AI application",
+        "cue": "host"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then what is the client doing?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The host creates an MCP client connection. That client handles protocol messages and capability discovery for a particular server.",
+      "board": {
+        "type": "flow",
+        "title": "THREE ROLES",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Host app",
+            "cue": "host"
+          },
+          {
+            "icon": "🔌",
+            "label": "Client",
+            "cue": "client"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Server",
+            "cue": "server"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does the server expose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The server publishes tools, resources or prompts. For example, a calendar server could expose a create-event tool and readable calendar data."
+    },
+    {
+      "who": "DAD",
+      "text": "Does the model connect directly to every server?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not usually. The host coordinates the model and client. The client sends a request, the server handles it, and the result returns to the host.",
+      "board": {
+        "type": "flow",
+        "title": "REQUEST PATH",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Host",
+            "cue": "host"
+          },
+          {
+            "icon": "📨",
+            "label": "Request",
+            "cue": "request"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Server",
+            "cue": "server"
+          },
+          {
+            "icon": "📩",
+            "label": "Result",
+            "cue": "result"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So MCP is not itself an AI model?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Right. MCP is a protocol for connecting applications to capabilities. It standardises the conversation, not the quality or safety of each tool."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you hear MCP, remember the host, client and server."
+    }
+  ]
+}

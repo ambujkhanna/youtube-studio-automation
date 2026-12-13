@@ -1,0 +1,131 @@
+{
+  "id": "ep055",
+  "slug": "webmcp-websites-agent-tools",
+  "status": "ready",
+  "title": "WebMCP: Websites Exposing Tools to AI",
+  "cover_text": "WEBSITES FOR AGENTS",
+  "description": "Explore how WebMCP lets a web page expose structured actions to agents instead of relying only on visual clicking.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "WebMCP explained",
+    "WebMCP browser tools",
+    "AI agents websites"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Could a website expose its actions directly to an AI?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A browser agent usually looks at a page and clicks buttons. Could a website describe its actions directly?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "globe",
+          "label": "GLOBE"
+        },
+        "right": {
+          "icon": "robot",
+          "label": "ROBOT"
+        },
+        "mid": "→",
+        "subtitle": "WebMCP explores that idea"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "WebMCP is an emerging proposal for web pages to register structured tools that an agent can discover and invoke in the page context.",
+      "board": {
+        "type": "flow",
+        "title": "IN-PAGE TOOLS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🌐",
+            "label": "Web page",
+            "cue": "page"
+          },
+          {
+            "icon": "🧰",
+            "label": "Register tool",
+            "cue": "register"
+          },
+          {
+            "icon": "🤖",
+            "label": "Agent call",
+            "cue": "agent"
+          },
+          {
+            "icon": "⚙️",
+            "label": "Page action",
+            "cue": "action"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How is that different from clicking a button?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A visual agent must infer the page layout. A structured tool exposes a name, description and input schema, such as searchProducts(query)."
+    },
+    {
+      "who": "DAD",
+      "text": "Does the tool run on a remote MCP server?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. The proposal is browser-side: the page registers a tool and its code runs in that page's context."
+    },
+    {
+      "who": "DAD",
+      "text": "Can any website use it today?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Support is evolving and browser availability can change. Treat it as an early technology, not a universal web standard.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Emerging proposal — check support",
+        "cue": "support"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should developers consider?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Expose narrow actions, validate every argument and keep user consent for sensitive operations. Structured access does not automatically make a page safe."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent uses a website, ask whether it is guessing clicks or calling a defined tool."
+    }
+  ]
+}

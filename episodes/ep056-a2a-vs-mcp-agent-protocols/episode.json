@@ -1,0 +1,148 @@
+{
+  "id": "ep056",
+  "slug": "a2a-vs-mcp-agent-protocols",
+  "status": "ready",
+  "title": "A2A vs MCP: Agent-to-Agent vs Tool Access",
+  "cover_text": "AGENTS vs TOOLS",
+  "description": "Learn why MCP connects agents to tools while A2A-style protocols coordinate work between independent agents.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "A2A protocol explained",
+    "MCP vs A2A",
+    "multi agent communication"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can two AI agents delegate work?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "If MCP connects an AI to tools, how can one AI agent ask another agent to do a job?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "robot",
+          "label": "ROBOT"
+        },
+        "right": {
+          "icon": "robot",
+          "label": "ROBOT"
+        },
+        "mid": "→",
+        "subtitle": "Two different communication problems"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "MCP focuses on tool and context access. A2A is designed for agents to discover one another, exchange task information and delegate work.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "MCP: TOOLS",
+          "items": [
+            {
+              "text": "Model proposes",
+              "icon": "brain",
+              "cue": "model"
+            }
+          ]
+        },
+        "right": {
+          "label": "A2A: AGENTS",
+          "items": [
+            {
+              "text": "App controls",
+              "icon": "lock",
+              "cue": "application"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What might an A2A task look like?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A research agent could send a task to a specialist travel agent, receive progress updates, then get a completed result with supporting details.",
+      "board": {
+        "type": "flow",
+        "title": "AGENT HANDOFF",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔎",
+            "label": "Research",
+            "cue": "research"
+          },
+          {
+            "icon": "📨",
+            "label": "Delegate",
+            "cue": "send"
+          },
+          {
+            "icon": "🧳",
+            "label": "Specialist",
+            "cue": "travel"
+          },
+          {
+            "icon": "📋",
+            "label": "Result",
+            "cue": "result"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Would that specialist still need tools?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. It could use MCP to access its own calendar, database or booking service, while A2A coordinates the task with another agent."
+    },
+    {
+      "who": "DAD",
+      "text": "Does a handoff mean the agents trust each other?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Identity, permissions, task scope and result validation still matter. A delegated agent must not receive unlimited authority."
+    },
+    {
+      "who": "DAD",
+      "text": "So they solve different layers?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Exactly. MCP connects an agent to capabilities; A2A connects agents to each other. A system can use both in one workflow."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you see an agent team, look for both tool access and task delegation."
+    }
+  ]
+}

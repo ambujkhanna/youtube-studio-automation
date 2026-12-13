@@ -1,0 +1,155 @@
+{
+  "id": "ep050",
+  "slug": "mcp-tools-resources-prompts",
+  "status": "ready",
+  "title": "MCP Tools, Resources and Prompts Explained",
+  "cover_text": "3 MCP TYPES",
+  "description": "Learn the difference between actions, information and reusable prompt templates in MCP servers.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP tools resources prompts",
+    "MCP primitives explained",
+    "Model Context Protocol"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Is every MCP capability just a tool?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An MCP server can expose tools, resources and prompts. Are those three names for the same thing?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "wrench",
+          "label": "WRENCH"
+        },
+        "right": {
+          "icon": "book",
+          "label": "BOOK"
+        },
+        "mid": "→",
+        "subtitle": "Three different primitives"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "No. A tool is an action the application can ask the server to perform, like creating a calendar event.",
+      "board": {
+        "type": "big",
+        "icon": "🛠️",
+        "text": "Tool = perform an action",
+        "cue": "tool"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then what is a resource?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A resource is information the client can read, such as a document, a project file or a database record.",
+      "board": {
+        "type": "big",
+        "icon": "📄",
+        "text": "Resource = read information",
+        "cue": "resource"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "And a prompt?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A prompt is a reusable instruction template. A server might offer a code-review template with placeholders for a file and review style.",
+      "board": {
+        "type": "flow",
+        "title": "THREE PRIMITIVES",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🛠️",
+            "label": "Tool action",
+            "cue": "tool"
+          },
+          {
+            "icon": "📄",
+            "label": "Resource data",
+            "cue": "resource"
+          },
+          {
+            "icon": "📝",
+            "label": "Prompt template",
+            "cue": "prompt"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Could a database server provide all three?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. It could expose a query tool, schema documentation as a resource, and a reusable SQL-review prompt. Each has a different job."
+    },
+    {
+      "who": "DAD",
+      "text": "Why keep them separate?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It makes permissions clearer. Reading a schema is not the same risk as changing a record, and a prompt template should not silently execute anything.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "INFORMATION",
+          "items": [
+            {
+              "text": "Model proposes",
+              "icon": "brain",
+              "cue": "model"
+            }
+          ]
+        },
+        "right": {
+          "label": "ACTION",
+          "items": [
+            {
+              "text": "App controls",
+              "icon": "lock",
+              "cue": "application"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you inspect an MCP server, ask: action, information or instruction?"
+    }
+  ]
+}
