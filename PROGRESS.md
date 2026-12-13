@@ -621,3 +621,16 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## 2026-12-13 — PR #11 conflict-resolution repair
+
+- [x] Inspected the latest pushed conflict-resolution state across the eight files identified during the PR #11 conflict review. No Git conflict markers remain in the checked files.
+- [x] Confirmed the PR branch `feat/shared-growth-audit-2026-11` is 0 commits behind `main` (108 commits ahead at the pre-repair comparison).
+- [x] Fixed `pipeline/playlist_plan.py`: removed a second raw-keyword classifier that overrode `classify_topics()` and bypassed the Samsung Galaxy / Microsoft Rewards brand-phrase exclusions. The existing regression test had failed on Microsoft Rewards.
+- [x] Repaired the corrupted analytics workflow step label to `Build review-only topic and language playlist plan`.
+- [x] Verified the `radar.py` merge retained the `pricing` finance exclusion, input normalization, strict channel-fit gate and Shorts-first ordering.
+- [ ] Fresh CI after the repair commits is pending; do not treat the earlier failed run (49070683638) as a passing validation.
+- [ ] Regenerate `playlist_plan.csv` from a fresh analytics run before considering any playlist action; the previous artifact may contain the false-positive assignments.
+- [ ] Owner-only render-only validation, Reach Basic API enablement and audience/publish-date reviews remain outstanding.
+- No PR merge, live playlist change, publishing change, upload credential change or episode-state mutation was performed by this repair.
