@@ -243,3 +243,8 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Fresh strengthened CI correctly caught stale visual cue words in EP084 after its dialogue rewrite.
 - Replaced the stale FP16/INT8/4-bit/memory cue set with narration-matched FP16, 4-bit and storage cues; changed spoken values to "sixteen-bit" and "four-bit" so the cue matcher and TTS receive explicit words.
 - Re-run the full 40-episode validator after this correction; do not treat the failed run as a pass.
+
+## State preservation after render-only run — 2026-12-13
+- The daily workflow automatically wrote a temporary `ep050: rendered / dry run` record to `episodes/state.json`.
+- To keep PR #42 content-only and preserve the production episode queue, restored `episodes/state.json` byte-for-byte to the current `main` version in commit `dd1ca8e8302f68f15b1d26869fd43fced680332f`.
+- No EP050 render record or queue/state mutation is intended to merge with this content PR.
