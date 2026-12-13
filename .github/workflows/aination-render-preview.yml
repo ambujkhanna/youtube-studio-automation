@@ -1,6 +1,16 @@
 name: AInation Render Preview (isolated)
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/aination-render-preview.yml"
+      - "scripts/what-is-rag-evidence.txt"
+      - "pipeline/daily.py"
+      - "pipeline/script2episode.py"
+      - "pipeline/scenes.py"
+      - "pipeline/episode_engine.py"
+      - "pipeline/finish.py"
+      - "tests/test_rag_evidence_script.py"
   workflow_dispatch:
     inputs:
       script:
