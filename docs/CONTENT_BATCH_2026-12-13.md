@@ -151,3 +151,10 @@ Do not claim the planned visuals are fully validated until MP4 frames have been 
 - The validator now rejects non-ASCII dialogue (to protect the English TTS phonemizer path) and nested board objects. Unicode display labels, arrows and emoji remain allowed in visual fields.
 - EP050 emitted three non-fatal weighted word-timing fallback notices; rendering and QC still passed. These are timing-alignment fallbacks, not JSON/special-character failures.
 - EP050 is the only new episode rendered so far. The other 39 still need render validation; representative samples EP049, EP061, EP070 and EP083 remain required before merge.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
