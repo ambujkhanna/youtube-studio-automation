@@ -76,6 +76,16 @@ class StoryboardRuntimeTests(unittest.TestCase):
   start,end=storyboard_runtime.stage_connector_anchors((0,0),(200,0),100,80)
   self.assertEqual(start,(50,0))
   self.assertEqual(end,(150,0))
+ def test_narration_note_appears_only_after_its_cue_and_persists(self):
+  events=[(4.0,"Retrieve evidence"),(12.0,"Build context")]
+  self.assertIsNone(storyboard_runtime.active_note(events,3.9))
+  self.assertEqual(storyboard_runtime.active_note(events,4.0),"Retrieve evidence")
+  self.assertEqual(storyboard_runtime.active_note(events,11.9),"Retrieve evidence")
+  self.assertEqual(storyboard_runtime.active_note(events,12.0),"Build context")
+ def test_rag_has_narration_synced_explanation_notes(self):
+  notes=[a for a in self.data["actions"] if a["type"]=="show_note"]
+  self.assertGreaterEqual(len(notes),6)
+  self.assertTrue(all(a["payload"]["text"] and a["cue"] for a in notes))
  def test_active_visual_stage_advances_only_after_its_cue(self):
   times=[4.0,16.0,26.0,43.0]
   self.assertIsNone(storyboard_runtime.active_visual_stage(times,3.9))
