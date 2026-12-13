@@ -28,7 +28,7 @@
   },
   "loop_card": {
     "text": "What happens between an agent's decisions?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
