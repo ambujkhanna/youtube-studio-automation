@@ -1,5 +1,38 @@
 # Agent Handover — YouTube Studio Automation
 
+## Authoritative handoff update — 2026-12-13 (21:15 IST / 15:45 UTC)
+
+### Live state
+- Repository: `ambujkhanna/youtube-studio-automation`.
+- Active implementation branch: `feature/visual-storytelling-engine`; consolidated PR: [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), base `main`, open and unmerged.
+- Latest render run: [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981), currently in progress. GitHub reports branch `feature/visual-storytelling-engine` and head `13a68977d4e0f7a3b178a33d869a493d4206b311`. Await artifact before reviewing. Confirm the run's selected action and artifact in its logs; do not assume successful rendering until complete.
+- PR #35 consolidates the visual-storytelling/RAG/tokenization work. Do not create parallel visual-engine branches/PRs; keep #38/#41 as historical source work, not active tracks.
+
+### Product and visual decisions (latest owner feedback)
+- AInation is a professional AI/technology engineering knowledge channel; keep explanations technically meaningful, not shallow or diagram-for-diagram's-sake.
+- Diagram choice is flexible: architecture, flow, sequence, data-flow, comparison or another visual grammar may be used when it best explains the topic.
+- Use unused board space for relevant illustrations/3D objects/icons; enlarge/inset board text so it is readable and not near the border.
+- Complex diagrams should be decomposed into connected stages/rows/screens. Animate the construction: draw connectors, reveal boxes and write labels progressively.
+- Preserve continuity during horizontal camera movement; earlier diagram elements should not disappear abruptly. Avoid overlaps, clipping and tiny labels.
+- Dialogue captions are a separate requirement from board text: improve their font size, font style/weight, phrase timing and semantic keyword emphasis.
+- Keep diagram elements subordinate to the explanation/narration. Review at phone/portrait size.
+- Chat responses to owner must remain very short and point-by-point unless asked for detail.
+
+### Immediate next actions
+1. Wait for run #49129595981; verify render-only action, checked-out SHA, parameters and artifact.
+2. Inspect the full MP4 frame-by-frame at phone size; report only concrete issues and time/frame references.
+3. Fix on this branch, rerender and repeat. No visual acceptance until owner agrees.
+4. After RAG acceptance, independently validate tokenization and a 16:9 caption sample.
+5. Keep Kaggle missing-asset investigation in TODO (reference run #49123290120).
+
+### Safety / workflow boundaries
+- Do not merge or close PR #35 without explicit approval after visual acceptance.
+- Never use a publishing/upload action for a visual test. Do not publish, schedule, mutate production state, or change secrets/OAuth/settings.
+- Preserve the feature-branch `custom/state.json` RAG record; do not overwrite it from `main`.
+- Preserve owner-directed keep-both conflict resolutions; only alter a specific behavior after inspecting it and confirming the intended change.
+- CI is code validation only; a successful workflow is not visual approval.
+
+
 ## 2026-12-13 — Adaptive RAG board layout fix (in validation)
 
 - Reworked `storyboards/rag-architecture.json` into three narration-synced stages (offline indexing, online retrieval, grounded generation), each using a two-row layout instead of one cramped horizontal row.
