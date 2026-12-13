@@ -66,12 +66,12 @@
           {
             "icon": "🧪",
             "label": "Review",
-            "cue": "reviews"
+            "cue": "evaluates"
           },
           {
             "icon": "📋",
             "label": "Route",
-            "cue": "routes"
+            "cue": "routing"
           }
         ]
       }
