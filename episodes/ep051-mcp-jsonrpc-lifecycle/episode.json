@@ -2,9 +2,9 @@
   "id": "ep051",
   "slug": "mcp-jsonrpc-lifecycle",
   "status": "ready",
-  "title": "MCP Lifecycle: Initialize, Discover, Call",
-  "cover_text": "MCP LIFECYCLE",
-  "description": "Follow an MCP connection through initialization, capability discovery, JSON-RPC requests and tool results.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
+  "cover_text": "MCP REQUEST FLOW",
+  "description": "Understand MCP initialization, capability discovery, JSON-RPC correlation and failure handling.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -13,8 +13,9 @@
   ],
   "tags": [
     "MCP lifecycle",
-    "JSON-RPC explained",
-    "tools list tools call"
+    "JSON-RPC",
+    "tools/list",
+    "tools/call"
   ],
   "voices": {
     "DAD": [
@@ -35,118 +36,139 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An AI connects to an MCP server. Can it call a tool immediately?",
+      "text": "A client has connected to an MCP server. What must happen before the first tool call?",
       "board": {
         "type": "title",
         "left": {
           "icon": "🔌",
-          "label": "PLUG"
+          "label": "CLIENT"
         },
         "right": {
           "icon": "🗄️",
           "label": "SERVER"
         },
         "mid": "→",
-        "subtitle": "The connection has a lifecycle"
+        "subtitle": "The protocol handshake"
       }
     },
     {
       "who": "TEEN",
-      "text": "First the client initializes. Both sides establish protocol compatibility and exchange the capabilities they support.",
+      "text": "It sends initialize with its protocol version, client identity and capabilities. The server replies with its supported version and capabilities.",
       "board": {
         "type": "flow",
-        "title": "CONNECTION SETUP",
+        "title": "INITIALIZE",
         "packet": "🔹",
         "items": [
           {
-            "icon": "🤝",
+            "icon": "📨",
             "label": "Initialize",
             "cue": "initialize"
           },
           {
-            "icon": "📋",
-            "label": "Capabilities",
-            "cue": "capabilities"
+            "icon": "🤝",
+            "label": "Negotiate",
+            "cue": "server"
           },
           {
             "icon": "🟢",
             "label": "Ready",
-            "cue": "exchange"
+            "cue": "capabilities"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "How does the client learn which tools exist?"
+      "text": "Is it ready as soon as that response arrives?"
     },
     {
       "who": "TEEN",
-      "text": "It sends a tools-list request. The server returns tool names, descriptions and input schemas that tell the host what arguments are expected."
+      "text": "The client then sends the initialized notification. That completes initialization; it is not another request expecting a result."
     },
     {
       "who": "DAD",
-      "text": "What carries these messages?"
+      "text": "How does it discover available tools?"
     },
     {
       "who": "TEEN",
-      "text": "MCP uses JSON-RPC. A request includes a method and parameters, while a response carries either a result or an error.",
-      "board": {
-        "type": "big",
-        "icon": "🧾",
-        "text": "JSON-RPC = method + parameters",
-        "cue": "method"
-      }
-    },
-    {
-      "who": "DAD",
-      "text": "Then the model chooses a tool?"
-    },
-    {
-      "who": "TEEN",
-      "text": "The model can propose a call, but the host validates it. The client sends tools-call with structured arguments, and the server executes it."
-    },
-    {
-      "who": "DAD",
-      "text": "What if the server fails?"
-    },
-    {
-      "who": "TEEN",
-      "text": "The response can contain an error. The host should surface it or decide whether a safe retry makes sense; it must not pretend the action succeeded.",
+      "text": "It sends tools/list. The server returns names, descriptions and JSON input schemas. A host can cache that catalogue, but must handle list-changed notifications when supported.",
       "board": {
         "type": "flow",
-        "title": "ERROR HANDLING",
+        "title": "DISCOVER TOOLS",
+        "packet": "🔹",
         "items": [
           {
-            "icon": "📩",
-            "label": "Response",
-            "cue": "response"
+            "icon": "📨",
+            "label": "tools/list",
+            "cue": "tools"
           },
           {
-            "icon": "🔎",
-            "label": "Surface",
-            "cue": "surface"
+            "icon": "🗂️",
+            "label": "Schema",
+            "cue": "server"
           },
           {
-            "icon": "🔁",
-            "label": "Retry",
-            "cue": "retry"
-          },
-          {
-            "icon": "🛠️",
-            "label": "Action",
-            "cue": "action"
+            "icon": "🧠",
+            "label": "Host cache",
+            "cue": "host"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "What is inside the actual call message?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time an agent uses a tool, remember: initialize, discover, call, then inspect the result."
+      "text": "JSON-RPC carries a method, parameters and request ID. tools/call names the tool and supplies arguments; the response uses the same ID."
+    },
+    {
+      "who": "DAD",
+      "text": "What if the server returns an error or never responds?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Match the response ID, distinguish protocol errors from tool failures, and enforce a timeout. Retry only when the operation is safe to repeat.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SUCCESS",
+          "items": [
+            {
+              "text": "Result + ID",
+              "icon": "✅",
+              "cue": "response"
+            }
+          ]
+        },
+        "right": {
+          "label": "FAILURE",
+          "items": [
+            {
+              "text": "Error + ID",
+              "icon": "⚠️",
+              "cue": "error"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why does the request ID matter?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It correlates concurrent requests. Without it, parallel results can be misassigned. Log method, duration and outcome; redact secrets."
+    },
+    {
+      "who": "DAD",
+      "text": "What is the debugging checklist?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Check initialize, initialized, discovery, call, response ID and timeout handling in order. Subscribe to AInation Studio for more."
     }
   ]
 }
