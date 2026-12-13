@@ -2,9 +2,9 @@
   "id": "ep055",
   "slug": "webmcp-websites-agent-tools",
   "status": "ready",
-  "title": "WebMCP: Websites Exposing Tools to AI",
-  "cover_text": "WEBSITES FOR AGENTS",
-  "description": "Explore how WebMCP lets a web page expose structured actions to agents instead of relying only on visual clicking.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "WebMCP: Structured Website Actions for Agents",
+  "cover_text": "WEBMCP ACTIONS",
+  "description": "Explore structured page tools, their execution boundary and the security controls they still require.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -12,9 +12,10 @@
     "#Shorts"
   ],
   "tags": [
-    "WebMCP explained",
-    "WebMCP browser tools",
-    "AI agents websites"
+    "WebMCP",
+    "browser agents",
+    "structured tools",
+    "AI engineering"
   ],
   "voices": {
     "DAD": [
@@ -35,47 +36,47 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "A browser agent usually looks at a page and clicks buttons. Could a website describe its actions directly?",
+      "text": "A browser agent clicks checkout by guessing from pixels. Could a website expose a typed action instead?",
       "board": {
         "type": "title",
         "left": {
-          "icon": "globe",
-          "label": "GLOBE"
+          "icon": "🌐",
+          "label": "WEBSITE"
         },
         "right": {
-          "icon": "robot",
-          "label": "ROBOT"
+          "icon": "🤖",
+          "label": "AGENT"
         },
         "mid": "→",
-        "subtitle": "WebMCP explores that idea"
+        "subtitle": "From guessed clicks to contracts"
       }
     },
     {
       "who": "TEEN",
-      "text": "WebMCP is an emerging proposal for web pages to register structured tools that an agent can discover and invoke in the page context.",
+      "text": "WebMCP explores page-registered tools that an agent can discover and invoke in browser context, rather than inferring every control.",
       "board": {
         "type": "flow",
-        "title": "IN-PAGE TOOLS",
+        "title": "PAGE TOOL FLOW",
         "packet": "🔹",
         "items": [
           {
             "icon": "🌐",
-            "label": "Web page",
+            "label": "Page",
             "cue": "page"
           },
           {
             "icon": "🧰",
-            "label": "Register tool",
-            "cue": "register"
+            "label": "Register",
+            "cue": "registered"
           },
           {
             "icon": "🤖",
-            "label": "Agent call",
+            "label": "Discover",
             "cue": "agent"
           },
           {
             "icon": "⚙️",
-            "label": "Page action",
+            "label": "Invoke",
             "cue": "invoke"
           }
         ]
@@ -83,49 +84,76 @@
     },
     {
       "who": "DAD",
-      "text": "How is that different from clicking a button?"
+      "text": "What does a structured tool add beyond a button label?"
     },
     {
       "who": "TEEN",
-      "text": "A visual agent must infer the page layout. A structured tool exposes a name, description and input schema, such as searchProducts(query)."
+      "text": "A name, description and input contract. searchProducts might require a query string and return structured product data, not a screenshot."
     },
     {
       "who": "DAD",
-      "text": "Does the tool run on a remote MCP server?"
+      "text": "Does that let the agent bypass the page's normal rules?"
     },
     {
       "who": "TEEN",
-      "text": "Not necessarily. The proposal is browser-side: the page registers a tool and its code runs in that page's context."
+      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary."
     },
     {
       "who": "DAD",
-      "text": "Can any website use it today?"
+      "text": "What about purchase or delete actions?"
     },
     {
       "who": "TEEN",
-      "text": "No. Support is evolving and browser availability can change. Treat it as an early technology, not a universal web standard.",
+      "text": "Treat them as high impact. Preview the target, validate the final amount, require confirmation and make the outcome visible.",
+      "board": {
+        "type": "flow",
+        "title": "SAFE PAGE ACTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧾",
+            "label": "Preview",
+            "cue": "preview"
+          },
+          {
+            "icon": "🔎",
+            "label": "Validate",
+            "cue": "validate"
+          },
+          {
+            "icon": "👤",
+            "label": "Confirm",
+            "cue": "confirmation"
+          },
+          {
+            "icon": "⚙️",
+            "label": "Outcome",
+            "cue": "outcome"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Is WebMCP available on every browser today?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It is evolving, and browser support can change. Check implementation status before designing around it.",
       "board": {
         "type": "big",
         "icon": "⚠️",
-        "text": "Emerging proposal — check support",
+        "text": "Check browser support",
         "cue": "support"
       }
     },
     {
       "who": "DAD",
-      "text": "What should developers consider?"
+      "text": "What is the main engineering insight?"
     },
     {
       "who": "TEEN",
-      "text": "Expose narrow actions, validate every argument and keep user consent for sensitive operations. Structured access does not automatically make a page safe."
-    },
-    {
-      "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
-    },
-    {
-      "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time an agent uses a website, ask whether it is guessing clicks or calling a defined tool."
+      "text": "Structured actions reduce interface guessing, but do not remove authorization, consent or testing. Subscribe to AInation Studio."
     }
   ]
 }
