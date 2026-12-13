@@ -1165,7 +1165,7 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 
 - Owner clarified that during conflict resolution they simply accepted both the incoming and current versions. Document this as an intentional keep-both resolution; do not infer that either side was discarded or should be removed.
 - PR #35 is the single open/draft visual-engine integration PR. PR #38/#41 implementation work is integrated into the #35 feature branch; continue there rather than treating the old stacked PRs as active tracks.
-- Current PR #35 head: `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`; compare against `main`: 247 ahead / 1 behind (diverged).
+- Code revision covered by the latest CI: `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. The subsequent commits in this documentation refresh are documentation-only; query live PR metadata for the current branch tip.
 - All three workflows passed on that exact head: visual engine run `49017291399`, visual planner run `49017291452`, growth tests run `49017291335`.
 - CI is not visual acceptance. A current-pan RAG render and owner review remain mandatory.
 - Retain the continuous horizontal RAG canvas as the active design. Earlier six-stage/hide-action approaches remain historical.
