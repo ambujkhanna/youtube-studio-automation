@@ -123,33 +123,7 @@
             "label": "Execute",
             "cue": "execute"
           }
-        ],
-        "board": {
-          "type": "flow",
-          "title": "SAFE ACTION",
-          "items": [
-            {
-              "icon": "🪪",
-              "label": "Identity",
-              "cue": "identity"
-            },
-            {
-              "icon": "🔒",
-              "label": "Scope check",
-              "cue": "scope"
-            },
-            {
-              "icon": "👤",
-              "label": "Approval",
-              "cue": "approval"
-            },
-            {
-              "icon": "💳",
-              "label": "Execute",
-              "cue": "execute"
-            }
-          ]
-        }
+        ]
       }
     },
     {
