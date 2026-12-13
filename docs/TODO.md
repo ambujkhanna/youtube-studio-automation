@@ -1,5 +1,15 @@
 # To-do list (owner + Claude)
 
+## 2026-12-13 — Adaptive RAG board layout fix (in validation)
+
+- Reworked `storyboards/rag-architecture.json` into three narration-synced stages (offline indexing, online retrieval, grounded generation), each using a two-row layout instead of one cramped horizontal row.
+- Replaced the separate reranking box with an explicitly labelled optional connector path, reducing node density while preserving the optional rerank concept.
+- Updated `pipeline/storyboard_runtime.py` with bounded node cards, larger labels/details and connector chips, plus a dedicated top explanation strip so notes no longer cover the diagram.
+- Added/updated storyboard layout regression tests. First CI run exposed invalid final-card bounds and a test expectation mismatch; those were corrected. Latest code head: `d219e7d77543fa5c84de7a6874e7b669c44bb577`.
+- **Validation status:** awaiting CI rerun for this exact head. Do not claim success until all required workflows pass.
+- **Still required:** render-only RAG MP4 from this exact head; inspect the complete timeline/frame sequence at phone resolution. This code change is not visual acceptance.
+- Scope remains PR #35 / `feature/visual-storytelling-engine` only. No merge, upload or publishing.
+
 **Same file in both repos.** Newest tasks first. Tick a box when done and add the date. Detailed steps are in the linked plans.
 
 **Last updated:** 2026-12-13
