@@ -733,18 +733,6 @@
       "video_id": "nq91Zuhe0So",
       "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
       "uploaded_at": "2026-12-13T07:03:54+05:30"
-    },
-    "ep050": {
-      "voices": "chatterbox",
-      "selfcheck": {
-        "heard": 1.0,
-        "ok": true
-      },
-      "title": "MCP Tools, Resources and Prompts Explained",
-      "rendered_at": "2026-12-13T20:10:05+05:30",
-      "duration_s": 70.74,
-      "status": "rendered",
-      "note": "dry run"
     }
   }
 }
