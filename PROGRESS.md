@@ -919,4 +919,4 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Reviewed actual 89.7s / 1080x1920 artifact using 90 one-second samples.
 - Horizontal pan continuity improved; diagram labels/details remain too small, board has unused space, captions use too uniform a type treatment, and diagram stays static during later narration.
 - Implemented: larger board labels/details/connector labels; narration-cued explanation strip for definition, chunking, vectors, retrieval, context, answer and limitations; larger Poppins captions with distinct technical-keyword and active-word styling.
-- Pending: CI, fresh dry-run MP4, and visual verification of phone readability, board/caption overlap and horizontal-pan continuity. Do not merge before review.
+- CI passed on `ab9a70433e90dc42382f9e7f2e213e195a4388e7`: planner-checks, unit-tests, validate-visual-engine (runs `49120903869`, `49120903753`, `49120903783`). Fresh dry-run MP4 and visual verification of phone readability, board/caption overlap and horizontal-pan continuity are still pending. Do not merge before review.
