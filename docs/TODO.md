@@ -120,3 +120,12 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## F. PR #11 conflict-resolution follow-up (2026-12-13)
+- [x] Repair `pipeline/playlist_plan.py` so the brand-phrase exclusions are not overridden by duplicate keyword matching.
+- [x] Repair the malformed step name in `.github/workflows/youtube-analytics.yml`.
+- [x] Verify `pipeline/radar.py` retains both sides of the agreed merge: pricing exclusion, direct-input normalization, strict channel-fit filtering and Shorts-first sorting.
+- [ ] Verify fresh CI on the repair commits; previous run 49070683638 failed on the Microsoft Rewards false-positive regression test.
+- [ ] Regenerate and inspect the review-only playlist plan before any owner decision about live playlists.
+- [ ] Keep PR #11 open and unmerged pending owner review.
