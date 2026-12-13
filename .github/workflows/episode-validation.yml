@@ -5,6 +5,8 @@ on:
     paths:
       - "episodes/**/episode.json"
       - "pipeline/validate_episode.py"
+      - "docs/CONTENT_BATCH_2026-12-13.md"
+      - "episodes/README.md"
       - ".github/workflows/episode-validation.yml"
   workflow_dispatch:
 
