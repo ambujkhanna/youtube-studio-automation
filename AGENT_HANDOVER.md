@@ -219,3 +219,15 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - PR CI run 49075195398 passed the real Python validator for all 40 episodes and content gates.
 - Existing EP044–EP048 are ready and absent from `episodes/state.json`; they remain the first five scheduler selections after merge. Do not modify state.
 - Still required: render-only representative videos and frame-by-frame inspection. PR #42 remains draft; no merge or publish.
+
+
+## 2026-12-13 — Render run and special-character audit
+- User-triggered run [49121323760](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49121323760) checked out PR #42 commit `d4895124b83f20bbff6540a03486359e827d3bb3`.
+- Run input was explicitly `Dry run (render only, nothing uploaded)`. It rendered EP050, passed automated video QC, and created artifact `daily-short-111`; no YouTube upload occurred.
+- The workflow also saved a `rendered` / `dry run` record for EP050 to `episodes/state.json` in commit `55e2dac5d8dabc75ec0265c28614cfb7b3abd846`. This does not mark EP050 uploaded; scheduler eligibility remains unchanged.
+- The render is evidence for EP050 only, not a full-batch render test.
+- Parsed all 40 EP049–EP088 JSON files successfully. Existing CI had passed all 40 structural checks.
+- Found and corrected a redundant nested `board.board` object in EP053. Replaced em dashes in spoken lines in EP061 and EP079 with ASCII-safe punctuation.
+- Hardened `pipeline/validate_episode.py`: spoken dialogue must be ASCII-safe for the English TTS path, and nested board objects now fail validation. Board artwork, emoji and display symbols remain supported separately.
+- EP050 logs contain three non-fatal weighted word-timing fallbacks (two MCP/prompt lines and the CTA); rendering and QC still passed. This is an alignment fallback, not a special-character crash.
+- Remaining: run the strengthened validator on all 40 via PR CI; render EP049, EP061, EP070 and EP083 in dry-run mode and inspect their actual MP4s. Keep PR #42 draft pending owner review.
