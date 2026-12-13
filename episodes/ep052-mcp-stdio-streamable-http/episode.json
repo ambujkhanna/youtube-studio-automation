@@ -53,13 +53,7 @@
     },
     {
       "who": "TEEN",
-      "text": "With STDIO, the host launches a local server process. The client writes messages to standard input and reads responses from standard output.",
-      "board": {
-        "type": "big",
-        "icon": "💻",
-        "text": "Local child process",
-        "cue": "local"
-      }
+      "text": "With STDIO, the host launches a local server process. The client writes messages to standard input and reads responses from standard output."
     },
     {
       "who": "DAD",
@@ -110,13 +104,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies.",
-      "board": {
-        "type": "big",
-        "icon": "🔐",
-        "text": "Remote adds identity boundaries",
-        "cue": "network"
-      }
+      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies."
     },
     {
       "who": "DAD",
