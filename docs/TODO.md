@@ -2,7 +2,7 @@
 
 **Same file in both repos.** Newest tasks first. Tick a box when done and add the date. Detailed steps are in the linked plans.
 
-**Last updated:** 2026-12-13T10:32:00+05:30
+**Last updated:** 2026-12-13T18:30:00+05:30
 
 ## Current authoritative integration status — 2026-12-13
 
@@ -25,6 +25,7 @@ This snapshot supersedes older dated branch counts, dependency-chain description
 - [x] Owner accepted both incoming and current versions in conflict resolution; preserve both intentionally.
 - [x] Run all three CI workflows on code revision `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f` (runs `49017291399`, `49017291452`, `49017291335`).
 - [ ] Fix long-form caption styling override mismatch in `pipeline/finish.py` and add/adjust regression coverage.
+- [x] Align `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` with implemented `hide_object`, `hide_connector` and `pan_view` actions (2026-12-13).
 - [ ] Run a render-only RAG MP4 using the current PR #35 head, with uploads/publishing disabled.
 - [ ] Inspect the rendered timeline, narration-cued camera pans, connector continuity, label/caption overlap and phone-size legibility.
 - [ ] Obtain owner approval of the current MP4 before merging PR #35.
