@@ -1,3 +1,26 @@
+## Authoritative correction — 2026-12-13
+
+**Output status: NOT ACCEPTED. PR #35 must remain open.** This list supersedes stale review-head and CI statements below. Run #49129595981 must be checked for completion, exact SHA and artifact before review.
+
+### Still open — visual acceptance
+- [ ] Full frame-by-frame RAG MP4 inspection at phone size.
+- [ ] Fill board whitespace with relevant illustrations/icons/3D-style supporting assets.
+- [ ] Improve board text size and safe margins.
+- [ ] Fix all clipping, hidden labels, collisions and overlaps.
+- [ ] Use connected multi-stage/two-row layouts for complex diagrams.
+- [ ] Animate progressive drawing/reveal of connectors, boxes and labels.
+- [ ] Preserve context across continuous horizontal pans.
+- [ ] Select the best visual grammar per topic; avoid diagram-centric storytelling.
+- [ ] Improve dialogue caption typography separately from board text, including font size/style/weight, phrase timing and semantic emphasis.
+- [ ] Verify narration-to-caption/diagram/pan synchronization and technical accuracy.
+- [ ] Render and review tokenization independently.
+- [ ] Inspect an actual 16:9 caption sample for readability and board collision.
+- [ ] Ensure failed/missing scene visuals are surfaced by QC.
+- [ ] Investigate missing Kaggle-generated assets for new episodes (run #49123290120).
+- [ ] Complete professional engineering-depth rubric, claim/source checks and detailed-video pilot.
+
+Passing tests only validates covered code paths. It does not close any rendered-output acceptance item. Keep PR #35 unmerged until owner reviews and approves the output.
+
 # AInation Studio — Remaining Work & Acceptance Gaps (Visual Engine)
 
 ## Latest validation update — 2026-12-13 (21:15 IST / 15:45 UTC)
