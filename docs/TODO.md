@@ -6,7 +6,7 @@
 - Replaced the separate reranking box with an explicitly labelled optional connector path, reducing node density while preserving the optional rerank concept.
 - Updated `pipeline/storyboard_runtime.py` with bounded node cards, larger labels/details and connector chips, plus a dedicated top explanation strip so notes no longer cover the diagram.
 - Added/updated storyboard layout regression tests. First CI run exposed invalid final-card bounds and a test expectation mismatch; those were corrected. Latest code head: `d219e7d77543fa5c84de7a6874e7b669c44bb577`.
-- **Validation status:** awaiting CI rerun for this exact head. Do not claim success until all required workflows pass.
+- **Validation status:** all three required workflows passed on code revision `d219e7d77543fa5c84de7a6874e7b669c44bb577`: Visual explanation engine `49129121989`, Automatic visual planner `49129121969`, Growth engine tests `49129121823`. The docs-only commits after that code revision do not change renderer code.
 - **Still required:** render-only RAG MP4 from this exact head; inspect the complete timeline/frame sequence at phone resolution. This code change is not visual acceptance.
 - Scope remains PR #35 / `feature/visual-storytelling-engine` only. No merge, upload or publishing.
 
