@@ -2,9 +2,9 @@
   "id": "ep057",
   "slug": "agent-tool-execution-loop",
   "status": "ready",
-  "title": "Inside an Agent Run: Tool Calls, Results and Stop Rules",
-  "cover_text": "AGENT CONTROL LOOP",
-  "description": "Understand how a production agent executes a tool call, observes the result, handles errors and decides when to stop.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
+  "cover_text": "RELIABLE AGENT TOOL EXECUTION",
+  "description": "A professional engineering deep dive: reliable agent tool execution: validation, retries and stop rules.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -12,9 +12,9 @@
     "#Shorts"
   ],
   "tags": [
-    "AI agent execution loop",
-    "tool calling lifecycle",
-    "agent runtime"
+    "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
+    "AI engineering",
+    "AI agents"
   ],
   "voices": {
     "DAD": [
@@ -35,27 +35,27 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An agent says it will check a database. How do we know it actually did the work?",
+      "text": "An agent says it updated a customer record. What evidence proves the operation really happened?",
       "board": {
         "type": "title",
         "left": {
-          "icon": "brain",
-          "label": "BRAIN"
+          "icon": "🤖",
+          "label": "AGENT"
         },
         "right": {
           "icon": "🗄️",
-          "label": "DATABASE"
+          "label": "SYSTEM"
         },
         "mid": "→",
-        "subtitle": "Follow the execution, not the promise"
+        "subtitle": "A promise is not a result"
       }
     },
     {
       "who": "TEEN",
-      "text": "The model proposes a tool call with arguments. The application validates that request before anything is executed.",
+      "text": "A reliable runtime treats a tool call as a state transition. The model proposes arguments; application code validates them before execution.",
       "board": {
         "type": "flow",
-        "title": "TOOL EXECUTION",
+        "title": "CALL PIPELINE",
         "packet": "🔹",
         "items": [
           {
@@ -64,46 +64,69 @@
             "cue": "proposes"
           },
           {
-            "icon": "🛡️",
+            "icon": "🔎",
             "label": "Validate",
             "cue": "validates"
           },
           {
-            "icon": "🗄️",
+            "icon": "⚙️",
             "label": "Execute",
-            "cue": "executed"
+            "cue": "execution"
           },
           {
             "icon": "📩",
             "label": "Observe",
-            "cue": "application"
+            "cue": "result"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "What does the model see after the tool runs?"
+      "text": "What should validation check besides the JSON schema?"
     },
     {
       "who": "TEEN",
-      "text": "The host returns the tool result to the model as new context. The model can then decide whether it has enough information or needs another action."
+      "text": "Check permissions, business invariants, resource ownership and argument limits. Valid schema can still describe an unauthorized or destructive request."
     },
     {
       "who": "DAD",
-      "text": "What if the database call fails?"
+      "text": "If a call times out, should the runtime retry?"
     },
     {
       "who": "TEEN",
-      "text": "The runtime should return an error, apply bounded retries where safe, and avoid repeating non-idempotent actions that may already have succeeded."
+      "text": "Only after considering idempotency. A timed-out payment may already have succeeded. Use idempotency keys or reconcile state before repeating a side effect.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SAFE RETRY",
+          "items": [
+            {
+              "text": "Idempotent read",
+              "icon": "🔁",
+              "cue": "idempotency"
+            }
+          ]
+        },
+        "right": {
+          "label": "CHECK FIRST",
+          "items": [
+            {
+              "text": "Payment write",
+              "icon": "💳",
+              "cue": "payment"
+            }
+          ]
+        }
+      }
     },
     {
       "who": "DAD",
-      "text": "How does the agent know when to stop?"
+      "text": "How do we stop an agent looping forever?"
     },
     {
       "who": "TEEN",
-      "text": "Use explicit stop conditions: goal achieved, step budget reached, time or cost limit hit, or human approval required.",
+      "text": "Set budgets for steps, elapsed time and cost. Stop on goal completion, policy denial, repeated failure or a required human decision.",
       "board": {
         "type": "flow",
         "title": "STOP CONDITIONS",
@@ -116,12 +139,12 @@
           },
           {
             "icon": "⏱️",
-            "label": "Budget hit",
+            "label": "Budget",
             "cue": "budget"
           },
           {
             "icon": "👤",
-            "label": "Human review",
+            "label": "Approval",
             "cue": "human"
           }
         ]
@@ -129,19 +152,19 @@
     },
     {
       "who": "DAD",
-      "text": "So the model is not running the whole system alone?"
+      "text": "Who owns the final success status?"
     },
     {
       "who": "TEEN",
-      "text": "Correct. The model suggests decisions; the runtime owns execution, state, retries, policy and stopping. That boundary is central to reliability."
+      "text": "The runtime verifies the postcondition, such as reading the record back. Do not infer success from a confident model sentence."
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "What is the reliability principle?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time an agent claims a task is done, look for the tool result that proves it."
+      "text": "Make every action observable, bounded and verifiable. Subscribe to AInation Studio."
     }
   ]
 }
