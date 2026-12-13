@@ -28,7 +28,7 @@
   },
   "loop_card": {
     "text": "Should every AI system use multiple agents?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
