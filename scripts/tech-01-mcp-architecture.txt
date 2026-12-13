@@ -1,0 +1,19 @@
+TITLE: MCP Architecture: Host, Client and Server 🔌
+COVER: MCP ARCHITECTURE
+HASHTAGS: #AI #MCP #ModelContextProtocol #AIAgents
+DESCRIPTION: See how MCP separates the AI application, protocol client and external server.
+TAGS: MCP architecture, MCP host, MCP client, MCP server, Model Context Protocol
+TITLE_BOARD: 🔌 Host → Client → Server
+---
+DAD: MCP is everywhere in AI news. But what actually happens when an AI uses it?
+TEEN: Think of three roles: the host is the AI application, the client manages a connection, and the server exposes capabilities. | 🧩 Three-part architecture
+DAD: So the model itself is not directly connected to every tool?
+TEEN: Correct. The host contains the model experience and creates an MCP client for each server connection. | 🔗 Client connection
+DAD: What does the server provide?
+TEEN: It can expose tools to perform actions, resources to provide context, and prompts as reusable templates. | 🛠️ Tools and resources
+DAD: How does a request travel?
+TEEN: The client discovers available capabilities, sends a structured request, and returns the server's response to the host. | ↔️ Request and response
+DAD: Is MCP the AI model?
+TEEN: No. It is a protocol layer that standardises how applications connect to external capabilities. Security still depends on implementation and permissions.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
