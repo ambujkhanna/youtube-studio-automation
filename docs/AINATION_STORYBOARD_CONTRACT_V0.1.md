@@ -66,12 +66,12 @@ Actions are ordered and refer to existing IDs:
 - `id`: unique action ID.
 - `line_id`: dialogue line ID in the associated episode/script mapping.
 - `cue`: optional word/phrase spoken in that line; if present, it must match the spoken text.
-- `type`: `reveal_object`, `reveal_connector`, `highlight_object`, `highlight_connector`, `send_packet`, `update_label`, `show_note`.
+- `type`: `reveal_object`, `reveal_connector`, `hide_object`, `hide_connector`, `highlight_object`, `highlight_connector`, `send_packet`, `update_label`, `show_note`, `pan_view`.
 - `target`: object/connector ID (for `send_packet`, target is a connector ID).
-- `payload`: type-specific small data, e.g. packet label or replacement text.
+- `payload`: type-specific small data. `send_packet` may use `label`; `update_label` uses `label`; `show_note` requires `text`; `pan_view` requires normalized horizontal offset `x` within `0..(virtual_width - viewport_width)`.
 - `order`: integer, unique and increasing within the line.
 
-The first version does not support arbitrary scripting, user-provided code, free-form coordinates per frame, or auto-generated graph layout.
+`hide_object` and `hide_connector` explicitly remove the target from the persistent visible set; `pan_view` animates the horizontal viewport to the supplied `payload.x`. These are supported v0.1 runtime actions, not future proposals. The first version does not support arbitrary scripting, user-provided code, free-form coordinates per frame, or auto-generated graph layout.
 
 ## 7. RAG-specific invariants
 
