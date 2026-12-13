@@ -1,0 +1,19 @@
+TITLE: How to Evaluate RAG: Recall, Relevance and Faithfulness 📏
+COVER: RAG EVALUATION
+HASHTAGS: #AI #RAG #AIEvaluation #LLM
+DESCRIPTION: Learn the key stages and metrics for testing a retrieval-augmented generation system.
+TAGS: RAG evaluation, recall at k, precision, faithfulness, retrieval metrics
+TITLE_BOARD: 📏 Retrieve → Rank → Answer → Measure
+---
+DAD: A RAG demo gives a good answer. How do we know the system works consistently?
+TEEN: Evaluate retrieval and generation separately. A fluent answer can still be wrong if the system retrieved irrelevant evidence. | 🧪 Two evaluation layers
+DAD: What should retrieval be measured on?
+TEEN: Recall at K asks whether relevant passages appear in the top K results. Precision checks how many retrieved passages are actually relevant. | 🎯 Retrieval metrics
+DAD: And the generated answer?
+TEEN: Check whether claims are supported by the retrieved context, whether the answer addresses the question and whether citations point to the right source. | 📝 Answer checks
+DAD: Can we automate those checks?
+TEEN: Use labelled test questions, deterministic checks and model-based judges, but review judge quality against human examples.
+DAD: What should teams track over time?
+TEEN: Compare versions on the same dataset, including hard questions, missing evidence and cases where the correct response is to say 'I don't know.'
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

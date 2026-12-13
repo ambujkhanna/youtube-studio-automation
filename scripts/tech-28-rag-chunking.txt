@@ -1,0 +1,19 @@
+TITLE: RAG Chunking: How Should Documents Be Split? ✂️
+COVER: RAG CHUNKING
+HASHTAGS: #AI #RAG #Chunking #VectorDatabase
+DESCRIPTION: Compare fixed-size, semantic and structure-aware chunking strategies.
+TAGS: RAG chunking, semantic chunking, document splitting, retrieval
+TITLE_BOARD: ✂️ Document → Chunks → Context
+---
+DAD: Why does a RAG system split a document into chunks instead of embedding the whole file?
+TEEN: Smaller chunks make retrieval more precise and fit the model's context budget. But splitting in the wrong place can destroy meaning. | ✂️ Document chunks
+DAD: What's fixed-size chunking?
+TEEN: It splits text by a chosen token or character limit, often with overlap so nearby context isn't lost. | 📏 Fixed windows
+DAD: Is there a smarter approach?
+TEEN: Semantic chunking tries to keep related ideas together. Structure-aware chunking respects headings, paragraphs, tables or code blocks. | 🧠 Meaningful sections
+DAD: Why use overlap?
+TEEN: A small overlap can preserve context across boundaries, but too much overlap creates duplicates and wastes storage.
+DAD: Which strategy should we choose?
+TEEN: Test on your documents and questions. Measure retrieval quality, chunk size and cost instead of assuming one setting fits everything.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
