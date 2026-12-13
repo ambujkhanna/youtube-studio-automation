@@ -3,7 +3,7 @@ COVER: AGENT DESIGN
 HASHTAGS: #AI #AIAgents #AIArchitecture #AIEngineering
 DESCRIPTION: Break down the main components behind a production AI agent.
 TAGS: AI agent architecture, model, tools, state, policy
-TITLE_BOARD: 🏗️ Model + Tools + State + Policy
+TITLE_BOARD: 🧠 Model -> 🛠️ Tools
 ---
 DAD: If I wanted to build a production AI agent, what components would I need?
 TEEN: Start with a model for decisions, tools for actions, state for task context, and policy for what the agent may do. | 🏗️ Model and tools

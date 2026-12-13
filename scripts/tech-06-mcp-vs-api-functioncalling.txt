@@ -3,7 +3,7 @@ COVER: MCP vs APIs
 HASHTAGS: #AI #MCP #APIs #FunctionCalling
 DESCRIPTION: Separate the model's tool choice, the integration protocol and the service API.
 TAGS: MCP vs API, function calling, tool calling, AI integration
-TITLE_BOARD: 🧩 Model → Protocol → API
+TITLE_BOARD: 🤖 Function Call -> 🔌 MCP Protocol
 ---
 DAD: MCP, APIs and function calling all connect AI to tools. Are they competing?
 TEEN: They solve different layers. An API defines how a service is called. Function calling lets a model propose a structured tool call. | 🧱 Three layers

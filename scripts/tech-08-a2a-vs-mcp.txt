@@ -3,7 +3,7 @@ COVER: A2A vs MCP
 HASHTAGS: #AI #A2A #MCP #AIAgents
 DESCRIPTION: Understand why agent-to-agent communication and tool connectivity are different problems.
 TAGS: A2A protocol, MCP, agent interoperability, AI agents
-TITLE_BOARD: 🤝 Agent ↔ Agent | Agent → Tools
+TITLE_BOARD: 🤝 Agent -> 🔌 Tools
 ---
 DAD: If MCP connects an agent to tools, how do two different agents collaborate?
 TEEN: That's a different problem. Agent-to-agent protocols such as A2A are designed for agents to discover each other and delegate work. | 🤝 Agent collaboration

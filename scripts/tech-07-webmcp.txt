@@ -3,7 +3,7 @@ COVER: WEBMCP EXPLAINED
 HASHTAGS: #AI #WebMCP #MCP #WebDevelopment
 DESCRIPTION: Explore the emerging WebMCP proposal and how web pages can expose structured tools.
 TAGS: WebMCP, browser agents, web tools, MCP
-TITLE_BOARD: 🌐 Page → Tool → Agent
+TITLE_BOARD: 🌐 Web Page -> 🧰 Agent Tools
 ---
 DAD: What if a website could tell an AI agent exactly what actions it can perform?
 TEEN: That's the idea behind WebMCP. A web page can expose structured JavaScript tools that an agent can discover and invoke. | 🌐 Website as tools

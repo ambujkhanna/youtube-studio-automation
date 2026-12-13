@@ -3,7 +3,7 @@ COVER: AGENT LOOP
 HASHTAGS: #AI #AIAgents #AgenticAI #AIEngineering
 DESCRIPTION: See the control loop that lets an AI agent work through multi-step tasks.
 TAGS: AI agent loop, plan act observe, agentic workflow
-TITLE_BOARD: 🔁 Plan → Act → Observe
+TITLE_BOARD: 🎯 Goal -> 🔁 Agent Loop
 ---
 DAD: What makes an AI agent different from a chatbot that answers once?
 TEEN: An agent can run a loop. It interprets a goal, chooses an action, observes the result and decides what to do next. | 🔁 Agent control loop
