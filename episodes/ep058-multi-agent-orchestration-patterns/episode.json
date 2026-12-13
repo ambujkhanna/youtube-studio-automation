@@ -39,11 +39,11 @@
       "board": {
         "type": "title",
         "left": {
-          "icon": "users",
+          "icon": "👥",
           "label": "USERS"
         },
         "right": {
-          "icon": "network",
+          "icon": "🔗",
           "label": "NETWORK"
         },
         "mid": "→",
@@ -86,7 +86,33 @@
             "label": "Review",
             "cue": "review"
           }
-        ]
+        ],
+        "board": {
+          "type": "flow",
+          "title": "SUPERVISOR",
+          "items": [
+            {
+              "icon": "🧭",
+              "label": "Supervisor",
+              "cue": "supervisor"
+            },
+            {
+              "icon": "📤",
+              "label": "Assign",
+              "cue": "assigns"
+            },
+            {
+              "icon": "🧪",
+              "label": "Check work",
+              "cue": "checks"
+            },
+            {
+              "icon": "📋",
+              "label": "Results",
+              "cue": "results"
+            }
+          ]
+        }
       }
     },
     {
@@ -103,7 +129,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Yes. Parallel agents handle independent subtasks, then a coordinator combines the results. It can reduce waiting but creates more coordination.",
+      "text": "They split the task into independent subtasks, work in parallel, then combine results. It can reduce waiting but creates more coordination.",
       "board": {
         "type": "flow",
         "title": "PARALLEL WORK",

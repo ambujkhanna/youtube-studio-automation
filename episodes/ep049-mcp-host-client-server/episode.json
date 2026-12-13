@@ -43,7 +43,7 @@
           "label": "BRAIN"
         },
         "right": {
-          "icon": "server",
+          "icon": "🗄️",
           "label": "SERVER"
         },
         "mid": "→",

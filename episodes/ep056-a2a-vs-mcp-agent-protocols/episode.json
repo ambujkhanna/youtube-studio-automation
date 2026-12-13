@@ -74,6 +74,29 @@
               "cue": "application"
             }
           ]
+        },
+        "board": {
+          "type": "compare",
+          "left": {
+            "label": "MCP",
+            "items": [
+              {
+                "text": "Agent to tools",
+                "icon": "🔌",
+                "cue": "MCP"
+              }
+            ]
+          },
+          "right": {
+            "label": "A2A",
+            "items": [
+              {
+                "text": "Agent to agent",
+                "icon": "🤝",
+                "cue": "A2A"
+              }
+            ]
+          }
         }
       }
     },

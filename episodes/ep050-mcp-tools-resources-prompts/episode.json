@@ -39,7 +39,7 @@
       "board": {
         "type": "title",
         "left": {
-          "icon": "wrench",
+          "icon": "🛠️",
           "label": "WRENCH"
         },
         "right": {
@@ -118,7 +118,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It makes permissions clearer. Reading a schema is not the same risk as changing a record, and a prompt template should not silently execute anything.",
+      "text": "It makes permissions clearer. Reading information is not the same risk as changing a record, and a prompt template should not silently execute an action.",
       "board": {
         "type": "compare",
         "left": {
@@ -140,6 +140,29 @@
               "cue": "application"
             }
           ]
+        },
+        "board": {
+          "type": "compare",
+          "left": {
+            "label": "INFORMATION",
+            "items": [
+              {
+                "text": "Read a resource",
+                "icon": "📄",
+                "cue": "information"
+              }
+            ]
+          },
+          "right": {
+            "label": "ACTION",
+            "items": [
+              {
+                "text": "Change a record",
+                "icon": "🛠️",
+                "cue": "changing"
+              }
+            ]
+          }
         }
       }
     },

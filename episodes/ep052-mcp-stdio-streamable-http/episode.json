@@ -39,11 +39,11 @@
       "board": {
         "type": "title",
         "left": {
-          "icon": "laptop",
+          "icon": "💻",
           "label": "LAPTOP"
         },
         "right": {
-          "icon": "cloud",
+          "icon": "☁️",
           "label": "CLOUD"
         },
         "mid": "→",
@@ -131,6 +131,29 @@
               "cue": "application"
             }
           ]
+        },
+        "board": {
+          "type": "compare",
+          "left": {
+            "label": "LOCAL STDIO",
+            "items": [
+              {
+                "text": "Local process",
+                "icon": "💻",
+                "cue": "local"
+              }
+            ]
+          },
+          "right": {
+            "label": "REMOTE HTTP",
+            "items": [
+              {
+                "text": "Network service",
+                "icon": "☁️",
+                "cue": "remote"
+              }
+            ]
+          }
         }
       }
     },

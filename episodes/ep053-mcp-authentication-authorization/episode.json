@@ -39,7 +39,7 @@
       "board": {
         "type": "title",
         "left": {
-          "icon": "key",
+          "icon": "🔑",
           "label": "KEY"
         },
         "right": {
@@ -74,6 +74,29 @@
               "cue": "application"
             }
           ]
+        },
+        "board": {
+          "type": "compare",
+          "left": {
+            "label": "AUTHENTICATION",
+            "items": [
+              {
+                "text": "Who are you?",
+                "icon": "👤",
+                "cue": "authentication"
+              }
+            ]
+          },
+          "right": {
+            "label": "AUTHORIZATION",
+            "items": [
+              {
+                "text": "What may you do?",
+                "icon": "🔐",
+                "cue": "authorization"
+              }
+            ]
+          }
         }
       }
     },
@@ -88,7 +111,7 @@
         "type": "big",
         "icon": "🔐",
         "text": "Least privilege",
-        "cue": "least"
+        "cue": "scopes"
       }
     },
     {
@@ -97,7 +120,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Treat that as high impact. Show the exact recipient and amount, require approval, and enforce the rule outside the language model.",
+      "text": "First verify the user's identity and scope. Then show the recipient and amount, require approval, and only then execute the transfer.",
       "board": {
         "type": "flow",
         "title": "SAFE ACTION",
@@ -123,7 +146,33 @@
             "label": "Execute",
             "cue": "execute"
           }
-        ]
+        ],
+        "board": {
+          "type": "flow",
+          "title": "SAFE ACTION",
+          "items": [
+            {
+              "icon": "🪪",
+              "label": "Identity",
+              "cue": "identity"
+            },
+            {
+              "icon": "🔒",
+              "label": "Scope check",
+              "cue": "scope"
+            },
+            {
+              "icon": "👤",
+              "label": "Approval",
+              "cue": "approval"
+            },
+            {
+              "icon": "💳",
+              "label": "Execute",
+              "cue": "execute"
+            }
+          ]
+        }
       }
     },
     {

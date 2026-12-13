@@ -43,7 +43,7 @@
           "label": "BRAIN"
         },
         "right": {
-          "icon": "plug",
+          "icon": "🔌",
           "label": "PLUG"
         },
         "mid": "→",

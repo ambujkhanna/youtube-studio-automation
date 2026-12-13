@@ -43,7 +43,7 @@
           "label": "BRAIN"
         },
         "right": {
-          "icon": "database",
+          "icon": "🗄️",
           "label": "DATABASE"
         },
         "mid": "→",

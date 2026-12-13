@@ -39,11 +39,11 @@
       "board": {
         "type": "title",
         "left": {
-          "icon": "plug",
+          "icon": "🔌",
           "label": "PLUG"
         },
         "right": {
-          "icon": "server",
+          "icon": "🗄️",
           "label": "SERVER"
         },
         "mid": "→",
@@ -121,7 +121,7 @@
           {
             "icon": "🧠",
             "label": "Choose",
-            "cue": "chooses"
+            "cue": "client"
           },
           {
             "icon": "📨",

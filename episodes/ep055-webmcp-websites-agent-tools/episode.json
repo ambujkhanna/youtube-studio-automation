@@ -76,7 +76,7 @@
           {
             "icon": "⚙️",
             "label": "Page action",
-            "cue": "action"
+            "cue": "invoke"
           }
         ]
       }
