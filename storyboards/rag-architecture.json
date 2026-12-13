@@ -677,6 +677,76 @@
       "type": "highlight_object",
       "target": "answer",
       "order": 7
+    },
+    {
+      "id": "note_definition",
+      "line_id": "L02",
+      "cue": "retrieves",
+      "type": "show_note",
+      "payload": {
+        "text": "RAG retrieves useful evidence before the model answers."
+      },
+      "order": 60
+    },
+    {
+      "id": "note_chunks",
+      "line_id": "L04",
+      "cue": "chunks",
+      "type": "show_note",
+      "payload": {
+        "text": "Long documents become smaller, searchable passages."
+      },
+      "order": 61
+    },
+    {
+      "id": "note_vectors",
+      "line_id": "L06",
+      "cue": "vector",
+      "type": "show_note",
+      "payload": {
+        "text": "Each passage becomes a numerical meaning-vector."
+      },
+      "order": 62
+    },
+    {
+      "id": "note_search",
+      "line_id": "L08",
+      "cue": "similarity",
+      "type": "show_note",
+      "payload": {
+        "text": "Search finds passages closest to the question."
+      },
+      "order": 63
+    },
+    {
+      "id": "note_context",
+      "line_id": "L10",
+      "cue": "context",
+      "type": "show_note",
+      "payload": {
+        "text": "Selected passages are added to the prompt."
+      },
+      "order": 64
+    },
+    {
+      "id": "note_answer",
+      "line_id": "L12",
+      "cue": "generates",
+      "type": "show_note",
+      "payload": {
+        "text": "The model answers using the question plus evidence."
+      },
+      "order": 65
+    },
+    {
+      "id": "note_limits",
+      "line_id": "L14",
+      "cue": "grounding",
+      "type": "show_note",
+      "payload": {
+        "text": "Better sources help; poor sources can still mislead."
+      },
+      "order": 66
     }
   ],
   "validation": {
