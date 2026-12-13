@@ -1,5 +1,14 @@
 # AInation Studio — Remaining Work & Acceptance Gaps (Visual Engine)
 
+## Latest validation update — 2026-12-13 (21:15 IST / 15:45 UTC)
+
+- Current render run [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981) is **in progress** on `feature/visual-storytelling-engine` at `13a68977d4e0f7a3b178a33d869a493d4206b311`. The branch/head is correct; artifact, run conclusion and actual visual acceptance are pending.
+- Owner-approved direction is not limited to architecture diagrams: choose flow, sequence, architecture, data-flow, comparison or another diagram type per explanation. Use board whitespace for supporting illustrations/3D visuals, keep labels readable/inset, progressively draw nodes/connectors/text, and maintain continuity as the camera pans horizontally.
+- Dialogue caption typography remains a distinct acceptance item; board-label improvements do not satisfy it. Check font size/style/weight, phrase timing and semantic emphasis in the actual video.
+- Frame-review checklist: phone-size readability; useful board-space utilization; no clipped/colliding labels; progressive drawing; persistent context across pans; diagram-to-narration balance; dialogue caption legibility; technical accuracy and narration sync.
+- Do not mark complete based on CI. Review full MP4, fix defects, rerender and obtain owner approval before merging PR #35.
+
+
 ## 2026-12-13 — Adaptive RAG board layout fix (in validation)
 
 - Reworked `storyboards/rag-architecture.json` into three narration-synced stages (offline indexing, online retrieval, grounded generation), each using a two-row layout instead of one cramped horizontal row.
