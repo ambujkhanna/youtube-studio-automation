@@ -161,14 +161,6 @@
     },
     {
       "who": "DAD",
-      "text": "Can the same tool be offered over either transport?"
-    },
-    {
-      "who": "TEEN",
-      "text": "Yes. Transport changes how messages travel, not the meaning of the tool. Test startup, network failure and reconnect scenarios."
-    },
-    {
-      "who": "DAD",
       "text": "What is the mistake to avoid?"
     },
     {
