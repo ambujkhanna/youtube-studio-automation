@@ -3,7 +3,7 @@ COVER: EMBEDDINGS
 HASHTAGS: #AI #Embeddings #VectorSearch #MachineLearning
 DESCRIPTION: Understand embedding vectors, similarity scores and why semantic search works.
 TAGS: embeddings, vector embeddings, cosine similarity, semantic search
-TITLE_BOARD: 📐 Text → Vector → Similarity
+TITLE_BOARD: 📝 Text -> 📐 Embeddings
 ---
 DAD: How can a computer find two sentences that mean almost the same thing?
 TEEN: An embedding model converts text into a list of numbers called a vector. Similar meanings can land near each other in that vector space. | 📐 Text to vector

@@ -3,7 +3,7 @@ COVER: MULTIMODAL RAG
 HASHTAGS: #AI #MultimodalAI #RAG #ComputerVision
 DESCRIPTION: Explore how retrieval systems work with visual and structured information, not only plain text.
 TAGS: multimodal RAG, PDF retrieval, image embeddings, table extraction
-TITLE_BOARD: 🖼️ Text + Tables + Images → Index
+TITLE_BOARD: 📄 PDF -> 🖼️ Visual Data
 ---
 DAD: Can RAG answer a question about a chart inside a PDF?
 TEEN: It can, but the pipeline must extract more than plain text. It may need OCR, table parsing, image understanding and layout information. | 📄 PDF and chart

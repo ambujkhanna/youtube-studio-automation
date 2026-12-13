@@ -3,7 +3,7 @@ COVER: RAG EVALUATION
 HASHTAGS: #AI #RAG #AIEvaluation #LLM
 DESCRIPTION: Learn the key stages and metrics for testing a retrieval-augmented generation system.
 TAGS: RAG evaluation, recall at k, precision, faithfulness, retrieval metrics
-TITLE_BOARD: 📏 Retrieve → Rank → Answer → Measure
+TITLE_BOARD: 📏 Retrieval -> 🧪 Evaluation
 ---
 DAD: A RAG demo gives a good answer. How do we know the system works consistently?
 TEEN: Evaluate retrieval and generation separately. A fluent answer can still be wrong if the system retrieved irrelevant evidence. | 🧪 Retrieval and generation

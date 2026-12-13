@@ -3,7 +3,7 @@ COVER: VECTOR DATABASES
 HASHTAGS: #AI #VectorDatabase #HNSW #RAG
 DESCRIPTION: See how approximate nearest-neighbour search avoids comparing every vector.
 TAGS: vector database, HNSW, ANN search, nearest neighbours
-TITLE_BOARD: ⚡ Graph index → Nearest vectors
+TITLE_BOARD: 🗄️ Vector DB -> 🕸️ HNSW
 ---
 DAD: If a vector database stores millions of embeddings, does it compare every vector for each search?
 TEEN: It could, but exact comparison becomes expensive at scale. Many systems use approximate nearest-neighbour indexes to search faster. | 📚 Millions of embeddings

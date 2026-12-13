@@ -3,7 +3,7 @@ COVER: RAG CHUNKING
 HASHTAGS: #AI #RAG #Chunking #VectorDatabase
 DESCRIPTION: Compare fixed-size, semantic and structure-aware chunking strategies.
 TAGS: RAG chunking, semantic chunking, document splitting, retrieval
-TITLE_BOARD: ✂️ Document → Chunks → Context
+TITLE_BOARD: ✂️ Chunks -> 📚 Context
 ---
 DAD: Why does a RAG system split a document into chunks instead of embedding the whole file?
 TEEN: Smaller chunks make retrieval more precise and fit the model's context budget. But splitting in the wrong place can destroy meaning. | ✂️ Document chunks
