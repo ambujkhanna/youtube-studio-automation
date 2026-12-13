@@ -145,3 +145,8 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - The daily workflow automatically wrote a temporary `ep050: rendered / dry run` record to `episodes/state.json`.
 - To keep PR #42 content-only and preserve the production episode queue, restored `episodes/state.json` byte-for-byte to the current `main` version in commit `dd1ca8e8302f68f15b1d26869fd43fced680332f`.
 - No EP050 render record or queue/state mutation is intended to merge with this content PR.
+
+## Kaggle asset-generation investigation — 2026-12-13
+- [ ] **Claude:** investigate why the Kaggle GPU workflow did not receive/select the newly created AInation episodes and therefore generated no new graphics/assets. Trace episode discovery, branch/ref checkout, input manifest/queue, eligibility filters, and handoff to the asset-generation step; compare expected episodes with actual workflow logs and outputs.
+- [ ] **Claude:** validate the fix with a fresh safe Kaggle run and confirm the intended episode IDs reach the generator and produce inspectable asset artifacts; do not assume a successful workflow means graphics were generated.
+- Reference run: [Weekly art run (Kaggle GPU) #49123290120](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49123290120) — completed successfully on `content/aination-40-technical-episodes` (`a54cf727223828549c3d7125f23ac925142cbf15`), but owner reports no new graphics were generated.
