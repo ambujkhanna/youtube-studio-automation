@@ -156,14 +156,6 @@
     },
     {
       "who": "DAD",
-      "text": "Why does the request ID matter?"
-    },
-    {
-      "who": "TEEN",
-      "text": "It correlates concurrent requests. Without it, parallel results can be misassigned. Log method, duration and outcome; redact secrets."
-    },
-    {
-      "who": "DAD",
       "text": "What is the debugging checklist?"
     },
     {
