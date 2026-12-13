@@ -75,13 +75,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary.",
-      "board": {
-        "type": "big",
-        "icon": "🛡️",
-        "text": "Schema ≠ security",
-        "cue": "schema"
-      }
+      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary."
     },
     {
       "who": "DAD",
