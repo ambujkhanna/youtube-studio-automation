@@ -26,7 +26,7 @@ class CaptionLayoutTests(unittest.TestCase):
                            caption_font_size(["ARCHITECTURE","CONFIGURATION"]))
 
     def test_long_form_ass_style_uses_widescreen_font_and_safe_margins(self):
-        shorts = "Style: Cap,M PLUS U Bold,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,64,64,300,1"
+        shorts = "Style: Cap,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,64,64,300,1"
         result = long_form_ass_styles([shorts, "Style: Who,M PLUS U SemiBold,40"])
         fields = result[0].split(",")
         self.assertEqual(fields[2], "58")
