@@ -2,9 +2,9 @@
   "id": "ep054",
   "slug": "mcp-vs-api-vs-function-calling",
   "status": "ready",
-  "title": "MCP vs API vs Function Calling",
-  "cover_text": "3 DIFFERENT LAYERS",
-  "description": "Separate a model's tool-call proposal, the MCP integration protocol and the service API that performs work.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "MCP vs APIs vs Function Calling: Three Different Layers",
+  "cover_text": "THREE TECH LAYERS",
+  "description": "Separate the model interface, integration protocol and service contract in an AI application.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -13,8 +13,9 @@
   ],
   "tags": [
     "MCP vs API",
-    "function calling vs MCP",
-    "AI tool integration"
+    "function calling",
+    "AI architecture",
+    "AI engineering"
   ],
   "voices": {
     "DAD": [
@@ -35,24 +36,38 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "People compare MCP, APIs and function calling. Are they three competing ways to connect AI?",
+      "text": "MCP, APIs and function calling are often compared as alternatives. Are they solving the same problem?",
       "board": {
         "type": "title",
         "left": {
-          "icon": "brain",
-          "label": "BRAIN"
+          "icon": "🧠",
+          "label": "MODEL"
         },
         "right": {
-          "icon": "🔌",
-          "label": "PLUG"
+          "icon": "🌐",
+          "label": "API"
         },
         "mid": "→",
-        "subtitle": "Different layers of one system"
+        "subtitle": "Separate the system layers"
       }
     },
     {
       "who": "TEEN",
-      "text": "An API defines how a service accepts requests. Function calling lets a model propose a structured action with arguments.",
+      "text": "Function calling is a model interface: the model emits a structured proposal with a function name and arguments. It does not execute the function.",
+      "board": {
+        "type": "big",
+        "icon": "🧠",
+        "text": "Model proposes a call",
+        "cue": "function"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then what role does MCP play?"
+    },
+    {
+      "who": "TEEN",
+      "text": "MCP is a client-server protocol for discovering and invoking tools and accessing context. It gives an AI application a consistent integration boundary.",
       "board": {
         "type": "flow",
         "title": "THREE LAYERS",
@@ -61,28 +76,20 @@
           {
             "icon": "🧠",
             "label": "Model call",
-            "cue": "API"
+            "cue": "model"
           },
           {
             "icon": "🔌",
-            "label": "MCP bridge",
-            "cue": "function"
+            "label": "MCP",
+            "cue": "MCP"
           },
           {
             "icon": "🌐",
             "label": "Service API",
-            "cue": "model"
+            "cue": "service"
           }
         ]
       }
-    },
-    {
-      "who": "DAD",
-      "text": "So where does MCP fit?"
-    },
-    {
-      "who": "TEEN",
-      "text": "MCP standardises how an AI application discovers and communicates with external tools and data through a client-server protocol."
     },
     {
       "who": "DAD",
@@ -90,18 +97,18 @@
     },
     {
       "who": "TEEN",
-      "text": "Usually not. It often acts as an adapter around an existing API, database or local program, translating between MCP and that service."
+      "text": "Usually not. It can act as an adapter: receive an MCP call, validate arguments, then call an existing REST endpoint, database or local library."
     },
     {
       "who": "DAD",
-      "text": "Who actually executes the function call?"
+      "text": "Who decides whether the proposed arguments are safe?"
     },
     {
       "who": "TEEN",
-      "text": "The model proposes arguments. The host checks the request, applies policy, calls the MCP tool, and the server may call the underlying API.",
+      "text": "The host applies policy before invoking the MCP client. The MCP server should validate again before touching the underlying service.",
       "board": {
         "type": "flow",
-        "title": "EXECUTION PATH",
+        "title": "EXECUTION BOUNDARY",
         "packet": "🔹",
         "items": [
           {
@@ -111,8 +118,8 @@
           },
           {
             "icon": "🛡️",
-            "label": "Validate",
-            "cue": "checks"
+            "label": "Host check",
+            "cue": "host"
           },
           {
             "icon": "🔌",
@@ -129,19 +136,19 @@
     },
     {
       "who": "DAD",
-      "text": "What is the key distinction?"
+      "text": "So which should a team choose?"
     },
     {
       "who": "TEEN",
-      "text": "Function calling is a model interface, MCP is an integration protocol, and an API is the service contract. They can work together."
+      "text": "Choose by boundary: model interface, integration protocol or service contract. They compose; replacing one does not replace the others."
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "What is the takeaway for architects?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time you hear these terms, place them on the right layer."
+      "text": "Draw the layers separately before selecting a framework. Subscribe to AInation Studio."
     }
   ]
 }
