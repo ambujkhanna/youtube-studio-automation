@@ -279,3 +279,10 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - EP053 nested board data was corrected; em dashes in EP061 and EP079 spoken lines were replaced with ASCII punctuation.
 - Run 49121323760 was a genuine render-only run on PR #42 head `d4895124`: EP050 rendered and passed QC, artifact `daily-short-111` was created, and no YouTube upload occurred.
 - This does not constitute a full 40-episode render test. Require fresh CI plus dry-run rendering of representative MCP, agent, RAG and inference episodes before merge.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
