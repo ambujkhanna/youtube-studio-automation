@@ -1159,3 +1159,17 @@ _Last updated: 2026-12-13T01:20:00+05:30_
 - No current continuous-pan MP4 is available for acceptance. Do not merge PR #35 until a fresh render of the current code is reviewed by the owner.
 
 _Last updated: 2026-12-13T01:24:00+05:30_
+
+
+## 2026-12-13 — PR #35 conflict-resolution documentation refresh
+
+- Owner clarified that during conflict resolution they simply accepted both the incoming and current versions. Document this as an intentional keep-both resolution; do not infer that either side was discarded or should be removed.
+- PR #35 is the single open/draft visual-engine integration PR. PR #38/#41 implementation work is integrated into the #35 feature branch; continue there rather than treating the old stacked PRs as active tracks.
+- Current PR #35 head: `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`; compare against `main`: 247 ahead / 1 behind (diverged).
+- All three workflows passed on that exact head: visual engine run `49017291399`, visual planner run `49017291452`, growth tests run `49017291335`.
+- CI is not visual acceptance. A current-pan RAG render and owner review remain mandatory.
+- Retain the continuous horizontal RAG canvas as the active design. Earlier six-stage/hide-action approaches remain historical.
+- Updated `AGENT_HANDOVER.md`, `PROGRESS.md`, `PLAN.md` and `docs/TODO.md` to make the current branch, conflict-resolution policy, CI evidence and pending acceptance gates explicit.
+- No code, state files, workflow settings, publishing configuration, PR state or `main` branch changed in this documentation-only update.
+
+_Last updated: 2026-12-13T10:32:00+05:30_
