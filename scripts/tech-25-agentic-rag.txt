@@ -1,0 +1,19 @@
+TITLE: Agentic RAG: When the AI Decides What to Retrieve 🔁
+COVER: AGENTIC RAG
+HASHTAGS: #AI #AgenticRAG #RAG #AIAgents
+DESCRIPTION: Compare fixed RAG retrieval with an agent that can plan and repeat searches.
+TAGS: agentic RAG, adaptive retrieval, AI agents, RAG architecture
+TITLE_BOARD: 🔁 Search → Inspect → Refine → Answer
+---
+DAD: Traditional RAG searches once. What if the first search doesn't find enough evidence?
+TEEN: Agentic RAG lets an agent decide whether to search again, change the query or use another data source. | 🔁 Adaptive retrieval
+DAD: How does that process work?
+TEEN: It plans a search, inspects retrieved passages, checks whether they answer the question and chooses the next step. | 🧭 Search and inspect
+DAD: Could it search different systems?
+TEEN: Yes. It might query a vector index, a knowledge graph or a trusted API, depending on the task and available tools. | 🗂️ Multiple sources
+DAD: Is that always more accurate?
+TEEN: No. More steps can add latency, cost and new failure points. The agent also needs limits and evidence checks.
+DAD: When is it worth using?
+TEEN: For complex questions that need iterative research. Simple factual questions may be better served by a fixed retrieval pipeline.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

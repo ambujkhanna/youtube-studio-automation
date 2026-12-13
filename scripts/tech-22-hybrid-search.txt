@@ -1,0 +1,19 @@
+TITLE: Hybrid Search: Why RAG Combines Keywords and Vectors 🔍
+COVER: HYBRID SEARCH
+HASHTAGS: #AI #RAG #VectorSearch #Search
+DESCRIPTION: Understand why keyword search and semantic vector search complement each other in RAG.
+TAGS: hybrid search, vector search, BM25, RAG retrieval
+TITLE_BOARD: 🔍 Keyword + Vector → Combined results
+---
+DAD: If vector search understands meaning, why do RAG systems still need keyword search?
+TEEN: Because semantic similarity and exact matching solve different problems. A vector can find related ideas, while keyword search finds exact terms. | 🔍 Two search methods
+DAD: Give me an example.
+TEEN: Ask for an error code like E104. Keyword search can match it exactly, while vector search may return conceptually similar errors. | 🔢 Exact identifier
+DAD: What does vector search add?
+TEEN: It can find a passage about account access even when the question says login permissions. | 🧠 Semantic meaning
+DAD: How are the results combined?
+TEEN: A hybrid retriever can merge ranked lists, often using a method such as reciprocal rank fusion, before later reranking. | 🔀 Merge rankings
+DAD: So hybrid search is always better?
+TEEN: Not automatically. Tune it against your documents and real queries, because poor weights or noisy metadata can hurt relevance.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
