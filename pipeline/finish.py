@@ -4,7 +4,7 @@ Usage: python finish.py <frames_dir> <fps_of_frames> <out.mp4>
 """
 import re, json, os, subprocess, sys
 import numpy as np, soundfile as sf
-from caption_layout import caption_chunks, caption_lines, caption_font_size
+from caption_layout import caption_chunks, caption_lines, caption_font_size, long_form_ass_styles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(HERE, "build")
@@ -67,8 +67,8 @@ ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
        "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
-if LONG:  # widescreen: smaller captions, centred under the board on the left
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,70,", "Style: Cap,M PLUS U SemiBold,58,").replace(",1,4,2,2,80,80,300,1", ",1,3,2,2,40,800,24,1") for l in ass]
+if LONG:  # widescreen: smaller captions, shifted left to reserve board space
+    ass = long_form_ass_styles(ass)
 HL = {"DAD": "&H0000D6FF&", "TEEN": "&H0000D6FF&"}  # shared gold/yellow active-word highlight
 import theme as _TH
 if _TH.HL:  # retain high-contrast yellow active-word highlighting in every studio look
