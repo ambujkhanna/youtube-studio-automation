@@ -91,13 +91,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It sends tools/list. The server returns names, descriptions and JSON input schemas. A host can cache that catalogue, but must handle list-changed notifications when supported.",
-      "board": {
-        "type": "big",
-        "icon": "📚",
-        "text": "tools/list → schema",
-        "cue": "tools/list"
-      }
+      "text": "It sends tools/list. The server returns names, descriptions and JSON input schemas. A host can cache that catalogue, but must handle list-changed notifications when supported."
     },
     {
       "who": "DAD",
