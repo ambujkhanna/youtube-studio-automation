@@ -6,9 +6,9 @@ TAGS: multimodal RAG, PDF retrieval, image embeddings, table extraction
 TITLE_BOARD: 🖼️ Text + Tables + Images → Index
 ---
 DAD: Can RAG answer a question about a chart inside a PDF?
-TEEN: It can, but the pipeline must extract more than plain text. It may need OCR, table parsing, image understanding and layout information. | 📄 Document with visuals
+TEEN: It can, but the pipeline must extract more than plain text. It may need OCR, table parsing, image understanding and layout information. | 📄 PDF and chart
 DAD: What happens to those extracted parts?
-TEEN: The system can store text chunks, table records, image descriptions or multimodal embeddings, each linked to its source location. | 🧩 Multiple representations
+TEEN: The system can store text chunks, table records, image descriptions or multimodal embeddings, each linked to its source location. | 🧩 Text, tables and images
 DAD: How does a question find the right evidence?
 TEEN: Retrieval can search text and visual representations, then return the relevant page, chart or table for the model to inspect. | 🔎 Cross-modal retrieval
 DAD: Can we trust the extracted chart values?

@@ -6,9 +6,9 @@ TAGS: RAG reranking, cross encoder, retrieval ranking, search relevance
 TITLE_BOARD: 🎯 Retrieve candidates → Rerank top results
 ---
 DAD: A search system found ten passages. How does it know which ones deserve the AI's attention?
-TEEN: First-stage retrieval quickly gathers candidates. A reranker then scores each query and passage together to improve their order. | 📚 Candidate passages
+TEEN: First-stage retrieval quickly gathers candidates. A reranker then scores each query and passage together to improve their order. | 📚 Retrieval candidates
 DAD: How is that different from vector search?
-TEEN: A bi-encoder creates separate embeddings for the query and documents. A cross-encoder reads the pair together, which can capture richer relevance signals. | ⚖️ Pairwise scoring
+TEEN: A bi-encoder creates separate embeddings for the query and documents. A cross-encoder reads the pair together, which can capture richer relevance signals. | ⚖️ Cross-encoder pair
 DAD: Why not use the reranker for every document?
 TEEN: It's usually more expensive. So systems retrieve a manageable candidate set first, then rerank only those passages. | 🎯 Top candidates
 DAD: What happens after reranking?
