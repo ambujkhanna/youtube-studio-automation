@@ -52,7 +52,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. A tool is an action the application can ask the server to perform, like creating a calendar event.",
+      "text": "They serve different purposes: tools let the host request actions, resources provide readable information, and prompts supply reusable instruction templates.",
       "board": {
         "type": "flow",
         "title": "THREE PRIMITIVES",

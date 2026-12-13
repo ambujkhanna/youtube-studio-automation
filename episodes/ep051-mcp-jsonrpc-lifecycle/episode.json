@@ -71,7 +71,7 @@
           {
             "icon": "🟢",
             "label": "Ready",
-            "cue": "negotiate"
+            "cue": "exchange"
           }
         ]
       }
@@ -115,7 +115,7 @@
       "text": "The response can contain an error. The host should surface it or decide whether a safe retry makes sense; it must not pretend the action succeeded.",
       "board": {
         "type": "flow",
-        "title": "TOOL RESPONSE",
+        "title": "ERROR HANDLING",
         "items": [
           {
             "icon": "📩",
@@ -123,19 +123,19 @@
             "cue": "response"
           },
           {
-            "icon": "🔌",
-            "label": "Client",
-            "cue": "client"
+            "icon": "🔎",
+            "label": "Surface",
+            "cue": "surface"
           },
           {
-            "icon": "🧠",
-            "label": "Host",
-            "cue": "host"
+            "icon": "🔁",
+            "label": "Retry",
+            "cue": "retry"
           },
           {
-            "icon": "📋",
-            "label": "Result",
-            "cue": "result"
+            "icon": "🛠️",
+            "label": "Action",
+            "cue": "action"
           }
         ]
       }
