@@ -6,7 +6,7 @@ TAGS: vector database, HNSW, ANN search, nearest neighbours
 TITLE_BOARD: ⚡ Graph index → Nearest vectors
 ---
 DAD: If a vector database stores millions of embeddings, does it compare every vector for each search?
-TEEN: It could, but exact comparison becomes expensive at scale. Many systems use approximate nearest-neighbour indexes to search faster. | ⚡ Large vector space
+TEEN: It could, but exact comparison becomes expensive at scale. Many systems use approximate nearest-neighbour indexes to search faster. | 📚 Millions of embeddings
 DAD: What's HNSW?
 TEEN: Hierarchical Navigable Small World is a graph-based index. It builds layers of links that help navigate toward nearby vectors. | 🕸️ HNSW graph
 DAD: Why are there multiple layers?

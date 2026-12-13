@@ -6,7 +6,7 @@ TAGS: long context, RAG, context window, retrieval augmented generation
 TITLE_BOARD: 📚 Large context vs Retrieved evidence
 ---
 DAD: If a model can read a huge context window, do we still need RAG?
-TEEN: Sometimes yes. Long context lets you provide more material directly, while RAG selects relevant evidence from a larger external collection. | 📚 Two approaches
+TEEN: Sometimes yes. Long context lets you provide more material directly, while RAG selects relevant evidence from a larger external collection. | 📚 Long context and RAG
 DAD: Why not just load every document?
 TEEN: Large inputs can increase cost and latency. Important details may also be harder to use when buried in lots of unrelated text.
 DAD: What does RAG do differently?

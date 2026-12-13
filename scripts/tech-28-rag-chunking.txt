@@ -8,9 +8,9 @@ TITLE_BOARD: ✂️ Document → Chunks → Context
 DAD: Why does a RAG system split a document into chunks instead of embedding the whole file?
 TEEN: Smaller chunks make retrieval more precise and fit the model's context budget. But splitting in the wrong place can destroy meaning. | ✂️ Document chunks
 DAD: What's fixed-size chunking?
-TEEN: It splits text by a chosen token or character limit, often with overlap so nearby context isn't lost. | 📏 Fixed windows
+TEEN: It splits text by a chosen token or character limit, often with overlap so nearby context isn't lost. | 📏 Token windows
 DAD: Is there a smarter approach?
-TEEN: Semantic chunking tries to keep related ideas together. Structure-aware chunking respects headings, paragraphs, tables or code blocks. | 🧠 Meaningful sections
+TEEN: Semantic chunking tries to keep related ideas together. Structure-aware chunking respects headings, paragraphs, tables or code blocks. | 🧠 Semantic chunks
 DAD: Why use overlap?
 TEEN: A small overlap can preserve context across boundaries, but too much overlap creates duplicates and wastes storage.
 DAD: Which strategy should we choose?
