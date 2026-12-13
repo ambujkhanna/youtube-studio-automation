@@ -2,12 +2,12 @@
 
 **Same file in both repos.** Newest tasks first. Tick a box when done and add the date. Detailed steps are in the linked plans.
 
-**Last updated:** 2026-12-13T18:30:00+05:30
+**Last updated:** 2026-12-13
 
 ## Current authoritative integration status — 2026-12-13
 
 - **Single visual-engine PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`. PR is open and draft; do not merge automatically.
-- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Documentation-only commits were added to the branch after this tested code revision; no code changes were made in this documentation refresh. Check the live PR metadata for the exact current branch head and ahead/behind counts.
+- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Caption-style code and regression-test commits were added after this tested code revision; check the latest PR head and CI before treating the change as validated. Check the live PR metadata for the exact current branch head and ahead/behind counts.
 - **Consolidation:** the work previously developed through PRs #38 and #41 has been integrated into #35's feature branch. Continue visual-engine work on #35 only; do not treat #38/#41 as active parallel implementation tracks.
 - **Owner's conflict-resolution instruction:** during conflict resolution the owner explicitly accepted **both the incoming and current versions**. Record this as an intentional keep-both resolution, not as one side being discarded. Do not later “clean up” either side on the assumption that one was accidental. If a specific duplicate or semantic conflict is discovered, inspect the actual code and ask before removing either behavior.
 - **Latest code CI:** all three workflows passed on code revision `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`: Visual explanation engine checks (run `49017291399`), Automatic visual planner checks (run `49017291452`), and Growth engine tests (run `49017291335`). These are code/CI checks, not visual acceptance.
@@ -24,7 +24,7 @@ This snapshot supersedes older dated branch counts, dependency-chain description
 - [x] Consolidate the visual-engine implementation into PR #35; keep #38/#41 as historical source PRs, not active parallel work.
 - [x] Owner accepted both incoming and current versions in conflict resolution; preserve both intentionally.
 - [x] Run all three CI workflows on code revision `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f` (runs `49017291399`, `49017291452`, `49017291335`).
-- [ ] Fix long-form caption styling override mismatch in `pipeline/finish.py` and add/adjust regression coverage.
+- [x] Fix long-form caption styling override mismatch in `pipeline/finish.py`; add regression coverage for 16:9 font/outline/margins (2026-12-13).
 - [x] Align `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` with implemented `hide_object`, `hide_connector` and `pan_view` actions (2026-12-13).
 - [ ] Run a render-only RAG MP4 using the current PR #35 head, with uploads/publishing disabled.
 - [ ] Inspect the rendered timeline, narration-cued camera pans, connector continuity, label/caption overlap and phone-size legibility.
