@@ -285,6 +285,6 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [x] Review latest render (90 one-second samples).
 - [x] Implement narration-synced board explanation notes and larger technical labels.
 - [x] Improve dialogue caption typography and scale.
-- [ ] CI pass on updated branch head.
+- [x] CI pass on updated branch head `ab9a70433e90dc42382f9e7f2e213e195a4388e7` (3 workflows passed: `49120903869`, `49120903753`, `49120903783`).
 - [ ] Re-render and inspect phone-size readability and all transitions.
 - [ ] Confirm diagram never dominates narration or obscures dialogue captions.
