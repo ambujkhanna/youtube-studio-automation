@@ -481,3 +481,11 @@ _Last updated: 2026-12-13T01:20:00+05:30_
 - No current continuous-pan MP4 is available for acceptance. Do not merge PR #35 until a fresh render of the current code is reviewed by the owner.
 
 _Last updated: 2026-12-13T01:24:00+05:30_
+
+
+## 2026-12-14 — Render #114 verification and revised RAG pilot correction
+- Verified run #114 / `49129595981` at SHA `13a68977d4e0f7a3b178a33d869a493d4206b311`. It used `scripts/what-is-rag.txt`, rendered `s-what-is-rag`, selected `aination-rag-architecture-v1`, and produced artifact `daily-short-114` (ID `16682884240`). Workflow reported 2,069 frames / 24 fps and `Rendered + QC passed (not uploaded)`; state commit was skipped.
+- The newer evidence-led pilot file `scripts/what-is-rag-evidence.txt` is present in the current feature branch, but run #114 did not use it. Its case-study treatment (travel-policy question, cited passage, context, answer and retrieval-failure caveat) remains unrendered/unvalidated.
+- Artifact download was requested, but the container runtime failed during extraction. No visual inspection is claimed. The 1,000-sample automated self-check is not human visual acceptance.
+- The existing shared workflow remains overprivileged for previews: `contents: write` and publishing/alert secrets are injected even on the dry-run path. Keep production workflow unchanged; propose a separate read-only, secret-free, artifact-only render workflow.
+- Live compare for PR #35: 322 commits ahead and 1 behind `main`; PR remains open/draft. Do not merge or rebase automatically. Detailed audit: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
