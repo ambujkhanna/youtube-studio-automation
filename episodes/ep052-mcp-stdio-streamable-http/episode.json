@@ -3,8 +3,8 @@
   "slug": "mcp-stdio-streamable-http",
   "status": "ready",
   "title": "MCP Transports: STDIO vs Streamable HTTP",
-  "cover_text": "LOCAL vs REMOTE",
-  "description": "Understand how MCP messages travel between a client and a server using local STDIO or remote HTTP.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "cover_text": "LOCAL OR REMOTE",
+  "description": "Compare local process pipes with remote HTTP transport, including operational failure modes.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -13,8 +13,9 @@
   ],
   "tags": [
     "MCP STDIO",
-    "MCP Streamable HTTP",
-    "MCP transport explained"
+    "Streamable HTTP",
+    "MCP transport",
+    "AI engineering"
   ],
   "voices": {
     "DAD": [
@@ -35,46 +36,32 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "If MCP defines the messages, how do those messages travel between the client and server?",
+      "text": "MCP standardises messages, but what moves them between a client and server process?",
       "board": {
         "type": "title",
         "left": {
           "icon": "💻",
-          "label": "LAPTOP"
+          "label": "LOCAL"
         },
         "right": {
           "icon": "☁️",
-          "label": "CLOUD"
+          "label": "REMOTE"
         },
         "mid": "→",
-        "subtitle": "Transport carries the protocol"
+        "subtitle": "Transport is not protocol"
       }
     },
     {
       "who": "TEEN",
-      "text": "A transport is the communication channel. The protocol describes the messages; the transport moves them between processes or machines.",
-      "board": {
-        "type": "big",
-        "icon": "🚦",
-        "text": "Transport = message delivery",
-        "cue": "transport"
-      }
-    },
-    {
-      "who": "DAD",
-      "text": "How does local STDIO work?"
-    },
-    {
-      "who": "TEEN",
-      "text": "The host launches a local server process. The client writes messages to its standard input and reads replies from standard output.",
+      "text": "With STDIO, the host launches a local server process. The client writes messages to standard input and reads responses from standard output.",
       "board": {
         "type": "flow",
-        "title": "LOCAL STDIO",
+        "title": "STDIO CHANNEL",
         "packet": "🔹",
         "items": [
           {
             "icon": "💻",
-            "label": "Host process",
+            "label": "Host",
             "cue": "host"
           },
           {
@@ -84,8 +71,8 @@
           },
           {
             "icon": "🗄️",
-            "label": "Server",
-            "cue": "server"
+            "label": "Process",
+            "cue": "process"
           },
           {
             "icon": "📥",
@@ -97,38 +84,76 @@
     },
     {
       "who": "DAD",
-      "text": "What changes with a remote server?"
+      "text": "Why warn against logging to standard output?"
     },
     {
       "who": "TEEN",
-      "text": "Streamable HTTP sends MCP messages over HTTP to a server running separately. It can serve remote clients, so identity and network security matter."
+      "text": "Because stdout is the protocol channel. A debug print can corrupt the message stream. Send diagnostics to stderr."
     },
     {
       "who": "DAD",
-      "text": "Which transport is faster or safer?"
+      "text": "What changes with Streamable HTTP?"
     },
     {
       "who": "TEEN",
-      "text": "There is no universal winner. Local STDIO avoids a network hop; remote HTTP supports shared services but adds network and authentication concerns.",
+      "text": "The client sends MCP messages over HTTP to a separately running server. Responses can be streamed, and session handling may be part of deployment.",
+      "board": {
+        "type": "flow",
+        "title": "HTTP REQUEST",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧑‍💻",
+            "label": "Client",
+            "cue": "client"
+          },
+          {
+            "icon": "🌐",
+            "label": "HTTP",
+            "cue": "HTTP"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Service",
+            "cue": "server"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does remote HTTP automatically make integration scalable?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies."
+    },
+    {
+      "who": "DAD",
+      "text": "How should an engineer choose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "STDIO fits a locally managed child process. HTTP fits a separately deployed service, but adds network and identity boundaries.",
       "board": {
         "type": "compare",
         "left": {
-          "label": "LOCAL STDIO",
+          "label": "STDIO",
           "items": [
             {
               "text": "Local process",
               "icon": "💻",
-              "cue": "local"
+              "cue": "locally"
             }
           ]
         },
         "right": {
-          "label": "REMOTE HTTP",
+          "label": "HTTP",
           "items": [
             {
-              "text": "Network service",
+              "text": "Remote service",
               "icon": "☁️",
-              "cue": "remote"
+              "cue": "HTTP"
             }
           ]
         }
@@ -136,19 +161,19 @@
     },
     {
       "who": "DAD",
-      "text": "Does the tool itself change?"
+      "text": "Can the same tool be offered over either transport?"
     },
     {
       "who": "TEEN",
-      "text": "No. The same capability can be exposed through a different transport. Choose based on deployment, trust boundaries and operational needs."
+      "text": "Yes. Transport changes how messages travel, not the meaning of the tool. Test startup, network failure and reconnect scenarios."
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "What is the mistake to avoid?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time you hear MCP, separate the message protocol from the transport carrying it."
+      "text": "Do not confuse transport choice with security or reliability. Those need explicit design and tests. Subscribe to AInation Studio."
     }
   ]
 }
