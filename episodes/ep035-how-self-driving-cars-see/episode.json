@@ -56,25 +56,13 @@
       "who": "TEEN",
       "text": "With sensors! Cameras, radar, and often lidar, which uses laser light to measure distance.",
       "board": {
-        "type": "steps",
-        "title": "SENSORS",
-        "items": [
-          {
-            "label": "Cameras",
-            "icon": "eye",
-            "cue": "cameras"
-          },
-          {
-            "label": "Radar",
-            "icon": "target",
-            "cue": "radar"
-          },
-          {
-            "label": "Lidar: laser distance",
-            "icon": "bulb",
-            "cue": "lidar"
-          }
-        ]
+        "type": "photo",
+        "title": "A SELF-DRIVING CAR",
+        "art": "ain_self_driving",
+        "query": "self driving car road sensors detection",
+        "caption": "Sensors scan the road",
+        "cue": "sensors",
+        "icon": "🚗"
       },
       "punch": "sensors"
     },
@@ -86,24 +74,29 @@
       "who": "TEEN",
       "text": "It spots cars, people, bikes, signs, and lanes, and predicts where they'll move next.",
       "board": {
-        "type": "checklist",
-        "title": "It spots",
-        "icon": "eye",
+        "type": "road_scene",
+        "title": "WHAT THE CAR DETECTS",
+        "mode": "traffic",
         "items": [
           {
-            "text": "Cars and bikes",
-            "cue": "cars",
-            "ok": true
+            "label": "Cars",
+            "icon": "🚙",
+            "cue": "cars"
           },
           {
-            "text": "People",
-            "cue": "people",
-            "ok": true
+            "label": "People",
+            "icon": "🚶",
+            "cue": "people"
           },
           {
-            "text": "Signs and lanes",
-            "cue": "signs",
-            "ok": true
+            "label": "Bikes",
+            "icon": "🚲",
+            "cue": "bikes"
+          },
+          {
+            "label": "Road signs",
+            "icon": "🚦",
+            "cue": "signs"
           }
         ]
       }
@@ -152,24 +145,24 @@
       "who": "TEEN",
       "text": "They're improving, but tricky cases like heavy rain, strange roadworks, or unusual situations are still hard.",
       "board": {
-        "type": "checklist",
-        "title": "Still hard",
-        "icon": "warn",
+        "type": "road_scene",
+        "title": "WHEN THE ROAD GETS DIFFICULT",
+        "mode": "hazards",
         "items": [
           {
-            "text": "Heavy rain",
-            "cue": "rain",
-            "ok": false
+            "label": "Heavy rain",
+            "icon": "🌧️",
+            "cue": "rain"
           },
           {
-            "text": "Strange roadworks",
-            "cue": "roadworks",
-            "ok": false
+            "label": "Roadworks",
+            "icon": "🚧",
+            "cue": "roadworks"
           },
           {
-            "text": "Unusual situations",
-            "cue": "unusual",
-            "ok": false
+            "label": "Unexpected hazards",
+            "icon": "⚠️",
+            "cue": "unusual"
           }
         ]
       }

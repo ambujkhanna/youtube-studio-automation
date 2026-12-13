@@ -73,6 +73,98 @@
       "video_id": "14Zm1I27Yv4",
       "url": "https://www.youtube.com/shorts/14Zm1I27Yv4",
       "uploaded_at": "2026-11-24T23:47:02+05:30"
+    },
+    "s-trend-2026-12-02-ai-safety-operator-tesl": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.965,
+        "ok": true
+      },
+      "trend_topic": "ai safety operator tesla",
+      "title": "AI Safety Summit: Big Players Join In \ud83c\udf1f",
+      "rendered_at": "2026-12-02T09:04:11+05:30",
+      "duration_s": 70.95,
+      "publish_at_ist": "2026-12-02T13:20+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1147667521452418), cover set",
+      "instagram": "posted (reel 18383555722215722) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "TKrcTgX1M9g",
+      "url": "https://www.youtube.com/shorts/TKrcTgX1M9g",
+      "uploaded_at": "2026-12-02T09:05:56+05:30"
+    },
+    "s-trend-2026-12-03-how-does-ai-operate": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "trend_topic": "how does ai operate",
+      "title": "How Does AI Really Work? \ud83e\udd16",
+      "rendered_at": "2026-12-03T13:53:44+05:30",
+      "duration_s": 73.51,
+      "publish_at_ist": "2026-12-04T13:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1197123009314306), cover set",
+      "instagram": "posted (reel 18113076155114647) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "XvN97u6aeYc",
+      "url": "https://www.youtube.com/shorts/XvN97u6aeYc",
+      "uploaded_at": "2026-12-03T14:01:39+05:30"
+    },
+    "s-trend-2026-12-04-is-ai-about-to-break-rs": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "trend_topic": "is ai about to break rsa encryption",
+      "title": "Is AI About to Break RSA Encryption? \ud83d\udd12",
+      "rendered_at": "2026-12-04T20:59:31+05:30",
+      "duration_s": 65.69,
+      "publish_at_ist": "2026-12-05T13:05+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1163378386286316), cover set",
+      "instagram": "failed: 1) direct: [3 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [2.4 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.8 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.2 Mbps] HTTP 400: ProcessingFailedErro | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "MSnUsYKg0oM",
+      "url": "https://www.youtube.com/shorts/MSnUsYKg0oM",
+      "uploaded_at": "2026-12-04T21:08:16+05:30"
+    },
+    "s-pasted-how-does-ai-turn-text-into-tokens": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.992,
+        "ok": true
+      },
+      "title": "How Does AI Turn Text Into Tokens? \ud83e\udd16",
+      "rendered_at": "2026-12-06T10:55:37+05:30",
+      "duration_s": 52.48,
+      "status": "rendered",
+      "note": "dry run"
+    },
+    "s-trend-2026-12-11-how-does-gpt-works": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.993,
+        "ok": true
+      },
+      "trend_topic": "how does gpt works",
+      "title": "How Does GPT Work? \ud83e\udd16",
+      "rendered_at": "2026-12-12T05:35:13+05:30",
+      "duration_s": 61.4,
+      "publish_at_ist": "2026-12-12T12:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1685467386380349), cover set",
+      "instagram": "posted (reel 18118029926575781) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "BJ4i6jyojbY",
+      "url": "https://www.youtube.com/shorts/BJ4i6jyojbY",
+      "uploaded_at": "2026-12-12T05:36:57+05:30"
     }
   }
 }

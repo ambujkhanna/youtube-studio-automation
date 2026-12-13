@@ -163,6 +163,7 @@ def build(path):
     q = re.sub(r"\s*(fun facts for kids|explained simply)\s*$", "", re.sub(r"[^\w\s?!',.:-]", "", title), flags=re.I).strip(" |-")
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
     q = re.sub(r"\s{2,}", " ", q)
+    from visual_planner import plan_board
     eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
@@ -176,18 +177,32 @@ def build(path):
                 e["board"] = {"type": "title", "left": {"icon": a[0] or "❓", "label": _short(a[1].upper(), 28)},
                               "right": {"icon": b[0] or "💡", "label": _short(b[1].upper(), 28)}, "subtitle": _short(q), "mid": "→"}
             else:
-                ic = ic or auto_icon(l["text"] + " " + title)[0] or "❓"
-                e["board"] = {"type": "big", "icon": ic, "text": ht or q}
-                c = cue_for(ht, l["text"]) if ht else None
-                if c: e["board"]["cue"] = c
-                if sub.strip():
-                    e["board"]["sub"] = sub.strip()[:32]; c2 = cue_for(sub, l["text"])
-                    if c2: e["board"]["sub_cue"] = c2
+                planned = None if l["hint"] or (i == 0 and head.get("TITLE_BOARD") and "->" in head["TITLE_BOARD"]) else plan_board(l["text"], title, auto_icon, kids=KIDS)
+                if planned:
+                    e["board"] = planned
+                else:
+                    ic = ic or auto_icon(l["text"] + " " + title)[0] or "❓"
+                    e["board"] = {"type": "big", "icon": ic, "text": ht or q}
+                    c = cue_for(ht, l["text"]) if ht else None
+                    if c: e["board"]["cue"] = c
+                    if sub.strip():
+                        e["board"]["sub"] = sub.strip()[:32]; c2 = cue_for(sub, l["text"])
+                        if c2: e["board"]["sub_cue"] = c2
             last_board = i
-        elif i - last_board >= 3 and not l.get("auto"):  # keep the board lively: a picture for a keyword in this line
-            ic, w = auto_icon(l["text"])
-            if ic:
-                e["board"] = {"type": "big", "icon": ic, "text": w.capitalize() + "!", "cue": w}; last_board = i
+        elif not l.get("auto"):
+            # AInation explainers need dialogue-paced visual changes: whenever the
+            # topic planner recognises the current line, refresh the board so a single
+            # token strip, diagram, or bot icon cannot dominate the whole Short.
+            # CurioKids keeps its longer staged lifecycle scenes intact.
+            planned = plan_board(l["text"], title, auto_icon, kids=KIDS)
+            if planned and not KIDS:
+                e["board"] = planned
+                last_board = i
+            elif i - last_board >= 3:
+                ic, w = auto_icon(l["text"])
+                if ic:
+                    e["board"] = {"type": "big", "icon": ic, "text": w.capitalize() + "!", "cue": w}
+                    last_board = i
         eps.append(e)
     sid = "s-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(path))[0].lower()).strip("-")[:40]
     first_answer = next((l["text"] for l in lines[1:] if l["who"] != lines[0]["who"]), lines[0]["text"])
