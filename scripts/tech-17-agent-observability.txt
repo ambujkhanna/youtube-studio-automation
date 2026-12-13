@@ -1,0 +1,19 @@
+TITLE: AI Agent Observability: Trace Every Tool Call 🔎
+COVER: AGENT TRACING
+HASHTAGS: #AI #AIAgents #Observability #OpenTelemetry
+DESCRIPTION: See how traces reveal an agent's decisions, tool calls, errors and latency.
+TAGS: AI agent observability, tracing, OpenTelemetry, LLM tracing
+TITLE_BOARD: 🔎 Trace → Span → Tool Result
+---
+DAD: An agent failed. The final answer only says, 'Something went wrong.' How do we debug it?
+TEEN: You need observability. Capture a trace that connects the user request, model calls, tool calls and final response. | 🔎 End-to-end trace
+DAD: What's a span?
+TEEN: A span represents one operation with timing and attributes. Nested spans can show which tool call or model request consumed time. | 🧵 Nested spans
+DAD: What should we record?
+TEEN: Record model and tool names, durations, status, retries and safe identifiers. Avoid logging secrets or unnecessary personal data.
+DAD: Can traces show why an agent was slow?
+TEEN: They help locate time spent waiting on a model, database, browser or remote service. | ⏱️ Latency breakdown
+DAD: Is logging the same as tracing?
+TEEN: No. Logs describe events; traces connect operations across a workflow. Metrics show patterns across many runs.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

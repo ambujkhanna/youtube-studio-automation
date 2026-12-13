@@ -1,0 +1,19 @@
+TITLE: How Do You Test an AI Agent? Task Success Is Not Enough 📊
+COVER: AGENT EVALS
+HASHTAGS: #AI #AIAgents #AIEvaluation #AIEngineering
+DESCRIPTION: Learn how to evaluate agent reliability beyond a single pass or fail.
+TAGS: AI agent evaluation, task success, trajectory evaluation, agent benchmarks
+TITLE_BOARD: 📊 Task → Trace → Score
+---
+DAD: How do you know an AI agent is actually reliable?
+TEEN: Don't judge it from one impressive demo. Run a repeatable set of tasks and measure whether it reaches the correct outcome. | 📊 Evaluation dataset
+DAD: Is task success the only metric?
+TEEN: No. Also measure tool-call accuracy, policy violations, recovery from errors, latency and cost per completed task. | 📈 Multiple metrics
+DAD: What about the steps it took?
+TEEN: Inspect the execution trace. A correct final answer can hide unnecessary calls, risky actions or accidental success. | 🧵 Agent trace
+DAD: Can we use an LLM to grade another agent?
+TEEN: Yes, as one evaluator, but validate the judge against human-reviewed examples and objective checks where possible.
+DAD: How many runs should we test?
+TEEN: Enough to expose variation across tasks and edge cases. Track versions so improvements and regressions are measurable.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
