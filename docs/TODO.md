@@ -73,3 +73,12 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## 2026-12-13 11:30 IST — 40-episode AInation technical batch
+- [x] Draft 40 new custom scripts in `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt` on `content/aination-40-technical-episodes`.
+- [x] Add trend rationale, per-episode visual direction and source register: `docs/CONTENT_BATCH_2026-12-13.md`.
+- [ ] Run parser/validator on all 40 scripts and fix every reported issue.
+- [ ] Fact-check all technical explanations and refresh time-sensitive WebMCP/model support claims before render.
+- [ ] Render-only samples for MCP, agent, RAG and inference episodes; inspect actual MP4 frames for real diagrams/process visuals.
+- [ ] Owner reviews the 40-day sequence and representative videos; no merge or publishing until approval.

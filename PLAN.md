@@ -248,3 +248,11 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## 2026-12-13 11:30 IST — 40-day AInation technical content buffer
+- Plan a 40-episode sequence using the existing `scripts/*.txt` custom-script format; do not create `episodes/<id>/episode.json` entries for this batch.
+- Prioritise current AI engineering interest (agents, MCP, coding agents, multimodal and emerging WebMCP) while building evergreen technical depth in agent architecture/security, advanced RAG and inference internals.
+- Every episode must teach a mechanism or trade-off and carry an episode-specific visual storyboard. Generic check/cross icons are not acceptable substitutes for the intended architecture/process diagram.
+- The script batch and visual storyboard requirements are documented in `docs/CONTENT_BATCH_2026-12-13.md`.
+- Parser validation, per-script fact checking, representative render-only MP4s and owner review are mandatory before merge/publish.

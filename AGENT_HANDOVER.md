@@ -181,3 +181,14 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## 2026-12-13 11:30 IST — 40-episode technical content batch
+- Active content branch: `content/aination-40-technical-episodes`, based on `main`.
+- Batch file: `docs/CONTENT_BATCH_2026-12-13.md`.
+- 40 new AInation custom scripts: `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt`; existing `scripts/*.txt` format is retained.
+- The batch intentionally deepens MCP, agent engineering, RAG and model/inference topics rather than repeating basic AI-use cases. The 40-entry storyboard table defines the visual explanation required for each.
+- Trend signals are time-stamped and metric-specific; do not describe them as a definitive global YouTube search ranking.
+- Important dependency: rich architecture/process animation is not guaranteed by custom-script picture hints alone. Use the unified visual engine/storyboard runtime (PR #35) and inspect actual render-only MP4s.
+- Pending: run parser checks, fact-check, render representative samples, inspect frame quality and obtain owner approval. Never use publishing actions for validation.
+- No upload, schedule, production state, live metadata, secrets or channel settings were changed by this content preparation.
