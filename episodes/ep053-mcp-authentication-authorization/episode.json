@@ -3,7 +3,7 @@
   "slug": "mcp-authentication-authorization",
   "status": "ready",
   "title": "MCP Security: OAuth, Scopes and Tool-Level Policy",
-  "cover_text": "MCP SECURITY OAUTH SCOPES",
+  "cover_text": "MCP SECURITY",
   "description": "A professional engineering deep dive: mcp security: oauth, scopes and tool-level policy.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -48,7 +48,7 @@
           "label": "POLICY"
         },
         "mid": "→",
-        "subtitle": "Authentication is only step one"
+        "subtitle": "Identity is not permission"
       }
     },
     {
@@ -57,22 +57,20 @@
       "board": {
         "type": "compare",
         "left": {
-          "label": "IDENTITY",
+          "label": "AUTHENTICATION",
           "items": [
             {
-              "text": "Who calls?",
-              "icon": "👤",
-              "cue": "identity"
+              "text": "Who are you?",
+              "icon": "👤"
             }
           ]
         },
         "right": {
-          "label": "PERMISSION",
+          "label": "AUTHORIZATION",
           "items": [
             {
-              "text": "Allowed action?",
-              "icon": "🔐",
-              "cue": "authorization"
+              "text": "What is allowed?",
+              "icon": "🔐"
             }
           ]
         }
@@ -84,7 +82,13 @@
     },
     {
       "who": "TEEN",
-      "text": "Validate issuer, audience, expiry and signature, then enforce the scopes required by the operation. Never trust a token just because it exists."
+      "text": "Validate issuer, audience, expiry and signature, then enforce the scopes required by the operation. Never trust a token just because it exists.",
+      "board": {
+        "type": "big",
+        "icon": "🎯",
+        "text": "Audience binds token to service",
+        "cue": "audience"
+      }
     },
     {
       "who": "DAD",
@@ -92,13 +96,7 @@
     },
     {
       "who": "TEEN",
-      "text": "A token issued for one service must not automatically be accepted by another. The receiving server checks it was intended for that service.",
-      "board": {
-        "type": "big",
-        "icon": "🎯",
-        "text": "Validate token audience",
-        "cue": "token"
-      }
+      "text": "A token issued for one service must not automatically be accepted by another. The receiving server checks it was intended for that service."
     },
     {
       "who": "DAD",
@@ -106,7 +104,13 @@
     },
     {
       "who": "TEEN",
-      "text": "No. The model may request an action, but trusted application code must validate it, obtain any required approval and execute it under server-enforced policy. Keep secrets out of model context and tool results."
+      "text": "For a destructive action, enforce target ownership and business policy on the server. Require human confirmation when the risk warrants it, and keep secrets out of model context.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Destructive actions need policy",
+        "cue": "server"
+      }
     },
     {
       "who": "DAD",
@@ -114,33 +118,12 @@
     },
     {
       "who": "TEEN",
-      "text": "No. The model may request an action, but trusted application code must validate it, obtain any required approval and execute it under server-enforced policy. Keep secrets out of model context and tool results.",
+      "text": "No. The authorization server grants scopes, and the resource server enforces them. The model can request a tool call; it cannot mint a token or expand its privileges.",
       "board": {
-        "type": "flow",
-        "title": "ENFORCE EACH CALL",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧠",
-            "label": "Request",
-            "cue": "request"
-          },
-          {
-            "icon": "🔎",
-            "label": "Validate",
-            "cue": "validate"
-          },
-          {
-            "icon": "👤",
-            "label": "Approve",
-            "cue": "approval"
-          },
-          {
-            "icon": "⚙️",
-            "label": "Execute",
-            "cue": "execute"
-          }
-        ]
+        "type": "big",
+        "icon": "🚫",
+        "text": "Model cannot grant scopes",
+        "cue": "scopes"
       }
     },
     {
