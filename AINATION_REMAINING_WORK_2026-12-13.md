@@ -1,0 +1,89 @@
+# AInation Studio — Remaining Work & Acceptance Gaps (Visual Engine)
+
+**Review date:** 2026-12-13  
+**Branch:** `feature/visual-storytelling-engine`  
+**PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35)  
+**Reviewed head:** `53c5ac0a2ffe7102b5925b4d8ea81ebbc79dc6e5`  
+**Branch comparison at review:** 257 commits ahead / 1 behind `main`. PR open, draft, not merged.
+
+## Executive status
+
+The storyboard/runtime prototype is implemented and its CI checks passed. The feature is **not output-accepted**: no current-head render-only RAG or tokenization video has been reviewed and approved. There is also a confirmed long-form ASS style override defect, and the requested expressive caption treatment is only partially implemented.
+
+**CI evidence:** visual-engine run `49069774871`, planner run `49069774874`, tests run `49069774870`. These prove tested code paths only, not video quality.
+
+## Implemented
+
+- RAG storyboard sidecar and runtime exist: `storyboards/rag-architecture.json`, `pipeline/storyboard_runtime.py`.
+- Stable object/connector IDs, authored positions, connector endpoints, narration cue matching and validation are present.
+- Runtime supports reveal/hide/highlight, packet movement, label updates, notes and `pan_view`.
+- RAG storyboard covers offline indexing, online retrieval and answer generation with narration-cued pans.
+- Sidecar is connected to the renderer as an opt-in path.
+
+## Remaining work
+
+### P0 — Rendered output acceptance
+
+- [ ] Run a **render-only RAG MP4 from this exact branch/head**; explicitly disable upload and publishing.
+- [ ] Verify checkout branch, commit SHA, render parameters and artifact/run ID.
+- [ ] Review the entire timeline: opening overview, each reveal, both camera pans, connector transitions, ending and narration sync.
+- [ ] Check mobile/portrait readability, diagram scale, labels, connector collisions, clipping, safe areas and camera movement.
+- [ ] Fix defects, rerender and repeat review until owner approval.
+- [ ] Render a separate tokenization example and review it independently.
+
+No current-head RAG or tokenization render is established as visually accepted. A previous Python-renderer sample (`daily-short-107`) was not approved: diagram too small, labels/paths overlapped or clipped, sequence too static and hosts dominated. That was sampled at one-second intervals, not exhaustively frame-by-frame.
+
+### P0 — Confirmed long-form caption bug
+
+- [ ] Fix the `LONG` override in `pipeline/finish.py`.
+- [ ] Add a regression test proving the generated ASS style, size and margins change for long-form.
+- [ ] Render a 16:9 sample and verify caption/teaching-board collision.
+
+**Defect:** base style is `Cap,M PLUS U Bold,96`, while the long-form replacement searches for `Cap,M PLUS U SemiBold,70`. The margin replacement also does not match the base values. The replacements therefore do not apply; long-form can retain Shorts styling.
+
+### P1 — Caption treatment is only partial
+
+- [ ] Implement expressive on-screen captions as an overlay system, separate from YouTube SRT tracks.
+- [ ] Support optional script/line-level emphasis hints with deterministic fallback.
+- [ ] Use deliberate phrase grouping and meaningful semantic emphasis, not only a fixed keyword list.
+- [ ] Review font weights/styles, accents, timing and overlap in actual MP4s.
+- [ ] Test style hints, fallback, unknown styles, speaker changes, long technical terms, timing boundaries and safe areas.
+
+Current behaviour groups captions into short chunks, highlights the active word and applies bold/italic to a fixed list of technical words. It still uses one main font family/style. Existing layout tests do not prove the requested stylistic range or actual visual quality.
+
+### P1 — Storyboard contract and runtime alignment
+
+- [ ] Decide which additional actions are genuinely needed: progressive stroke drawing, object movement/transformation, comparison, branching and richer annotations.
+- [ ] Align `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` with runtime actions. Runtime accepts `hide_object`, `hide_connector` and `pan_view`; the contract action list does not document all of them.
+- [ ] Make scene/render failures visible as QC failures or actionable warnings.
+- [ ] Add regression tests so missing scene frames cannot be silently accepted.
+
+**Risk:** `pipeline/scenes.py` documents that a scene failure may cause the scene to be skipped for that frame while rendering continues. A green render must not conceal missing visuals.
+
+### P1 — Professional technical-channel promise
+
+- [ ] Define and apply a technical-depth rubric: prerequisites, mechanism, architecture/data flow, implementation, trade-offs, failure modes, security/operational limits, sources and practical takeaway.
+- [ ] Add claim-to-source mapping and a technical validation checklist.
+- [ ] Produce a detailed-video pilot proving the hybrid Shorts + technical long-form format.
+- [ ] Enforce agreed content-quality requirements in pipeline checks where practical.
+- [ ] Add a per-video synthetic-media disclosure review gate if required.
+
+The channel config documents a professional engineering audience and hybrid format, but per-video synthetic-media review is explicitly not implemented. The RAG sample script explains the basic flow but does not yet demonstrate full engineering depth, sourced claims, concrete implementation/configuration or detailed operational/security analysis.
+
+## Branch sync caution
+
+At review, `main` had one commit absent from this branch; that commit only changes `episodes/state.json`. This branch separately contains the RAG record in `custom/state.json`. Before syncing, inspect and preserve both state histories; do not overwrite one with the other.
+
+## Acceptance gate — do not call this branch complete until
+
+1. Long-form caption override is fixed and regression-tested.
+2. Current-head render-only RAG MP4 is produced and reviewed.
+3. Tokenization is rendered and reviewed as a second storyboard example.
+4. Requested caption treatment is visible and synchronized in actual MP4s.
+5. Technical accuracy, continuity, mobile readability and narration sync are accepted.
+6. Owner explicitly approves the output.
+7. The one-commit `main` update is reconciled without losing either state file's information.
+
+## Safety boundary
+
+No publishing workflow, upload, live channel change or PR merge is authorized by this checklist. Use render-only validation.
