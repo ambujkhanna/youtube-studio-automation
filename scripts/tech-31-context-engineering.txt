@@ -3,7 +3,7 @@ COVER: CONTEXT ENGINEERING
 HASHTAGS: #AI #ContextEngineering #LLM #AIEngineering
 DESCRIPTION: Learn how applications assemble the context that guides an LLM response.
 TAGS: context engineering, prompt context, context window, AI systems
-TITLE_BOARD: 🧠 System + History + Tools + Data
+TITLE_BOARD: 🧠 Context -> 🧩 Model Input
 ---
 DAD: People keep talking about context engineering. Isn't that just writing a better prompt?
 TEEN: Prompting is one part. Context engineering is the system design that selects and arranges everything the model sees for a task. | 🧠 Context assembly

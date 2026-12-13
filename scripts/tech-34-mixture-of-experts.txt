@@ -3,7 +3,7 @@ COVER: MIXTURE OF EXPERTS
 HASHTAGS: #AI #MoE #LLM #DeepLearning
 DESCRIPTION: See how sparse expert routing can reduce active computation in large neural networks.
 TAGS: mixture of experts, MoE, router, sparse activation, LLM architecture
-TITLE_BOARD: 🧠 Router → Selected experts → Output
+TITLE_BOARD: 🎛️ Router -> 🧠 Experts
 ---
 DAD: How can a huge AI model use many experts without activating every part for every token?
 TEEN: A Mixture of Experts model uses a router to select a small number of expert networks for each token. | 🧠 Expert routing

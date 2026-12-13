@@ -3,7 +3,7 @@ COVER: LONG CONTEXT vs RAG
 HASHTAGS: #AI #RAG #LLM #ContextWindow
 DESCRIPTION: Compare long-context prompting with retrieval-augmented generation for real applications.
 TAGS: long context, RAG, context window, retrieval augmented generation
-TITLE_BOARD: 📚 Large context vs Retrieved evidence
+TITLE_BOARD: 📚 Long Context -> 🔎 RAG
 ---
 DAD: If a model can read a huge context window, do we still need RAG?
 TEEN: Sometimes yes. Long context lets you provide more material directly, while RAG selects relevant evidence from a larger external collection. | 📚 Long context and RAG

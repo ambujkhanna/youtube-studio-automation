@@ -3,7 +3,7 @@ COVER: LLM INFERENCE
 HASHTAGS: #AI #LLM #Inference #vLLM
 DESCRIPTION: Understand how inference servers improve throughput and manage memory under concurrent requests.
 TAGS: LLM inference, continuous batching, KV cache, PagedAttention, vLLM
-TITLE_BOARD: ⚡ Requests → Batch → GPU memory
+TITLE_BOARD: ⚡ Requests -> 🧠 KV Cache
 ---
 DAD: A model is ready. Why does serving it to thousands of users need another engineering layer?
 TEEN: Inference servers schedule requests, manage GPU memory and keep hardware busy while many users generate tokens at once. | 🖥️ Inference servers

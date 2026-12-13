@@ -3,7 +3,7 @@ COVER: REASONING MODELS
 HASHTAGS: #AI #ReasoningModels #LLM #AIResearch
 DESCRIPTION: Understand test-time compute and why reasoning can trade speed for stronger problem solving.
 TAGS: reasoning models, test time compute, inference, AI reasoning
-TITLE_BOARD: 🧮 Problem → Compute → Answer
+TITLE_BOARD: 🧮 Compute -> 💡 Reasoning
 ---
 DAD: Some AI models spend more time solving a difficult problem. What are they doing differently?
 TEEN: Reasoning-focused systems can use additional inference-time computation to explore steps, check alternatives or refine a solution. | 🧮 Extra inference compute
