@@ -2,9 +2,9 @@
   "id": "ep058",
   "slug": "multi-agent-orchestration-patterns",
   "status": "ready",
-  "title": "Multi-Agent Systems: Supervisor, Handoff and Parallel",
-  "cover_text": "MULTI-AGENT FLOW",
-  "description": "Compare supervisor, handoff and parallel-agent patterns, including when coordination costs outweigh the benefits.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "Multi-Agent Orchestration: Supervisor, Handoff or Parallel?",
+  "cover_text": "MULTIAGENT ORCHESTRATION SUPERVISOR HANDOFF",
+  "description": "A professional engineering deep dive: multi-agent orchestration: supervisor, handoff or parallel?.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -12,9 +12,9 @@
     "#Shorts"
   ],
   "tags": [
-    "multi agent orchestration",
-    "supervisor agent",
-    "agent handoff parallel agents"
+    "Multi-Agent Orchestration: Supervisor, Handoff or Parallel?",
+    "AI engineering",
+    "AI agents"
   ],
   "voices": {
     "DAD": [
@@ -35,74 +35,62 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "Why would a company use a team of AI agents instead of one capable agent?",
+      "text": "A team wants agents for research, coding and review. How should they coordinate without duplicating work?",
       "board": {
         "type": "title",
         "left": {
           "icon": "👥",
-          "label": "USERS"
+          "label": "AGENTS"
         },
         "right": {
-          "icon": "🔗",
-          "label": "NETWORK"
+          "icon": "🧭",
+          "label": "ORCHESTRATOR"
         },
         "mid": "→",
-        "subtitle": "Coordination patterns matter"
+        "subtitle": "Choose the coordination pattern"
       }
     },
     {
       "who": "TEEN",
-      "text": "A team can split research, coding and review into specialist roles. But it needs an orchestration pattern to coordinate their work."
-    },
-    {
-      "who": "DAD",
-      "text": "What does a supervisor do?"
-    },
-    {
-      "who": "TEEN",
-      "text": "A supervisor receives the goal, assigns subtasks, checks specialist results and decides what to do next.",
+      "text": "A supervisor keeps central ownership, delegates bounded subtasks and evaluates each result before routing the next step.",
       "board": {
         "type": "flow",
         "title": "SUPERVISOR",
+        "packet": "🔹",
         "items": [
           {
             "icon": "🧭",
-            "label": "Supervisor",
+            "label": "Assign",
             "cue": "supervisor"
           },
           {
-            "icon": "📤",
-            "label": "Assign",
-            "cue": "assigns"
-          },
-          {
             "icon": "🧪",
-            "label": "Check work",
-            "cue": "checks"
+            "label": "Review",
+            "cue": "reviews"
           },
           {
             "icon": "📋",
-            "label": "Results",
-            "cue": "results"
+            "label": "Route",
+            "cue": "routes"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "And a handoff pattern?"
+      "text": "When is a handoff better than a supervisor loop?"
     },
     {
       "who": "TEEN",
-      "text": "One agent transfers control and task context to another specialist. For example, a planner hands a prepared task to a booking agent."
+      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control."
     },
     {
       "who": "DAD",
-      "text": "Can agents work at the same time?"
+      "text": "When can parallel agents help?"
     },
     {
       "who": "TEEN",
-      "text": "They split the task into independent subtasks, work in parallel, then combine results. It can reduce waiting but creates more coordination.",
+      "text": "Parallelise independent subtasks, such as reviewing separate modules. Then join results with an explicit merge or conflict-resolution step.",
       "board": {
         "type": "flow",
         "title": "PARALLEL WORK",
@@ -110,37 +98,45 @@
         "items": [
           {
             "icon": "🧩",
-            "label": "Split task",
-            "cue": "split"
+            "label": "Split",
+            "cue": "subtasks"
           },
           {
             "icon": "👥",
-            "label": "Work together",
+            "label": "Run parallel",
             "cue": "parallel"
           },
           {
-            "icon": "📦",
-            "label": "Combine",
-            "cue": "combine"
+            "icon": "🔀",
+            "label": "Join",
+            "cue": "join"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "So more agents always mean better answers?"
+      "text": "What breaks when two agents edit the same files?"
     },
     {
       "who": "TEEN",
-      "text": "No. Duplicate work, conflicting outputs, extra latency and token cost can outweigh the benefit. Start with one agent and measure before adding more."
+      "text": "You get write conflicts, stale assumptions or duplicated effort. Partition ownership, use isolated workspaces and require an integration check."
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "Does adding agents always improve throughput?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time someone proposes an agent team, ask what each extra agent contributes."
+      "text": "No. Coordination, context transfer, retries and model calls add latency and cost. Parallelism helps only when tasks are independent."
+    },
+    {
+      "who": "DAD",
+      "text": "What is the design rule?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Start with one agent, measure the bottleneck, then add the simplest pattern that removes it. Subscribe to AInation Studio."
     }
   ]
 }
