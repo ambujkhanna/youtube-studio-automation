@@ -3,7 +3,7 @@
   "slug": "mcp-tools-resources-prompts",
   "status": "ready",
   "title": "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
-  "cover_text": "MCP PRIMITIVES TOOL CALLS",
+  "cover_text": "MCP PRIMITIVES",
   "description": "A professional engineering deep dive: mcp primitives: tool calls, resource reads and prompt templates.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -36,30 +36,11 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?",
-      "board": {
-        "type": "title",
-        "left": {
-          "icon": "🛠️",
-          "label": "TOOL"
-        },
-        "right": {
-          "icon": "📄",
-          "label": "DATA"
-        },
-        "mid": "→",
-        "subtitle": "Three primitives, different jobs"
-      }
+      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?"
     },
     {
       "who": "TEEN",
-      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it.",
-      "board": {
-        "type": "big",
-        "icon": "🛠️",
-        "text": "Tool = callable operation",
-        "cue": "tool"
-      }
+      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it."
     },
     {
       "who": "DAD",
@@ -69,26 +50,10 @@
       "who": "TEEN",
       "text": "A resource is addressable information the client can read through a URI. Discovery and reading resources are separate from executing tools.",
       "board": {
-        "type": "flow",
-        "title": "RESOURCE READ",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🔎",
-            "label": "List",
-            "cue": "resource"
-          },
-          {
-            "icon": "🔗",
-            "label": "URI",
-            "cue": "URI"
-          },
-          {
-            "icon": "📄",
-            "label": "Read",
-            "cue": "read"
-          }
-        ]
+        "type": "big",
+        "icon": "📄",
+        "text": "Resource = URI data",
+        "cue": "resource"
       }
     },
     {
@@ -97,7 +62,13 @@
     },
     {
       "who": "TEEN",
-      "text": "A prompt is a reusable message template. The client requests it with arguments, and the server returns structured messages for a model interaction."
+      "text": "A prompt is a reusable message template. The client requests it with arguments, and the server returns structured messages for a model interaction.",
+      "board": {
+        "type": "big",
+        "icon": "📝",
+        "text": "Prompt = message template",
+        "cue": "prompt"
+      }
     },
     {
       "who": "DAD",
@@ -107,27 +78,26 @@
       "who": "TEEN",
       "text": "tools/list discovers query tools, resources/read fetches a schema URI, and prompts/get retrieves a SQL-review template.",
       "board": {
-        "type": "compare",
-        "left": {
-          "label": "READ DATA",
-          "items": [
-            {
-              "text": "resources/read",
-              "icon": "📄",
-              "cue": "resources"
-            }
-          ]
-        },
-        "right": {
-          "label": "CALL ACTION",
-          "items": [
-            {
-              "text": "tools/call",
-              "icon": "🛠️",
-              "cue": "tools"
-            }
-          ]
-        }
+        "type": "flow",
+        "title": "THREE OPERATIONS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔎",
+            "label": "tools/list",
+            "cue": "tools/list"
+          },
+          {
+            "icon": "📄",
+            "label": "resources/read",
+            "cue": "resources/read"
+          },
+          {
+            "icon": "📝",
+            "label": "prompts/get",
+            "cue": "prompts/get"
+          }
+        ]
       }
     },
     {
