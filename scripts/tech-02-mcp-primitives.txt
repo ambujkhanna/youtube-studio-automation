@@ -6,9 +6,9 @@ TAGS: MCP tools, MCP resources, MCP prompts, Model Context Protocol
 TITLE_BOARD: 🧰 Tools | Resources | Prompts
 ---
 DAD: MCP servers can expose tools, resources and prompts. Aren't they all just data?
-TEEN: No. They serve different purposes: tools let an agent request an action, resources provide information, and prompts offer reusable instructions. | 🧰 MCP protocol
+TEEN: No. They serve different purposes: tools let an agent request an action, resources provide information, and prompts offer reusable instructions. | 🧰 Tools and prompts
 DAD: Give me a tool example.
-TEEN: A database server could expose a query tool. The model proposes arguments, and the server executes the operation under its rules. | ⚙️ Query tool
+TEEN: A database server could expose a query tool. The model proposes arguments, and the server executes the operation under its rules. | 🗄️ Database server
 DAD: What would a resource look like?
 TEEN: A file, document or database record that the client can read as context, rather than asking the server to perform an action. | 📄 Readable resource
 DAD: And prompts?

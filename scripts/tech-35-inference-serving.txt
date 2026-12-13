@@ -8,7 +8,7 @@ TITLE_BOARD: ⚡ Requests → Batch → GPU memory
 DAD: A model is ready. Why does serving it to thousands of users need another engineering layer?
 TEEN: Inference servers schedule requests, manage GPU memory and keep hardware busy while many users generate tokens at once. | 🖥️ Inference servers
 DAD: What's batching?
-TEEN: Instead of processing one request at a time, a server can group work from multiple requests to improve hardware utilisation. | 🔄 New requests join
+TEEN: Instead of processing one request at a time, a server can group work from multiple requests to improve hardware utilisation. | 🔄 New requests
 DAD: What is continuous batching?
 TEEN: New requests can join as others finish, rather than waiting for one fixed batch to complete. | 🔄 Continuous batching
 DAD: And the KV cache?
