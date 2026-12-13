@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-13T18:35:00+05:30
+**Last updated:** 2026-12-13T18:50:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -521,3 +521,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [ ] Run the actual Python episode validator on EP049–EP088.
 - [ ] Render MCP, agent, RAG and inference samples in render-only mode; inspect real MP4 frames.
 - [ ] Confirm the daily scheduler selects EP044–EP048 first, then EP049 onward after merge; no state edits or publish test.
+
+
+## 2026-12-13 — Native episode batch validation passed
+- [x] Removed all 40 obsolete `scripts/tech-*.txt` files from the PR branch.
+- [x] Added PR CI validation for native EP049–EP088.
+- [x] GitHub Actions run 49075195398 passed: all 40 episode JSON files returned `OK`; content gates passed (12 lines, 160–205 words, 3–4 boards).
+- [ ] Render-only samples for MCP, coding-agent, hybrid RAG and inference; inspect actual MP4 frames.
+- [ ] Owner review and manual merge of PR #42. After merge, EP044–EP048 remain first in the scheduler queue, followed by EP049–EP088.

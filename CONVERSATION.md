@@ -828,3 +828,10 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Created native ready episodes EP049–EP088 with Dad–Teen dialogue, metadata, 12 lines, specific board scenes and word-synced visual cues.
 - Static audit is being run in four batches. Actual Python validator, render-only runs and frame inspection remain gates.
 - No `episodes/state.json` edits, upload, schedule or public publishing changes.
+
+
+## 2026-12-13 — Native episode CI result
+- Confirmed EP044–EP048 are `ready` and have no entries in `episodes/state.json`; they remain ahead of new EP049–EP088 in lexicographic scheduler order.
+- Removed all 40 custom `scripts/tech-*.txt` drafts from PR #42 and retained 40 native `episode.json` files.
+- Added PR CI validation workflow. Run 49075195398 passed the actual Python validator and content gates for all 40 new episodes.
+- Render-only sample generation and frame-by-frame visual review remain pending. PR #42 stays draft; no merge, upload or publishing changes.

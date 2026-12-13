@@ -1,6 +1,6 @@
 # Project Plan — YouTube Studio Automation
 
-**Last updated:** 2026-12-13T18:35:00+05:30
+**Last updated:** 2026-12-13T18:50:00+05:30
 **Plan status:** Baseline agreed; detailed implementation decisions remain open.
 
 ## Guiding approach
@@ -265,3 +265,9 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - Content acceptance: mechanism, concrete example, trade-off/failure mode and practical takeaway in each episode; avoid repeating old channel topics.
 - Visual acceptance: use renderer-supported flow/compare scenes with narration-synced cues; verify the rendered MP4 rather than treating JSON storyboards as proof of visual quality.
 - Rollout: validate JSON, render-only samples, inspect frames, then owner review and manual merge. No upload/schedule changes.
+
+
+## 2026-12-13 — Native episode validation result
+- Native episode batch EP049–EP088 is now in the PR branch; obsolete custom script drafts are removed.
+- CI run 49075195398 passed the actual repository episode validator and the content-length/board-count checks for all 40.
+- Remaining release gates: render-only samples, frame-by-frame review, scheduler dry-run verification and owner approval.

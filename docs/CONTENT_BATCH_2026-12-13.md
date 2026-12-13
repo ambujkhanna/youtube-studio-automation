@@ -104,7 +104,7 @@ Do not claim the planned visuals are fully validated until MP4 frames have been 
 - [x] Create 40 native episode JSON files, EP049–EP088, each with `status: "ready"`.
 - [x] Preserve EP044–EP048 and leave `episodes/state.json` untouched.
 - [x] Static audit: 12 dialogue lines per episode; 168–188 spoken words; 3–4 boards; opening board; title and dialogue length; valid scene names; cue-to-dialogue and icon checks.
-- [ ] Run the repository's actual `python pipeline/validate_episode.py episodes/ep049-*/episode.json ... episodes/ep088-*/episode.json` against a local checkout or CI.
+- [x] Actual Python validator and content-quality CI passed for all 40 episodes in GitHub Actions run [49075195398](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49075195398).
 - [ ] Render representative MCP, agent, RAG and inference episodes in render-only mode.
 - [ ] Inspect MP4 frames for scene correctness, phone readability, cue timing, caption styling and no generic visual fallback.
 - [ ] Verify actual workflow branch, selected episode ID and parameters in the run log; do not publish test renders.
@@ -134,3 +134,9 @@ Do not claim the planned visuals are fully validated until MP4 frames have been 
 - vLLM documentation: https://docs.vllm.ai/en/latest/
 - Hugging Face — Mixture of Experts: https://huggingface.co/docs/transformers/experts_interface
 - World Economic Forum — world models and physical AI: https://www.weforum.org/stories/artificial-intelligence/world-models-help-ai-navigate-physical-world
+
+
+## CI validation result — 2026-12-13T18:50:00+05:30
+- Workflow run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49075195398
+- Result: success. The repository's `pipeline/validate_episode.py` returned OK for EP049–EP088; the workflow also enforced exactly 12 dialogue lines, 160–205 spoken words and 3–4 boards.
+- All 40 episode files passed. Render-only MP4 review remains outstanding.

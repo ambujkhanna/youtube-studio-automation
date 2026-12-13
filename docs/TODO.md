@@ -107,3 +107,12 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
 - [ ] Verify scheduler selection and workflow parameters; no publishing during tests.
 - [ ] Owner approves PR #42 before manual merge.
+
+
+## 2026-12-13 — CI validation passed
+- [x] Delete obsolete custom-script drafts from the PR branch.
+- [x] Run actual Python validator for EP049–EP088: CI run 49075195398 passed, all 40 files OK.
+- [ ] Render-only: EP049 MCP, EP061 coding-agent harness, EP070 hybrid RAG, EP083 inference serving.
+- [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
+- [ ] Verify scheduler selection in a safe dry run; do not upload or publish.
+- [ ] Owner approves PR #42 before manual merge.
