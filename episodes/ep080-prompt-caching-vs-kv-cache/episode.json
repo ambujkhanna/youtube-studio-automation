@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "The system can reuse attention key and value states for the cached prefix. That reduces repeated prefill work and may lower latency or input cost.",
+      "text": "It reuses attention key and value states for the cached prefix. It then processes the new suffix, reducing repeated prefill work and sometimes latency or input cost.",
       "board": {
         "type": "flow",
         "title": "PREFIX CACHE",
@@ -110,19 +110,19 @@
           "label": "PROMPT CACHE",
           "items": [
             {
-              "text": "Reuse prefix",
-              "icon": "🧠",
-              "cue": "prefix"
+              "text": "Reuse computation",
+              "icon": "♻️",
+              "cue": "performance"
             }
           ]
         },
         "right": {
-          "label": "KV CACHE",
+          "label": "MEMORY",
           "items": [
             {
-              "text": "Store prior tokens",
-              "icon": "⚡",
-              "cue": "tokens"
+              "text": "Store information",
+              "icon": "🧠",
+              "cue": "memory"
             }
           ]
         }

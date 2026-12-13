@@ -107,27 +107,21 @@
       "board": {
         "type": "flow",
         "title": "VOICE TURN-TAKING",
-        "packet": "🔹",
         "items": [
-          {
-            "icon": "🗣️",
-            "label": "User speaks",
-            "cue": "speaks"
-          },
-          {
-            "icon": "🔊",
-            "label": "AI responds",
-            "cue": "responds"
-          },
           {
             "icon": "✋",
             "label": "Interrupt",
-            "cue": "interrupt"
+            "cue": "interruption"
+          },
+          {
+            "icon": "⏹️",
+            "label": "Cancel audio",
+            "cue": "cancel"
           },
           {
             "icon": "🎧",
-            "label": "Listen again",
-            "cue": "listen"
+            "label": "Listen",
+            "cue": "listening"
           }
         ]
       }

@@ -69,12 +69,12 @@
           {
             "icon": "👤",
             "label": "Request A",
-            "cue": "request"
+            "cue": "requests"
           },
           {
             "icon": "👥",
             "label": "Join batch",
-            "cue": "batch"
+            "cue": "batching"
           },
           {
             "icon": "⚙️",
@@ -84,7 +84,7 @@
           {
             "icon": "➕",
             "label": "New request",
-            "cue": "new"
+            "cue": "together"
           }
         ]
       }
@@ -103,7 +103,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It stores attention keys and values from earlier tokens, so the model does not recompute those states for every next token.",
+      "text": "PagedAttention organizes the KV cache in blocks. It stores keys and values from earlier tokens so the model does not recompute those states for every next token.",
       "board": {
         "type": "flow",
         "title": "MEMORY MANAGEMENT",

@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "Speculative decoding uses a fast draft model to propose several next tokens. The larger target model checks those proposals."
-    },
-    {
-      "who": "DAD",
-      "text": "Why might that be faster?"
-    },
-    {
-      "who": "TEEN",
-      "text": "The target model can verify a block of proposed tokens in one pass, instead of generating every token sequentially.",
+      "text": "Speculative decoding uses a fast draft model to propose several next tokens. The larger target model checks those proposals.",
       "board": {
         "type": "flow",
         "title": "SPECULATIVE DECODING",
-        "packet": "🔹",
         "items": [
           {
             "icon": "🤖",
@@ -73,21 +64,29 @@
           },
           {
             "icon": "📝",
-            "label": "Propose tokens",
+            "label": "Propose",
             "cue": "propose"
           },
           {
             "icon": "🧠",
-            "label": "Target verifies",
+            "label": "Target check",
             "cue": "target"
           },
           {
-            "icon": "✅",
-            "label": "Accept tokens",
-            "cue": "accept"
+            "icon": "🔎",
+            "label": "Verify",
+            "cue": "checks"
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "Why might that be faster?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The target model can verify a block of proposed tokens in one pass, instead of generating every token sequentially."
     },
     {
       "who": "DAD",
@@ -108,7 +107,7 @@
         "type": "big",
         "icon": "📊",
         "text": "Acceptance rate matters",
-        "cue": "acceptance"
+        "cue": "agree"
       }
     },
     {

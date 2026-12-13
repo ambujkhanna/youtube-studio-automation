@@ -69,7 +69,7 @@
           {
             "icon": "🧩",
             "label": "Explore",
-            "cue": "explore"
+            "cue": "generate"
           },
           {
             "icon": "🔎",
@@ -84,7 +84,7 @@
           {
             "icon": "💡",
             "label": "Answer",
-            "cue": "answer"
+            "cue": "candidates"
           }
         ]
       }
@@ -107,22 +107,22 @@
       "board": {
         "type": "compare",
         "left": {
-          "label": "LIGHT TASK",
+          "label": "SIMPLE TASK",
           "items": [
             {
-              "text": "Fast response",
-              "icon": "🧠",
-              "cue": "simple"
+              "text": "Quick lookup",
+              "icon": "⚡",
+              "cue": "lookup"
             }
           ]
         },
         "right": {
-          "label": "HARD TASK",
+          "label": "MORE COMPUTE",
           "items": [
             {
-              "text": "More compute",
-              "icon": "⚡",
-              "cue": "hard"
+              "text": "Higher latency",
+              "icon": "⏱️",
+              "cue": "latency"
             }
           ]
         }

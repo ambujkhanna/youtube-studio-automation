@@ -52,25 +52,11 @@
     },
     {
       "who": "TEEN",
-      "text": "In a Mixture of Experts model, a router scores experts and selects a small top set for each token. Only those experts process that token."
-    },
-    {
-      "who": "DAD",
-      "text": "What does an expert actually do?"
-    },
-    {
-      "who": "TEEN",
-      "text": "An expert is usually a feed-forward neural network block. The selected experts process the token representation and send their outputs back.",
+      "text": "In a Mixture of Experts model, a router scores experts and selects a small top set for each token. Only those experts process that token.",
       "board": {
         "type": "flow",
         "title": "MOE ROUTING",
-        "packet": "🔹",
         "items": [
-          {
-            "icon": "📝",
-            "label": "Token",
-            "cue": "token"
-          },
           {
             "icon": "🎛️",
             "label": "Router",
@@ -78,16 +64,29 @@
           },
           {
             "icon": "🧠",
-            "label": "Top experts",
+            "label": "Experts",
             "cue": "experts"
           },
           {
-            "icon": "➕",
-            "label": "Combine",
-            "cue": "combine"
+            "icon": "🔢",
+            "label": "Select top-k",
+            "cue": "selects"
+          },
+          {
+            "icon": "📝",
+            "label": "Token",
+            "cue": "token"
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "What does an expert actually do?"
+    },
+    {
+      "who": "TEEN",
+      "text": "An expert is usually a feed-forward neural network block. The selected experts process the token representation and send their outputs back."
     },
     {
       "who": "DAD",
@@ -108,7 +107,7 @@
         "type": "big",
         "icon": "⚖️",
         "text": "Sparse compute, complex serving",
-        "cue": "serving"
+        "cue": "communication"
       }
     },
     {

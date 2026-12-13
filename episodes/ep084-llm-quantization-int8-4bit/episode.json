@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Each weight takes fewer bits to store. Scale values and quantization methods map ranges of original numbers into a smaller representation.",
+      "text": "Each weight takes fewer bits to store, reducing model memory. Scale values and quantization methods map ranges of original numbers into a smaller representation.",
       "board": {
         "type": "flow",
         "title": "PRECISION",
@@ -111,7 +111,7 @@
           "items": [
             {
               "text": "Lower memory",
-              "icon": "🧠",
+              "icon": "💾",
               "cue": "memory"
             }
           ]
@@ -120,9 +120,9 @@
           "label": "TRADE-OFF",
           "items": [
             {
-              "text": "Possible quality loss",
+              "text": "Speed varies",
               "icon": "⚡",
-              "cue": "quality"
+              "cue": "speed"
             }
           ]
         }

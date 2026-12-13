@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "It decides what information enters the model: system rules, the user request, relevant history, retrieved documents, tool results and task state."
-    },
-    {
-      "who": "DAD",
-      "text": "Why not send the entire conversation and every document?"
-    },
-    {
-      "who": "TEEN",
-      "text": "That wastes the token budget and can bury useful details. The system selects relevant sources, removes stale content and compresses long history.",
+      "text": "It decides what information enters the model: system rules, the user request, relevant history, retrieved documents, tool results and task state.",
       "board": {
         "type": "flow",
         "title": "CONTEXT ASSEMBLY",
-        "packet": "🔹",
         "items": [
           {
             "icon": "📜",
@@ -85,6 +76,35 @@
             "icon": "🛠️",
             "label": "Tool results",
             "cue": "tool"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why not send the entire conversation and every document?"
+    },
+    {
+      "who": "TEEN",
+      "text": "That wastes the token budget and can bury useful details. The system selects relevant sources, removes stale content and compresses long history.",
+      "board": {
+        "type": "flow",
+        "title": "CONTEXT CONTROL",
+        "items": [
+          {
+            "icon": "🎯",
+            "label": "Select",
+            "cue": "selects"
+          },
+          {
+            "icon": "🧮",
+            "label": "Token budget",
+            "cue": "budget"
+          },
+          {
+            "icon": "🧹",
+            "label": "Remove stale",
+            "cue": "stale"
           }
         ]
       }

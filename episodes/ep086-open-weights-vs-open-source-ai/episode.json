@@ -69,12 +69,12 @@
           {
             "icon": "📦",
             "label": "Weights",
-            "cue": "weights"
+            "cue": "code"
           },
           {
             "icon": "💻",
             "label": "Code",
-            "cue": "code"
+            "cue": "training"
           },
           {
             "icon": "📚",
@@ -108,7 +108,7 @@
         "type": "big",
         "icon": "🔍",
         "text": "Inspect the release, not the label",
-        "cue": "release"
+        "cue": "training"
       }
     },
     {
