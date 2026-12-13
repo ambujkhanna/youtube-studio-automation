@@ -529,3 +529,15 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] GitHub Actions run 49075195398 passed: all 40 episode JSON files returned `OK`; content gates passed (12 lines, 160–205 words, 3–4 boards).
 - [ ] Render-only samples for MCP, coding-agent, hybrid RAG and inference; inspect actual MP4 frames.
 - [ ] Owner review and manual merge of PR #42. After merge, EP044–EP048 remain first in the scheduler queue, followed by EP049–EP088.
+
+
+## 2026-12-13 — Render and special-character audit
+- [x] Checked run 49121323760 against exact PR head `d4895124`; action was explicitly Dry run.
+- [x] EP050 rendered successfully; automated QC passed; artifact `daily-short-111` created; no YouTube upload.
+- [x] Confirmed the workflow saved EP050 as `status: rendered`, `note: dry run` in state commit `55e2dac5`; it was not marked uploaded.
+- [x] Parsed all 40 episode JSON files; existing CI structural/content gates passed.
+- [x] Fixed duplicate nested board data in EP053.
+- [x] Replaced non-ASCII em dashes in spoken dialogue in EP061 and EP079.
+- [x] Hardened the episode validator to reject non-ASCII spoken dialogue and nested board objects.
+- [ ] Wait for fresh PR CI on the hardened validator.
+- [ ] Render and inspect EP049, EP061, EP070 and EP083; EP050 is the only new episode rendered so far.
