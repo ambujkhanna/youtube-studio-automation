@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "A speech recogniser can stream text or audio tokens to the model. Some newer systems process audio directly without a separate text transcript.",
+      "text": "A speech recogniser can stream partial text to the model. Other systems process audio tokens or audio features directly, without first creating a separate text transcript.",
       "board": {
         "type": "flow",
         "title": "VOICE INPUT",
