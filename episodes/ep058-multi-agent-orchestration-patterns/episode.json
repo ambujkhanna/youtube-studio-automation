@@ -66,13 +66,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control.",
-      "board": {
-        "type": "big",
-        "icon": "🤝",
-        "text": "Handoff transfers control",
-        "cue": "handoff"
-      }
+      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control."
     },
     {
       "who": "DAD",
