@@ -1,114 +1,127 @@
-# AInation Studio — 40-episode technical content batch
+# AInation Studio — 40 native technical episodes
 
-**Created:** 2026-12-13 11:30 IST  
+**Updated:** 2026-12-13T18:35:00+05:30  
 **Branch:** `content/aination-40-technical-episodes`  
+**PR:** #42 (draft; do not merge until validation and owner review)  
 **Scope:** AInation Studio only  
-**Status:** 40 draft custom scripts committed; static checks and render review pending. No upload or publishing workflow was run.
+**Status:** 40 native `episodes/ep049-.../episode.json` files created. The earlier `scripts/tech-*.txt` draft artifacts are being removed from this branch. No production state or publishing workflow was changed.
 
 ## Editorial objective
 
-Build approximately 40 days of publishing buffer while moving AInation from broad, introductory AI explainers toward professional, technically useful AI engineering education. Keep the Dad–Teen format and English narration, but explain mechanisms, architecture, implementation choices, limitations, security and operational trade-offs.
+Create a 40-day publishing buffer that makes AInation Studio a more professional AI engineering and technical knowledge channel. Preserve the Dad–Teen format, English narration and the existing Shorts pipeline. Each episode must teach a concrete mechanism, design choice, architecture, failure mode or engineering trade-off—not merely define a buzzword.
 
-The batch uses the existing `scripts/*.txt` custom-script format. It does not create `episodes/<id>/episode.json` entries or modify production state.
+## Correct deliverable and scheduler behaviour
 
-## Trend evidence used (snapshot: 13 December 2026)
+The daily pipeline discovers native episode files under `episodes/<episode-folder>/episode.json`. Each new file uses an `id`, `status: "ready"`, metadata, Dad–Teen dialogue and renderer-supported board scenes. It is not a `scripts/*.txt` custom-script artifact.
 
-Different sources measure different things. These are discovery signals, not a claim that one topic is the universal most-searched YouTube query.
+The verified existing queue has EP044–EP048 ahead of this batch. The new episodes therefore start at EP049 and end at EP088. The scheduler should consume EP044–EP048 first, then EP049–EP088 in episode order. Do not edit `episodes/state.json` to force selection; the scheduler owns state transitions.
 
-| Signal | Reported evidence | Editorial implication |
+## Topic discovery — 13 December 2026
+
+The topic mix uses multiple signals, not a claim that these are the most searched YouTube queries:
+- Plushcap's November 2026 developer-trend data shows strong discussion of MCP and AI agents, and notable month-on-month gains for WebMCP and agent sandboxing. Its YouTube-filtered sample also showed gains for cost-per-task, WebMCP, RAG and subagents, but some counts are small.
+- The Q3 2026 AI Toolchain report records release growth in agentic infrastructure, inference serving/optimisation, MCP tooling and AI security; its busiest categories include coding agents, agent frameworks, MCP, vector DB/RAG and observability/evaluation.
+- Stack Overflow's 2026 developer survey records substantial use of coding assistants/agents among respondents.
+
+These are developer attention, release activity and adoption signals—not direct YouTube search-volume measurements. Before publishing time-sensitive topics, refresh Google Trends/YouTube search signals and the channel's own audience/retention data. Do not promise virality.
+
+## Episode sequence and learning outcome
+
+| ID | Episode | What the viewer should learn |
 |---|---|---|
-| AI agents | 20.8% of the sources in one 6–12 Dec discussion sample mentioned AI agents; MCP was 5.8%. | Lead with agents and MCP. |
-| MCP / RAG / multimodal | AI FYD's 13 Dec radar ranked MCP 81 (+125%), RAG 72 (+50%) and multimodal +10% among its tracked signals. | Give MCP and retrieval engineering substantial coverage. |
-| Developer adoption | Stack Overflow's 2026 survey reports coding assistants/agents as a leading AI use case (66%). | Include coding-agent architecture and evaluation. |
-| WebMCP / agent sandbox | Plushcap's November 2026 tracked mentions showed WebMCP +378.6% and agent sandbox +358.3%. | Include emerging WebMCP and sandboxing, while treating mention growth as attention—not proof of adoption. |
-| World models / robotics | A 13-week research trend summary reported world models +41% and robotics/embodied AI +35% in paper-share growth. | Include one forward-looking world-model episode. |
+| EP049 | MCP Architecture: Host, Client and Server | Separate the AI host, protocol client and capability server; trace a request and result. |
+| EP050 | MCP Tools, Resources and Prompts Explained | Distinguish executable actions, readable information and reusable instruction templates. |
+| EP051 | MCP Lifecycle: Initialize, Discover, Call | Understand initialization, capability discovery, JSON-RPC requests and errors. |
+| EP052 | MCP Transports: STDIO vs Streamable HTTP | Compare local process pipes with remote HTTP transport and their deployment trade-offs. |
+| EP053 | MCP Security: Authentication vs Authorization | Separate identity from permission; apply scopes, least privilege and approval gates. |
+| EP054 | MCP vs API vs Function Calling | Place model tool-call proposals, integration protocol and service API at the correct layer. |
+| EP055 | WebMCP: Websites Exposing Tools to AI | Explain page-registered structured tools and distinguish an evolving proposal from established support. |
+| EP056 | A2A vs MCP: Agent-to-Agent vs Tool Access | Distinguish task delegation between agents from access to tools and data. |
+| EP057 | Inside an Agent Run: Tool Calls, Results and Stop Rules | Trace validation, execution, observation, error handling and bounded stop conditions. |
+| EP058 | Multi-Agent Systems: Supervisor, Handoff and Parallel | Compare supervisor, handoff and parallel coordination patterns and their overhead. |
+| EP059 | AI Workflow vs Agent: Who Chooses the Next Step? | Decide when deterministic workflows are safer and when adaptive decisions add value. |
+| EP060 | Browser Agents: DOM Access vs Screenshot Clicking | Compare structured page access with visual targeting; re-observe and verify after actions. |
+| EP061 | Coding Agents: The Harness Around the Model | Explain repository context, tools, tests, isolation and review as the coding-agent harness. |
+| EP062 | Agent Skills: How Reusable Instructions Load on Demand | Explain skill metadata, progressive disclosure, supporting files and the distinction from tools. |
+| EP063 | AI Agent Evaluation: Score the Whole Run | Evaluate task outcomes and action trajectories, not only the final answer. |
+| EP064 | AI Agent Observability: Logs, Metrics and Traces | Use traces/spans to connect model calls, tools, errors and latency. |
+| EP065 | AI Agent Sandboxing: Limit the Blast Radius | Explain filesystem, network, credential and resource boundaries. |
+| EP066 | Indirect Prompt Injection: When Data Becomes Instructions | Show how untrusted retrieved content can manipulate an agent and why external policy enforcement matters. |
+| EP067 | Human Approval Gates: What Should an Agent Pause For? | Use risk-based approval with an exact action preview and rollback planning. |
+| EP068 | AI Agents: Measure Cost Per Successful Task | Include model calls, tools, retries and human time—not only token price. |
+| EP069 | RAG Indexing: How Documents Become Searchable | Explain parsing, chunking, embeddings, metadata, indexing and stale-document updates. |
+| EP070 | RAG Hybrid Search: BM25 Plus Vector Retrieval | Compare lexical and semantic retrieval and explain reciprocal-rank fusion. |
+| EP071 | RAG Reranking: Why the First Search Order Can Be Wrong | Explain candidate retrieval followed by query-aware cross-encoder reranking. |
+| EP072 | GraphRAG: Answer Questions Across Connected Facts | Explain entity/relationship graphs, multi-hop retrieval and source verification. |
+| EP073 | Agentic RAG: When Retrieval Can Search Again | Explain iterative query rewriting, source selection, evidence checks and stop limits. |
+| EP074 | RAG Evaluation: Test Retrieval and Answers Separately | Distinguish recall/precision from faithfulness, answer relevance and citation correctness. |
+| EP075 | Multimodal RAG: Retrieve Evidence from Charts and Images | Explain OCR, layout, tables, charts, image representations and source-location alignment. |
+| EP076 | RAG Chunking: Fixed, Semantic or Structure-Aware? | Compare fixed windows, overlap, semantic boundaries and structure-aware splitting. |
+| EP077 | Embeddings: How Meaning Becomes a Vector | Explain vector representations and similarity ranking without treating similarity as truth. |
+| EP078 | Vector Databases: How HNSW Searches Millions of Vectors | Explain layered approximate-neighbour graph search and recall/speed/memory trade-offs. |
+| EP079 | Context Engineering: Choosing What the Model Sees | Explain application-level selection, ordering, trust, freshness and token budgets. |
+| EP080 | Prompt Caching vs KV Cache: What Gets Reused? | Distinguish reusable prompt-prefix computation from per-generation KV state. |
+| EP081 | Reasoning Models: Spending More Compute at Answer Time | Explain test-time compute and the latency/cost/quality trade-off. |
+| EP082 | Mixture of Experts: How a Model Activates Selected Experts | Explain router top-k selection, sparse activation and serving/communication costs. |
+| EP083 | LLM Inference Serving: Batching, KV Cache and PagedAttention | Explain continuous batching, memory management and throughput versus latency. |
+| EP084 | LLM Quantization: How 4-Bit Weights Save Memory | Explain lower-bit weight storage and why speed/quality depend on hardware and workload. |
+| EP085 | Speculative Decoding: A Small Model Helps a Large One | Explain draft proposals, target verification and acceptance-rate trade-offs. |
+| EP086 | Open-Weight vs Open-Source AI: Check the Release | Distinguish downloadable weights from the broader code, data, documentation and licence requirements. |
+| EP087 | Real-Time Voice AI: Streaming Audio, Turns and Interruptions | Explain streaming audio, speech detection, turn-taking and barge-in; not a repeat of basic voice assistants. |
+| EP088 | World Models: How AI Predicts What Happens Next | Explain predictive environment models for action planning and why realistic video alone is insufficient. |
 
-## Episode sequence
+## Repeat-topic audit against the existing AInation library
 
-The 40 scripts are stored as `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt`.
+The new sequence deliberately avoids repeating these existing introductions:
+- EP010 (AI vs automation), EP012 (voice assistants), EP019 (context windows/memory), EP023 (AI memory), EP026 (long projects), EP028 (AI reading PDFs), EP029 (AI agents), and the previously rendered RAG introduction (run #107).
+- The earlier standalone agent-loop topic was removed because EP029 already introduces agents. EP057 is now a production execution trace: validation, tool result, errors, retries and stop rules.
+- The earlier agent-memory topic was removed because it overlaps EP019/EP023. Context engineering (EP079) focuses on application-side context assembly, relevance, trust, freshness and token budgeting—not a second explanation of memory.
+- The earlier long-context-versus-RAG comparison was removed because it overlaps EP019/EP026 and the RAG introduction.
+- Workflow-versus-agent (EP059) is framed as a design decision with bounded execution, not another general AI-versus-automation definition.
+- Real-time voice (EP087) focuses on streaming, turn detection and interruption handling, not how voice assistants recognise speech.
+- RAG indexing (EP069) focuses on offline ingestion/index maintenance; EP070–EP078 each teach a distinct retrieval mechanism or evaluation concern. Multimodal RAG (EP075) goes beyond the earlier PDF overview by teaching chart/table/image extraction and source alignment.
 
-| # | Topic | Main visual explanation |
-|---:|---|---|
-| 01 | MCP architecture: Host, Client and Server | Layered host/client/server architecture; animate a request and response across the boundary. |
-| 02 | MCP Tools vs Resources vs Prompts | Three distinct capability lanes: action call, readable resource, reusable prompt template. |
-| 03 | MCP JSON-RPC lifecycle | Sequence diagram: initialize, capability negotiation, list, call, result/error. |
-| 04 | MCP transports: STDIO vs HTTP | Side-by-side local process pipes and remote HTTP message path. |
-| 05 | MCP security and authorization | Identity → scoped permission → policy check → tool execution → audit trail. |
-| 06 | MCP vs APIs vs function calling | Three-layer stack: model proposes call, protocol routes it, service API performs work. |
-| 07 | WebMCP | Browser tab exposing registered tools; discover → invoke → execute in page context. Clearly label as an evolving draft/early preview. |
-| 08 | A2A vs MCP | Split diagram: agent-to-agent task handoff versus agent-to-tool/data connection. |
-| 09 | Agent loop | Continuous plan → act → observe → decide loop, with stop/error branches. |
-| 10 | Agent architecture | Four layers: model, tool adapter, task state/memory, external policy gate. |
-| 11 | Agent memory | Working, episodic and semantic memory stores; retrieval into current context. |
-| 12 | Multi-agent patterns | Compare supervisor, handoff and parallel specialist topologies. |
-| 13 | Workflow vs agent | Fixed deterministic pipeline beside adaptive agent loop; show where guardrails sit. |
-| 14 | Browser agents | Observe page → locate control/DOM node → act → re-observe and verify. |
-| 15 | Coding-agent harness | Model connected to repository, terminal, file tools, tests and sandbox; feedback loop from test results. |
-| 16 | Agent evaluation | Task set → execution trace → outcome, tool-use, policy, latency and cost scorecards. |
-| 17 | Agent observability | Nested trace/span timeline linking model calls, tools, retries and latency. |
-| 18 | Agent sandboxing | Isolated execution boundary with filesystem, network, credential and resource limits. |
-| 19 | Indirect prompt injection | Untrusted document enters context; show trust boundary and blocked unauthorized tool path. |
-| 20 | Human approval and rollback | Draft action → preview → human approve/reject → execute; show rollback path. |
-| 21 | Advanced RAG pipeline | Separate offline ingestion/indexing from online query/retrieval/rerank/context/generation. |
-| 22 | Hybrid search | Parallel lexical/BM25 and vector retrieval lanes, then rank fusion. |
-| 23 | RAG reranking | Candidate passages enter a query-aware reranker; reorder top results before context assembly. |
-| 24 | GraphRAG | Entities and relationships form a graph; query traverses linked evidence with source references. |
-| 25 | Agentic RAG | Search → inspect evidence → rewrite query or switch source → retrieve again → answer. |
-| 26 | RAG evaluation | Retrieval recall/precision dashboard separated from answer faithfulness/citation checks. |
-| 27 | Multimodal RAG | PDF page branches into text, OCR, table and image representations, all retaining source coordinates. |
-| 28 | RAG chunking | Compare fixed windows, overlap, semantic boundaries and structure-aware document chunks. |
-| 29 | Embeddings | Text mapped into vector space; show nearest-neighbour distance/similarity without implying truth. |
-| 30 | Vector DB / HNSW | Layered navigable graph: coarse upper-level hops then detailed lower-level search. |
-| 31 | Context engineering | Context assembly pipeline: instructions, user input, history, retrieval, tool results and state. |
-| 32 | Long context vs RAG | Large context window versus selective retrieval; compare cost, coverage and evidence traceability. |
-| 33 | Reasoning models | Test-time compute budget branches into candidate reasoning/verification before final answer. |
-| 34 | Mixture of Experts | Token representation enters router; top-k experts activate; outputs are weighted and combined. |
-| 35 | Inference serving | Concurrent requests → continuous batching → KV cache blocks → GPU execution. |
-| 36 | Quantization | Weight precision comparison (FP16/INT8/4-bit) beside memory savings and quality trade-off. |
-| 37 | Speculative decoding | Draft model proposes tokens; target model verifies a block; accepted tokens continue. |
-| 38 | Open weights vs open source | Release transparency layers: weights, code, data, training recipe, evaluation and licence. |
-| 39 | Real-time voice AI | Streaming audio → ASR/audio tokens → model → streaming TTS/audio; show turn-taking and latency. |
-| 40 | World models | Observe environment → predict possible future states/actions → plan → act → compare with real sensors. |
+## Content quality standard
 
-## Script authoring rules
+Each episode has 12 dialogue lines, approximately 168–188 spoken words in the current static audit, and 3–4 board scenes. The structure aims for roughly 60–75 seconds at normal narration speed; actual duration must be checked from generated audio.
 
-- Keep the existing `TITLE:`, `COVER:`, `HASHTAGS:`, `DESCRIPTION:`, `TAGS:`, `TITLE_BOARD:` and `DAD:/TEEN:` format.
-- Target 110–180 spoken words, 9–16 dialogue lines, and roughly 45–90 seconds under the current script guide.
-- Start with a concrete technical question or problem; avoid generic greetings and hype.
-- Explain at least one mechanism, architecture component, trade-off or failure mode—not just a definition.
-- Include a meaningful visual hint every 2–3 dialogue lines. Do not use generic tick/cross boards as the main explanation.
-- Each episode needs a distinct visual metaphor/diagram from the table above. Labels should be short and readable on a phone.
-- Ask for a topic suggestion before the final subscribe line, consistent with the existing channel convention.
-- Verify time-sensitive product/version/support claims immediately before rendering. Prefer stable technical concepts in this batch.
-- Never imply that MCP, WebMCP, A2A or agent protocols automatically provide security or interoperability without implementation-specific controls.
-- For WebMCP, explicitly state that the December 2026 specification is a draft Community Group report, not a W3C Standard; browser support is early preview.
-- For model/inference topics, explain trade-offs; do not claim quantization, MoE, speculative decoding or larger context is universally faster/better.
+Every script should include:
+1. A concrete hook/problem.
+2. A mechanism or architecture—not just a definition.
+3. A specific example or execution path.
+4. At least one limitation, failure mode or trade-off.
+5. A practical takeaway the viewer can reuse.
+6. A comment prompt before the final subscribe/loop line.
 
-## Visual implementation dependency and acceptance gate
+## Visual direction and implementation limits
 
-The scripts contain semantic picture hints, but the current `scripts/*.txt` parser does not itself guarantee the custom architecture animations in the table. Rich technical storyboards depend on the unified storyboard/visual-engine work in PR #35. Do not describe the new visual standard as delivered until the correct renderer actually renders it.
+The native episode JSON uses renderer-supported scene types on the current base branch: `title`, `big`, `flow` and `compare`. Flow scenes are used for actual process/sequence explanations; comparison scenes distinguish technical alternatives. Labels and cues are tied to words spoken in the corresponding line. This avoids relying on a generic check/tick icon as the main visual explanation.
 
-For each representative render:
-1. Confirm the intended workflow, branch, commit and action are correct.
-2. Use render-only/dry-run mode; never choose a publishing action for validation.
-3. Inspect the actual MP4 at phone size, including every major scene transition.
-4. Check diagram legibility, topology, connector routing, narration sync, captions, clipping and safe margins.
-5. Reject generic icon-only substitutions where the storyboard calls for a real diagram or process animation.
-6. Get owner approval before merging content/visual changes or enabling any publishing action.
+Do not claim the planned visuals are fully validated until MP4 frames have been inspected. PR #35 is still a separate draft visual-engine dependency; this batch deliberately uses scene types supported by the current `main` validator rather than assuming PR #35 has merged.
 
-## Research/source register
+## Validation and rollout gates
 
-### Trend discovery
-- Gradually AI trend snapshot (13 Dec 2026): https://www.gradually.ai/en/ai-trends/
-- AI FYD Radar (updated 13 Dec 2026): https://aifyd.com/radar
-- Stack Overflow Developer Survey 2026 — AI: https://survey.stackoverflow.co/2026/ai
-- Plushcap DevTools Trends: https://www.plushcap.com/trends/monthly
-- Half Badger weekly research trend summary: https://halfbadger.com/notes/2026-11-30
+- [x] Create 40 native episode JSON files, EP049–EP088, each with `status: "ready"`.
+- [x] Preserve EP044–EP048 and leave `episodes/state.json` untouched.
+- [x] Static audit: 12 dialogue lines per episode; 168–188 spoken words; 3–4 boards; opening board; title and dialogue length; valid scene names; cue-to-dialogue and icon checks.
+- [ ] Run the repository's actual `python pipeline/validate_episode.py episodes/ep049-*/episode.json ... episodes/ep088-*/episode.json` against a local checkout or CI.
+- [ ] Render representative MCP, agent, RAG and inference episodes in render-only mode.
+- [ ] Inspect MP4 frames for scene correctness, phone readability, cue timing, caption styling and no generic visual fallback.
+- [ ] Verify actual workflow branch, selected episode ID and parameters in the run log; do not publish test renders.
+- [ ] Owner approval before PR merge; do not change upload state or publishing schedule during validation.
+
+## Trend and technical source register
+
+### Trend/adoption signals
+- Plushcap monthly developer trends (November 2026 actuals; updated 13 Dec): https://www.plushcap.com/trends/monthly
+- Plushcap YouTube-filtered developer trend data: https://www.plushcap.com/trends/monthly?source=youtube
+- State of the AI Toolchain, Q3 2026: https://aitoolchain.io/state/2026-q3/
+- Stack Overflow Developer Survey 2026 — AI coding agents: https://survey.stackoverflow.co/2026/ai/data/ai-code-agent
 
 ### Technical references
-- MCP specification update (28 Jul 2026): https://blog.modelcontextprotocol.io/posts/2026-07-28/
+- MCP specification update: https://blog.modelcontextprotocol.io/posts/2026-07-28/
 - MCP SDK protocol overview: https://go.sdk.modelcontextprotocol.io/
-- WebMCP draft Community Group report (10 Dec 2026): https://webmachinelearning.github.io/webmcp/
+- WebMCP draft Community Group report: https://webmachinelearning.github.io/webmcp/
 - Chrome for Developers — WebMCP: https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/webmcp
 - Google Developers — A2A protocol: https://developers.googleblog.com/a2a-a-new-era-of-agent-interoperability/
 - OpenAI — Practical guide to building agents: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
@@ -116,26 +129,8 @@ For each representative render:
 - OpenAI — Guardrails and human review: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals
 - OpenAI — Sandbox agents: https://developers.openai.com/api/docs/guides/agents/sandboxes
 - OWASP GenAI Top 10 (2026): https://genai.owasp.org/top-10-for-llm-applications-2026/
-- OWASP prompt injection glossary: https://genai.owasp.org/glossary/prompt-injection/
 - Microsoft Learn — RAG retrieval and reranking: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-information-retrieval
 - Microsoft Learn — retrieval quality: https://learn.microsoft.com/en-us/azure/databricks/ai-search/retrieval-quality
 - vLLM documentation: https://docs.vllm.ai/en/latest/
 - Hugging Face — Mixture of Experts: https://huggingface.co/docs/transformers/experts_interface
 - World Economic Forum — world models and physical AI: https://www.weforum.org/stories/artificial-intelligence/world-models-help-ai-navigate-physical-world
-
-## Current batch status
-
-- [x] 40 custom-script files drafted in `scripts/`.
-- [x] Topics selected using recent trend signals and the existing AInation library/state review.
-- [x] Visual concept defined for all 40.
-- [x] Static structure audit: all 40 files exist; 12–14 dialogue lines, 153–180 spoken words, 3–4 picture hints, titles ≤70 characters and dialogue lines ≤230 characters.\n- [ ] Run the repository's actual custom-script parser/validator against all 40 files.
-- [ ] Review technical claims and source coverage per script.
-- [ ] Run a representative render-only test for MCP, agent, RAG and inference topics.
-- [ ] Inspect actual output frames and confirm the new technical visuals are genuinely present.
-- [ ] Obtain owner approval before merge or publishing.
-
-
-## 2026-12-13 — Parser compatibility follow-up
-- [x] Updated all 40 `TITLE_BOARD` headers to use the parser's supported `->` delimiter, enabling the intended two-sided title board instead of silently falling back to the default title.
-- [x] Rechecked all 40 titles, spoken-word counts, dialogue line counts, hint counts and opening-board delimiters.
-- [ ] Actual Python parser execution and render-only MP4 review remain pending.

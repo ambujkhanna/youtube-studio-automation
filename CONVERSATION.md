@@ -819,3 +819,12 @@ User rejected generic green ticks/red crosses in the AInation self-driving-car S
 ## 2026-12-04 — Automatic visual planner
 User approved moving beyond episode-specific scene additions to automatic visual planning for both AInation and CurioKids. Created `feature/automatic-visual-planner` in each repository. The converter calls an in-repo deterministic planner when no manual board hint is supplied. Each channel keeps its own renderer and asset style. This is an initial rules-based implementation, not yet a general LLM semantic planner; validation and tests are required before merge.
 
+
+
+## 2026-12-13 — User correction and native episode implementation
+- User clarified that the deliverable must be full native episodes picked up automatically by the existing daily scheduler, not `scripts/*.txt` custom scripts.
+- Confirmed the scheduler's episode source is `episodes/<folder>/episode.json`; existing EP044–EP048 remain queued, so the next new IDs are EP049–EP088.
+- Re-audited the proposed topics against the existing AInation library. Removed/reframed overlapping standalone agent loop, agent memory and long-context-vs-RAG topics; focused episodes on production execution, context assembly and advanced RAG internals.
+- Created native ready episodes EP049–EP088 with Dad–Teen dialogue, metadata, 12 lines, specific board scenes and word-synced visual cues.
+- Static audit is being run in four batches. Actual Python validator, render-only runs and frame inspection remain gates.
+- No `episodes/state.json` edits, upload, schedule or public publishing changes.

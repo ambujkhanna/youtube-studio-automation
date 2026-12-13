@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-11-10T09:20:00+05:30
+**Last updated:** 2026-12-13T18:35:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -510,3 +510,14 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Confirmed all 40 `TITLE_BOARD` values use the converter's supported `left -> right` syntax, so the intended two-part opening board is actually parsed.
 - [x] Confirmed all 40 scripts retain the expected `TITLE`, `COVER`, `HASHTAGS`, `DESCRIPTION`, `TAGS`, `TITLE_BOARD` and Dad/Teen dialogue structure.
 - [ ] Actual Python `script2episode.py --check` execution is still pending; static inspection is not a substitute for running the repository parser.
+
+
+## 2026-12-13 — Corrected AInation content deliverable
+- [x] Replaced the incorrect custom-script-only approach with 40 native episode JSON files: EP049–EP088 under `episodes/`.
+- [x] Kept EP044–EP048 as the existing ready queue; did not edit `episodes/state.json`.
+- [x] Reframed topics that overlapped old episodes: agent execution instead of a second agent-loop intro; context engineering instead of agent memory/long-context recap; advanced ingestion/retrieval instead of another basic RAG/PDF explainer; streaming voice instead of basic voice-assistant explanation.
+- [x] Each new episode has 12 dialogue lines, 168–188 spoken words in static audit, 3–4 boards, and topic-specific flow/compare visuals.
+- [ ] Remove the earlier `scripts/tech-*.txt` draft files from this branch so PR #42 contains only the native episode deliverable and docs.
+- [ ] Run the actual Python episode validator on EP049–EP088.
+- [ ] Render MCP, agent, RAG and inference samples in render-only mode; inspect real MP4 frames.
+- [ ] Confirm the daily scheduler selects EP044–EP048 first, then EP049 onward after merge; no state edits or publish test.

@@ -1,6 +1,6 @@
 # Project Plan — YouTube Studio Automation
 
-**Last updated:** 2026-10-30T22:42:04+05:30 (2026-10-30T17:12:04Z)
+**Last updated:** 2026-12-13T18:35:00+05:30
 **Plan status:** Baseline agreed; detailed implementation decisions remain open.
 
 ## Guiding approach
@@ -256,3 +256,12 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - Every episode must teach a mechanism or trade-off and carry an episode-specific visual storyboard. Generic check/cross icons are not acceptable substitutes for the intended architecture/process diagram.
 - The script batch and visual storyboard requirements are documented in `docs/CONTENT_BATCH_2026-12-13.md`.
 - Parser validation, per-script fact checking, representative render-only MP4s and owner review are mandatory before merge/publish.
+
+
+## 2026-12-13 — AInation technical episode batch
+- Deliverable: native `episodes/ep049-.../episode.json` through `episodes/ep088-.../episode.json`, all `status: ready`.
+- Queue ordering: current EP044–EP048 remain ahead; new EP049–EP088 follow in natural episode order. Never force the queue by editing `episodes/state.json`.
+- Editorial sequence: MCP foundations → production agent engineering → advanced RAG/retrieval → model architecture and inference.
+- Content acceptance: mechanism, concrete example, trade-off/failure mode and practical takeaway in each episode; avoid repeating old channel topics.
+- Visual acceptance: use renderer-supported flow/compare scenes with narration-synced cues; verify the rendered MP4 rather than treating JSON storyboards as proof of visual quality.
+- Rollout: validate JSON, render-only samples, inspect frames, then owner review and manual merge. No upload/schedule changes.

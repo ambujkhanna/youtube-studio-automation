@@ -95,3 +95,15 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Fact-check technical details, especially evolving WebMCP support/status and model/inference claims.
 - [ ] Render samples in dry-run mode and inspect actual video visuals before approval.
 - [ ] Keep PR #42 draft; owner review required before merge.
+
+
+## 2026-12-13 — Native technical episodes EP049–EP088
+- [x] Create 40 native `episode.json` files with `status: ready`.
+- [x] Keep EP044–EP048 untouched and leave production state unchanged.
+- [x] Perform static content/scene/cue audit.
+- [ ] Delete 40 obsolete custom-script draft files from PR branch.
+- [ ] Run actual `pipeline/validate_episode.py` for EP049–EP088.
+- [ ] Render-only: EP049 MCP, EP061 coding-agent harness, EP070 hybrid RAG, EP083 inference serving.
+- [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
+- [ ] Verify scheduler selection and workflow parameters; no publishing during tests.
+- [ ] Owner approves PR #42 before manual merge.

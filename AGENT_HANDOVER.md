@@ -1,6 +1,6 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-10-30T22:42:04+05:30 (2026-10-30T17:12:04Z)
+**Last updated:** 2026-12-13T18:35:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
 **Default branch:** main
 **Visibility:** Private
@@ -201,3 +201,14 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Static format checks passed for all 40: 12–14 lines, 153–180 spoken words, 3–4 picture hints, title ≤70 characters, dialogue line ≤230 characters.
 - Actual Python parser execution is still pending. No CI check runs are currently attached to the PR head.
 - Do not merge or publish until actual parser validation, per-script technical review and render-only MP4 inspection are complete.
+
+
+## Current handoff — 2026-12-13
+- User correction: the requested output is complete native episode JSON, not custom `scripts/*.txt` files. The daily scheduler discovers `episodes/<folder>/episode.json`.
+- Draft PR #42: https://github.com/ambujkhanna/youtube-studio-automation/pull/42
+- Branch: `content/aination-40-technical-episodes`; batch files: EP049–EP088 (40 native episodes).
+- Existing ready queue EP044–EP048 must be preserved and will be selected first. Do not edit `episodes/state.json`.
+- Content is intentionally technical: MCP protocol, agent engineering, advanced RAG, and inference/model architecture.
+- Old-topic overlaps were removed or reframed: EP029 agent intro, EP019/023/026 memory/context, EP028 PDF, prior RAG run #107, EP010 automation, EP012 voice assistant.
+- Current checks: static schema/cue/icon audit has been run in batches; actual Python validator and rendered MP4 inspection remain required.
+- Next: delete `scripts/tech-*.txt` from the PR branch, update PR description, add/confirm CI validation, render four representative samples, inspect frames. Keep PR draft and do not publish.
