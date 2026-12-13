@@ -3,7 +3,7 @@ COVER: AGENT SANDBOX
 HASHTAGS: #AI #AIAgents #AISecurity #Sandbox
 DESCRIPTION: Understand how isolation and least privilege reduce the blast radius of agent mistakes.
 TAGS: AI agent sandbox, least privilege, agent security, execution isolation
-TITLE_BOARD: 🧱 Agent → Sandbox → Limited tools
+TITLE_BOARD: 🧱 Sandbox -> 🔐 Permissions
 ---
 DAD: What if an AI coding agent runs a command that damages the computer?
 TEEN: That's why execution should be contained. A sandbox limits what the agent can access and change. | 🧱 Sandbox boundary

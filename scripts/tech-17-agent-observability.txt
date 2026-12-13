@@ -3,7 +3,7 @@ COVER: AGENT TRACING
 HASHTAGS: #AI #AIAgents #Observability #OpenTelemetry
 DESCRIPTION: See how traces reveal an agent's decisions, tool calls, errors and latency.
 TAGS: AI agent observability, tracing, OpenTelemetry, LLM tracing
-TITLE_BOARD: 🔎 Trace → Span → Tool Result
+TITLE_BOARD: 🧵 Trace -> 🔎 Tool Calls
 ---
 DAD: An agent failed. The final answer only says, 'Something went wrong.' How do we debug it?
 TEEN: You need observability. Capture a trace that connects the user request, model calls, tool calls and final response. | 🔎 End-to-end trace

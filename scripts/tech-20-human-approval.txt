@@ -3,7 +3,7 @@ COVER: HUMAN APPROVAL
 HASHTAGS: #AI #AIAgents #HumanInTheLoop #AISafety
 DESCRIPTION: Learn how approval gates make agent workflows safer for consequential actions.
 TAGS: human in the loop AI, agent approval, AI safety, rollback
-TITLE_BOARD: ✋ Draft → Review → Approve → Act
+TITLE_BOARD: ✋ Review -> ↩️ Rollback
 ---
 DAD: If an AI agent can send emails or change records, when should a person step in?
 TEEN: Put approval before actions with real consequences, such as sending, deleting, purchasing or changing production data. | ✋ Approval gate

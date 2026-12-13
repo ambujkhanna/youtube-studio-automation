@@ -3,7 +3,7 @@ COVER: AGENT EVALS
 HASHTAGS: #AI #AIAgents #AIEvaluation #AIEngineering
 DESCRIPTION: Learn how to evaluate agent reliability beyond a single pass or fail.
 TAGS: AI agent evaluation, task success, trajectory evaluation, agent benchmarks
-TITLE_BOARD: 📊 Task → Trace → Score
+TITLE_BOARD: 📊 Tasks -> 📈 Evaluation
 ---
 DAD: How do you know an AI agent is actually reliable?
 TEEN: Don't judge it from one impressive demo. Run a repeatable set of tasks and measure whether it reaches the correct outcome. | 📋 Repeatable tasks

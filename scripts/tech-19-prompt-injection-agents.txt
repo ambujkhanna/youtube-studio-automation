@@ -3,7 +3,7 @@ COVER: PROMPT INJECTION
 HASHTAGS: #AI #PromptInjection #AISecurity #AIAgents
 DESCRIPTION: See how malicious instructions hidden in retrieved content can influence an agent.
 TAGS: indirect prompt injection, RAG security, agent security, OWASP
-TITLE_BOARD: ⚠️ Untrusted content → Agent
+TITLE_BOARD: 📄 Untrusted Data -> 🛡️ Policy
 ---
 DAD: Can a document or web page secretly manipulate an AI agent?
 TEEN: Yes. That's indirect prompt injection. The agent reads untrusted content containing instructions that try to change its behaviour. | 📄 Untrusted content
