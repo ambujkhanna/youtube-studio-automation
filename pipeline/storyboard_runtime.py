@@ -110,6 +110,20 @@ def connector_anchors(source, target):
     return (x0+dx*scale0,y0+dy*scale0),(x1-dx*scale1,y1-dy*scale1)
 
 
+def reveal_progress(elapsed, duration=.6):
+    """Normalized left-to-right drawing progress for a newly revealed diagram element."""
+    if elapsed <= 0: return 0.0
+    if duration <= 0: return 1.0
+    return max(0.0, min(1.0, elapsed / duration))
+
+
+def typewriter_text(text, elapsed, duration=.55):
+    """Reveal a label progressively, returning the visible prefix for this frame."""
+    text = str(text)
+    progress = reveal_progress(elapsed, duration)
+    return text[:int(len(text) * progress + 0.999)]
+
+
 def packet_position(source, target, elapsed, duration=.85):
     """Return a packet position while in flight; None once its animation has finished."""
     if elapsed < 0 or elapsed > duration: return None
@@ -191,9 +205,17 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(132,p["width"]*bw/viewport_width),max(96,p["height"]*bh))
         for lane in data["lanes"]:
             p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
+            lane_starts=[first_seen_o[oid] for oid,obj in objects.items() if obj.get("lane")==lane["id"] and oid in first_seen_o]
+            if not lane_starts: continue
+            lane_age=max(0.0,t-min(lane_starts)); lane_progress=reveal_progress(lane_age,.62)
+            if lane_progress <= 0: continue
+            c.save()
+            c.clipRect(skia_module.Rect.MakeXYWH(x,y,max(1,w*lane_progress),h))
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
-            E.big_text(c,lane["label"].upper(),x+w/2,y+38,34,"#38516F",w-32,lines=1,min_size=24)
+            lane_label=typewriter_text(lane["label"].upper(),lane_age-.12,.5)
+            if lane_label: E.big_text(c,lane_label,x+w/2,y+38,34,"#38516F",w-32,lines=1,min_size=24)
+            c.restore()
         if not visible_o:
             E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
@@ -207,23 +229,34 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 mid=(y0+y1)/2; path.lineTo(x0,mid); path.lineTo(x1,mid)
             elif con.get("route")=="overhead":
                 route_y=min(y0,y1)-bh*con.get("route_offset",.14); path.lineTo(x0,route_y); path.lineTo(x1,route_y)
-            path.lineTo(x1,y1); c.drawPath(path,paint(col,.95,5))
-            ang=math.atan2(y1-y0,x1-x0); ah=14
-            tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
-            if con.get("label"):
-                # Compact opaque chips keep connector captions out of adjacent nodes.
+            path.lineTo(x1,y1)
+            connector_age=max(0.0,t-first_seen_c.get(cid,t))
+            connector_progress=reveal_progress(connector_age,.58)
+            measure=skia_module.PathMeasure(path,False); segment=skia_module.Path()
+            measure.getSegment(0,measure.getLength()*connector_progress,segment,True)
+            c.drawPath(segment,paint(col,.95,5))
+            if connector_progress >= 1.0:
+                ang=math.atan2(y1-y0,x1-x0); ah=14
+                tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
+            if con.get("label") and connector_age > .12:
+                # Compact label chips are typed on only after most of the connector has drawn.
                 lx=(x0+x1)/2 + con.get("label_dx",0)
                 ly=(route_y-24 if route_y is not None else (y0+y1)/2 - 24) + con.get("label_dy",0)
-                label=con["label"]
-                chip_w=min(66,max(42,len(label)*9+12))
-                chip=skia_module.RRect.MakeRectXY(
-                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-14,chip_w,26),10,10)
-                c.drawRRect(chip,paint("#FFFFFF",.96))
-                E.big_text(c,label,lx,ly,21,"#53657D",chip_w-8,lines=1,min_size=16)
+                label=typewriter_text(con["label"],connector_age-.12,.42)
+                if label:
+                    chip_w=min(66,max(42,len(con["label"])*9+12))
+                    chip=skia_module.RRect.MakeRectXY(
+                        skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-14,chip_w,26),10,10)
+                    c.drawRRect(chip,paint("#FFFFFF",.96))
+                    E.big_text(c,label,lx,ly,21,"#53657D",chip_w-8,lines=1,min_size=16)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24); scale=.84+.16*alpha
+            draw_progress=reveal_progress(age,.68)
             icon_y=y-18; icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
+            # Reveal the icon/card from left to right, like its outline is being drawn.
+            c.save()
+            c.clipRect(skia_module.Rect.MakeXYWH(x-w/2-4,icon_y-48,max(1,w*draw_progress),142))
             c.drawCircle(x,icon_y,39*scale,paint("#EAF3F7",alpha))
             if obj["kind"]=="document":
                 for off in (-9,0,9):
@@ -254,8 +287,12 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif obj["kind"]=="boundary":
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-25*scale,icon_y-18*scale,50*scale,36*scale),7,7)
                 c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3)); c.drawCircle(x,icon_y,7*scale,paint(icon_color,alpha))
-            E.big_text(c,labels[oid].upper(),x,y+38,34,"#D97706" if optional else "#1E2D44",w-8,lines=2,min_size=25)
-            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+78,23,"#5A6B80",w-8,lines=2,min_size=18)
+            label_text=typewriter_text(labels[oid].upper(),age-.10,.58)
+            if label_text: E.big_text(c,label_text,x,y+38,34,"#D97706" if optional else "#1E2D44",w-8,lines=2,min_size=25)
+            if obj.get("detail"):
+                detail_text=typewriter_text(obj["detail"],age-.48,.52)
+                if detail_text: E.big_text(c,detail_text,x,y+78,23,"#5A6B80",w-8,lines=2,min_size=18)
+            c.restore()
         if note:
             # Dedicated explanation strip uses the board's lower safe area; architecture stays visible above.
             nx=bx+bw*.06; nw=bw*.88; nh=bh*.10; ny=by+bh*.90
