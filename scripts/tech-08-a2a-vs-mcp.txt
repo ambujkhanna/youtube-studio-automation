@@ -10,7 +10,7 @@ TEEN: That's a different problem. Agent-to-agent protocols such as A2A are desig
 DAD: Give me a simple example.
 TEEN: A travel agent could ask a booking agent to find available rooms, then receive the task result instead of controlling its internal tools. | 🧳 Delegated task
 DAD: And MCP?
-TEEN: MCP connects an AI application to capabilities such as files, databases or services. A2A focuses on collaboration between agents. | 🔌 Tool connection
+TEEN: MCP connects an AI application to capabilities such as files, databases or services. A2A focuses on collaboration between agents. | 🔌 Service connection
 DAD: Could one system use both?
 TEEN: Yes. An agent might use MCP to access its tools and A2A to coordinate with another specialist agent.
 DAD: Does A2A mean every agent automatically trusts another?

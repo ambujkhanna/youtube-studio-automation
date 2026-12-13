@@ -8,7 +8,7 @@ TITLE_BOARD: 🔐 Identity → Permission → Audit
 DAD: If an MCP server asks me to sign in, does that make every tool call safe?
 TEEN: No. Authentication proves who is connecting. Authorization decides what that identity is allowed to do. | 🔑 Identity and access
 DAD: What should a secure integration check?
-TEEN: Use scoped access, validate the server identity, protect tokens, and grant only the permissions needed for the task. | 🛡️ Least privilege
+TEEN: Use scoped access, validate the server identity, protect tokens, and grant only the permissions needed for the task. | 🛡️ Scoped access
 DAD: What about a tool that can delete files?
 TEEN: Treat destructive actions as high impact. Require clear consent, narrow the target, and consider a confirmation step before execution. | 🗑️ Confirm risky action
 DAD: Can the model decide its own permissions?

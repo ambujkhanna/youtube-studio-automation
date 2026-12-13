@@ -8,7 +8,7 @@ TITLE_BOARD: 🌐 Page → Tool → Agent
 DAD: What if a website could tell an AI agent exactly what actions it can perform?
 TEEN: That's the idea behind WebMCP. A web page can expose structured JavaScript tools that an agent can discover and invoke. | 🌐 Website as tools
 DAD: How is that different from a browser agent clicking buttons?
-TEEN: Instead of guessing from the page layout, the agent can call a named function with a defined input schema. | 🧭 Structured action
+TEEN: Instead of guessing from the page layout, the agent can call a named function with a defined input schema. | 🧭 Page layout
 DAD: Does it run like a normal remote MCP server?
 TEEN: No. The current proposal is browser-side: the page registers tools in its own tab and executes them in that page context. | 🖥️ In-page execution
 DAD: Is WebMCP already a universal web standard?

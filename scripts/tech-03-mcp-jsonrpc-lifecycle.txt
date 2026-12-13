@@ -8,7 +8,7 @@ TITLE_BOARD: 🔄 Initialize → Discover → Call
 DAD: When an AI connects to an MCP server, does it just start calling tools?
 TEEN: The client and server initialize a session and negotiate supported capabilities. | 🤝 Initialize session
 DAD: What happens after that?
-TEEN: The client can ask what the server supports, such as available tools, resources or prompts. | 📋 Discover capabilities
+TEEN: The client discovers what the server supports, such as available tools, resources or prompts. | 📋 Discover capabilities
 DAD: How are those messages structured?
 TEEN: MCP uses JSON-RPC messages. A request has a method and parameters, while the response carries a result or an error. | 🧾 JSON-RPC message
 DAD: Then the model chooses a tool?
