@@ -1,0 +1,19 @@
+TITLE: Coding Agents: What Is the Harness Around the Model? 💻
+COVER: CODING AGENT
+HASHTAGS: #AI #CodingAgents #AgenticCoding #SoftwareEngineering
+DESCRIPTION: Understand why reliable coding agents need more than a powerful language model.
+TAGS: coding agents, agent harness, software engineering, code agents
+TITLE_BOARD: 💻 Model + Repo + Tools + Tests
+---
+DAD: If a coding model can write code, why does it need an agent harness?
+TEEN: Because software work needs context and feedback. A harness connects the model to the repository, terminal, editor, tools and tests. | 💻 Coding agent system
+DAD: What happens when it receives a task?
+TEEN: It inspects relevant files, forms a plan, edits code, runs checks and reads the results before deciding the next step. | 🔁 Edit and test loop
+DAD: Does the model know the whole codebase?
+TEEN: Not automatically. The harness helps retrieve files, maintain task state and keep useful context within the model's limits.
+DAD: Why are tests so important?
+TEEN: Tests provide feedback beyond the model's confidence. The agent can use failures to revise its changes, but humans still review the result.
+DAD: So the harness shapes reliability?
+TEEN: Exactly. Permissions, repository context, tool design, test feedback and safe execution matter as much as model capability.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
