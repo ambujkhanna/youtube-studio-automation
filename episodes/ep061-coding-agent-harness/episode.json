@@ -52,7 +52,33 @@
     },
     {
       "who": "TEEN",
-      "text": "Software work needs repository context, a terminal, file editing, tests and rules. The harness connects those capabilities around the model."
+      "text": "Software work needs repository context, a terminal, file editing, tests and rules. The harness connects those capabilities around the model.",
+      "board": {
+        "type": "flow",
+        "title": "CODING HARNESS",
+        "items": [
+          {
+            "icon": "🗂️",
+            "label": "Repository",
+            "cue": "repository"
+          },
+          {
+            "icon": "📝",
+            "label": "Editing",
+            "cue": "editing"
+          },
+          {
+            "icon": "🧪",
+            "label": "Tests",
+            "cue": "tests"
+          },
+          {
+            "icon": "📏",
+            "label": "Rules",
+            "cue": "rules"
+          }
+        ]
+      }
     },
     {
       "who": "DAD",
@@ -60,34 +86,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It inspects the repository, finds relevant files and reads project instructions before changing anything.",
-      "board": {
-        "type": "flow",
-        "title": "CODING LOOP",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🗂️",
-            "label": "Inspect repo",
-            "cue": "repository"
-          },
-          {
-            "icon": "📝",
-            "label": "Edit files",
-            "cue": "edits"
-          },
-          {
-            "icon": "🧪",
-            "label": "Run tests",
-            "cue": "tests"
-          },
-          {
-            "icon": "🔁",
-            "label": "Revise",
-            "cue": "revise"
-          }
-        ]
-      }
+      "text": "It inspects the repository, finds relevant files and reads project instructions before changing anything."
     },
     {
       "who": "DAD",
@@ -107,12 +106,11 @@
       "board": {
         "type": "flow",
         "title": "SAFETY RAILS",
-        "packet": "🔹",
         "items": [
           {
-            "icon": "🔒",
-            "label": "Permissions",
-            "cue": "permissions"
+            "icon": "📁",
+            "label": "Filesystem",
+            "cue": "filesystem"
           },
           {
             "icon": "⏱️",
@@ -121,7 +119,7 @@
           },
           {
             "icon": "👤",
-            "label": "Human review",
+            "label": "Review",
             "cue": "review"
           }
         ]

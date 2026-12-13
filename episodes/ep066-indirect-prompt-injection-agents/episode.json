@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "Yes. Indirect prompt injection hides malicious instructions inside content the agent reads, such as an email, web page or retrieved document."
-    },
-    {
-      "who": "DAD",
-      "text": "But the page is only supposed to be information?"
-    },
-    {
-      "who": "TEEN",
-      "text": "That's the problem. The model may confuse untrusted text with instructions it should follow. The content crosses a trust boundary.",
+      "text": "Yes. Indirect prompt injection hides malicious instructions inside content the agent reads, such as an email, web page or retrieved document.",
       "board": {
         "type": "flow",
-        "title": "ATTACK PATH",
-        "packet": "🔹",
+        "title": "ATTACK SURFACE",
         "items": [
           {
             "icon": "🌐",
@@ -73,21 +64,29 @@
           },
           {
             "icon": "📥",
-            "label": "Read content",
+            "label": "Content",
             "cue": "content"
           },
           {
-            "icon": "🧠",
-            "label": "Model context",
-            "cue": "context"
+            "icon": "✉️",
+            "label": "Email",
+            "cue": "email"
           },
           {
-            "icon": "⚠️",
-            "label": "Unsafe request",
-            "cue": "unsafe"
+            "icon": "📄",
+            "label": "Document",
+            "cue": "document"
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "But the page is only supposed to be information?"
+    },
+    {
+      "who": "TEEN",
+      "text": "That's the problem. The model may confuse untrusted text with instructions it should follow. The content crosses a trust boundary."
     },
     {
       "who": "DAD",
@@ -117,7 +116,7 @@
           {
             "icon": "🛡️",
             "label": "Policy check",
-            "cue": "policy"
+            "cue": "restrict"
           },
           {
             "icon": "👤",

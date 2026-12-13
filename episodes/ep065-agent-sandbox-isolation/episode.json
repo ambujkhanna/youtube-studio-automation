@@ -52,7 +52,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Run untrusted work inside a sandbox. It limits what the process can read, change or reach, even if the model makes a bad decision.",
+      "text": "Run untrusted work inside a sandbox. It limits filesystem paths, network access, credentials and resources, even if the model makes a bad decision.",
       "board": {
         "type": "flow",
         "title": "SANDBOX BOUNDARIES",
@@ -108,7 +108,7 @@
         "type": "big",
         "icon": "🛡️",
         "text": "Containment reduces impact",
-        "cue": "containment"
+        "cue": "isolation"
       }
     },
     {

@@ -117,7 +117,7 @@
           {
             "icon": "🔎",
             "label": "Verify",
-            "cue": "verify"
+            "cue": "check"
           }
         ]
       }

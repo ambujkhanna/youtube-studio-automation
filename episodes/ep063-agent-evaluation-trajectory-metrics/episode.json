@@ -60,29 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. Check the trajectory: which tools it chose, the arguments it sent, the order of actions and whether it followed policy.",
-      "board": {
-        "type": "flow",
-        "title": "EVALUATION",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "📋",
-            "label": "Task set",
-            "cue": "tasks"
-          },
-          {
-            "icon": "🧵",
-            "label": "Trace",
-            "cue": "trajectory"
-          },
-          {
-            "icon": "📊",
-            "label": "Score",
-            "cue": "score"
-          }
-        ]
-      }
+      "text": "No. Check the trajectory: which tools it chose, the arguments it sent, the order of actions and whether it followed policy."
     },
     {
       "who": "DAD",
@@ -90,7 +68,33 @@
     },
     {
       "who": "TEEN",
-      "text": "Measure task success, tool accuracy, policy violations, recovery, latency and total cost. A correct answer can hide a risky path."
+      "text": "Measure task success, tool accuracy, policy violations, recovery, latency and total cost. A correct answer can hide a risky path.",
+      "board": {
+        "type": "flow",
+        "title": "TRAJECTORY",
+        "items": [
+          {
+            "icon": "🛠️",
+            "label": "Tools",
+            "cue": "tools"
+          },
+          {
+            "icon": "📨",
+            "label": "Arguments",
+            "cue": "arguments"
+          },
+          {
+            "icon": "🔢",
+            "label": "Order",
+            "cue": "order"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Policy",
+            "cue": "policy"
+          }
+        ]
+      }
     },
     {
       "who": "DAD",
@@ -112,7 +116,7 @@
           {
             "icon": "🛡️",
             "label": "Safety",
-            "cue": "safety"
+            "cue": "policy"
           },
           {
             "icon": "⏱️",

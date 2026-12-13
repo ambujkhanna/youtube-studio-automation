@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "Capture a trace for the whole request. It links model calls, tool calls and other operations into one execution timeline."
-    },
-    {
-      "who": "DAD",
-      "text": "What is a span?"
-    },
-    {
-      "who": "TEEN",
-      "text": "A span represents one operation, with a start time, duration, status and useful attributes. Nested spans show which step took time.",
+      "text": "Capture a trace for the whole request. It links model calls, tool calls and other operations into one execution timeline.",
       "board": {
         "type": "flow",
         "title": "TRACE STRUCTURE",
-        "packet": "🔹",
         "items": [
           {
             "icon": "🧵",
@@ -72,13 +63,13 @@
             "cue": "trace"
           },
           {
-            "icon": "🧩",
-            "label": "Model span",
+            "icon": "🧠",
+            "label": "Model call",
             "cue": "model"
           },
           {
             "icon": "🛠️",
-            "label": "Tool span",
+            "label": "Tool call",
             "cue": "tool"
           },
           {
@@ -88,6 +79,14 @@
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "What is a span?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A span represents one operation, with a start time, duration, status and useful attributes. Nested spans show which step took time."
     },
     {
       "who": "DAD",
@@ -107,8 +106,8 @@
       "board": {
         "type": "big",
         "icon": "⏱️",
-        "text": "Find the slowest span",
-        "cue": "span"
+        "text": "Find the waiting time",
+        "cue": "waiting"
       }
     },
     {

@@ -79,7 +79,7 @@
           {
             "icon": "🧰",
             "label": "Use resources",
-            "cue": "resources"
+            "cue": "task"
           }
         ]
       }

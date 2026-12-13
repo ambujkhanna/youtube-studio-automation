@@ -95,7 +95,13 @@
     },
     {
       "who": "TEEN",
-      "text": "Divide the total cost by the number of tasks completed correctly and safely. That gives cost per successful task, not just cost per request."
+      "text": "Divide the total cost by the number of tasks completed correctly and safely. That gives cost per successful task, not just cost per request.",
+      "board": {
+        "type": "big",
+        "icon": "📊",
+        "text": "Cost per successful task",
+        "cue": "successful"
+      }
     },
     {
       "who": "DAD",
@@ -103,13 +109,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Include quality and failure rates. A cheap run that needs manual repair may cost more than a slower, reliable run.",
-      "board": {
-        "type": "big",
-        "icon": "📊",
-        "text": "Cost ÷ successful tasks",
-        "cue": "successful"
-      }
+      "text": "Include quality and failure rates. A cheap run that needs manual repair may cost more than a slower, reliable run."
     },
     {
       "who": "DAD",
