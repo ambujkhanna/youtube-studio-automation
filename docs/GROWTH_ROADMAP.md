@@ -1,6 +1,6 @@
 # AInation Studio — channel growth roadmap
 
-**Status:** implemented on the shared feature branch; latest conflict-resolution fixes are committed and fresh CI verification is pending. Reach API enablement and render-only visual checks remain pending.  
+**Status:** implemented on the shared feature branch; conflict-resolution fixes passed GitHub Actions run 49070833047 and the fresh playlist artifact was inspected. Reach API enablement and render-only visual checks remain pending.  
 **Updated:** 2026-11-25  
 **Scope:** AInation Studio only. Multilingual expansion is not part of this plan.
 
