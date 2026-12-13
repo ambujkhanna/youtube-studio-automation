@@ -128,7 +128,7 @@ For each representative render:
 - [x] 40 custom-script files drafted in `scripts/`.
 - [x] Topics selected using recent trend signals and the existing AInation library/state review.
 - [x] Visual concept defined for all 40.
-- [ ] Run the custom-script parser/validator against all 40 files.
+- [x] Static structure audit: all 40 files exist; 12–14 dialogue lines, 153–180 spoken words, 3–4 picture hints, titles ≤70 characters and dialogue lines ≤230 characters.\n- [ ] Run the repository's actual custom-script parser/validator against all 40 files.
 - [ ] Review technical claims and source coverage per script.
 - [ ] Run a representative render-only test for MCP, agent, RAG and inference topics.
 - [ ] Inspect actual output frames and confirm the new technical visuals are genuinely present.

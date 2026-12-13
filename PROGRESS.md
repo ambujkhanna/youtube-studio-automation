@@ -496,3 +496,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added `docs/CONTENT_BATCH_2026-12-13.md` with trend rationale, 40 topic sequence, per-episode visual storyboard direction, technical references and acceptance gates.
 - **Not yet validated:** parser checks, technical fact-check pass, actual render output, diagram quality and narration/caption sync.
 - **Safety:** no workflow dispatched; no upload, schedule, episode state, production settings, credentials or live channel metadata changed.
+
+
+## 2026-12-13 — Content batch static structure audit
+- [x] Inspected all 40 script files from the content branch: 40/40 present.
+- [x] Static format audit: 12–14 dialogue lines per script; 153–180 spoken words; 3–4 visual hints; titles within the 70-character guide; dialogue lines within the 230-character limit.
+- [ ] Run the repository's actual `pipeline/script2episode.py --check` parser against every script in CI or a local checkout.
+- [ ] Fact-check each technical script against the source register and review the visual cue timing in rendered output.
+- [ ] Render representative MCP, agent, RAG and inference scripts in render-only mode; inspect actual MP4 frames before owner approval.

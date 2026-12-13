@@ -78,7 +78,7 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 ## 2026-12-13 11:30 IST — 40-episode AInation technical batch
 - [x] Draft 40 new custom scripts in `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt` on `content/aination-40-technical-episodes`.
 - [x] Add trend rationale, per-episode visual direction and source register: `docs/CONTENT_BATCH_2026-12-13.md`.
-- [ ] Run parser/validator on all 40 scripts and fix every reported issue.
+- [x] Static format audit of all 40 scripts (line count, spoken-word range, title length, cue count and line length).\n- [ ] Run the repository's actual `pipeline/script2episode.py --check` parser against all 40 scripts and fix every reported issue.
 - [ ] Fact-check all technical explanations and refresh time-sensitive WebMCP/model support claims before render.
 - [ ] Render-only samples for MCP, agent, RAG and inference episodes; inspect actual MP4 frames for real diagrams/process visuals.
 - [ ] Owner reviews the 40-day sequence and representative videos; no merge or publishing until approval.
