@@ -8,9 +8,9 @@
     "width": 1080,
     "height": 1920,
     "safe_margin": {
-      "top": 0.06,
+      "top": 0.04,
       "right": 0.05,
-      "bottom": 0.06,
+      "bottom": 0.04,
       "left": 0.05
     },
     "board_region": {
@@ -31,9 +31,9 @@
       "label": "OFFLINE · BUILD THE INDEX",
       "position": {
         "x": 0.04,
-        "y": 0.22,
+        "y": 0.18,
         "width": 1.74,
-        "height": 0.7
+        "height": 0.78
       }
     },
     {
@@ -41,9 +41,9 @@
       "label": "ONLINE · FIND RELEVANT EVIDENCE",
       "position": {
         "x": 1.84,
-        "y": 0.22,
+        "y": 0.18,
         "width": 1.74,
-        "height": 0.7
+        "height": 0.78
       }
     },
     {
@@ -51,9 +51,9 @@
       "label": "GENERATE A GROUNDED ANSWER",
       "position": {
         "x": 3.64,
-        "y": 0.22,
+        "y": 0.18,
         "width": 1.72,
-        "height": 0.7
+        "height": 0.78
       }
     }
   ],
@@ -66,7 +66,7 @@
       "lane": "offline",
       "position": {
         "x": 0.12,
-        "y": 0.34,
+        "y": 0.38,
         "width": 0.68,
         "height": 0.16
       },
@@ -80,7 +80,7 @@
       "lane": "offline",
       "position": {
         "x": 0.98,
-        "y": 0.34,
+        "y": 0.38,
         "width": 0.68,
         "height": 0.16
       },
@@ -94,7 +94,7 @@
       "lane": "offline",
       "position": {
         "x": 0.98,
-        "y": 0.68,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
@@ -108,7 +108,7 @@
       "lane": "offline",
       "position": {
         "x": 0.12,
-        "y": 0.68,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
@@ -122,7 +122,7 @@
       "lane": "online",
       "position": {
         "x": 1.98,
-        "y": 0.34,
+        "y": 0.38,
         "width": 0.68,
         "height": 0.16
       },
@@ -136,7 +136,7 @@
       "lane": "online",
       "position": {
         "x": 2.84,
-        "y": 0.34,
+        "y": 0.38,
         "width": 0.68,
         "height": 0.16
       },
@@ -150,7 +150,7 @@
       "lane": "online",
       "position": {
         "x": 2.84,
-        "y": 0.68,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
@@ -163,10 +163,10 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 1.98,
-        "y": 0.68,
-        "width": 0.68,
-        "height": 0.16
+        "x": 2.84,
+        "y": 0.78,
+        "width": 0.38,
+        "height": 0.1
       },
       "initial_state": "hidden",
       "style": "optional"
@@ -178,8 +178,8 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 2.42,
-        "y": 0.84,
+        "x": 1.98,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
@@ -193,7 +193,7 @@
       "lane": "generation",
       "position": {
         "x": 4.02,
-        "y": 0.34,
+        "y": 0.38,
         "width": 0.68,
         "height": 0.16
       },
@@ -207,7 +207,7 @@
       "lane": "generation",
       "position": {
         "x": 4.02,
-        "y": 0.68,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
@@ -221,7 +221,7 @@
       "lane": "generation",
       "position": {
         "x": 4.88,
-        "y": 0.68,
+        "y": 0.72,
         "width": 0.68,
         "height": 0.16
       },
