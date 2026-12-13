@@ -588,4 +588,4 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Latest reviewed artifact: run 49073894484, branch `feature/visual-storytelling-engine`, commit `f07307d9482e90118b96a8daced2289e734147d0`; 89.728s, 1080x1920.
 - Review: horizontal pan is improved, but diagram labels/details are tiny, the board has unused space, dialogue captions have a single-font treatment, and the board becomes static during later narration.
 - Implemented on branch: larger board typography, narration-synced note strip, larger Poppins captions with differentiated active/technical-word styling, and tests.
-- Not validated yet: run CI and a fresh render-only MP4; inspect phone-size readability and ensure no overlaps. Keep PR #35 open until visual acceptance.
+- CI passed on `ab9a70433e90dc42382f9e7f2e213e195a4388e7` (planner-checks, unit-tests, validate-visual-engine; runs `49120903869`, `49120903753`, `49120903783`). Fresh render-only MP4 still required to verify phone-size readability and no overlaps. Keep PR #35 open until visual acceptance.
