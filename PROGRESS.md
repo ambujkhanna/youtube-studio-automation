@@ -1,20 +1,30 @@
 # Project Progress
 
-**Last updated:** 2026-12-13T10:32:00+05:30
-**Current phase:** Consolidated visual-engine validation on PR #35; render-only acceptance and remaining regression fixes.
-**Overall status:** PR #35 is the single open/draft visual-engine PR. Its current head `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f` has 3/3 workflows passing. The owner explicitly accepted both incoming and current versions during conflict resolution; retain both intentionally. Rendered output is not yet approved.
+**Last updated:** 2026-12-13
+**Current phase:** PR #35 caption regression fixed; awaiting automated test result and render-only visual acceptance.
+**Overall status:** PR #35 remains open/draft. Long-form ASS caption override was corrected and a focused regression test added; CI result for the new head is pending. Rendered output is not yet approved.
+
+
+
+## 2026-12-13 — Long-form caption override fix
+
+- Corrected the stale string replacements in `pipeline/finish.py` by moving widescreen ASS style changes into the pure helper `long_form_ass_styles()` in `pipeline/caption_layout.py`.
+- Long-form Cap style now uses 58px font, outline 3, shadow 2, and margins L=40 / R=800 / V=24; non-Cap styles are unchanged.
+- Added regression coverage in `tests/test_caption_layout.py` for these exact fields.
+- Commits: `672f7ff` (helper), `1569ff5` (renderer wiring), `bae94cd` (regression test).
+- CI and actual 16:9 MP4 inspection remain pending; PR #35 stays open/draft and no publishing/merge action was taken.
 
 ## Current authoritative integration status — 2026-12-13
 
 - **Single visual-engine PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`. PR is open and draft; do not merge automatically.
-- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Documentation-only commits were added to the branch after this tested code revision; no code changes were made in this documentation refresh. Check the live PR metadata for the exact current branch head and ahead/behind counts.
+- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Caption-style code and regression-test commits were added after this tested code revision; the new change still requires CI confirmation. Check the live PR metadata for the exact current branch head and ahead/behind counts.
 - **Consolidation:** the work previously developed through PRs #38 and #41 has been integrated into #35's feature branch. Continue visual-engine work on #35 only; do not treat #38/#41 as active parallel implementation tracks.
 - **Owner's conflict-resolution instruction:** during conflict resolution the owner explicitly accepted **both the incoming and current versions**. Record this as an intentional keep-both resolution, not as one side being discarded. Do not later “clean up” either side on the assumption that one was accidental. If a specific duplicate or semantic conflict is discovered, inspect the actual code and ask before removing either behavior.
 - **Latest code CI:** all three workflows passed on code revision `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`: Visual explanation engine checks (run `49017291399`), Automatic visual planner checks (run `49017291452`), and Growth engine tests (run `49017291335`). These are code/CI checks, not visual acceptance.
 - **RAG direction:** the current design is the narration-driven continuous horizontal canvas: offline indexing, online retrieval and answer generation are adjacent regions; narration cues drive camera pans; revealed nodes/connectors persist in the scene graph. This supersedes the earlier six-static-card and hide-obsolete-node variants as the current acceptance target. Preserve the earlier decisions as history, not as active requirements.
 - **State integrity:** preserve the feature-branch `custom/state.json` RAG upload record for owner review. Do not overwrite it with the `main` version.
 - **Still pending:** render-only MP4 from the current code, inspect the actual timeline/pan transitions at phone resolution, confirm caption/board interaction and legibility, and obtain owner approval. No visual acceptance can be inferred from green CI.
-- **Separate regression noted in prior review:** long-form caption font/margin override logic in `pipeline/finish.py` needs a code-level fix and its own test/verification; documentation updates do not resolve it.
+- **Long-form caption regression fixed (2026-12-13):** `pipeline/caption_layout.py` now applies the 16:9 ASS Cap style geometry; `pipeline/finish.py` calls it for `FORMAT=long`; `tests/test_caption_layout.py` asserts font size, outline/shadow and margins. Await CI; this is not MP4 visual acceptance.
 - **Safe boundaries:** do not merge/close PRs, dispatch publishing workflows, upload, schedule, or change production settings/secrets/OAuth without explicit approval.
 
 This snapshot supersedes older dated branch counts, dependency-chain descriptions and “PR #38/#41 still active” statements elsewhere in the historical log. Older entries remain for chronology and must not be treated as current status.
