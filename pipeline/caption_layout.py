@@ -38,3 +38,21 @@ def caption_font_size(words,max_chars=18):
     if longest<=18: return 78
     if longest<=24: return 72
     return 64
+
+
+def long_form_ass_styles(lines):
+    """Apply the 16:9 caption geometry to ASS Cap styles; leave other styles intact."""
+    result = []
+    for line in lines:
+        if line.startswith("Style: Cap,"):
+            fields = line.split(",")
+            if len(fields) >= 23:
+                fields[2] = "58"   # Fontsize
+                fields[16] = "3"   # Outline
+                fields[17] = "2"   # Shadow
+                fields[19] = "40"  # MarginL
+                fields[20] = "800" # MarginR: reserve right-side board area
+                fields[21] = "24"  # MarginV
+                line = ",".join(fields)
+        result.append(line)
+    return result
