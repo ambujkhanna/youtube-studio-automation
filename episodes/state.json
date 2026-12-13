@@ -693,7 +693,7 @@
       "video_id": "-usK_UeEZXc",
       "url": "https://www.youtube.com/shorts/-usK_UeEZXc",
       "uploaded_at": "2026-12-11T08:28:51+05:30",
-      "thumbnail_checked": "2026-12-12T08:21+05:30 set"
+      "thumbnail_checked": "2026-12-13T07:04+05:30 set"
     },
     "ep042": {
       "voices": "chatterbox",
@@ -712,7 +712,27 @@
       "status": "uploaded",
       "video_id": "Ft8GSk9NANI",
       "url": "https://www.youtube.com/shorts/Ft8GSk9NANI",
-      "uploaded_at": "2026-12-12T08:21:32+05:30"
+      "uploaded_at": "2026-12-12T08:21:32+05:30",
+      "thumbnail_checked": "2026-12-13T07:04+05:30 set"
+    },
+    "ep043": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Simple AI Rules for Families",
+      "rendered_at": "2026-12-13T07:02:49+05:30",
+      "duration_s": 59.82,
+      "publish_at_ist": "2026-12-13T18:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "failed: HTTP 500: ProcessingFailedError; retriable=False; unknown error",
+      "instagram": "posted (reel 18208186585376862) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "nq91Zuhe0So",
+      "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
+      "uploaded_at": "2026-12-13T07:03:54+05:30"
     }
   }
 }
