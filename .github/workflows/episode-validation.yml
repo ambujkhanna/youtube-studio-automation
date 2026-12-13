@@ -1,0 +1,60 @@
+name: Validate AInation Episodes
+
+on:
+  pull_request:
+    paths:
+      - "episodes/**/episode.json"
+      - "pipeline/validate_episode.py"
+      - ".github/workflows/episode-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate native episode batch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate EP049–EP088
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          selected = []
+          for path in sorted(Path("episodes").glob("*/episode.json")):
+              episode = json.loads(path.read_text(encoding="utf-8"))
+              episode_id = episode.get("id", "")
+              if "ep049" <= episode_id <= "ep088":
+                  lines = episode.get("lines", [])
+                  spoken_words = sum(len(line.get("text", "").split()) for line in lines)
+                  boards = sum(bool(line.get("board")) for line in lines)
+                  if len(lines) != 12:
+                      raise SystemExit(f"{path}: expected 12 dialogue lines, got {len(lines)}")
+                  if not 160 <= spoken_words <= 205:
+                      raise SystemExit(f"{path}: spoken word count {spoken_words} outside 160–205")
+                  if not 3 <= boards <= 4:
+                      raise SystemExit(f"{path}: expected 3–4 boards, got {boards}")
+                  selected.append(str(path))
+
+          if len(selected) != 40:
+              raise SystemExit(f"Expected 40 native episodes EP049–EP088, found {len(selected)}")
+
+          subprocess.run(
+              [sys.executable, "pipeline/validate_episode.py", *selected],
+              check=True,
+          )
+          print(f"Quality gate passed for {len(selected)} native episodes.")
+          PY
