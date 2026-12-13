@@ -121,7 +121,7 @@
           {
             "icon": "👤",
             "label": "Approval",
-            "cue": "approval"
+            "cue": "policy"
           }
         ]
       }

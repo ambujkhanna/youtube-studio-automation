@@ -79,7 +79,7 @@
             {
               "text": "Human review",
               "icon": "🤖",
-              "cue": "impact"
+              "cue": "high"
             }
           ]
         }
@@ -115,7 +115,7 @@
           {
             "icon": "👤",
             "label": "Approve",
-            "cue": "approve"
+            "cue": "consent"
           }
         ]
       }

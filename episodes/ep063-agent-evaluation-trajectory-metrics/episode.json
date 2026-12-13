@@ -60,15 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. Check the trajectory: which tools it chose, the arguments it sent, the order of actions and whether it followed policy."
-    },
-    {
-      "who": "DAD",
-      "text": "What metrics should we track?"
-    },
-    {
-      "who": "TEEN",
-      "text": "Measure task success, tool accuracy, policy violations, recovery, latency and total cost. A correct answer can hide a risky path.",
+      "text": "No. Check the trajectory: which tools it chose, the arguments it sent, the order of actions and whether it followed policy.",
       "board": {
         "type": "flow",
         "title": "TRAJECTORY",
@@ -98,15 +90,14 @@
     },
     {
       "who": "DAD",
-      "text": "Can another language model grade the agent?"
+      "text": "What metrics should we track?"
     },
     {
       "who": "TEEN",
-      "text": "It can help judge subjective results, but validate that judge against human-reviewed examples and objective checks.",
+      "text": "Measure task success, tool accuracy, policy violations, recovery, latency and total cost. A correct answer can hide a risky path.",
       "board": {
         "type": "flow",
         "title": "METRICS",
-        "packet": "🔹",
         "items": [
           {
             "icon": "✅",
@@ -115,7 +106,7 @@
           },
           {
             "icon": "🛡️",
-            "label": "Safety",
+            "label": "Policy",
             "cue": "policy"
           },
           {
@@ -130,6 +121,14 @@
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "Can another language model grade the agent?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It can help judge subjective results, but validate that judge against human-reviewed examples and objective checks."
     },
     {
       "who": "DAD",

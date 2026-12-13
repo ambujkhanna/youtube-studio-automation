@@ -75,7 +75,7 @@
           {
             "icon": "⚠️",
             "label": "Error",
-            "cue": "error"
+            "cue": "operations"
           }
         ]
       }
