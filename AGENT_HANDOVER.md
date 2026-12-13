@@ -682,3 +682,10 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Added `tests/test_rag_evidence_script.py` to assert conversion of the evidence script into all seven expected, cue-matched case-study screens (document, question, search, evidence, context, answer, caveat). CI status is pending until GitHub reports checks for the new test commit.
 - The renderer already registers a `case_study` scene builder in `pipeline/scenes.py`; the script converter emits `board.type=case_study` with the authored stage and spoken cue. This establishes a code path, not visual quality.
 - No current evidence-script MP4 exists. Keep the feature PR draft and do not claim acceptance before artifact inspection and owner review.
+
+
+### Isolated preview workflow first-run correction — 2026-12-14
+- The first PR-triggered preview run `49156493821` failed before installing dependencies because `inputs.script` is empty for `pull_request` events. Logs explicitly showed `SCRIPT_INPUT:` empty; render was skipped and no artifact was produced. This was a workflow-input bug, not a renderer failure.
+- Corrected the workflow to fall back to `scripts/what-is-rag-evidence.txt` when no dispatch input exists, and changed missing-artifact handling to `ignore` so an earlier validation failure is not masked by a second artifact-upload error. Fix commit: `40d269d19e28b6569ac3e28eff7a67b8e42ad731`.
+- The three normal PR checks passed on the preceding test commit: planner run `49156438734`, visual-engine run `49156438766`, growth tests run `49156438742`. The evidence-script regression test is included in the visual-engine suite.
+- As of this update, no rerun for the workflow fix has been returned by the commit-run query. Do not assume the evidence pilot rendered. Verify the new preview run and artifact before any visual review claim.
