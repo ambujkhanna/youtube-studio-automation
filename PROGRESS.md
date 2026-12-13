@@ -968,3 +968,10 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Safety audit confirms dry-run exits before public media upload and skips state commit, but the shared workflow still has `contents: write` and injects YouTube/Meta/notification secrets. A dedicated least-privilege render workflow is required before unattended preview use. Existing production workflow was not changed.
 - Detailed evidence and next gates: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
 
+
+
+## 2026-12-14 — Isolated preview path and evidence-script contract
+- Added `.github/workflows/aination-render-preview.yml`: manual, artifact-only preview with `contents: read` / `actions: read`, a constrained `scripts/*.txt` input, no YouTube/Meta/alert secrets, no state-save step and no publish action. It defaults to `scripts/what-is-rag-evidence.txt` and uses the existing free Kokoro renderer. **Not dispatched in this run**; first execution must be reviewed as a preview-only workflow.
+- Added `tests/test_rag_evidence_script.py` to assert conversion of the evidence script into all seven expected, cue-matched case-study screens (document, question, search, evidence, context, answer, caveat). CI status is pending until GitHub reports checks for the new test commit.
+- The renderer already registers a `case_study` scene builder in `pipeline/scenes.py`; the script converter emits `board.type=case_study` with the authored stage and spoken cue. This establishes a code path, not visual quality.
+- No current evidence-script MP4 exists. Keep the feature PR draft and do not claim acceptance before artifact inspection and owner review.
