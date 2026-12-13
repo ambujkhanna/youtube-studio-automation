@@ -271,3 +271,11 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - Native episode batch EP049–EP088 is now in the PR branch; obsolete custom script drafts are removed.
 - CI run 49075195398 passed the actual repository episode validator and the content-length/board-count checks for all 40.
 - Remaining release gates: render-only samples, frame-by-frame review, scheduler dry-run verification and owner approval.
+
+
+## 2026-12-13 — TTS compatibility and render validation
+- Keep English spoken dialogue ASCII-safe for the current Kokoro/Chatterbox phonemizer; visual board text, emoji and display symbols remain Unicode-capable.
+- The native episode validator now rejects non-ASCII dialogue and unsupported nested board structures before rendering.
+- EP053 nested board data was corrected; em dashes in EP061 and EP079 spoken lines were replaced with ASCII punctuation.
+- Run 49121323760 was a genuine render-only run on PR #42 head `d4895124`: EP050 rendered and passed QC, artifact `daily-short-111` was created, and no YouTube upload occurred.
+- This does not constitute a full 40-episode render test. Require fresh CI plus dry-run rendering of representative MCP, agent, RAG and inference episodes before merge.
