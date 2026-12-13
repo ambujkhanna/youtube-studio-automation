@@ -1,5 +1,15 @@
 # Conversation Log — YouTube Studio Automation
 
+## 2026-12-13 — Current visual-engine decisions and handoff (2026-12-13 (21:15 IST / 15:45 UTC))
+
+- The owner asked for concise, point-to-point ChatGPT updates for YouTube development; give details only when requested.
+- The owner approved using **any useful diagram form** (flow, sequence, architecture, etc.) when it makes the explanation clearer; do not force every topic into one architecture diagram.
+- Latest visual feedback: fill unused board space with relevant 3D graphics/icons/illustrations; move board text away from edges and make it readable; eliminate text clipping/overlap; split complex diagrams into connected stages/rows; animate boxes, connector lines and labels as they are built; maintain continuity during horizontal scrolling/panning; prevent the diagram from overwhelming narration; style dialogue/captions (font size/style/weight and highlighted key phrases) separately from board text.
+- Current implementation track is consolidated PR #35 on `feature/visual-storytelling-engine`. Do not revive parallel visual-engine branches/PRs. PR #35 remains open/unmerged pending actual rendered-video approval.
+- Run [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981) started on the correct branch/head `13a68977d4e0f7a3b178a33d869a493d4206b311`; it was still in progress at the time of this entry. Verify its final result and artifact before review.
+- Next: inspect the complete RAG output frame-by-frame at phone size; record concrete defects; fix/rerender until approved. Then validate tokenization and a 16:9 caption sample. Kaggle asset-generation investigation (run #49123290120) remains a separate TODO.
+
+
 ## ▶ CURRENT STATE: start here (2026-11-23 09:15 IST (03:45 UTC); replaces every older "open items / pending" note below)
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
