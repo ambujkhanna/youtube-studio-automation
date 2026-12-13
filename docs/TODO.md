@@ -116,3 +116,15 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
 - [ ] Verify scheduler selection in a safe dry run; do not upload or publish.
 - [ ] Owner approves PR #42 before manual merge.
+
+
+## 2026-12-13 — Render and TTS safety audit
+- [x] Confirm run 49121323760 used `Dry run (render only, nothing uploaded)`.
+- [x] Render EP050 and confirm automated QC passed; artifact `daily-short-111` available.
+- [x] Confirm no YouTube upload; workflow recorded EP050 as rendered/dry-run only.
+- [x] Fix duplicate nested `board.board` object in EP053.
+- [x] Remove em dashes from spoken dialogue in EP061 and EP079.
+- [x] Add validator guards for non-ASCII spoken text and nested board objects.
+- [ ] Confirm fresh PR CI passes with the new guards.
+- [ ] Render-only EP049, EP061, EP070 and EP083; inspect the MP4s, captions and narration sync.
+- [ ] Keep PR #42 draft until owner reviews representative outputs.
