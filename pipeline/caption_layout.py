@@ -33,11 +33,11 @@ def caption_chunks(words,max_words=3,max_chars=18,max_lines=2):
 def caption_font_size(words,max_chars=18):
     """Keep short phrases bold and large; reduce only for long technical tokens."""
     longest=max((len(word) for word in words),default=0)
-    if longest<=10: return 96
-    if longest<=14: return 88
-    if longest<=18: return 78
-    if longest<=24: return 72
-    return 64
+    if longest<=10: return 108
+    if longest<=14: return 100
+    if longest<=18: return 90
+    if longest<=24: return 82
+    return 74
 
 
 def long_form_ass_styles(lines):
