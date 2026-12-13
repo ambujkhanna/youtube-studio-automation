@@ -1,19 +1,25 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-12-09T19:30:00+05:30
+**Last updated:** 2026-12-13T10:32:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
 **Default branch:** `main`
 **Active visual branch:** `feature/visual-storytelling-engine` (PR #35)
 **Scope:** AInation Studio only. CurioKids is maintained separately in `ambujkhanna/The-CurioKids-Club`.
 
-## Current authoritative status — read before acting
-1. [Repository audit and prioritized pending tasks](docs/REPOSITORY_AUDIT_AND_PENDING_TASKS_2026-12-09.md) — branch/PR inventory, verified code status, blockers and execution order.
-2. [PLAN.md](PLAN.md) — strategic plan and delivery priorities.
-3. [PROGRESS.md](PROGRESS.md) — latest verified status and next actions.
-4. [CONVERSATION.md](CONVERSATION.md) — decisions and chronological history.
-5. [Transcript styling plan](docs/TRANSCRIPT_STYLING_PLAN.md) — user-approved expressive on-screen caption requirements.
+## Current authoritative integration status — 2026-12-13
 
-Older sections below this current snapshot contain historical assumptions and must not override the dated 2026-12-09 audit.
+- **Single visual-engine PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`. PR is open and draft; do not merge automatically.
+- **Current PR head:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. GitHub reports 247 commits ahead and 1 behind `main`; the branches have diverged. Do not describe the branch as fully up to date with main.
+- **Consolidation:** the work previously developed through PRs #38 and #41 has been integrated into #35's feature branch. Continue visual-engine work on #35 only; do not treat #38/#41 as active parallel implementation tracks.
+- **Owner's conflict-resolution instruction:** during conflict resolution the owner explicitly accepted **both the incoming and current versions**. Record this as an intentional keep-both resolution, not as one side being discarded. Do not later “clean up” either side on the assumption that one was accidental. If a specific duplicate or semantic conflict is discovered, inspect the actual code and ask before removing either behavior.
+- **Latest CI:** all three workflows passed on the exact current head `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`: Visual explanation engine checks (run `49017291399`), Automatic visual planner checks (run `49017291452`), and Growth engine tests (run `49017291335`). These are code/CI checks, not visual acceptance.
+- **RAG direction:** the current design is the narration-driven continuous horizontal canvas: offline indexing, online retrieval and answer generation are adjacent regions; narration cues drive camera pans; revealed nodes/connectors persist in the scene graph. This supersedes the earlier six-static-card and hide-obsolete-node variants as the current acceptance target. Preserve the earlier decisions as history, not as active requirements.
+- **State integrity:** preserve the feature-branch `custom/state.json` RAG upload record for owner review. Do not overwrite it with the `main` version.
+- **Still pending:** render-only MP4 from the current code, inspect the actual timeline/pan transitions at phone resolution, confirm caption/board interaction and legibility, and obtain owner approval. No visual acceptance can be inferred from green CI.
+- **Separate regression noted in prior review:** long-form caption font/margin override logic in `pipeline/finish.py` needs a code-level fix and its own test/verification; documentation updates do not resolve it.
+- **Safe boundaries:** do not merge/close PRs, dispatch publishing workflows, upload, schedule, or change production settings/secrets/OAuth without explicit approval.
+
+This snapshot supersedes older dated branch counts, dependency-chain descriptions and “PR #38/#41 still active” statements elsewhere in the historical log. Older entries remain for chronology and must not be treated as current status.
 
 ## Current channel strategy
 - Position AInation as a professional AI and technology engineering knowledge channel.
