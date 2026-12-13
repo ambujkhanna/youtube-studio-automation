@@ -71,7 +71,7 @@ Plan and audit: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) · [`docs/GROWTH_A
 
 - [x] Reviewed the previous Related Video candidates. CurioKids: recommend the English Short “Where Does Rain Come From?” → “The Water Cycle: Where Rain Comes From” (same lesson). AInation: recommend “How to Spot a Deepfake” → the matching deepfake long-form video, and “Why AI Makes Things Up” → the matching AI-hallucinations long-form video. Keep “Can AI Recognise a Fake Voice?” as a weaker related-topic candidate for owner review, not an automatic match. No YouTube Related Video setting was changed.
 - [x] Audited playlist suggestions and found two false positives: CurioKids “Samsung Galaxy S26 Ultra” was classified as Space & Universe; AInation “Redeem Code in Microsoft Rewards” was classified as AI Coding & Building. Added brand-phrase exclusions and regression tests to pipeline/playlist_plan.py and tests/test_playlist_plan.py.
-- [ ] Regenerate playlist_plan.csv on the next feature-branch analytics run before considering any playlist action; the old CSV still contains the two false positives. Keep Evolution vs Revolution and Children's Day videos in manual topic review unless a clear taxonomy fit is agreed.
+- [x] Regenerated and inspected the review-only playlist plan in analytics run 49070833047 (artifact `youtube-analytics-111`): the Microsoft Rewards false positive is gone; unmatched titles remain in manual review. Keep Evolution vs Revolution and Children's Day videos in manual topic review unless a clear taxonomy fit is agreed.
 - [ ] Owner validation: compare episode-state publish timestamps with YouTube's actual publishedAt values for the top videos. The report uses state metadata for age cohorts; do not treat cohort comparisons as definitive until reconciled.
 - [ ] Owner review: inspect both Instagram bios, channel links and link-in-bio CTAs. No profile changes have been made.
 - [x] Drafted a channel-specific matched-age first-frame/hook experiment plan in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md. [ ] Owner to run the experiments using new, unpublished episodes and Studio Stayed-to-watch data.
@@ -126,6 +126,7 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [x] Repair `pipeline/playlist_plan.py` so the brand-phrase exclusions are not overridden by duplicate keyword matching.
 - [x] Repair the malformed step name in `.github/workflows/youtube-analytics.yml`.
 - [x] Verify `pipeline/radar.py` retains both sides of the agreed merge: pricing exclusion, direct-input normalization, strict channel-fit filtering and Shorts-first sorting.
-- [ ] Verify fresh CI on the repair commits; previous run 49070683638 failed on the Microsoft Rewards false-positive regression test.
-- [ ] Regenerate and inspect the review-only playlist plan before any owner decision about live playlists.
+- [x] Verify fresh CI on the repair code commit `b531ef69bcc3bbfd143767b0b0dc5a10784b911f`: GitHub Actions run 49070833047 passed the unit-test and read-only analytics workflow.
+- [x] Regenerate and inspect the review-only playlist plan (artifact `youtube-analytics-111`): 133 assignments / 56 unique titles / 4 manual topic reviews; Microsoft Rewards no longer receives the AI Coding & Building topic.
+
 - [ ] Keep PR #11 open and unmerged pending owner review.
