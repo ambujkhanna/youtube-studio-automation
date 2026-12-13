@@ -1,3 +1,26 @@
+## Authoritative correction — 2026-12-13
+
+**Do not treat PR #35 as ready to merge.** Earlier status entries contain stale/mixed snapshots. The current visual output has not been accepted. First verify run #49129595981 conclusion, checked-out SHA and artifact; then inspect the complete MP4 frame-by-frame at phone size.
+
+### Unresolved checklist (all remain open)
+- [ ] Use board whitespace for relevant supporting illustrations/icons/3D-style visuals.
+- [ ] Increase board text size and maintain comfortable edge insets.
+- [ ] Eliminate clipped, hidden and overlapping text/nodes/connectors.
+- [ ] Decompose complex diagrams into connected two-row/staged layouts.
+- [ ] Progressively draw connectors, reveal boxes and write/reveal labels.
+- [ ] Preserve previous context during continuous horizontal pans.
+- [ ] Choose the best visual grammar per topic; keep visuals subordinate to narration.
+- [ ] Improve dialogue captions independently of board typography: size, font style/weight, phrase grouping and semantic keyword emphasis.
+- [ ] Validate narration, captions, diagram events and camera movement synchronization.
+- [ ] Verify technical accuracy of the RAG explanation.
+- [ ] Render/review tokenization separately.
+- [ ] Inspect an actual 16:9 long-form caption sample for legibility and board collision.
+- [ ] Make missing scene/render failures visible to QC.
+- [ ] Investigate Kaggle not generating assets for newly created episodes (run #49123290120).
+- [ ] Finish professional engineering-depth rubric, sourced-claim checks and detailed-video pilot.
+
+These are acceptance gaps, not all necessarily code defects. Classify each as implemented-but-unvalidated or not implemented only after checking code and output. CI is not visual acceptance. Continue on PR #35 only; no merge/publish/upload without explicit approval.
+
 # Agent Handover — YouTube Studio Automation
 
 ## Authoritative handoff update — 2026-12-13 (21:15 IST / 15:45 UTC)
