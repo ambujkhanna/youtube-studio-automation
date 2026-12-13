@@ -3,7 +3,7 @@
   "slug": "mcp-stdio-streamable-http",
   "status": "ready",
   "title": "MCP Transports: STDIO vs Streamable HTTP",
-  "cover_text": "LOCAL OR REMOTE",
+  "cover_text": "MCP TRANSPORTS",
   "description": "Compare local process pipes with remote HTTP transport, including operational failure modes.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -44,42 +44,21 @@
           "label": "LOCAL"
         },
         "right": {
-          "icon": "☁️",
+          "icon": "🌐",
           "label": "REMOTE"
         },
         "mid": "→",
-        "subtitle": "Transport is not protocol"
+        "subtitle": "Same protocol, different transport"
       }
     },
     {
       "who": "TEEN",
       "text": "With STDIO, the host launches a local server process. The client writes messages to standard input and reads responses from standard output.",
       "board": {
-        "type": "flow",
-        "title": "STDIO CHANNEL",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "💻",
-            "label": "Host",
-            "cue": "host"
-          },
-          {
-            "icon": "📤",
-            "label": "stdin",
-            "cue": "input"
-          },
-          {
-            "icon": "🗄️",
-            "label": "Process",
-            "cue": "process"
-          },
-          {
-            "icon": "📥",
-            "label": "stdout",
-            "cue": "output"
-          }
-        ]
+        "type": "big",
+        "icon": "💻",
+        "text": "Local child process",
+        "cue": "local"
       }
     },
     {
@@ -88,7 +67,13 @@
     },
     {
       "who": "TEEN",
-      "text": "Because stdout is the protocol channel. A debug print can corrupt the message stream. Send diagnostics to stderr."
+      "text": "Because stdout is the protocol channel. A debug print can corrupt the message stream. Send diagnostics to stderr.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "stdout = protocol channel",
+        "cue": "stdout"
+      }
     },
     {
       "who": "DAD",
@@ -98,52 +83,13 @@
       "who": "TEEN",
       "text": "The client sends MCP messages over HTTP to a separately running server. Responses can be streamed, and session handling may be part of deployment.",
       "board": {
-        "type": "flow",
-        "title": "HTTP REQUEST",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "💻",
-            "label": "Client",
-            "cue": "client"
-          },
-          {
-            "icon": "🌐",
-            "label": "HTTP",
-            "cue": "HTTP"
-          },
-          {
-            "icon": "🗄️",
-            "label": "Service",
-            "cue": "server"
-          }
-        ]
-      }
-    },
-    {
-      "who": "DAD",
-      "text": "Does remote HTTP automatically make integration scalable?"
-    },
-    {
-      "who": "TEEN",
-      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies."
-    },
-    {
-      "who": "DAD",
-      "text": "How should an engineer choose?"
-    },
-    {
-      "who": "TEEN",
-      "text": "STDIO fits a locally managed child process. HTTP fits a separately deployed service, but adds network and identity boundaries.",
-      "board": {
         "type": "compare",
         "left": {
           "label": "STDIO",
           "items": [
             {
-              "text": "Local process",
-              "icon": "💻",
-              "cue": "locally"
+              "text": "Local child process",
+              "icon": "💻"
             }
           ]
         },
@@ -152,8 +98,7 @@
           "items": [
             {
               "text": "Remote service",
-              "icon": "☁️",
-              "cue": "HTTP"
+              "icon": "🌐"
             }
           ]
         }
@@ -161,11 +106,39 @@
     },
     {
       "who": "DAD",
+      "text": "Does remote HTTP automatically make integration scalable?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies.",
+      "board": {
+        "type": "big",
+        "icon": "🔐",
+        "text": "Remote adds identity boundaries",
+        "cue": "network"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How should an engineer choose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "STDIO fits a locally managed child process. HTTP fits a separately deployed service, but adds network and identity boundaries."
+    },
+    {
+      "who": "DAD",
       "text": "What is the mistake to avoid?"
     },
     {
       "who": "TEEN",
-      "text": "Do not confuse transport choice with security or reliability. Those need explicit design and tests. Subscribe to AInation Studio."
+      "text": "Do not confuse transport choice with security or reliability. Those need explicit design and tests. Subscribe to AInation Studio.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Transport ≠ security",
+        "cue": "transport"
+      }
     }
   ]
 }
