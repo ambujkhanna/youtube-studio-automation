@@ -582,3 +582,10 @@ _Last updated: 2026-12-13T01:20:00+05:30_
 - No current continuous-pan MP4 is available for acceptance. Do not merge PR #35 until a fresh render of the current code is reviewed by the owner.
 
 _Last updated: 2026-12-13T01:24:00+05:30_
+
+
+## 2026-12-13 — RAG visual review
+- Latest reviewed artifact: run 49073894484, branch `feature/visual-storytelling-engine`, commit `f07307d9482e90118b96a8daced2289e734147d0`; 89.728s, 1080x1920.
+- Review: horizontal pan is improved, but diagram labels/details are tiny, the board has unused space, dialogue captions have a single-font treatment, and the board becomes static during later narration.
+- Implemented on branch: larger board typography, narration-synced note strip, larger Poppins captions with differentiated active/technical-word styling, and tests.
+- Not validated yet: run CI and a fresh render-only MP4; inspect phone-size readability and ensure no overlaps. Keep PR #35 open until visual acceptance.
