@@ -62,3 +62,16 @@ Implementation is not visually accepted until Python syntax/unit tests pass and 
 Actions within each dialogue line must have unique, strictly increasing `order` values in sidecar declaration order. This matters when multiple operations share the same spoken cue timestamp (for example, a camera pan and the first object reveal). The validator now enforces this rule. The RAG sidecar assigns the pan first, then the reveal and subsequent actions. Regression coverage rejects duplicate/non-increasing order values. This is a deterministic tie-breaker; actual visual acceptance still requires a fresh render of the current continuous-pan implementation.
 
 _Last updated: 2026-12-13T01:04:46+05:30_
+
+
+## Progressive diagram construction — 2026-12-13
+
+The persistent RAG diagram now builds visibly at each narration cue rather than appearing as static elements:
+- Lane/section panels wipe on from left to right when the first node in that lane is introduced.
+- Node icons and their outline treatments reveal progressively; labels type on after the visual begins, with detail text following.
+- Connector paths are drawn along their actual route over a short interval; arrowheads appear only after the line reaches its destination.
+- Connector labels type on after most of the connector is drawn.
+- Completed elements remain visible, preserving the persistent horizontal-canvas continuity and existing narration cue timing.
+- Regression tests cover drawing progress and deterministic typewriter reveal.
+
+This is an intentional restrained build animation, not a diagram-only spectacle. Re-render and inspect at phone resolution for cue alignment, label legibility, and overlap before visual acceptance.
