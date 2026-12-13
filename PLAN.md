@@ -1,5 +1,16 @@
 # Project Plan — YouTube Studio Automation
 
+## Current execution snapshot — 2026-12-13 (21:15 IST / 15:45 UTC)
+
+- **Active track:** PR #35 / `feature/visual-storytelling-engine` only. PR remains open/unmerged; no merge until the owner approves rendered output.
+- **Current validation:** run [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981) is in progress on branch `feature/visual-storytelling-engine`, commit `13a68977d4e0f7a3b178a33d869a493d4206b311`. Artifact and final result not yet available.
+- **RAG design direction:** narration-driven continuous horizontal canvas; offline indexing, online retrieval and grounded generation as connected stages; multi-row layout where needed; persistent objects/connectors; camera pans cued by narration; optional rerank path.
+- **Visual acceptance:** meaningful use of board whitespace; large/inset readable text; no overlap/clipping; progressive box/line drawing and label writing; connected stages with continuous horizontal pans; supporting 3D/illustrative visuals; dialogue caption styling distinct from board typography. Use whichever diagram grammar best explains each topic.
+- **Validation order:** (1) current RAG MP4 frame review, (2) fix and rerender, (3) tokenization MP4 review, (4) 16:9 caption sample review, (5) owner approval, then decide merge.
+- **Separate open item:** investigate Kaggle asset-generation handoff (run #49123290120); newly created episodes appeared not to reach graphics generation.
+- **Operating constraint:** keep implementation on one PR/branch, free/open tooling unless approved, and concise chat updates. Do not publish/upload or merge during validation.
+
+
 **Last updated:** 2026-12-13T10:32:00+05:30
 **Plan status:** Strategy remains in force; visual-engine implementation is consolidated in PR #35. Current code CI is green; rendered-output acceptance remains open.
 
