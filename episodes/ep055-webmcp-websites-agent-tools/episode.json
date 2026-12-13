@@ -55,31 +55,10 @@
       "who": "TEEN",
       "text": "WebMCP explores page-registered tools that an agent can discover and invoke in browser context, rather than inferring every control.",
       "board": {
-        "type": "flow",
-        "title": "PAGE TOOL FLOW",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🌐",
-            "label": "Page",
-            "cue": "page"
-          },
-          {
-            "icon": "🧰",
-            "label": "Register",
-            "cue": "page"
-          },
-          {
-            "icon": "🤖",
-            "label": "Discover",
-            "cue": "agent"
-          },
-          {
-            "icon": "⚙️",
-            "label": "Invoke",
-            "cue": "invoke"
-          }
-        ]
+        "type": "big",
+        "icon": "🧰",
+        "text": "Typed action contract",
+        "cue": "tools"
       }
     },
     {
@@ -96,7 +75,13 @@
     },
     {
       "who": "TEEN",
-      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary."
+      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Schema ≠ security",
+        "cue": "schema"
+      }
     },
     {
       "who": "DAD",
@@ -107,7 +92,7 @@
       "text": "Treat them as high impact. Preview the target, validate the final amount, require confirmation and make the outcome visible.",
       "board": {
         "type": "flow",
-        "title": "SAFE PAGE ACTION",
+        "title": "HIGH-IMPACT ACTION",
         "packet": "🔹",
         "items": [
           {
@@ -124,11 +109,6 @@
             "icon": "👤",
             "label": "Confirm",
             "cue": "confirmation"
-          },
-          {
-            "icon": "⚙️",
-            "label": "Outcome",
-            "cue": "outcome"
           }
         ]
       }
