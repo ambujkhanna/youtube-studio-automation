@@ -81,7 +81,7 @@
           {
             "icon": "🔗",
             "label": "Navigate",
-            "cue": "navigate"
+            "cue": "jumps"
           },
           {
             "icon": "🕸️",

@@ -90,24 +90,15 @@
     },
     {
       "who": "TEEN",
-      "text": "Check faithfulness: are its claims supported by retrieved context? Also test answer relevance and whether citations point to the correct source."
-    },
-    {
-      "who": "DAD",
-      "text": "Can a model grade those answers?"
-    },
-    {
-      "who": "TEEN",
-      "text": "A model judge can help, but compare it with human-reviewed examples and objective checks. A judge can also be biased or wrong.",
+      "text": "Check faithfulness: are its claims supported by retrieved context? Also test answer relevance and whether citations point to the correct source.",
       "board": {
         "type": "flow",
         "title": "ANSWER CHECKS",
-        "packet": "🔹",
         "items": [
           {
             "icon": "📄",
-            "label": "Evidence",
-            "cue": "evidence"
+            "label": "Context",
+            "cue": "context"
           },
           {
             "icon": "🧠",
@@ -121,6 +112,14 @@
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "Can a model grade those answers?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A model judge can help, but compare it with human-reviewed examples and objective checks. A judge can also be biased or wrong."
     },
     {
       "who": "DAD",

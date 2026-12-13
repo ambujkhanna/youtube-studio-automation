@@ -98,22 +98,27 @@
       "text": "The system can retrieve a page or visual region using text and image representations, then send that evidence to a model that can inspect it.",
       "board": {
         "type": "flow",
-        "title": "ANSWER CHECKS",
+        "title": "VISUAL RETRIEVAL",
         "items": [
           {
+            "icon": "📝",
+            "label": "Text",
+            "cue": "text"
+          },
+          {
+            "icon": "🖼️",
+            "label": "Image",
+            "cue": "image"
+          },
+          {
             "icon": "📄",
-            "label": "Context",
-            "cue": "context"
+            "label": "Page",
+            "cue": "page"
           },
           {
             "icon": "🧠",
-            "label": "Faithfulness",
-            "cue": "faithfulness"
-          },
-          {
-            "icon": "🔗",
-            "label": "Citations",
-            "cue": "citations"
+            "label": "Model",
+            "cue": "model"
           }
         ]
       }

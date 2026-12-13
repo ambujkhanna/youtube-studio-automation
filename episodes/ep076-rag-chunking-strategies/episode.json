@@ -63,8 +63,7 @@
       "text": "It cuts text at a token limit, sometimes with overlap so neighbouring chunks share a little context.",
       "board": {
         "type": "flow",
-        "title": "CHUNKING METHODS",
-        "packet": "🔹",
+        "title": "FIXED CHUNKING",
         "items": [
           {
             "icon": "📏",
@@ -75,16 +74,6 @@
             "icon": "↔️",
             "label": "Overlap",
             "cue": "overlap"
-          },
-          {
-            "icon": "🧠",
-            "label": "Semantic",
-            "cue": "semantic"
-          },
-          {
-            "icon": "🧱",
-            "label": "Structure",
-            "cue": "structure"
           }
         ]
       }
@@ -95,7 +84,30 @@
     },
     {
       "who": "TEEN",
-      "text": "It tries to keep related ideas together. Structure-aware chunking follows headings, paragraphs, tables or code blocks instead of cutting blindly."
+      "text": "It tries to keep related ideas together. Structure-aware chunking follows headings, paragraphs, tables or code blocks instead of cutting blindly.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SEMANTIC",
+          "items": [
+            {
+              "text": "Keep ideas together",
+              "icon": "🧠",
+              "cue": "semantic"
+            }
+          ]
+        },
+        "right": {
+          "label": "STRUCTURE-AWARE",
+          "items": [
+            {
+              "text": "Follow headings",
+              "icon": "🧱",
+              "cue": "headings"
+            }
+          ]
+        }
+      }
     },
     {
       "who": "DAD",
