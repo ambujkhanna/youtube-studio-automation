@@ -1,0 +1,131 @@
+{
+  "id": "ep075",
+  "slug": "multimodal-rag-pdf-charts-tables",
+  "status": "ready",
+  "title": "Multimodal RAG: Retrieve Evidence from Charts and Images",
+  "cover_text": "BEYOND TEXT",
+  "description": "Learn how multimodal RAG extracts text, tables, charts and images while preserving page-level references for verification.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "multimodal RAG",
+    "PDF chart retrieval",
+    "table OCR AI"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Can RAG answer a question about a chart?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A report contains a chart and a table. Can a normal text-only RAG pipeline answer questions about them?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📄",
+          "label": "📄"
+        },
+        "right": {
+          "icon": "🖼️",
+          "label": "🖼️"
+        },
+        "mid": "→",
+        "subtitle": "Documents contain more than text"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Not reliably. The pipeline may need OCR, layout detection, table extraction and image understanding, not just plain text parsing."
+    },
+    {
+      "who": "DAD",
+      "text": "What happens after extraction?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Store different representations: text chunks, table rows, chart descriptions or image embeddings. Keep each linked to its original page and location.",
+      "board": {
+        "type": "flow",
+        "title": "MULTIMODAL INGESTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📝",
+            "label": "Text",
+            "cue": "text"
+          },
+          {
+            "icon": "📊",
+            "label": "Tables",
+            "cue": "table"
+          },
+          {
+            "icon": "📈",
+            "label": "Charts",
+            "cue": "chart"
+          },
+          {
+            "icon": "🖼️",
+            "label": "Images",
+            "cue": "image"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does a question find the right chart?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The system can retrieve a page or visual region using text and image representations, then send that evidence to a model that can inspect it."
+    },
+    {
+      "who": "DAD",
+      "text": "Can we trust a number read from a chart?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. OCR and chart interpretation can misread labels or values. Preserve the source image and verify important numbers against the original.",
+      "board": {
+        "type": "big",
+        "icon": "🔍",
+        "text": "Keep the original evidence",
+        "cue": "original"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What makes this harder than text RAG?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Alignment. The system must connect extracted text, tables and images to the same document version and exact source location."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you ask AI about a chart, remember that visual extraction is part of retrieval."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ep069",
+  "slug": "rag-ingestion-indexing-pipeline",
+  "status": "ready",
+  "title": "RAG Indexing: How Documents Become Searchable",
+  "cover_text": "BUILD THE INDEX",
+  "description": "Follow the offline RAG ingestion pipeline: parsing, cleaning, chunking, embedding, metadata and index storage.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "RAG indexing pipeline",
+    "document ingestion embeddings",
+    "vector index"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How does a document become searchable by AI?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "I upload a company handbook to a RAG system. What has to happen before AI can search it?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📄",
+          "label": "📄"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "🗄️"
+        },
+        "mid": "→",
+        "subtitle": "The offline indexing pipeline"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "First the ingestion job extracts text and structure from the file. It may need OCR for scanned pages and parsing for tables."
+    },
+    {
+      "who": "DAD",
+      "text": "Can we store the extracted text as one giant block?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Usually we split it into chunks that preserve useful sections. Then an embedding model converts each chunk into a vector.",
+      "board": {
+        "type": "flow",
+        "title": "INGESTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Parse",
+            "cue": "parsing"
+          },
+          {
+            "icon": "✂️",
+            "label": "Chunk",
+            "cue": "chunks"
+          },
+          {
+            "icon": "📐",
+            "label": "Embed",
+            "cue": "embedding"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Index",
+            "cue": "index"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What else must be stored with each chunk?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Keep metadata such as document ID, page, heading, access group and version. That lets retrieval filter results and show their original source."
+    },
+    {
+      "who": "DAD",
+      "text": "What happens when the handbook changes?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The index needs updates: detect changed files, reprocess affected chunks and remove stale versions. Otherwise retrieval can return outdated instructions.",
+      "board": {
+        "type": "flow",
+        "title": "KEEP INDEX FRESH",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🆕",
+            "label": "New version",
+            "cue": "version"
+          },
+          {
+            "icon": "🔄",
+            "label": "Reprocess",
+            "cue": "reprocess"
+          },
+          {
+            "icon": "🧹",
+            "label": "Remove stale",
+            "cue": "stale"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So the language model isn't doing the indexing itself?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Correct. An ingestion pipeline prepares and maintains searchable knowledge before a user asks a question. Its quality limits every answer."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you upload a document, remember there is a whole indexing pipeline behind the search."
+    }
+  ]
+}

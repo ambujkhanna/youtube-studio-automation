@@ -1,0 +1,131 @@
+{
+  "id": "ep077",
+  "slug": "embeddings-vector-similarity",
+  "status": "ready",
+  "title": "Embeddings: How Meaning Becomes a Vector",
+  "cover_text": "MEANING → NUMBERS",
+  "description": "Understand how embedding models map text into vectors and how cosine similarity or dot product ranks semantic matches.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "embeddings explained",
+    "vector similarity cosine",
+    "semantic search"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can a computer compare meaning?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A search for 'reset my password' finds a page called 'account recovery'. How can the computer connect those phrases?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📝",
+          "label": "📝"
+        },
+        "right": {
+          "icon": "📐",
+          "label": "📐"
+        },
+        "mid": "→",
+        "subtitle": "Embeddings map text to vectors"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "An embedding model converts text into a list of numbers called a vector. Related meanings can land near one another in that learned space."
+    },
+    {
+      "who": "DAD",
+      "text": "What does that vector look like?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Imagine coordinates such as zero point two, minus zero point seven and one point one. Real vectors can have hundreds of dimensions.",
+      "board": {
+        "type": "flow",
+        "title": "TEXT TO VECTOR",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📝",
+            "label": "Text",
+            "cue": "text"
+          },
+          {
+            "icon": "🧠",
+            "label": "Embed",
+            "cue": "embedding"
+          },
+          {
+            "icon": "🔢",
+            "label": "Numbers",
+            "cue": "numbers"
+          },
+          {
+            "icon": "📐",
+            "label": "Vector",
+            "cue": "vector"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does search compare two vectors?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A similarity function such as cosine similarity compares their directions. Dot product compares weighted values and is often used by retrieval systems."
+    },
+    {
+      "who": "DAD",
+      "text": "Does a high similarity score prove the answer is correct?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It is a ranking signal, not a truth score. Results depend on the embedding model, training data and the task.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Similarity is not truth",
+        "cue": "similarity"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should developers keep consistent?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use compatible query and document embeddings from the same intended vector space. Evaluate real queries, especially domain-specific terms and IDs."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a search engine finds similar wording, remember it may be comparing vectors."
+    }
+  ]
+}

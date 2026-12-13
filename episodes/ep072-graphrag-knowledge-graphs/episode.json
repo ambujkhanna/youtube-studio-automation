@@ -1,0 +1,148 @@
+{
+  "id": "ep072",
+  "slug": "graphrag-knowledge-graphs",
+  "status": "ready",
+  "title": "GraphRAG: Answer Questions Across Connected Facts",
+  "cover_text": "CONNECT THE FACTS",
+  "description": "Learn how GraphRAG uses entities and relationships to support multi-hop questions that isolated matching passages may miss.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "GraphRAG explained",
+    "knowledge graph RAG",
+    "multi hop retrieval"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What if the answer needs facts from several documents?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "What if a question needs connections across ten documents, not just one matching paragraph?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🕸️",
+          "label": "🕸️"
+        },
+        "right": {
+          "icon": "📄",
+          "label": "📄"
+        },
+        "mid": "→",
+        "subtitle": "Connect entities across sources"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "GraphRAG can build a knowledge graph. It extracts entities such as people, companies and projects, then records relationships between them."
+    },
+    {
+      "who": "DAD",
+      "text": "Show me a simple example."
+    },
+    {
+      "who": "TEEN",
+      "text": "One report names a supplier, another names its factory, and a third names the product. The graph links those entities across documents.",
+      "board": {
+        "type": "flow",
+        "title": "KNOWLEDGE GRAPH",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🏢",
+            "label": "Company",
+            "cue": "company"
+          },
+          {
+            "icon": "🏭",
+            "label": "Supplier",
+            "cue": "supplier"
+          },
+          {
+            "icon": "📦",
+            "label": "Product",
+            "cue": "product"
+          },
+          {
+            "icon": "🔗",
+            "label": "Relationship",
+            "cue": "links"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does a question use those links?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Retrieval can find a starting entity, follow relationships and gather connected evidence. That helps with multi-hop questions requiring several facts."
+    },
+    {
+      "who": "DAD",
+      "text": "Does a graph replace vector search?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. Systems can combine graph traversal with vector retrieval. Graph construction adds cost and extraction errors can create false relationships.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "VECTOR RAG",
+          "items": [
+            {
+              "text": "Similar passages",
+              "icon": "📄",
+              "cue": "vector"
+            }
+          ]
+        },
+        "right": {
+          "label": "GRAPH RAG",
+          "items": [
+            {
+              "text": "Connected entities",
+              "icon": "🔎",
+              "cue": "graph"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How do we check the final answer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Keep links to the original passages and verify every important relationship against its source. A graph is an index, not proof that a claim is true."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a question spans many documents, think about the relationships connecting their facts."
+    }
+  ]
+}

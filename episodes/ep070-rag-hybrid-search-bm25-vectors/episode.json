@@ -1,0 +1,148 @@
+{
+  "id": "ep070",
+  "slug": "rag-hybrid-search-bm25-vectors",
+  "status": "ready",
+  "title": "RAG Hybrid Search: BM25 Plus Vector Retrieval",
+  "cover_text": "KEYWORDS + MEANING",
+  "description": "Learn why RAG systems combine exact keyword matching with semantic vector search, then merge rankings before reranking.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "hybrid search RAG",
+    "BM25 explained",
+    "vector search"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Why can vector search miss an exact code?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Vector search understands meaning. Why would a RAG system still need keyword search?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔤",
+          "label": "🔤"
+        },
+        "right": {
+          "icon": "🧠",
+          "label": "🧠"
+        },
+        "mid": "→",
+        "subtitle": "Exact match and semantic match"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "They find different things. BM25 scores matching terms, while vector search finds passages with similar meaning even when wording differs."
+    },
+    {
+      "who": "DAD",
+      "text": "Give me a case where keywords win."
+    },
+    {
+      "who": "TEEN",
+      "text": "Search for error code E104 or a product serial number. Exact lexical matching can find that identifier when semantic search returns similar-looking terms.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "BM25",
+          "items": [
+            {
+              "text": "Exact terms",
+              "icon": "📄",
+              "cue": "exact"
+            }
+          ]
+        },
+        "right": {
+          "label": "VECTOR",
+          "items": [
+            {
+              "text": "Similar meaning",
+              "icon": "🔎",
+              "cue": "semantic"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "And where does vector search help?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A question says 'login permissions' but the document says 'account access policy'. Embeddings can connect those related phrases."
+    },
+    {
+      "who": "DAD",
+      "text": "How do systems combine the two result lists?"
+    },
+    {
+      "who": "TEEN",
+      "text": "One option is reciprocal rank fusion. It combines each result's position in the lists, avoiding a direct mix of scores on different scales.",
+      "board": {
+        "type": "flow",
+        "title": "HYBRID RETRIEVAL",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔤",
+            "label": "BM25 list",
+            "cue": "BM25"
+          },
+          {
+            "icon": "🧠",
+            "label": "Vector list",
+            "cue": "vector"
+          },
+          {
+            "icon": "🔀",
+            "label": "Rank fusion",
+            "cue": "fusion"
+          },
+          {
+            "icon": "🎯",
+            "label": "Candidates",
+            "cue": "candidates"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Should every RAG system use hybrid search?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not automatically. Test it on real queries. Exact IDs, names and technical terms often benefit, but noisy indexes can reduce relevance."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time search misses an exact term, ask whether it needs keywords as well as meaning."
+    }
+  ]
+}

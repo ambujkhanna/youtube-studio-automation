@@ -1,0 +1,131 @@
+{
+  "id": "ep073",
+  "slug": "agentic-rag-adaptive-retrieval",
+  "status": "ready",
+  "title": "Agentic RAG: When Retrieval Can Search Again",
+  "cover_text": "SEARCH AGAIN",
+  "description": "See how agentic RAG rewrites queries, selects sources and checks evidence iteratively instead of relying on one fixed retrieval pass.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "agentic RAG",
+    "adaptive retrieval",
+    "RAG agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What if the first search finds too little?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Traditional RAG searches once. What if the first results don't contain enough evidence?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔎",
+          "label": "🔎"
+        },
+        "right": {
+          "icon": "🔁",
+          "label": "🔁"
+        },
+        "mid": "→",
+        "subtitle": "Retrieval can become iterative"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Agentic RAG adds a decision loop. An agent inspects retrieved passages and chooses whether to answer, rewrite the query or search another source."
+    },
+    {
+      "who": "DAD",
+      "text": "How might it improve a weak search?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It can identify a missing concept, expand the query with related terms and run retrieval again, then compare the new evidence.",
+      "board": {
+        "type": "flow",
+        "title": "ADAPTIVE RETRIEVAL",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔎",
+            "label": "Search",
+            "cue": "search"
+          },
+          {
+            "icon": "🧪",
+            "label": "Inspect",
+            "cue": "inspect"
+          },
+          {
+            "icon": "✏️",
+            "label": "Rewrite",
+            "cue": "rewrite"
+          },
+          {
+            "icon": "🔁",
+            "label": "Search again",
+            "cue": "again"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Could it use more than one source?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. It might query a vector index, a knowledge graph or a trusted API, depending on the question and available permissions."
+    },
+    {
+      "who": "DAD",
+      "text": "Does more searching always improve accuracy?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Extra steps add latency, cost and new failure points. The system needs evidence checks, a step limit and a clear stop condition.",
+      "board": {
+        "type": "big",
+        "icon": "⏱️",
+        "text": "More searches = more cost",
+        "cue": "searches"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "When is this approach worth it?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use it for complex questions that need iterative research. For simple lookups, a fixed retrieval pipeline is often faster and easier to test."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a search misses evidence, imagine the system deciding whether another search is worth it."
+    }
+  ]
+}

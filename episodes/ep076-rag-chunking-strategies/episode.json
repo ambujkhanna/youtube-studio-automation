@@ -1,0 +1,131 @@
+{
+  "id": "ep076",
+  "slug": "rag-chunking-strategies",
+  "status": "ready",
+  "title": "RAG Chunking: Fixed, Semantic or Structure-Aware?",
+  "cover_text": "SPLIT SMARTER",
+  "description": "Compare fixed-size, overlapping, semantic and structure-aware chunking, and learn why chunk boundaries affect retrieval quality.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "RAG chunking strategies",
+    "semantic chunking",
+    "document splitting"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Why not embed the whole document?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Why does RAG split a long document into chunks instead of embedding the whole file?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📄",
+          "label": "📄"
+        },
+        "right": {
+          "icon": "✂️",
+          "label": "✂️"
+        },
+        "mid": "→",
+        "subtitle": "Chunk boundaries shape retrieval"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A whole document can be too broad. Smaller chunks help retrieve the relevant section, but a bad split can separate a fact from its explanation."
+    },
+    {
+      "who": "DAD",
+      "text": "What is fixed-size chunking?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It cuts text at a token limit, sometimes with overlap so neighbouring chunks share a little context.",
+      "board": {
+        "type": "flow",
+        "title": "CHUNKING METHODS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📏",
+            "label": "Fixed size",
+            "cue": "fixed"
+          },
+          {
+            "icon": "↔️",
+            "label": "Overlap",
+            "cue": "overlap"
+          },
+          {
+            "icon": "🧠",
+            "label": "Semantic",
+            "cue": "semantic"
+          },
+          {
+            "icon": "🧱",
+            "label": "Structure",
+            "cue": "structure"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does semantic chunking change?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It tries to keep related ideas together. Structure-aware chunking follows headings, paragraphs, tables or code blocks instead of cutting blindly."
+    },
+    {
+      "who": "DAD",
+      "text": "Should we use lots of overlap?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Too much overlap duplicates content, increases storage and can crowd the results. Too little may lose context at a boundary."
+    },
+    {
+      "who": "DAD",
+      "text": "How do we choose the best strategy?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Test different chunk sizes and boundaries on real questions. Measure retrieval quality, context length, latency and storage cost.",
+      "board": {
+        "type": "big",
+        "icon": "🧪",
+        "text": "Measure, don't guess",
+        "cue": "measure"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a RAG answer misses a detail, check whether the chunk split separated it from its context."
+    }
+  ]
+}
