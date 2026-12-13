@@ -82,13 +82,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It discovers the specialist's advertised capabilities, often through an Agent Card, then sends a task with expected input and constraints.",
-      "board": {
-        "type": "big",
-        "icon": "🪪",
-        "text": "Agent Card = capabilities",
-        "cue": "Agent Card"
-      }
+      "text": "It discovers the specialist's advertised capabilities, often through an Agent Card, then sends a task with expected input and constraints."
     },
     {
       "who": "DAD",
