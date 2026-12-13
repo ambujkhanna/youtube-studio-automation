@@ -1,3 +1,11 @@
+## Authoritative correction — 2026-12-13
+
+The previous progress notes contained mixed snapshots and must not be read as declaring output acceptance. **PR #35 is still not visually accepted.** The render run #49129595981 needs final status/artifact verification and full MP4 inspection.
+
+All of the following remain OPEN until visibly demonstrated: board whitespace filled with relevant supporting visuals; readable/inset board text; no clipping or overlap; complex diagrams split into connected stages/rows; progressive drawing of boxes/connectors/labels; continuous horizontal pan with prior context retained; dialogue caption typography and semantic emphasis independent of board labels; narration/visual synchronization; technical correctness; tokenization MP4 review; actual 16:9 caption review; scene-failure QC; Kaggle asset-generation investigation (#49123290120); professional technical-depth rubric and detailed-video pilot.
+
+Do not equate passing CI with visual acceptance. Keep implementation on PR #35 only. No merge or publishing without owner approval.
+
 # Project Progress
 
 ## Current update — 2026-12-13 (21:15 IST / 15:45 UTC)
