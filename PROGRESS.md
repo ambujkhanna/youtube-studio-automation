@@ -541,3 +541,10 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Hardened the episode validator to reject non-ASCII spoken dialogue and nested board objects.
 - [ ] Wait for fresh PR CI on the hardened validator.
 - [ ] Render and inspect EP049, EP061, EP070 and EP083; EP050 is the only new episode rendered so far.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
