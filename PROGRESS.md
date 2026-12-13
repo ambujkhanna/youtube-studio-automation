@@ -1,5 +1,14 @@
 # Project Progress
 
+## Current update — 2026-12-13 (21:15 IST / 15:45 UTC)
+
+- Render-validation run [#49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981) is **in progress**. GitHub confirms it checked out `feature/visual-storytelling-engine` at `13a68977d4e0f7a3b178a33d869a493d4206b311`; PR #35 remains open/unmerged. This is the correct branch/head for the requested RAG render check.
+- Current implementation target: three narration-synced RAG stages (offline indexing → online retrieval → grounded generation), two-row/bounded node layouts, persistent scene objects/connectors and narration-cued horizontal camera pans. Optional reranking remains an optional path, not a mandatory crowded node.
+- Owner's latest visual acceptance requirements: use board whitespace for relevant 3D/illustrative visuals; increase board text inset; prevent clipped/overlapping labels; split complex diagrams across connected stages/rows with progressive box and connector drawing; preserve continuity during horizontal pans; keep diagrams explanatory rather than dominant; style dialogue/captions (font size, weight/style and semantic emphasis), not just board labels. Any suitable diagram form (flow, sequence, architecture, data flow, etc.) is allowed when it explains the concept best.
+- Do not mark visual acceptance from CI or a started workflow. Inspect the complete MP4 at phone/portrait size, including all transitions, text, connectors, overlaps, clipping and narration sync. The run result and artifact are still pending.
+- Keep work on PR #35 / this branch only. Do not merge, publish, upload, schedule or change production settings without explicit approval.
+
+
 ## 2026-12-13 — Adaptive RAG board layout fix (in validation)
 
 - Reworked `storyboards/rag-architecture.json` into three narration-synced stages (offline indexing, online retrieval, grounded generation), each using a two-row layout instead of one cramped horizontal row.
