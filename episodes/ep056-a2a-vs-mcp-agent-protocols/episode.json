@@ -60,9 +60,8 @@
           "label": "MCP",
           "items": [
             {
-              "text": "Agent to tools",
-              "icon": "🔌",
-              "cue": "MCP"
+              "text": "Tools + context",
+              "icon": "🔌"
             }
           ]
         },
@@ -70,9 +69,8 @@
           "label": "A2A",
           "items": [
             {
-              "text": "Agent to agent",
-              "icon": "🤝",
-              "cue": "A2A"
+              "text": "Agent tasks",
+              "icon": "🤝"
             }
           ]
         }
@@ -84,7 +82,13 @@
     },
     {
       "who": "TEEN",
-      "text": "It discovers the specialist's advertised capabilities, often through an Agent Card, then sends a task with expected input and constraints."
+      "text": "It discovers the specialist's advertised capabilities, often through an Agent Card, then sends a task with expected input and constraints.",
+      "board": {
+        "type": "big",
+        "icon": "🪪",
+        "text": "Agent Card = capabilities",
+        "cue": "Agent Card"
+      }
     },
     {
       "who": "DAD",
@@ -100,8 +104,7 @@
         "items": [
           {
             "icon": "📨",
-            "label": "Submit",
-            "cue": "task"
+            "label": "Submit"
           },
           {
             "icon": "⏳",
@@ -109,9 +112,9 @@
             "cue": "working"
           },
           {
-            "icon": "📦",
-            "label": "Artifact",
-            "cue": "complete"
+            "icon": "❓",
+            "label": "Input",
+            "cue": "input"
           },
           {
             "icon": "✅",
@@ -131,8 +134,8 @@
       "board": {
         "type": "big",
         "icon": "🛡️",
-        "text": "Validate delegated results",
-        "cue": "validate"
+        "text": "Authenticate peer. Validate result.",
+        "cue": "Authenticate"
       }
     },
     {
