@@ -665,3 +665,13 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Review: horizontal pan is improved, but diagram labels/details are tiny, the board has unused space, dialogue captions have a single-font treatment, and the board becomes static during later narration.
 - Implemented on branch: larger board typography, narration-synced note strip, larger Poppins captions with differentiated active/technical-word styling, and tests.
 - CI passed on `ab9a70433e90dc42382f9e7f2e213e195a4388e7` (planner-checks, unit-tests, validate-visual-engine; runs `49120903869`, `49120903753`, `49120903783`). Fresh render-only MP4 still required to verify phone-size readability and no overlaps. Keep PR #35 open until visual acceptance.
+
+
+## 2026-12-14 — Current render follow-up
+
+- Verified latest relevant render run #114: `49129595981`, branch `feature/visual-storytelling-engine`, SHA `13a68977d4e0f7a3b178a33d869a493d4206b311`; artifact `daily-short-114` / ID `16682884240`.
+- This run used `scripts/what-is-rag.txt`, not the newly requested `scripts/what-is-rag-evidence.txt`. It confirms the persistent RAG sidecar is selected but **does not validate** the newer evidence-led app-screen case-study direction.
+- Render pipeline reports 2,069 frames at 24 fps and `Rendered + QC passed (not uploaded)`; state commit skipped. No human frame inspection is claimed because artifact extraction failed in the container runtime.
+- The current shared workflow is not least-privilege for previews: job permissions include `contents: write`, and the render step receives YouTube/Meta/alert secrets. Do not dispatch it again for an automated test. Plan a separate workflow with read-only permissions, no publish/alert secrets, no state-save/notify steps and artifact-only output. Leave the production workflow unchanged.
+- Next: recover and inspect artifact #114; separately render the evidence-led script once an isolated workflow is available; keep PR #35 draft/unmerged pending owner review. Full details: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
+
