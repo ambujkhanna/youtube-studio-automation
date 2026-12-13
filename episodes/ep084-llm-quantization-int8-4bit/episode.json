@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "A 16-bit weight takes two bytes; a packed 4-bit weight takes about half a byte, before scales and metadata. Across billions of weights, that cuts storage sharply.",
+      "text": "A sixteen-bit weight takes two bytes; a packed four-bit weight takes about half a byte, before scales and metadata. Across billions of weights, that cuts storage sharply.",
       "board": {
         "type": "flow",
         "title": "PRECISION",
@@ -72,11 +72,6 @@
             "cue": "sixteen"
           },
           {
-            "icon": "📉",
-            "label": "INT8",
-            "cue": "eight"
-          },
-          {
             "icon": "🗜️",
             "label": "4-bit",
             "cue": "four"
@@ -84,7 +79,7 @@
           {
             "icon": "💾",
             "label": "Less memory",
-            "cue": "memory"
+            "cue": "storage"
           }
         ]
       }
