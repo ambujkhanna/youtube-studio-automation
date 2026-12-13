@@ -1,0 +1,131 @@
+{
+  "id": "ep064",
+  "slug": "agent-observability-traces-spans",
+  "status": "ready",
+  "title": "AI Agent Observability: Logs, Metrics and Traces",
+  "cover_text": "TRACE THE RUN",
+  "description": "Learn how traces and spans connect model calls, tools, retries and latency so production agent failures can be diagnosed.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI agent observability",
+    "LLM tracing spans",
+    "OpenTelemetry GenAI"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Why did the agent fail halfway through?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An agent failed halfway through a task, but the final message only says something went wrong. How do we debug it?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧵",
+          "label": "🧵"
+        },
+        "right": {
+          "icon": "🔎",
+          "label": "🔎"
+        },
+        "mid": "→",
+        "subtitle": "See the full execution path"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Capture a trace for the whole request. It links model calls, tool calls and other operations into one execution timeline."
+    },
+    {
+      "who": "DAD",
+      "text": "What is a span?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A span represents one operation, with a start time, duration, status and useful attributes. Nested spans show which step took time.",
+      "board": {
+        "type": "flow",
+        "title": "TRACE STRUCTURE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧵",
+            "label": "Trace",
+            "cue": "trace"
+          },
+          {
+            "icon": "🧩",
+            "label": "Model span",
+            "cue": "model"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Tool span",
+            "cue": "tool"
+          },
+          {
+            "icon": "⚠️",
+            "label": "Error",
+            "cue": "error"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How is that different from a log?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Logs record individual events. Metrics show aggregate patterns. Traces connect related operations across a request, including remote services."
+    },
+    {
+      "who": "DAD",
+      "text": "Can traces reveal why it was slow?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. Compare time spent waiting on the model, database, browser or API. Also track retries and failed calls.",
+      "board": {
+        "type": "big",
+        "icon": "⏱️",
+        "text": "Find the slowest span",
+        "cue": "span"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Should we record every prompt and response?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not automatically. Redact secrets and personal data, control retention, and capture only the content needed to investigate failures."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent breaks, follow the trace to find which operation failed."
+    }
+  ]
+}

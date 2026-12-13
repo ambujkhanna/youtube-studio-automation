@@ -1,0 +1,147 @@
+{
+  "id": "ep061",
+  "slug": "coding-agent-harness",
+  "status": "ready",
+  "title": "Coding Agents: The Harness Around the Model",
+  "cover_text": "MORE THAN CODE",
+  "description": "Learn how repositories, tools, tests, permissions and feedback turn a code model into a usable coding agent.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "coding agent harness",
+    "AI software engineering",
+    "coding agents tests"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What makes a coding agent reliable?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "If an AI model can write code, why does a coding agent need a whole harness?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "💻",
+          "label": "💻"
+        },
+        "right": {
+          "icon": "🧪",
+          "label": "🧪"
+        },
+        "mid": "→",
+        "subtitle": "The model is only one component"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Software work needs repository context, a terminal, file editing, tests and rules. The harness connects those capabilities around the model."
+    },
+    {
+      "who": "DAD",
+      "text": "What does it do first?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It inspects the repository, finds relevant files and reads project instructions before changing anything.",
+      "board": {
+        "type": "flow",
+        "title": "CODING LOOP",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🗂️",
+            "label": "Inspect repo",
+            "cue": "repository"
+          },
+          {
+            "icon": "📝",
+            "label": "Edit files",
+            "cue": "edits"
+          },
+          {
+            "icon": "🧪",
+            "label": "Run tests",
+            "cue": "tests"
+          },
+          {
+            "icon": "🔁",
+            "label": "Revise",
+            "cue": "revise"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does it know whether the change works?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Tests, linters and builds provide external feedback. The agent reads failures and can revise the patch, but a passing test is not proof of correctness."
+    },
+    {
+      "who": "DAD",
+      "text": "What stops it from damaging the project?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Limit filesystem and network access, protect secrets, set retry budgets and keep changes on a branch for review.",
+      "board": {
+        "type": "flow",
+        "title": "SAFETY RAILS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔒",
+            "label": "Permissions",
+            "cue": "permissions"
+          },
+          {
+            "icon": "⏱️",
+            "label": "Retry limit",
+            "cue": "retry"
+          },
+          {
+            "icon": "👤",
+            "label": "Human review",
+            "cue": "review"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So the model isn't the whole coding system?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Correct. Reliability comes from context, tool design, test feedback, isolation and review—not simply choosing a more powerful model."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an AI edits code, look at the harness around it, not just the model."
+    }
+  ]
+}

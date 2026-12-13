@@ -1,0 +1,131 @@
+{
+  "id": "ep065",
+  "slug": "agent-sandbox-isolation",
+  "status": "ready",
+  "title": "AI Agent Sandboxing: Limit the Blast Radius",
+  "cover_text": "ISOLATE ACTIONS",
+  "description": "Understand how sandbox boundaries restrict filesystem, network, credentials and resource use when agents execute code or tools.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI agent sandboxing",
+    "agent execution isolation",
+    "least privilege AI"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What if an agent runs a dangerous command?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A coding agent can run shell commands. What if it deletes files or sends data outside the project?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧱",
+          "label": "🧱"
+        },
+        "right": {
+          "icon": "🔒",
+          "label": "🔒"
+        },
+        "mid": "→",
+        "subtitle": "Contain the execution environment"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Run untrusted work inside a sandbox. It limits what the process can read, change or reach, even if the model makes a bad decision.",
+      "board": {
+        "type": "flow",
+        "title": "SANDBOX BOUNDARIES",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📁",
+            "label": "Files",
+            "cue": "filesystem"
+          },
+          {
+            "icon": "🌐",
+            "label": "Network",
+            "cue": "network"
+          },
+          {
+            "icon": "🔑",
+            "label": "Credentials",
+            "cue": "credentials"
+          },
+          {
+            "icon": "⏱️",
+            "label": "Resources",
+            "cue": "resources"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does a sandbox just mean a container?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A container is one isolation mechanism, but its safety depends on configuration, kernel boundaries, mounts, privileges and network rules."
+    },
+    {
+      "who": "DAD",
+      "text": "What should the agent be allowed to access?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Only the working directory and tools it needs. Avoid mounting home folders or production credentials into an autonomous process."
+    },
+    {
+      "who": "DAD",
+      "text": "Can the sandbox guarantee nothing bad happens?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Combine isolation with least privilege, output validation, audit logs and approval for consequential actions.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Containment reduces impact",
+        "cue": "containment"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What if the agent needs a database?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Start with a disposable test database or a restricted account. Make destructive operations recoverable and keep production access separate."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent runs code, ask what it can access if it goes wrong."
+    }
+  ]
+}

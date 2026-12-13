@@ -1,0 +1,147 @@
+{
+  "id": "ep063",
+  "slug": "agent-evaluation-trajectory-metrics",
+  "status": "ready",
+  "title": "AI Agent Evaluation: Score the Whole Run",
+  "cover_text": "TEST THE RUN",
+  "description": "Learn why agent evaluations must measure outcomes, tool choices, unsafe actions, latency and cost across repeatable tasks.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI agent evaluation",
+    "trajectory evaluation",
+    "agent benchmarks"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "A demo worked once. Is the agent reliable?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Our agent completed one impressive demo. Is that enough to call it reliable?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🎯",
+          "label": "🎯"
+        },
+        "right": {
+          "icon": "📊",
+          "label": "📊"
+        },
+        "mid": "→",
+        "subtitle": "Evaluate repeated task runs"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Build a repeatable task set with expected outcomes, edge cases and cases where the correct action is to stop."
+    },
+    {
+      "who": "DAD",
+      "text": "Is the final answer the only thing we score?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Check the trajectory: which tools it chose, the arguments it sent, the order of actions and whether it followed policy.",
+      "board": {
+        "type": "flow",
+        "title": "EVALUATION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📋",
+            "label": "Task set",
+            "cue": "tasks"
+          },
+          {
+            "icon": "🧵",
+            "label": "Trace",
+            "cue": "trajectory"
+          },
+          {
+            "icon": "📊",
+            "label": "Score",
+            "cue": "score"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What metrics should we track?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Measure task success, tool accuracy, policy violations, recovery, latency and total cost. A correct answer can hide a risky path."
+    },
+    {
+      "who": "DAD",
+      "text": "Can another language model grade the agent?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It can help judge subjective results, but validate that judge against human-reviewed examples and objective checks.",
+      "board": {
+        "type": "flow",
+        "title": "METRICS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "✅",
+            "label": "Success",
+            "cue": "success"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Safety",
+            "cue": "safety"
+          },
+          {
+            "icon": "⏱️",
+            "label": "Latency",
+            "cue": "latency"
+          },
+          {
+            "icon": "💰",
+            "label": "Cost",
+            "cue": "cost"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How do we know a new version improved?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Run the same dataset against both versions, track regressions and inspect failures. Change one component at a time when possible."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent passes a demo, ask how it performs across many runs."
+    }
+  ]
+}

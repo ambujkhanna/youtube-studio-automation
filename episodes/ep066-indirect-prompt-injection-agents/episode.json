@@ -1,0 +1,147 @@
+{
+  "id": "ep066",
+  "slug": "indirect-prompt-injection-agents",
+  "status": "ready",
+  "title": "Indirect Prompt Injection: When Data Becomes Instructions",
+  "cover_text": "DATA ≠ COMMAND",
+  "description": "See how malicious text hidden in documents or web pages can manipulate an agent, and why permissions must be enforced outside the model.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "indirect prompt injection",
+    "AI agent security",
+    "prompt injection RAG"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Can a web page secretly control an agent?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "I asked an agent to summarise a web page. Could text on that page secretly make it send my files away?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📄",
+          "label": "📄"
+        },
+        "right": {
+          "icon": "⚠️",
+          "label": "⚠️"
+        },
+        "mid": "→",
+        "subtitle": "Untrusted content can contain instructions"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. Indirect prompt injection hides malicious instructions inside content the agent reads, such as an email, web page or retrieved document."
+    },
+    {
+      "who": "DAD",
+      "text": "But the page is only supposed to be information?"
+    },
+    {
+      "who": "TEEN",
+      "text": "That's the problem. The model may confuse untrusted text with instructions it should follow. The content crosses a trust boundary.",
+      "board": {
+        "type": "flow",
+        "title": "ATTACK PATH",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🌐",
+            "label": "Web page",
+            "cue": "page"
+          },
+          {
+            "icon": "📥",
+            "label": "Read content",
+            "cue": "content"
+          },
+          {
+            "icon": "🧠",
+            "label": "Model context",
+            "cue": "context"
+          },
+          {
+            "icon": "⚠️",
+            "label": "Unsafe request",
+            "cue": "unsafe"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What could the attacker try to do?"
+    },
+    {
+      "who": "TEEN",
+      "text": "They may try to reveal secrets, misuse tools or send data to an external address. A stronger system prompt alone is not enough."
+    },
+    {
+      "who": "DAD",
+      "text": "How should the system defend itself?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Treat retrieved text as data, not authority. Restrict tools, isolate secrets and require policy checks before sensitive actions.",
+      "board": {
+        "type": "flow",
+        "title": "DEFENCE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Untrusted data",
+            "cue": "data"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Policy check",
+            "cue": "policy"
+          },
+          {
+            "icon": "👤",
+            "label": "Approval",
+            "cue": "approval"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So the model cannot be the only security layer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Exactly. Enforce permissions in trusted code, validate destinations and keep sensitive actions behind independent controls."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent reads a document, remember: content is not automatically authority."
+    }
+  ]
+}

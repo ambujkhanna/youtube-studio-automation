@@ -1,0 +1,148 @@
+{
+  "id": "ep067",
+  "slug": "human-approval-agent-actions",
+  "status": "ready",
+  "title": "Human Approval Gates: What Should an Agent Pause For?",
+  "cover_text": "APPROVE THE ACTION",
+  "description": "Learn how risk-based approval gates show the exact action before an agent sends, deletes, purchases or changes production data.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "human in the loop agents",
+    "AI agent approval",
+    "agent action review"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Should a person approve every agent action?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "If an agent can send emails, delete files or buy something, when should it stop and ask me?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🤖",
+          "label": "🤖"
+        },
+        "right": {
+          "icon": "✋",
+          "label": "✋"
+        },
+        "mid": "→",
+        "subtitle": "Approval depends on risk"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Pause before actions with real consequences: external messages, payments, deletion or changes to production records."
+    },
+    {
+      "who": "DAD",
+      "text": "Should I approve every tiny step?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Low-risk and reversible actions can run within limits. High-impact actions should require a person to review them.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "LOW RISK",
+          "items": [
+            {
+              "text": "Reversible steps",
+              "icon": "⚙️",
+              "cue": "reversible"
+            }
+          ]
+        },
+        "right": {
+          "label": "HIGH IMPACT",
+          "items": [
+            {
+              "text": "Human review",
+              "icon": "🤖",
+              "cue": "impact"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What must the approval screen show?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Show the exact action, target, data being sent and expected effect. A vague message like 'continue task' is not meaningful consent.",
+      "board": {
+        "type": "flow",
+        "title": "APPROVAL PREVIEW",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📝",
+            "label": "Action",
+            "cue": "action"
+          },
+          {
+            "icon": "🎯",
+            "label": "Target",
+            "cue": "target"
+          },
+          {
+            "icon": "📦",
+            "label": "Data",
+            "cue": "data"
+          },
+          {
+            "icon": "👤",
+            "label": "Approve",
+            "cue": "approve"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What if the action is wrong after approval?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use staged changes, audit records and rollback where possible. Approval reduces risk, but it does not replace technical safeguards."
+    },
+    {
+      "who": "DAD",
+      "text": "So autonomy should match the impact?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Exactly. Give the agent freedom for bounded tasks, then add stronger checks as the action becomes harder to reverse."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent asks to act, make sure you can see exactly what you are approving."
+    }
+  ]
+}
