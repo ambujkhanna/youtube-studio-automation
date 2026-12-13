@@ -3,6 +3,7 @@ import os
 import unittest
 
 import script2episode
+import scenes
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +16,7 @@ class RagEvidenceScriptTests(unittest.TestCase):
 
         self.assertEqual(problems, [])
         self.assertIsNotNone(episode)
+        self.assertTrue(callable(scenes.BUILDERS.get("case_study")))
         lines = episode["lines"]
         stages = [
             line.get("board", {}).get("stage")
