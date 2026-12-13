@@ -60,7 +60,7 @@
           {
             "icon": "📜",
             "label": "Instructions",
-            "cue": "instructions"
+            "cue": "rules"
           },
           {
             "icon": "💬",
@@ -123,29 +123,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Refresh the context. Keep current task state, retrieve new evidence and discard irrelevant details instead of blindly carrying old content forward.",
-      "board": {
-        "type": "flow",
-        "title": "CONTEXT CONTROL",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🎯",
-            "label": "Relevance",
-            "cue": "relevant"
-          },
-          {
-            "icon": "🧮",
-            "label": "Token budget",
-            "cue": "budget"
-          },
-          {
-            "icon": "🔄",
-            "label": "Freshness",
-            "cue": "refresh"
-          }
-        ]
-      }
+      "text": "Refresh the context. Keep current task state, retrieve new evidence and discard irrelevant details instead of blindly carrying old content forward."
     },
     {
       "who": "DAD",

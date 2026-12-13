@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Each weight takes fewer bits to store, reducing model memory. Scale values and quantization methods map ranges of original numbers into a smaller representation.",
+      "text": "Quantization stores model values using fewer bits: weights might use eight-bit or four-bit representations instead of sixteen-bit numbers, reducing storage memory.",
       "board": {
         "type": "flow",
         "title": "PRECISION",
