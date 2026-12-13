@@ -8,10 +8,10 @@
     "width": 1080,
     "height": 1920,
     "safe_margin": {
-      "top": 0.08,
-      "right": 0.07,
-      "bottom": 0.08,
-      "left": 0.07
+      "top": 0.06,
+      "right": 0.05,
+      "bottom": 0.06,
+      "left": 0.05
     },
     "board_region": {
       "x": 0.06,
@@ -22,37 +22,38 @@
     "virtual_width": 5.4,
     "viewport_width": 1.8,
     "continuity": "persistent-horizontal-pan",
-    "panel_width": 1.8
+    "panel_width": 1.8,
+    "layout": "two-column-staged"
   },
   "lanes": [
     {
       "id": "offline",
-      "label": "OFFLINE · INDEXING",
+      "label": "OFFLINE · BUILD THE INDEX",
       "position": {
-        "x": 0.02,
+        "x": 0.04,
         "y": 0.22,
-        "width": 1.8,
-        "height": 0.31
+        "width": 1.74,
+        "height": 0.7
       }
     },
     {
       "id": "online",
-      "label": "ONLINE · RETRIEVAL",
+      "label": "ONLINE · FIND RELEVANT EVIDENCE",
       "position": {
         "x": 1.84,
-        "y": 0.55,
-        "width": 1.9,
-        "height": 0.43
+        "y": 0.22,
+        "width": 1.74,
+        "height": 0.7
       }
     },
     {
       "id": "generation",
-      "label": "GENERATION · GROUNDED ANSWER",
+      "label": "GENERATE A GROUNDED ANSWER",
       "position": {
-        "x": 3.66,
-        "y": 0.55,
-        "width": 1.7,
-        "height": 0.43
+        "x": 3.64,
+        "y": 0.22,
+        "width": 1.72,
+        "height": 0.7
       }
     }
   ],
@@ -64,10 +65,10 @@
       "detail": "PDF · web · files",
       "lane": "offline",
       "position": {
-        "x": 0.05,
+        "x": 0.12,
         "y": 0.34,
-        "width": 0.38,
-        "height": 0.11
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -78,10 +79,10 @@
       "detail": "meaningful passages",
       "lane": "offline",
       "position": {
-        "x": 0.51,
+        "x": 0.98,
         "y": 0.34,
-        "width": 0.38,
-        "height": 0.11
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -92,10 +93,10 @@
       "detail": "document vectors",
       "lane": "offline",
       "position": {
-        "x": 0.97,
-        "y": 0.34,
-        "width": 0.38,
-        "height": 0.11
+        "x": 0.98,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -106,10 +107,10 @@
       "detail": "vectors + metadata",
       "lane": "offline",
       "position": {
-        "x": 1.43,
-        "y": 0.34,
-        "width": 0.38,
-        "height": 0.11
+        "x": 0.12,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -120,10 +121,10 @@
       "detail": "natural language",
       "lane": "online",
       "position": {
-        "x": 1.95,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.1
+        "x": 1.98,
+        "y": 0.34,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -134,10 +135,10 @@
       "detail": "compatible vector space",
       "lane": "online",
       "position": {
-        "x": 2.41,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.1
+        "x": 2.84,
+        "y": 0.34,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -148,10 +149,10 @@
       "detail": "search index",
       "lane": "online",
       "position": {
-        "x": 2.87,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.1
+        "x": 2.84,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -162,10 +163,10 @@
       "detail": "optional stage",
       "lane": "online",
       "position": {
-        "x": 3.14,
-        "y": 0.78,
-        "width": 0.3,
-        "height": 0.08
+        "x": 1.98,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden",
       "style": "optional"
@@ -177,10 +178,10 @@
       "detail": "top relevant passages",
       "lane": "online",
       "position": {
-        "x": 3.33,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.1
+        "x": 2.42,
+        "y": 0.84,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -191,10 +192,10 @@
       "detail": "assembles question + context",
       "lane": "generation",
       "position": {
-        "x": 3.92,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.08
+        "x": 4.02,
+        "y": 0.34,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -205,10 +206,10 @@
       "detail": "generates response",
       "lane": "generation",
       "position": {
-        "x": 4.38,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.08
+        "x": 4.02,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     },
@@ -219,10 +220,10 @@
       "detail": "optional source references",
       "lane": "generation",
       "position": {
-        "x": 4.84,
-        "y": 0.65,
-        "width": 0.38,
-        "height": 0.08
+        "x": 4.88,
+        "y": 0.68,
+        "width": 0.68,
+        "height": 0.16
       },
       "initial_state": "hidden"
     }
