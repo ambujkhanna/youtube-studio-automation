@@ -61,7 +61,7 @@
           {
             "icon": "🤝",
             "label": "Initialize",
-            "cue": "initializes"
+            "cue": "initialize"
           },
           {
             "icon": "📋",
@@ -71,7 +71,7 @@
           {
             "icon": "🟢",
             "label": "Ready",
-            "cue": "ready"
+            "cue": "negotiate"
           }
         ]
       }
@@ -115,28 +115,27 @@
       "text": "The response can contain an error. The host should surface it or decide whether a safe retry makes sense; it must not pretend the action succeeded.",
       "board": {
         "type": "flow",
-        "title": "TOOL CALL",
-        "packet": "🔹",
+        "title": "TOOL RESPONSE",
         "items": [
           {
-            "icon": "🧠",
-            "label": "Choose",
+            "icon": "📩",
+            "label": "Response",
+            "cue": "response"
+          },
+          {
+            "icon": "🔌",
+            "label": "Client",
             "cue": "client"
           },
           {
-            "icon": "📨",
-            "label": "Request",
-            "cue": "sends"
+            "icon": "🧠",
+            "label": "Host",
+            "cue": "host"
           },
           {
-            "icon": "🛠️",
-            "label": "Execute",
-            "cue": "executes"
-          },
-          {
-            "icon": "📩",
-            "label": "Result/error",
-            "cue": "response"
+            "icon": "📋",
+            "label": "Result",
+            "cue": "result"
           }
         ]
       }

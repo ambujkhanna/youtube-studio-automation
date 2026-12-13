@@ -116,9 +116,9 @@
           "label": "LOCAL STDIO",
           "items": [
             {
-              "text": "Model proposes",
-              "icon": "brain",
-              "cue": "model"
+              "text": "Local process",
+              "icon": "💻",
+              "cue": "local"
             }
           ]
         },
@@ -126,34 +126,11 @@
           "label": "REMOTE HTTP",
           "items": [
             {
-              "text": "App controls",
-              "icon": "lock",
-              "cue": "application"
+              "text": "Network service",
+              "icon": "☁️",
+              "cue": "remote"
             }
           ]
-        },
-        "board": {
-          "type": "compare",
-          "left": {
-            "label": "LOCAL STDIO",
-            "items": [
-              {
-                "text": "Local process",
-                "icon": "💻",
-                "cue": "local"
-              }
-            ]
-          },
-          "right": {
-            "label": "REMOTE HTTP",
-            "items": [
-              {
-                "text": "Network service",
-                "icon": "☁️",
-                "cue": "remote"
-              }
-            ]
-          }
         }
       }
     },

@@ -56,47 +56,24 @@
       "board": {
         "type": "compare",
         "left": {
-          "label": "MCP: TOOLS",
+          "label": "MCP",
           "items": [
             {
-              "text": "Model proposes",
-              "icon": "brain",
-              "cue": "model"
+              "text": "Agent to tools",
+              "icon": "🔌",
+              "cue": "MCP"
             }
           ]
         },
         "right": {
-          "label": "A2A: AGENTS",
+          "label": "A2A",
           "items": [
             {
-              "text": "App controls",
-              "icon": "lock",
-              "cue": "application"
+              "text": "Agent to agent",
+              "icon": "🤝",
+              "cue": "A2A"
             }
           ]
-        },
-        "board": {
-          "type": "compare",
-          "left": {
-            "label": "MCP",
-            "items": [
-              {
-                "text": "Agent to tools",
-                "icon": "🔌",
-                "cue": "MCP"
-              }
-            ]
-          },
-          "right": {
-            "label": "A2A",
-            "items": [
-              {
-                "text": "Agent to agent",
-                "icon": "🤝",
-                "cue": "A2A"
-              }
-            ]
-          }
         }
       }
     },

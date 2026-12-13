@@ -59,9 +59,9 @@
           "label": "AUTHENTICATION",
           "items": [
             {
-              "text": "Model proposes",
-              "icon": "brain",
-              "cue": "model"
+              "text": "Who are you?",
+              "icon": "👤",
+              "cue": "authentication"
             }
           ]
         },
@@ -69,34 +69,11 @@
           "label": "AUTHORIZATION",
           "items": [
             {
-              "text": "App controls",
-              "icon": "lock",
-              "cue": "application"
+              "text": "What may you do?",
+              "icon": "🔐",
+              "cue": "authorization"
             }
           ]
-        },
-        "board": {
-          "type": "compare",
-          "left": {
-            "label": "AUTHENTICATION",
-            "items": [
-              {
-                "text": "Who are you?",
-                "icon": "👤",
-                "cue": "authentication"
-              }
-            ]
-          },
-          "right": {
-            "label": "AUTHORIZATION",
-            "items": [
-              {
-                "text": "What may you do?",
-                "icon": "🔐",
-                "cue": "authorization"
-              }
-            ]
-          }
         }
       }
     },

@@ -54,10 +54,25 @@
       "who": "TEEN",
       "text": "No. A tool is an action the application can ask the server to perform, like creating a calendar event.",
       "board": {
-        "type": "big",
-        "icon": "🛠️",
-        "text": "Tool = perform an action",
-        "cue": "tool"
+        "type": "flow",
+        "title": "THREE PRIMITIVES",
+        "items": [
+          {
+            "icon": "🛠️",
+            "label": "Tools",
+            "cue": "tools"
+          },
+          {
+            "icon": "📄",
+            "label": "Resources",
+            "cue": "resources"
+          },
+          {
+            "icon": "📝",
+            "label": "Prompts",
+            "cue": "prompts"
+          }
+        ]
       }
     },
     {
@@ -80,29 +95,7 @@
     },
     {
       "who": "TEEN",
-      "text": "A prompt is a reusable instruction template. A server might offer a code-review template with placeholders for a file and review style.",
-      "board": {
-        "type": "flow",
-        "title": "THREE PRIMITIVES",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🛠️",
-            "label": "Tool action",
-            "cue": "tool"
-          },
-          {
-            "icon": "📄",
-            "label": "Resource data",
-            "cue": "resource"
-          },
-          {
-            "icon": "📝",
-            "label": "Prompt template",
-            "cue": "prompt"
-          }
-        ]
-      }
+      "text": "A prompt is a reusable instruction template. A server might offer a code-review template with placeholders for a file and review style."
     },
     {
       "who": "DAD",
@@ -125,9 +118,9 @@
           "label": "INFORMATION",
           "items": [
             {
-              "text": "Model proposes",
-              "icon": "brain",
-              "cue": "model"
+              "text": "Read a resource",
+              "icon": "📄",
+              "cue": "information"
             }
           ]
         },
@@ -135,34 +128,11 @@
           "label": "ACTION",
           "items": [
             {
-              "text": "App controls",
-              "icon": "lock",
-              "cue": "application"
+              "text": "Change a record",
+              "icon": "🛠️",
+              "cue": "changing"
             }
           ]
-        },
-        "board": {
-          "type": "compare",
-          "left": {
-            "label": "INFORMATION",
-            "items": [
-              {
-                "text": "Read a resource",
-                "icon": "📄",
-                "cue": "information"
-              }
-            ]
-          },
-          "right": {
-            "label": "ACTION",
-            "items": [
-              {
-                "text": "Change a record",
-                "icon": "🛠️",
-                "cue": "changing"
-              }
-            ]
-          }
         }
       }
     },

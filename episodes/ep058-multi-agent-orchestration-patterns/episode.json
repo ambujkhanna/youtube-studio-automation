@@ -64,55 +64,28 @@
       "board": {
         "type": "flow",
         "title": "SUPERVISOR",
-        "packet": "🔹",
         "items": [
           {
             "icon": "🧭",
-            "label": "Coordinator",
+            "label": "Supervisor",
             "cue": "supervisor"
           },
           {
-            "icon": "🔎",
-            "label": "Research",
-            "cue": "research"
-          },
-          {
-            "icon": "💻",
-            "label": "Coding",
-            "cue": "coding"
+            "icon": "📤",
+            "label": "Assign",
+            "cue": "assigns"
           },
           {
             "icon": "🧪",
-            "label": "Review",
-            "cue": "review"
+            "label": "Check work",
+            "cue": "checks"
+          },
+          {
+            "icon": "📋",
+            "label": "Results",
+            "cue": "results"
           }
-        ],
-        "board": {
-          "type": "flow",
-          "title": "SUPERVISOR",
-          "items": [
-            {
-              "icon": "🧭",
-              "label": "Supervisor",
-              "cue": "supervisor"
-            },
-            {
-              "icon": "📤",
-              "label": "Assign",
-              "cue": "assigns"
-            },
-            {
-              "icon": "🧪",
-              "label": "Check work",
-              "cue": "checks"
-            },
-            {
-              "icon": "📋",
-              "label": "Results",
-              "cue": "results"
-            }
-          ]
-        }
+        ]
       }
     },
     {
