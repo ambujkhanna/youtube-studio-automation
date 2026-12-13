@@ -36,30 +36,11 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An agent calls a calendar tool. Is the model talking straight to the calendar, or is another component in the middle?",
-      "board": {
-        "type": "title",
-        "left": {
-          "icon": "brain",
-          "label": "MODEL"
-        },
-        "right": {
-          "icon": "🗄️",
-          "label": "SERVER"
-        },
-        "mid": "→",
-        "subtitle": "Trace the real boundary"
-      }
+      "text": "An agent calls a calendar tool. Is the model talking straight to the calendar, or is another component in the middle?"
     },
     {
       "who": "TEEN",
-      "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle.",
-      "board": {
-        "type": "big",
-        "icon": "brain",
-        "text": "Host owns orchestration",
-        "cue": "host"
-      }
+      "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle."
     },
     {
       "who": "DAD",
@@ -70,7 +51,7 @@
       "text": "No. The host creates a client for each server connection. The client speaks MCP, tracks protocol state and sends requests to that server.",
       "board": {
         "type": "flow",
-        "title": "THREE COMPONENTS",
+        "title": "MCP BOUNDARIES",
         "packet": "🔹",
         "items": [
           {
@@ -107,31 +88,10 @@
       "who": "TEEN",
       "text": "The model may propose the call, but the host checks policy and user approval. Then the client sends the request and the server validates it.",
       "board": {
-        "type": "flow",
-        "title": "CONTROL AND EXECUTION",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧠",
-            "label": "Propose",
-            "cue": "propose"
-          },
-          {
-            "icon": "🛡️",
-            "label": "Policy",
-            "cue": "policy"
-          },
-          {
-            "icon": "🔌",
-            "label": "MCP call",
-            "cue": "client"
-          },
-          {
-            "icon": "⚙️",
-            "label": "Execute",
-            "cue": "server"
-          }
-        ]
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Host checks. Server validates.",
+        "cue": "host"
       }
     },
     {
