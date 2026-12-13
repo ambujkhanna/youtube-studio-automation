@@ -231,3 +231,10 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Hardened `pipeline/validate_episode.py`: spoken dialogue must be ASCII-safe for the English TTS path, and nested board objects now fail validation. Board artwork, emoji and display symbols remain supported separately.
 - EP050 logs contain three non-fatal weighted word-timing fallbacks (two MCP/prompt lines and the CTA); rendering and QC still passed. This is an alignment fallback, not a special-character crash.
 - Remaining: run the strengthened validator on all 40 via PR CI; render EP049, EP061, EP070 and EP083 in dry-run mode and inspect their actual MP4s. Keep PR #42 draft pending owner review.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
