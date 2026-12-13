@@ -1,3 +1,34 @@
+# AUTHORITATIVE STATUS — 2026-12-13 (supersedes contradictory older snapshots below)
+
+**PR #35 / `feature/visual-storytelling-engine` is NOT output-accepted and must not be merged yet.** CI success means code tests passed only. The current RAG render run #49129595981 must be checked for final status, exact checked-out SHA and artifact before any visual claim.
+
+## Open acceptance gaps — keep open until visibly verified in an MP4
+- [ ] **RAG render review:** inspect the entire current-head MP4 frame-by-frame at phone size; record timestamps and concrete defects.
+- [ ] **Board whitespace:** fill unused space with relevant supporting illustrations, icons or 3D-style assets; avoid empty or diagram-dominated frames.
+- [ ] **Board typography:** enlarge labels/details, keep safe inset from board edges, verify legibility on a phone.
+- [ ] **Diagram layout:** prevent clipping, collisions and text hidden under nodes/connectors; use connected two-row or staged layouts for complex diagrams.
+- [ ] **Progressive construction:** animate connector strokes, box appearance and label writing/reveal; avoid static fully-built diagrams.
+- [ ] **Pan continuity:** retain prior context as horizontal camera pans; no abrupt disappearance or disconnected stages.
+- [ ] **Narration balance:** choose flow/sequence/architecture/data-flow/comparison or another fitting visual grammar; visuals must explain narration, not replace it.
+- [ ] **Dialogue captions (separate from board text):** demonstrate larger, expressive font/style/weight, phrase grouping and meaningful keyword emphasis in actual MP4.
+- [ ] **Narration synchronization:** verify captions, board events, diagram construction and pans align with spoken explanation.
+- [ ] **Technical correctness:** validate every RAG stage, node, connector and narrated claim.
+- [ ] **Tokenization example:** render and inspect independently after RAG review; do not infer acceptance from RAG.
+- [ ] **16:9 long-form sample:** inspect actual rendered captions and teaching-board collision; code tests alone are insufficient.
+- [ ] **Scene QC:** ensure missing/failed visual scenes produce actionable QC failures/warnings rather than silently disappearing.
+- [ ] **Kaggle asset generation:** investigate why new episodes were not sent/generated; reference run #49123290120.
+- [ ] **Professional channel depth:** complete engineering-depth rubric, source/claim checks and detailed-video pilot.
+
+## Status rules
+- **Completed/verified:** only with code/test evidence or inspected output appropriate to the item.
+- **Implemented, not output-validated:** code exists and tests pass, but rendered MP4 has not demonstrated acceptance.
+- **Not implemented / open:** no verified implementation or known gap remains.
+- Never mark an output requirement complete from a green CI run. Keep every item above open until evidence is recorded.
+- Continue on this single visual branch/PR #35. PRs #38/#41 are consolidated historical sources, not parallel active tracks.
+- Do not merge, publish, upload or change production settings without explicit owner approval.
+
+---
+
 # To-do list (owner + Claude)
 
 ## Current priority snapshot — 2026-12-13 (21:15 IST / 15:45 UTC)
