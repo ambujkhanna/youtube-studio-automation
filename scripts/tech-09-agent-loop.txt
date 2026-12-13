@@ -1,0 +1,19 @@
+TITLE: The AI Agent Loop: Plan, Act, Observe, Repeat 🔁
+COVER: AGENT LOOP
+HASHTAGS: #AI #AIAgents #AgenticAI #AIEngineering
+DESCRIPTION: See the control loop that lets an AI agent work through multi-step tasks.
+TAGS: AI agent loop, plan act observe, agentic workflow
+TITLE_BOARD: 🔁 Plan → Act → Observe
+---
+DAD: What makes an AI agent different from a chatbot that answers once?
+TEEN: An agent can run a loop. It interprets a goal, chooses an action, observes the result and decides what to do next. | 🔁 Agent control loop
+DAD: What happens during planning?
+TEEN: The model breaks the goal into steps or selects the next useful action, based on the current context. | 🧠 Plan next step
+DAD: Then it acts?
+TEEN: The application executes an approved tool call, such as searching a database or reading a file. | 🛠️ Execute tool
+DAD: Does the agent assume the action worked?
+TEEN: It should inspect the tool result. That observation updates the context before the next decision. | 👀 Observe result
+DAD: When does the loop stop?
+TEEN: When the goal is complete, a limit is reached, or the system needs human input. Good agents also handle errors and retries.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
