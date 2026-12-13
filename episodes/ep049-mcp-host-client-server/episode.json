@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "Who actually talks to the server?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
