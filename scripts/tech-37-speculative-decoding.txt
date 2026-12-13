@@ -3,7 +3,7 @@ COVER: SPECULATIVE DECODING
 HASHTAGS: #AI #LLM #Inference #SpeculativeDecoding
 DESCRIPTION: See how speculative decoding can accelerate generation while preserving target-model output behaviour.
 TAGS: speculative decoding, draft model, target model, LLM inference
-TITLE_BOARD: 🚀 Draft tokens → Verify in parallel
+TITLE_BOARD: 🚀 Draft -> ✅ Verify
 ---
 DAD: Can a smaller AI help a bigger model answer faster without replacing it?
 TEEN: Speculative decoding uses a fast draft model to propose several tokens, then the larger target model checks those proposals. | 🚀 Draft and verify

@@ -3,7 +3,7 @@ COVER: OPEN WEIGHTS vs OSS
 HASHTAGS: #AI #OpenSourceAI #OpenWeights #LLM
 DESCRIPTION: Understand what model weights reveal and what an open-source AI release may still omit.
 TAGS: open weights, open source AI, model license, AI transparency
-TITLE_BOARD: 📦 Weights + Code + Data + License
+TITLE_BOARD: 📦 Weights -> 📚 Open Source
 ---
 DAD: A company says its AI model is open. Does that mean everything is available?
 TEEN: Not necessarily. Open weights means the trained parameter files can be downloaded under stated terms. | 📦 Model weights

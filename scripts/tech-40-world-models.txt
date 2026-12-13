@@ -3,7 +3,7 @@ COVER: WORLD MODELS
 HASHTAGS: #AI #WorldModels #Robotics #AIResearch
 DESCRIPTION: Explore world models and why physical AI needs more than generating realistic images.
 TAGS: world models, physical AI, robotics, predictive models, embodied AI
-TITLE_BOARD: 🌍 Observe → Predict → Plan → Act
+TITLE_BOARD: 🌍 World Model -> 🤖 Robot
 ---
 DAD: Language models predict the next word. What if AI had to predict what happens in the physical world?
 TEEN: That's the idea behind world models. They learn patterns of how an environment changes and how actions may affect it. | 🌍 Model the world

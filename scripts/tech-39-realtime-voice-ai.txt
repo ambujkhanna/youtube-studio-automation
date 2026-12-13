@@ -3,7 +3,7 @@ COVER: VOICE AI PIPELINE
 HASHTAGS: #AI #VoiceAI #SpeechAI #RealtimeAI
 DESCRIPTION: Follow the streaming architecture behind conversational voice assistants.
 TAGS: real time voice AI, ASR, speech to text, TTS, audio streaming
-TITLE_BOARD: 🎙️ Audio → ASR → LLM → TTS
+TITLE_BOARD: 🎙️ Audio -> 🔊 Voice
 ---
 DAD: How can a voice assistant listen and reply without making you wait for a long pause?
 TEEN: A real-time voice pipeline streams audio through several stages instead of waiting for the entire conversation to finish. | 🎙️ Audio stream
