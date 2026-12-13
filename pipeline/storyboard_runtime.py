@@ -80,11 +80,16 @@ def load_for_episode(episode):
     slug = re.sub(r"^(ep\d+[-_])", "", slug)
     if slug.startswith("s-"):
         slug = slug[2:]
-    candidates = [explicit] if explicit else []
+    # Explicit selection is an intentional override. Automatic discovery must
+    # be identity-scoped: never attach the generic RAG architecture to every
+    # script whose title or content happens to mention RAG.
+    candidates = [(explicit, True)] if explicit else []
     if slug:
-        candidates.append(os.path.join("storyboards", slug + ".json"))
-    candidates.append(os.path.join("storyboards", "rag-architecture.json"))
-    for candidate in candidates:
+        candidates.append((os.path.join("storyboards", slug + ".json"), False))
+    if slug == "what-is-rag":
+        candidates.append((os.path.join("storyboards", "rag-architecture.json"), False))
+    identities = {episode.get("id"), episode.get("slug"), slug}
+    for candidate, is_explicit in candidates:
         if not candidate:
             continue
         path = candidate if os.path.isabs(candidate) else os.path.join(repo_root, candidate)
@@ -95,7 +100,7 @@ def load_for_episode(episode):
         errors = validate(data)
         if errors:
             raise ValueError("invalid storyboard: " + "; ".join(errors))
-        if data.get("episode_id") in (episode.get("id"), episode.get("slug"), slug, "what-is-rag"):
+        if is_explicit or data.get("episode_id") in identities:
             return data
     return None
 
