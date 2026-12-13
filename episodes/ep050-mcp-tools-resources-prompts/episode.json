@@ -2,9 +2,9 @@
   "id": "ep050",
   "slug": "mcp-tools-resources-prompts",
   "status": "ready",
-  "title": "MCP Tools, Resources and Prompts Explained",
-  "cover_text": "3 MCP TYPES",
-  "description": "Learn the difference between actions, information and reusable prompt templates in MCP servers.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "title": "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+  "cover_text": "MCP PRIMITIVES TOOL CALLS",
+  "description": "A professional engineering deep dive: mcp primitives: tool calls, resource reads and prompt templates.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
     "#AIEngineering",
@@ -12,9 +12,10 @@
     "#Shorts"
   ],
   "tags": [
-    "MCP tools resources prompts",
-    "MCP primitives explained",
-    "Model Context Protocol"
+    "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+    "AI engineering",
+    "MCP",
+    "AI agents"
   ],
   "voices": {
     "DAD": [
@@ -35,102 +36,95 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An MCP server can expose tools, resources and prompts. Are those three names for the same thing?",
+      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?",
       "board": {
         "type": "title",
         "left": {
           "icon": "🛠️",
-          "label": "WRENCH"
+          "label": "TOOL"
         },
         "right": {
-          "icon": "book",
-          "label": "BOOK"
+          "icon": "📄",
+          "label": "DATA"
         },
         "mid": "→",
-        "subtitle": "Three different primitives"
+        "subtitle": "Three primitives, different jobs"
       }
     },
     {
       "who": "TEEN",
-      "text": "They serve different purposes: tools let the host request actions, resources provide readable information, and prompts supply reusable instruction templates.",
+      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it.",
+      "board": {
+        "type": "big",
+        "icon": "🛠️",
+        "text": "Tool = callable operation",
+        "cue": "tool"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How is a resource different from a tool that reads a file?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A resource is addressable information the client can read through a URI. Discovery and reading resources are separate from executing tools.",
       "board": {
         "type": "flow",
-        "title": "THREE PRIMITIVES",
+        "title": "RESOURCE READ",
+        "packet": "🔹",
         "items": [
           {
-            "icon": "🛠️",
-            "label": "Tools",
-            "cue": "tools"
+            "icon": "🔎",
+            "label": "List",
+            "cue": "resource"
+          },
+          {
+            "icon": "🔗",
+            "label": "URI",
+            "cue": "URI"
           },
           {
             "icon": "📄",
-            "label": "Resources",
-            "cue": "resources"
-          },
-          {
-            "icon": "📝",
-            "label": "Prompts",
-            "cue": "prompts"
+            "label": "Read",
+            "cue": "read"
           }
         ]
       }
     },
     {
       "who": "DAD",
-      "text": "Then what is a resource?"
+      "text": "And prompts are not just saved resources?"
     },
     {
       "who": "TEEN",
-      "text": "A resource is information the client can read, such as a document, a project file or a database record.",
-      "board": {
-        "type": "big",
-        "icon": "📄",
-        "text": "Resource = read information",
-        "cue": "resource"
-      }
+      "text": "A prompt is a reusable message template. The client requests it with arguments, and the server returns structured messages for a model interaction."
     },
     {
       "who": "DAD",
-      "text": "And a prompt?"
+      "text": "Can we see all three in one database example?"
     },
     {
       "who": "TEEN",
-      "text": "A prompt is a reusable instruction template. A server might offer a code-review template with placeholders for a file and review style."
-    },
-    {
-      "who": "DAD",
-      "text": "Could a database server provide all three?"
-    },
-    {
-      "who": "TEEN",
-      "text": "Yes. It could expose a query tool, schema documentation as a resource, and a reusable SQL-review prompt. Each has a different job."
-    },
-    {
-      "who": "DAD",
-      "text": "Why keep them separate?"
-    },
-    {
-      "who": "TEEN",
-      "text": "It makes permissions clearer. Reading information is not the same risk as changing a record, and a prompt template should not silently execute an action.",
+      "text": "tools/list discovers query tools, resources/read fetches a schema URI, and prompts/get retrieves a SQL-review template.",
       "board": {
         "type": "compare",
         "left": {
-          "label": "INFORMATION",
+          "label": "READ DATA",
           "items": [
             {
-              "text": "Read a resource",
+              "text": "resources/read",
               "icon": "📄",
-              "cue": "information"
+              "cue": "resources"
             }
           ]
         },
         "right": {
-          "label": "ACTION",
+          "label": "CALL ACTION",
           "items": [
             {
-              "text": "Change a record",
+              "text": "tools/call",
               "icon": "🛠️",
-              "cue": "changing"
+              "cue": "tools"
             }
           ]
         }
@@ -138,11 +132,19 @@
     },
     {
       "who": "DAD",
-      "text": "What should we explain next? Drop a topic in the comments!"
+      "text": "Does listing a tool mean the model can execute it automatically?"
     },
     {
       "who": "TEEN",
-      "text": "Subscribe to AI Nation Studio. Next time you inspect an MCP server, ask: action, information or instruction?"
+      "text": "No. Discovery only describes a capability and its arguments. The host still validates input, applies policy and decides whether consent is required."
+    },
+    {
+      "who": "DAD",
+      "text": "Why does this separation matter in production?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It enables different caching, access and approval rules for data reads, actions and templates. Subscribe to AInation Studio for more."
     }
   ]
 }
