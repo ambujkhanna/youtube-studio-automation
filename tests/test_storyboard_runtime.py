@@ -100,6 +100,15 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_pan_view_actions_validate_virtual_canvas_bounds(self):
   d=copy.deepcopy(self.data); d["actions"].append({"id":"bad_pan","line_id":"L08","cue":"query","type":"pan_view","payload":{"x":99},"order":999})
   self.assertTrue(any("pan_view x is outside" in e for e in storyboard_runtime.validate(d)))
+ def test_progressive_drawing_starts_empty_and_finishes(self):
+  self.assertEqual(storyboard_runtime.reveal_progress(-0.1,.6),0.0)
+  self.assertEqual(storyboard_runtime.reveal_progress(0,.6),0.0)
+  self.assertAlmostEqual(storyboard_runtime.reveal_progress(.3,.6),.5)
+  self.assertEqual(storyboard_runtime.reveal_progress(.7,.6),1.0)
+ def test_typewriter_reveals_a_label_in_order(self):
+  self.assertEqual(storyboard_runtime.typewriter_text("RETRIEVER",0,.6),"")
+  self.assertEqual(storyboard_runtime.typewriter_text("RETRIEVER",.3,.6),"RETR")
+  self.assertEqual(storyboard_runtime.typewriter_text("RETRIEVER",.6,.6),"RETRIEVER")
  def test_packet_position_expires_after_flight(self):
   self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
   self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
