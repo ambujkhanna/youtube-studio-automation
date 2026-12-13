@@ -87,3 +87,11 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 ## 2026-12-13 — Additional script-format check
 - [x] Confirmed all 40 opening boards use the custom converter's supported ASCII `->` delimiter.
 - [ ] Run `python pipeline/script2episode.py scripts/tech-*.txt --check` one file at a time in a local checkout or CI; the CLI accepts one script path per invocation.
+
+
+## 2026-12-13 — PR #42 handoff
+- [ ] Review draft PR #42: https://github.com/ambujkhanna/youtube-studio-automation/pull/42
+- [ ] Run the actual custom-script parser on all 40 files (one invocation per file).
+- [ ] Fact-check technical details, especially evolving WebMCP support/status and model/inference claims.
+- [ ] Render samples in dry-run mode and inspect actual video visuals before approval.
+- [ ] Keep PR #42 draft; owner review required before merge.
