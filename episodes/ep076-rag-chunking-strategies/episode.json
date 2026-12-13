@@ -60,7 +60,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It cuts text at a token limit, sometimes with overlap so neighbouring chunks share a little context.",
+      "text": "Fixed-size chunking cuts text at a token limit, sometimes with overlap so neighbouring chunks share a little context.",
       "board": {
         "type": "flow",
         "title": "FIXED CHUNKING",
@@ -84,7 +84,7 @@
     },
     {
       "who": "TEEN",
-      "text": "It tries to keep related ideas together. Structure-aware chunking follows headings, paragraphs, tables or code blocks instead of cutting blindly.",
+      "text": "Semantic chunking tries to keep related ideas together. Structure-aware chunking follows headings, paragraphs, tables or code blocks instead of cutting blindly.",
       "board": {
         "type": "compare",
         "left": {
