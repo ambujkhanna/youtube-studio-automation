@@ -8,7 +8,7 @@
 
 ## Executive status
 
-The storyboard/runtime prototype is implemented and its CI checks passed. The feature is **not output-accepted**: no current-head render-only RAG or tokenization video has been reviewed and approved. There is also a confirmed long-form ASS style override defect, and the requested expressive caption treatment is only partially implemented.
+The storyboard/runtime prototype is implemented and its CI checks passed. The feature is **not output-accepted**: no current-head render-only RAG or tokenization video has been reviewed and approved. The long-form ASS style override defect has been fixed with regression coverage; CI and rendered-output acceptance remain pending. The requested expressive caption treatment is only partially implemented.
 
 **CI evidence:** visual-engine run `49069774871`, planner run `49069774874`, tests run `49069774870`. These prove tested code paths only, not video quality.
 
@@ -35,9 +35,9 @@ No current-head RAG or tokenization render is established as visually accepted. 
 
 ### P0 — Confirmed long-form caption bug
 
-- [ ] Fix the `LONG` override in `pipeline/finish.py`.
-- [ ] Add a regression test proving the generated ASS style, size and margins change for long-form.
-- [ ] Render a 16:9 sample and verify caption/teaching-board collision.
+- [x] Fix the `LONG` override in `pipeline/finish.py` (2026-12-13).
+- [x] Add regression coverage for generated ASS font size, outline/shadow and margins.
+- [ ] Render a 16:9 sample and verify caption/teaching-board collision (CI/MP4 review pending).
 
 **Defect:** base style is `Cap,M PLUS U Bold,96`, while the long-form replacement searches for `Cap,M PLUS U SemiBold,70`. The margin replacement also does not match the base values. The replacements therefore do not apply; long-form can retain Shorts styling.
 
