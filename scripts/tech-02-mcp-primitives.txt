@@ -1,0 +1,19 @@
+TITLE: MCP Tools vs Resources vs Prompts: The Difference 🧰
+COVER: MCP PRIMITIVES
+HASHTAGS: #AI #MCP #AIAgents #DeveloperTools
+DESCRIPTION: Understand the three core MCP server capabilities and when each one is useful.
+TAGS: MCP tools, MCP resources, MCP prompts, Model Context Protocol
+TITLE_BOARD: 🧰 Tools | Resources | Prompts
+---
+DAD: MCP servers can expose tools, resources and prompts. Aren't they all just data?
+TEEN: No. They serve different purposes: tools let an agent request an action, resources provide information, and prompts offer reusable instructions. | 🧰 Three MCP primitives
+DAD: Give me a tool example.
+TEEN: A database server could expose a query tool. The model proposes arguments, and the server executes the operation under its rules. | ⚙️ Tool call
+DAD: What would a resource look like?
+TEEN: A file, document or database record that the client can read as context, rather than asking the server to perform an action. | 📄 Readable resource
+DAD: And prompts?
+TEEN: A server might publish a reusable template for reviewing code or summarising a report. The host can present it to the user. | 📝 Prompt template
+DAD: So choosing the right primitive matters?
+TEEN: Yes. Keep actions, information and reusable instructions distinct. That makes integrations easier to understand and govern.
+DAD: What should we explain next? Drop a topic in the comment section!
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!
