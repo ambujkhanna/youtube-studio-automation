@@ -6,9 +6,9 @@ TAGS: AI agent sandbox, least privilege, agent security, execution isolation
 TITLE_BOARD: 🧱 Agent → Sandbox → Limited tools
 ---
 DAD: What if an AI coding agent runs a command that damages the computer?
-TEEN: That's why execution should be contained. A sandbox limits what the agent can access and change. | 🧱 Isolated environment
+TEEN: That's why execution should be contained. A sandbox limits what the agent can access and change. | 🧱 Sandbox boundary
 DAD: What does a sandbox restrict?
-TEEN: It can limit filesystem paths, network access, available commands, CPU time and credentials. The exact controls depend on the runtime. | 🚧 Resource boundaries
+TEEN: It can limit filesystem paths, network access, available commands, CPU time and credentials. The exact controls depend on the runtime. | 🚧 Filesystem and network
 DAD: Is a sandbox enough by itself?
 TEEN: No. Also use least-privilege credentials, narrow tool permissions, output validation and human approval for sensitive actions.
 DAD: What if the agent needs a real database?

@@ -12,7 +12,7 @@ TEEN: A span represents one operation with timing and attributes. Nested spans c
 DAD: What should we record?
 TEEN: Record model and tool names, durations, status, retries and safe identifiers. Avoid logging secrets or unnecessary personal data.
 DAD: Can traces show why an agent was slow?
-TEEN: They help locate time spent waiting on a model, database, browser or remote service. | ⏱️ Latency breakdown
+TEEN: They help locate time spent waiting on a model, database, browser or remote service. | 🕒 Waiting time
 DAD: Is logging the same as tracing?
 TEEN: No. Logs describe events; traces connect operations across a workflow. Metrics show patterns across many runs.
 DAD: What should we explain next? Drop a topic in the comment section!

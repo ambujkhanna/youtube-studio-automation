@@ -8,7 +8,7 @@ TITLE_BOARD: 📚 Ingest → Index → Retrieve → Generate
 DAD: We covered RAG basics. What does a real RAG pipeline actually contain?
 TEEN: It has two paths. Offline indexing prepares knowledge, while the online path retrieves relevant context for each question. | 🧭 Two RAG paths
 DAD: What happens during indexing?
-TEEN: Documents are parsed, cleaned, split into chunks, converted into embeddings and stored with metadata in a searchable index. | 📥 Document ingestion
+TEEN: Documents are parsed, cleaned, split into chunks, converted into embeddings and stored with metadata in a searchable index. | 📄 Documents parsed
 DAD: And when a user asks a question?
 TEEN: The query is embedded or searched lexically, candidates are retrieved, then often reranked before context is assembled. | 🔎 Retrieval and reranking
 DAD: Does the language model search the database itself?
