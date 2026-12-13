@@ -630,7 +630,9 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Fixed `pipeline/playlist_plan.py`: removed a second raw-keyword classifier that overrode `classify_topics()` and bypassed the Samsung Galaxy / Microsoft Rewards brand-phrase exclusions. The existing regression test had failed on Microsoft Rewards.
 - [x] Repaired the corrupted analytics workflow step label to `Build review-only topic and language playlist plan`.
 - [x] Verified the `radar.py` merge retained the `pricing` finance exclusion, input normalization, strict channel-fit gate and Shorts-first ordering.
-- [ ] Fresh CI after the repair commits is pending; do not treat the earlier failed run (49070683638) as a passing validation.
+- [x] Fresh GitHub Actions analytics workflow passed: run 49070833047 on code commit `b531ef69bcc3bbfd143767b0b0dc5a10784b911f`. Unit tests, read-only analytics collection, growth brief enrichment, Reach Basic collector step and review-only playlist-plan generation all completed successfully. This is a code-tested revision; later commits were documentation-only.
+- [x] Inspected artifact `youtube-analytics-111`: 133 playlist-assignment rows across 56 unique titles; 4 titles remain in manual topic review. “Redeem Code in Microsoft Rewards” has only its English-language assignment plus manual topic review, with no erroneous “AI Coding & Building” assignment.
+- The earlier failed run (49070683638) is superseded by the successful run above; it exposed the duplicate classifier override.
 - [ ] Regenerate `playlist_plan.csv` from a fresh analytics run before considering any playlist action; the previous artifact may contain the false-positive assignments.
 - [ ] Owner-only render-only validation, Reach Basic API enablement and audience/publish-date reviews remain outstanding.
 - No PR merge, live playlist change, publishing change, upload credential change or episode-state mutation was performed by this repair.
