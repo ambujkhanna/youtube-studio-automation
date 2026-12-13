@@ -3,7 +3,7 @@
 **Review date:** 2026-12-13  
 **Branch:** `feature/visual-storytelling-engine`  
 **PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35)  
-**Reviewed head:** `53c5ac0a2ffe7102b5925b4d8ea81ebbc79dc6e5`  
+**Reviewed head:** `53c5ac0a2ffe7102b5925b4d8ea81ebbc79dc6e5` (audit snapshot; subsequent documentation-only commits update this checklist).  
 **Branch comparison at review:** 257 commits ahead / 1 behind `main`. PR open, draft, not merged.
 
 ## Executive status
@@ -54,7 +54,7 @@ Current behaviour groups captions into short chunks, highlights the active word 
 ### P1 — Storyboard contract and runtime alignment
 
 - [ ] Decide which additional actions are genuinely needed: progressive stroke drawing, object movement/transformation, comparison, branching and richer annotations.
-- [ ] Align `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` with runtime actions. Runtime accepts `hide_object`, `hide_connector` and `pan_view`; the contract action list does not document all of them.
+- [x] Align `docs/AINATION_STORYBOARD_CONTRACT_V0.1.md` with runtime actions: documented `hide_object`, `hide_connector` and `pan_view`, including their effects/payloads (2026-12-13).
 - [ ] Make scene/render failures visible as QC failures or actionable warnings.
 - [ ] Add regression tests so missing scene frames cannot be silently accepted.
 
