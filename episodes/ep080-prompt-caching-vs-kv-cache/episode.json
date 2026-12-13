@@ -1,0 +1,148 @@
+{
+  "id": "ep080",
+  "slug": "prompt-caching-vs-kv-cache",
+  "status": "ready",
+  "title": "Prompt Caching vs KV Cache: What Gets Reused?",
+  "cover_text": "CACHE THE PREFIX",
+  "description": "Understand how prompt-prefix caching can reuse attention states across requests and how the KV cache supports token generation.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "prompt caching vs KV cache",
+    "LLM inference caching",
+    "attention key value cache"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does caching mean the model remembers your chat?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An AI app sends the same long instructions with every request. Can it avoid processing that prefix from scratch?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📜",
+          "label": "📜"
+        },
+        "right": {
+          "icon": "⚡",
+          "label": "⚡"
+        },
+        "mid": "→",
+        "subtitle": "Reuse computation, not memory"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Prompt caching can reuse computation for an identical prefix across requests, depending on the model provider and cache rules."
+    },
+    {
+      "who": "DAD",
+      "text": "What exactly is being reused?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The system can reuse attention key and value states for the cached prefix. That reduces repeated prefill work and may lower latency or input cost.",
+      "board": {
+        "type": "flow",
+        "title": "PREFIX CACHE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📜",
+            "label": "Shared prefix",
+            "cue": "prefix"
+          },
+          {
+            "icon": "🧠",
+            "label": "KV states",
+            "cue": "states"
+          },
+          {
+            "icon": "♻️",
+            "label": "Reuse",
+            "cue": "reuse"
+          },
+          {
+            "icon": "➕",
+            "label": "New suffix",
+            "cue": "suffix"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Is that the same as the KV cache during generation?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Related, but not identical in use. A normal KV cache stores prior token states within a generation; prompt caching reuses a prefix across eligible requests."
+    },
+    {
+      "who": "DAD",
+      "text": "Does it remember personal details between chats?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It is a performance optimisation, not conversational memory. Cache keys, prefix matching, expiry and privacy rules determine whether reuse is possible.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "PROMPT CACHE",
+          "items": [
+            {
+              "text": "Reuse prefix",
+              "icon": "🧠",
+              "cue": "prefix"
+            }
+          ]
+        },
+        "right": {
+          "label": "KV CACHE",
+          "items": [
+            {
+              "text": "Store prior tokens",
+              "icon": "⚡",
+              "cue": "tokens"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should developers avoid?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Don't assume every request hits the cache. Keep stable prefixes, check provider rules and measure cache hits, latency and actual cost."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you hear prompt caching, remember: it reuses computation, not your memories."
+    }
+  ]
+}

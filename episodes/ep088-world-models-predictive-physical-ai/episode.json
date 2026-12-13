@@ -1,0 +1,131 @@
+{
+  "id": "ep088",
+  "slug": "world-models-predictive-physical-ai",
+  "status": "ready",
+  "title": "World Models: How AI Predicts What Happens Next",
+  "cover_text": "PREDICT THE WORLD",
+  "description": "Explore how world models predict environment changes and action consequences, and why realistic video alone is not enough for robotics.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "world models AI",
+    "physical AI robotics",
+    "predictive environment models"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Can AI predict what happens after a robot moves?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A language model predicts the next word. What would an AI need to predict what happens in the physical world?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🌍",
+          "label": "🌍"
+        },
+        "right": {
+          "icon": "🤖",
+          "label": "🤖"
+        },
+        "mid": "→",
+        "subtitle": "Predict states and action outcomes"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A world model learns patterns of how an environment changes. It predicts possible future states, including what may happen after an action."
+    },
+    {
+      "who": "DAD",
+      "text": "How could a robot use that?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It observes a scene, predicts what might happen if it moves an object, then compares possible actions before choosing one.",
+      "board": {
+        "type": "flow",
+        "title": "PREDICTIVE CONTROL",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "👀",
+            "label": "Observe",
+            "cue": "observes"
+          },
+          {
+            "icon": "🔮",
+            "label": "Predict",
+            "cue": "predicts"
+          },
+          {
+            "icon": "⚖️",
+            "label": "Compare",
+            "cue": "compares"
+          },
+          {
+            "icon": "🦾",
+            "label": "Act",
+            "cue": "action"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Isn't that just generating a realistic video?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. A video can look realistic but ignore consistent space, time or physics. A useful world model must predict how actions change the environment."
+    },
+    {
+      "who": "DAD",
+      "text": "Can a prediction guarantee a safe robot action?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Predictions can be wrong. Robots still need sensors, control systems, safety limits and real-world testing.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Prediction is not a safety guarantee",
+        "cue": "prediction"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why is this research important?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It connects AI with simulation, robotics and embodied intelligence, where systems must understand changing environments rather than only generate text or images."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you see an AI-generated world, ask whether it can predict what happens when something moves."
+    }
+  ]
+}

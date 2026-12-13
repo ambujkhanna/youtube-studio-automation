@@ -1,0 +1,131 @@
+{
+  "id": "ep082",
+  "slug": "mixture-of-experts-sparse-routing",
+  "status": "ready",
+  "title": "Mixture of Experts: How a Model Activates Selected Experts",
+  "cover_text": "ROUTE TO EXPERTS",
+  "description": "Understand sparse expert routing: a router selects top experts per token, combines their outputs and introduces communication trade-offs.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "mixture of experts explained",
+    "MoE router top k",
+    "sparse activation LLM"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can a huge model use only part of its network?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A model has many expert networks. Does it activate every expert for every token?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🎛️",
+          "label": "🎛️"
+        },
+        "right": {
+          "icon": "🧠",
+          "label": "🧠"
+        },
+        "mid": "→",
+        "subtitle": "Sparse expert routing"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "In a Mixture of Experts model, a router scores experts and selects a small top set for each token. Only those experts process that token."
+    },
+    {
+      "who": "DAD",
+      "text": "What does an expert actually do?"
+    },
+    {
+      "who": "TEEN",
+      "text": "An expert is usually a feed-forward neural network block. The selected experts process the token representation and send their outputs back.",
+      "board": {
+        "type": "flow",
+        "title": "MOE ROUTING",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📝",
+            "label": "Token",
+            "cue": "token"
+          },
+          {
+            "icon": "🎛️",
+            "label": "Router",
+            "cue": "router"
+          },
+          {
+            "icon": "🧠",
+            "label": "Top experts",
+            "cue": "experts"
+          },
+          {
+            "icon": "➕",
+            "label": "Combine",
+            "cue": "combine"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does that mean the model is small?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Total parameter count can be large, even when only a subset is active for each token. Active parameters and total parameters are different."
+    },
+    {
+      "who": "DAD",
+      "text": "Why is this difficult to serve?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Experts may live on different devices. Routing can cause communication traffic and uneven workloads, so balancing experts is an engineering challenge.",
+      "board": {
+        "type": "big",
+        "icon": "⚖️",
+        "text": "Sparse compute, complex serving",
+        "cue": "serving"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the main benefit?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Sparse activation can increase model capacity without running every expert each time, but memory and communication still matter."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you hear a model is MoE, remember the router chooses which experts activate."
+    }
+  ]
+}

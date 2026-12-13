@@ -1,0 +1,148 @@
+{
+  "id": "ep081",
+  "slug": "reasoning-models-test-time-compute",
+  "status": "ready",
+  "title": "Reasoning Models: Spending More Compute at Answer Time",
+  "cover_text": "THINKING COSTS",
+  "description": "Learn how test-time compute lets reasoning models spend extra inference effort on difficult tasks, with trade-offs in latency and cost.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "reasoning models",
+    "test time compute",
+    "LLM inference reasoning"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does more thinking always mean a better answer?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Some AI models take longer to solve a maths problem. Are they training themselves again while answering?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧮",
+          "label": "🧮"
+        },
+        "right": {
+          "icon": "💡",
+          "label": "💡"
+        },
+        "mid": "→",
+        "subtitle": "Extra compute at inference time"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Training changes model parameters. Test-time compute uses additional computation during a request to explore or verify a solution."
+    },
+    {
+      "who": "DAD",
+      "text": "What might the extra computation do?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A reasoning system may generate intermediate candidates, check constraints, compare approaches or use tools before selecting a final answer.",
+      "board": {
+        "type": "flow",
+        "title": "REASONING AT INFERENCE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧩",
+            "label": "Explore",
+            "cue": "explore"
+          },
+          {
+            "icon": "🔎",
+            "label": "Check",
+            "cue": "check"
+          },
+          {
+            "icon": "⚖️",
+            "label": "Compare",
+            "cue": "compare"
+          },
+          {
+            "icon": "💡",
+            "label": "Answer",
+            "cue": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why does that help with hard tasks?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Maths, coding and planning can require several dependent steps. Extra compute gives the system more opportunities to test a candidate before responding."
+    },
+    {
+      "who": "DAD",
+      "text": "Should we always choose the deepest reasoning mode?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It can increase latency and cost, and it can still fail. A simple lookup may not benefit from extra computation.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "LIGHT TASK",
+          "items": [
+            {
+              "text": "Fast response",
+              "icon": "🧠",
+              "cue": "simple"
+            }
+          ]
+        },
+        "right": {
+          "label": "HARD TASK",
+          "items": [
+            {
+              "text": "More compute",
+              "icon": "⚡",
+              "cue": "hard"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How should an application choose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Route by task difficulty, deadline and budget, then evaluate accuracy and cost on real examples. More tokens are useful only when they improve outcomes."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a model takes longer, ask whether the extra compute improved the result."
+    }
+  ]
+}

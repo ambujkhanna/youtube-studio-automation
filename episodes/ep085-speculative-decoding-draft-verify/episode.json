@@ -1,0 +1,131 @@
+{
+  "id": "ep085",
+  "slug": "speculative-decoding-draft-verify",
+  "status": "ready",
+  "title": "Speculative Decoding: A Small Model Helps a Large One",
+  "cover_text": "DRAFT + VERIFY",
+  "description": "Learn how speculative decoding uses a draft model to propose tokens and a target model to verify them while preserving its output distribution.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "speculative decoding explained",
+    "draft model target model",
+    "LLM inference speed"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Can a small model speed up a large one?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Can a small AI help a much larger model generate text faster without replacing it?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🚀",
+          "label": "🚀"
+        },
+        "right": {
+          "icon": "✅",
+          "label": "✅"
+        },
+        "mid": "→",
+        "subtitle": "Draft tokens, then verify"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Speculative decoding uses a fast draft model to propose several next tokens. The larger target model checks those proposals."
+    },
+    {
+      "who": "DAD",
+      "text": "Why might that be faster?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The target model can verify a block of proposed tokens in one pass, instead of generating every token sequentially.",
+      "board": {
+        "type": "flow",
+        "title": "SPECULATIVE DECODING",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🤖",
+            "label": "Draft model",
+            "cue": "draft"
+          },
+          {
+            "icon": "📝",
+            "label": "Propose tokens",
+            "cue": "propose"
+          },
+          {
+            "icon": "🧠",
+            "label": "Target verifies",
+            "cue": "target"
+          },
+          {
+            "icon": "✅",
+            "label": "Accept tokens",
+            "cue": "accept"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does the large model accept every suggestion?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It accepts a compatible prefix and handles rejected proposals using the decoding algorithm. Correct implementations preserve the target model's output distribution."
+    },
+    {
+      "who": "DAD",
+      "text": "Will every model pair get a speed boost?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. The draft must agree often enough, and verification overhead must be worthwhile. Poor agreement can erase the speed gain.",
+      "board": {
+        "type": "big",
+        "icon": "📊",
+        "text": "Acceptance rate matters",
+        "cue": "acceptance"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should engineers measure?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Compare tokens per second, end-to-end latency, acceptance rate and memory on the real model pair and workload."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a large model generates quickly, remember a smaller model may have drafted its tokens."
+    }
+  ]
+}

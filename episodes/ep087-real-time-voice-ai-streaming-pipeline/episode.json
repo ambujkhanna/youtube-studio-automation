@@ -1,0 +1,152 @@
+{
+  "id": "ep087",
+  "slug": "real-time-voice-ai-streaming-pipeline",
+  "status": "ready",
+  "title": "Real-Time Voice AI: Streaming Audio, Turns and Interruptions",
+  "cover_text": "VOICE IN REAL TIME",
+  "description": "Follow the streaming voice pipeline from audio input through speech recognition and model response to generated audio, including turn-taking and interruption.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "real time voice AI",
+    "streaming speech recognition",
+    "voice AI pipeline"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can voice AI reply before you finish waiting?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A voice assistant can answer almost instantly. Does it wait until I finish speaking before doing anything?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🎙️",
+          "label": "🎙️"
+        },
+        "right": {
+          "icon": "🔊",
+          "label": "🔊"
+        },
+        "mid": "→",
+        "subtitle": "Streaming instead of waiting"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Many systems process audio in chunks. They detect speech, identify when a turn may be ending and begin interpreting the request while audio arrives."
+    },
+    {
+      "who": "DAD",
+      "text": "How does it understand the words?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A speech recogniser can stream text or audio tokens to the model. Some newer systems process audio directly without a separate text transcript.",
+      "board": {
+        "type": "flow",
+        "title": "VOICE INPUT",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🎙️",
+            "label": "Audio chunks",
+            "cue": "audio"
+          },
+          {
+            "icon": "👂",
+            "label": "Speech detect",
+            "cue": "speech"
+          },
+          {
+            "icon": "📝",
+            "label": "Text or tokens",
+            "cue": "tokens"
+          },
+          {
+            "icon": "🧠",
+            "label": "Understand",
+            "cue": "model"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How does the answer come back?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The system generates speech in chunks and streams them to the speaker. Turn-taking logic decides when to listen again."
+    },
+    {
+      "who": "DAD",
+      "text": "What if I interrupt while it is talking?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The system needs barge-in handling: detect the interruption, stop or cancel outgoing audio, and switch back to listening.",
+      "board": {
+        "type": "flow",
+        "title": "VOICE TURN-TAKING",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🗣️",
+            "label": "User speaks",
+            "cue": "speaks"
+          },
+          {
+            "icon": "🔊",
+            "label": "AI responds",
+            "cue": "responds"
+          },
+          {
+            "icon": "✋",
+            "label": "Interrupt",
+            "cue": "interrupt"
+          },
+          {
+            "icon": "🎧",
+            "label": "Listen again",
+            "cue": "listen"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What makes the conversation feel natural?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Low latency, accurate turn detection, smooth audio chunks and interruption handling. Every stage adds delay, so the pipeline must be coordinated."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you interrupt a voice assistant, remember the streaming system switching between listening and speaking."
+    }
+  ]
+}

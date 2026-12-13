@@ -1,0 +1,148 @@
+{
+  "id": "ep084",
+  "slug": "llm-quantization-int8-4bit",
+  "status": "ready",
+  "title": "LLM Quantization: How 4-Bit Weights Save Memory",
+  "cover_text": "4-BIT MODELS",
+  "description": "Understand how lower-precision weight storage reduces model memory and why quality, speed and hardware support must be measured together.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "LLM quantization",
+    "4 bit model memory",
+    "INT8 quantization"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Can we shrink a model without removing layers?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A model is too large for my GPU. Can I make it smaller without deleting half its layers?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📉",
+          "label": "📉"
+        },
+        "right": {
+          "icon": "🔢",
+          "label": "🔢"
+        },
+        "mid": "→",
+        "subtitle": "Represent weights with fewer bits"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Quantization stores model values using fewer bits. Instead of sixteen-bit weights, a model may use eight-bit or four-bit representations."
+    },
+    {
+      "who": "DAD",
+      "text": "Why does that save memory?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Each weight takes fewer bits to store. Scale values and quantization methods map ranges of original numbers into a smaller representation.",
+      "board": {
+        "type": "flow",
+        "title": "PRECISION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔢",
+            "label": "FP16",
+            "cue": "sixteen"
+          },
+          {
+            "icon": "📉",
+            "label": "INT8",
+            "cue": "eight"
+          },
+          {
+            "icon": "🗜️",
+            "label": "4-bit",
+            "cue": "four"
+          },
+          {
+            "icon": "💾",
+            "label": "Less memory",
+            "cue": "memory"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does the quantized model behave exactly the same?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Values are approximated, which can change outputs. The impact depends on the model, quantization method and task."
+    },
+    {
+      "who": "DAD",
+      "text": "Does four-bit always make inference faster?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Memory use may fall, but speed depends on hardware and runtime kernels. Some devices handle low precision better than others.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "BENEFIT",
+          "items": [
+            {
+              "text": "Lower memory",
+              "icon": "🧠",
+              "cue": "memory"
+            }
+          ]
+        },
+        "right": {
+          "label": "TRADE-OFF",
+          "items": [
+            {
+              "text": "Possible quality loss",
+              "icon": "⚡",
+              "cue": "quality"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should we benchmark?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Measure memory, latency and task quality together. Test your real prompts, because a model that works for chat may struggle on precise reasoning."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you see a four-bit model, remember smaller storage does not guarantee faster or identical results."
+    }
+  ]
+}
