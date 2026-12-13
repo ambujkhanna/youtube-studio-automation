@@ -97,7 +97,7 @@
         "type": "big",
         "icon": "🎯",
         "text": "Validate token audience",
-        "cue": "audience"
+        "cue": "token"
       }
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Use least privilege and a risk policy. Show the exact target and impact, require approval when appropriate, then re-check permission at execution time."
+      "text": "No. The model may request an action, but trusted application code must validate it, obtain any required approval and execute it under server-enforced policy. Keep secrets out of model context and tool results."
     },
     {
       "who": "DAD",
