@@ -913,3 +913,10 @@ _Last updated: 2026-12-13T01:20:00+05:30_
 - No current continuous-pan MP4 is available for acceptance. Do not merge PR #35 until a fresh render of the current code is reviewed by the owner.
 
 _Last updated: 2026-12-13T01:24:00+05:30_
+
+
+## 2026-12-13 — RAG render review (run 49073894484)
+- Reviewed actual 89.7s / 1080x1920 artifact using 90 one-second samples.
+- Horizontal pan continuity improved; diagram labels/details remain too small, board has unused space, captions use too uniform a type treatment, and diagram stays static during later narration.
+- Implemented: larger board labels/details/connector labels; narration-cued explanation strip for definition, chunking, vectors, retrieval, context, answer and limitations; larger Poppins captions with distinct technical-keyword and active-word styling.
+- Pending: CI, fresh dry-run MP4, and visual verification of phone readability, board/caption overlap and horizontal-pan continuity. Do not merge before review.
