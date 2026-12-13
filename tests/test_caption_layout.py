@@ -20,7 +20,8 @@ class CaptionLayoutTests(unittest.TestCase):
         self.assertTrue(all(len(caption_lines([w[0] for w in chunk],18))<=2 for chunk in chunks))
 
     def test_short_captions_are_large_and_long_tokens_shrink(self):
-        self.assertGreaterEqual(caption_font_size(["RAG","WORKS"]),92)
+        self.assertGreaterEqual(caption_font_size(["RAG","WORKS"]),104)
+        self.assertEqual(caption_font_size(["RAG","WORKS"]),108)
         self.assertGreater(caption_font_size(["RAG","WORKS"]),
                            caption_font_size(["ARCHITECTURE","CONFIGURATION"]))
 
@@ -31,7 +32,7 @@ class CaptionLayoutTests(unittest.TestCase):
         self.assertEqual(fields[2], "58")
         self.assertEqual(fields[16:18], ["3", "2"])
         self.assertEqual(fields[19:22], ["40", "800", "24"])
-        self.assertIn("M PLUS U Bold", fields[1])
+        self.assertIn("Poppins", fields[1])
         self.assertEqual(result[1], "Style: Who,M PLUS U SemiBold,40")
 
     def test_default_caption_groups_are_three_words_max(self):
