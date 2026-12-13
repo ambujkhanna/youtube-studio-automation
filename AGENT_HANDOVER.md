@@ -238,3 +238,8 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
 - Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
 - Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
+
+## Validator feedback — EP084 cue correction
+- Fresh strengthened CI correctly caught stale visual cue words in EP084 after its dialogue rewrite.
+- Replaced the stale FP16/INT8/4-bit/memory cue set with narration-matched FP16, 4-bit and storage cues; changed spoken values to "sixteen-bit" and "four-bit" so the cue matcher and TTS receive explicit words.
+- Re-run the full 40-episode validator after this correction; do not treat the failed run as a pass.
