@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "Could a website expose its actions directly to an AI?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
