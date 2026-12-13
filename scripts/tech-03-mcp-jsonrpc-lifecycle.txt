@@ -3,7 +3,7 @@ COVER: MCP LIFECYCLE
 HASHTAGS: #AI #MCP #JSONRPC #AIAgents
 DESCRIPTION: Follow an MCP connection from initialization through capability discovery and tool execution.
 TAGS: MCP lifecycle, JSON-RPC, MCP initialize, tools list, tools call
-TITLE_BOARD: 🔄 Initialize → Discover → Call
+TITLE_BOARD: 🔄 Initialize -> 🛠️ Tool Call
 ---
 DAD: When an AI connects to an MCP server, does it just start calling tools?
 TEEN: The client and server initialize a session and negotiate supported capabilities. | 🤝 Initialize session

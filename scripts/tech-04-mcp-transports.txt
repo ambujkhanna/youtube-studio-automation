@@ -3,7 +3,7 @@ COVER: MCP TRANSPORTS
 HASHTAGS: #AI #MCP #APIs #DeveloperTools
 DESCRIPTION: Compare how MCP clients communicate with local and remote servers.
 TAGS: MCP transports, stdio, Streamable HTTP, remote MCP server
-TITLE_BOARD: 🌐 Local process vs Remote server
+TITLE_BOARD: 💻 Local STDIO -> ☁️ Remote HTTP
 ---
 DAD: If MCP is a protocol, how does the client actually communicate with a server?
 TEEN: A transport carries the protocol messages. Two common choices are standard input and output for local processes, and Streamable HTTP for remote connections. | 🚦 Two transport paths

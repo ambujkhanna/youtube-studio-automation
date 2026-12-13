@@ -3,7 +3,7 @@ COVER: MCP SECURITY
 HASHTAGS: #AI #MCP #AISecurity #OAuth
 DESCRIPTION: Learn why connecting an MCP server does not automatically make every tool safe.
 TAGS: MCP security, MCP authorization, OAuth, least privilege
-TITLE_BOARD: 🔐 Identity → Permission → Audit
+TITLE_BOARD: 🔐 Identity -> 🛡️ Permission
 ---
 DAD: If an MCP server asks me to sign in, does that make every tool call safe?
 TEEN: No. Authentication proves who is connecting. Authorization decides what that identity is allowed to do. | 🔑 Identity and access

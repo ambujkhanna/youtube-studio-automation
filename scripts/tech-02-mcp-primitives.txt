@@ -3,7 +3,7 @@ COVER: MCP PRIMITIVES
 HASHTAGS: #AI #MCP #AIAgents #DeveloperTools
 DESCRIPTION: Understand the three core MCP server capabilities and when each one is useful.
 TAGS: MCP tools, MCP resources, MCP prompts, Model Context Protocol
-TITLE_BOARD: 🧰 Tools | Resources | Prompts
+TITLE_BOARD: 🛠️ Tools -> 📚 Resources
 ---
 DAD: MCP servers can expose tools, resources and prompts. Aren't they all just data?
 TEEN: No. They serve different purposes: tools let an agent request an action, resources provide information, and prompts offer reusable instructions. | 🧰 Tools and prompts

@@ -3,7 +3,7 @@ COVER: MCP ARCHITECTURE
 HASHTAGS: #AI #MCP #ModelContextProtocol #AIAgents
 DESCRIPTION: See how MCP separates the AI application, protocol client and external server.
 TAGS: MCP architecture, MCP host, MCP client, MCP server, Model Context Protocol
-TITLE_BOARD: 🔌 Host → Client → Server
+TITLE_BOARD: 🔌 AI Host -> 🛠️ MCP Server
 ---
 DAD: MCP is everywhere in AI news. But what actually happens when an AI uses it?
 TEEN: Think of three roles: the host is the AI application, the client manages a connection, and the server exposes capabilities. | 🧩 Three-part architecture
