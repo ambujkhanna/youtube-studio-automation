@@ -3,7 +3,7 @@
   "slug": "mcp-jsonrpc-lifecycle",
   "status": "ready",
   "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
-  "cover_text": "MCP REQUEST FLOW",
+  "cover_text": "MCP LIFECYCLE",
   "description": "Understand MCP initialization, capability discovery, JSON-RPC correlation and failure handling.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -48,7 +48,7 @@
           "label": "SERVER"
         },
         "mid": "→",
-        "subtitle": "The protocol handshake"
+        "subtitle": "Before the first tool call"
       }
     },
     {
@@ -56,7 +56,7 @@
       "text": "It sends initialize with its protocol version, client identity and capabilities. The server replies with its supported version and capabilities.",
       "board": {
         "type": "flow",
-        "title": "INITIALIZE",
+        "title": "INITIALIZATION",
         "packet": "🔹",
         "items": [
           {
@@ -67,10 +67,10 @@
           {
             "icon": "🤝",
             "label": "Negotiate",
-            "cue": "server"
+            "cue": "version"
           },
           {
-            "icon": "🟢",
+            "icon": "✅",
             "label": "Ready",
             "cue": "capabilities"
           }
@@ -93,26 +93,10 @@
       "who": "TEEN",
       "text": "It sends tools/list. The server returns names, descriptions and JSON input schemas. A host can cache that catalogue, but must handle list-changed notifications when supported.",
       "board": {
-        "type": "flow",
-        "title": "DISCOVER TOOLS",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "📨",
-            "label": "tools/list",
-            "cue": "tools"
-          },
-          {
-            "icon": "🗂️",
-            "label": "Schema",
-            "cue": "server"
-          },
-          {
-            "icon": "🧠",
-            "label": "Host cache",
-            "cue": "host"
-          }
-        ]
+        "type": "big",
+        "icon": "📚",
+        "text": "tools/list → schema",
+        "cue": "tools/list"
       }
     },
     {
@@ -121,7 +105,13 @@
     },
     {
       "who": "TEEN",
-      "text": "JSON-RPC carries a method, parameters and request ID. tools/call names the tool and supplies arguments; the response uses the same ID."
+      "text": "JSON-RPC carries a method, parameters and request ID. tools/call names the tool and supplies arguments; the response uses the same ID.",
+      "board": {
+        "type": "big",
+        "icon": "🔗",
+        "text": "Request ID ↔ response ID",
+        "cue": "request ID"
+      }
     },
     {
       "who": "DAD",
@@ -136,9 +126,8 @@
           "label": "SUCCESS",
           "items": [
             {
-              "text": "Result + ID",
-              "icon": "✅",
-              "cue": "response"
+              "text": "Result",
+              "icon": "✅"
             }
           ]
         },
@@ -146,9 +135,8 @@
           "label": "FAILURE",
           "items": [
             {
-              "text": "Error + ID",
-              "icon": "⚠️",
-              "cue": "error"
+              "text": "Error / timeout",
+              "icon": "⚠️"
             }
           ]
         }
