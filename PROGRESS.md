@@ -957,3 +957,14 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - Horizontal pan continuity improved; diagram labels/details remain too small, board has unused space, captions use too uniform a type treatment, and diagram stays static during later narration.
 - Implemented: larger board labels/details/connector labels; narration-cued explanation strip for definition, chunking, vectors, retrieval, context, answer and limitations; larger Poppins captions with distinct technical-keyword and active-word styling.
 - CI passed on `ab9a70433e90dc42382f9e7f2e213e195a4388e7`: planner-checks, unit-tests, validate-visual-engine (runs `49120903869`, `49120903753`, `49120903783`). Fresh dry-run MP4 and visual verification of phone readability, board/caption overlap and horizontal-pan continuity are still pending. Do not merge before review.
+
+
+## 2026-12-14 — Render #114 and workflow safety audit
+
+- Verified run [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981): branch `feature/visual-storytelling-engine`, checked-out SHA `13a68977d4e0f7a3b178a33d869a493d4206b311`, job `151129330991`, successful dry-run.
+- Run rendered `scripts/what-is-rag.txt` / `s-what-is-rag`, selected `aination-rag-architecture-v1`, produced 2,069 frames at 24 fps, and ended `Rendered + QC passed (not uploaded)`. Artifact `daily-short-114` (ID `16682884240`, 28.5 MB) expires 2026-12-27 16:03:54 UTC. State commit was skipped.
+- **Not the new evidence-led case-study pilot.** The requested `scripts/what-is-rag-evidence.txt` was not the script supplied to this run. Do not use #114 to claim the revised app-screen treatment has been rendered or accepted.
+- Download returned a ZIP file reference, but container extraction/inspection failed. No human visual review or frame-by-frame acceptance is claimed. Workflow's 1,000-sample automated self-check is not a substitute.
+- Safety audit confirms dry-run exits before public media upload and skips state commit, but the shared workflow still has `contents: write` and injects YouTube/Meta/notification secrets. A dedicated least-privilege render workflow is required before unattended preview use. Existing production workflow was not changed.
+- Detailed evidence and next gates: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
+
