@@ -67,13 +67,7 @@
     },
     {
       "who": "TEEN",
-      "text": "A resource is addressable information the client can read through a URI. Discovery and reading resources are separate from executing tools.",
-      "board": {
-        "type": "big",
-        "icon": "📄",
-        "text": "Resource = URI data",
-        "cue": "resource"
-      }
+      "text": "A resource is addressable information the client can read through a URI. Discovery and reading resources are separate from executing tools."
     },
     {
       "who": "DAD",
