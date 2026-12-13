@@ -102,7 +102,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. It is a ranking signal, not a truth score. Results depend on the embedding model, training data and the task.",
+      "text": "No. It is a ranking signal, not a truth score. Dot product is also affected by vector magnitude, and results depend on the embedding model, training data and task.",
       "board": {
         "type": "big",
         "icon": "⚠️",
