@@ -132,6 +132,12 @@ def active_visual_stage(stage_times, timestamp):
     return active[-1] if active else None
 
 
+def active_note(note_events, timestamp):
+    """Latest narration-synced explanatory note, or None before its cue."""
+    active=[(at,text) for at,text in note_events if timestamp >= at]
+    return active[-1][1] if active else None
+
+
 def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
     objects={o["id"]:dict(o) for o in data["objects"]}; connectors={c["id"]:c for c in data["connectors"]}; actions=[]
     for a in data["actions"]:
@@ -140,6 +146,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
         if a.get("cue") and a["cue"].lower() not in lines[index]["text"].lower(): raise ValueError(f"{a['id']}: cue '{a['cue']}' is not in {a['line_id']}")
         actions.append((word_time(index,a.get("cue","").split()[0] if a.get("cue") else ""),a))
     actions.sort(key=lambda x:(x[0],x[1]["line_id"],x[1]["order"]))
+    note_events=[(at,a["payload"]["text"]) for at,a in actions if a.get("type")=="show_note" and a.get("payload",{}).get("text")]
     # Start after the authored opening title, not at the first late architecture cue.
     if len(lines)>1: t0=max(t0,lines[1]["start"])
     def paint(color,alpha=1,stroke=0):
@@ -160,6 +167,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             eased=progress*progress*(3-2*progress)
             camera_x=previous_x+(target_x-previous_x)*eased
         visible_o=set(); visible_c=set(); active_o=set(); active_c=set(); labels={i:o["label"] for i,o in objects.items()}; packets=[]; first_seen_o={}; first_seen_c={}
+        note=active_note(note_events,t)
         for at,a in actions:
             if t<at: continue
             typ,target=a["type"],a.get("target")
@@ -180,12 +188,12 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(108,p["width"]*bw/viewport_width),max(72,p["height"]*bh))
+            p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(132,p["width"]*bw/viewport_width),max(96,p["height"]*bh))
         for lane in data["lanes"]:
             p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
             r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
             c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
-            E.big_text(c,lane["label"].upper(),x+w/2,y+34,27,"#38516F",w-32,lines=1,min_size=20)
+            E.big_text(c,lane["label"].upper(),x+w/2,y+38,34,"#38516F",w-32,lines=1,min_size=24)
         if not visible_o:
             E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
@@ -207,16 +215,16 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 lx=(x0+x1)/2 + con.get("label_dx",0)
                 ly=(route_y-24 if route_y is not None else (y0+y1)/2 - 24) + con.get("label_dy",0)
                 label=con["label"]
-                chip_w=min(46,max(28,len(label)*6+8))
+                chip_w=min(66,max(42,len(label)*9+12))
                 chip=skia_module.RRect.MakeRectXY(
-                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-10,chip_w,18),8,8)
+                    skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-14,chip_w,26),10,10)
                 c.drawRRect(chip,paint("#FFFFFF",.96))
-                E.big_text(c,label,lx,ly,13,"#53657D",chip_w-6,lines=1,min_size=10)
+                E.big_text(c,label,lx,ly,21,"#53657D",chip_w-8,lines=1,min_size=16)
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24); scale=.84+.16*alpha
-            icon_y=y-12; icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
-            c.drawCircle(x,icon_y,31*scale,paint("#EAF3F7",alpha))
+            icon_y=y-18; icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
+            c.drawCircle(x,icon_y,39*scale,paint("#EAF3F7",alpha))
             if obj["kind"]=="document":
                 for off in (-9,0,9):
                     rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-15*scale+off*scale,icon_y-19*scale,25*scale,34*scale),3,3)
@@ -246,8 +254,14 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif obj["kind"]=="boundary":
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-25*scale,icon_y-18*scale,50*scale,36*scale),7,7)
                 c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3)); c.drawCircle(x,icon_y,7*scale,paint(icon_color,alpha))
-            E.big_text(c,labels[oid].upper(),x,y+30,23,"#D97706" if optional else "#1E2D44",w-8,lines=2,min_size=17)
-            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+55,15,"#5A6B80",w-8,lines=1,min_size=12)
+            E.big_text(c,labels[oid].upper(),x,y+38,34,"#D97706" if optional else "#1E2D44",w-8,lines=2,min_size=25)
+            if obj.get("detail"): E.big_text(c,obj["detail"],x,y+78,23,"#5A6B80",w-8,lines=2,min_size=18)
+        if note:
+            # Dedicated explanation strip uses the board's lower safe area; architecture stays visible above.
+            nx=bx+bw*.06; nw=bw*.88; nh=bh*.10; ny=by+bh*.90
+            panel=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(nx,ny,nw,nh),18,18)
+            c.drawRRect(panel,paint("#EAF3FB",.98)); c.drawRRect(panel,paint("#7BA5CE",.95,2))
+            E.big_text(c,note,bx+bw*.5,ny+nh*.56,34,"#173B63",nw-36,lines=1,min_size=25)
         for at,cid,label in packets:
             if t-at > .9: continue
             con=connectors[cid]
