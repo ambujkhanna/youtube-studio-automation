@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "Does MCP always need the internet?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
@@ -103,7 +103,7 @@
         "packet": "🔹",
         "items": [
           {
-            "icon": "🧑‍💻",
+            "icon": "💻",
             "label": "Client",
             "cue": "client"
           },
