@@ -104,13 +104,7 @@
     },
     {
       "who": "TEEN",
-      "text": "For a destructive action, enforce target ownership and business policy on the server. Require human confirmation when the risk warrants it, and keep secrets out of model context.",
-      "board": {
-        "type": "big",
-        "icon": "🛡️",
-        "text": "Destructive actions need policy",
-        "cue": "server"
-      }
+      "text": "For a destructive action, enforce target ownership and business policy on the server. Require human confirmation when the risk warrants it, and keep secrets out of model context."
     },
     {
       "who": "DAD",
