@@ -61,6 +61,10 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_rag_layout_uses_two_rows_per_stage_and_keeps_cards_separated(self):
   by_id={o["id"]:o["position"] for o in self.data["objects"]}
   self.assertEqual(self.data["canvas"]["layout"],"two-column-staged")
+  self.assertNotIn("rerank",{o["id"] for o in self.data["objects"]})
+  optional=next(c for c in self.data["connectors"] if c["id"]=="c7")
+  self.assertEqual(optional["to"],"context")
+  self.assertEqual(optional["label"],"optional rerank")
   for left,right in (("source_docs","extract_chunk"),("doc_embed","vector_index"),
                      ("user_query","query_embed"),("retriever","rerank"),
                      ("app_boundary","llm")):
