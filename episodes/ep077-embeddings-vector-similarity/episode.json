@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "An embedding model converts text into a list of numbers called a vector. Related meanings can land near one another in that learned space."
-    },
-    {
-      "who": "DAD",
-      "text": "What does that vector look like?"
-    },
-    {
-      "who": "TEEN",
-      "text": "Imagine coordinates such as zero point two, minus zero point seven and one point one. Real vectors can have hundreds of dimensions.",
+      "text": "An embedding model converts text into a list of numbers called a vector. Related meanings can land near one another in that learned space.",
       "board": {
         "type": "flow",
         "title": "TEXT TO VECTOR",
-        "packet": "🔹",
         "items": [
           {
             "icon": "📝",
@@ -91,6 +82,14 @@
     },
     {
       "who": "DAD",
+      "text": "What does that vector look like?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Imagine coordinates such as zero point two, minus zero point seven and one point one. Real vectors can have hundreds of dimensions."
+    },
+    {
+      "who": "DAD",
       "text": "How does search compare two vectors?"
     },
     {
@@ -108,7 +107,7 @@
         "type": "big",
         "icon": "⚠️",
         "text": "Similarity is not truth",
-        "cue": "similarity"
+        "cue": "ranking"
       }
     },
     {

@@ -69,7 +69,7 @@
           {
             "icon": "📄",
             "label": "Parse",
-            "cue": "parsing"
+            "cue": "split"
           },
           {
             "icon": "✂️",
@@ -84,7 +84,7 @@
           {
             "icon": "🗄️",
             "label": "Index",
-            "cue": "index"
+            "cue": "vector"
           }
         ]
       }

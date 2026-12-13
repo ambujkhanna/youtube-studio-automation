@@ -99,7 +99,7 @@
     },
     {
       "who": "TEEN",
-      "text": "One option is reciprocal rank fusion. It combines each result's position in the lists, avoiding a direct mix of scores on different scales.",
+      "text": "The BM25 and vector result lists are merged using reciprocal rank fusion. It combines each result's position in the lists, avoiding a direct mix of scores on different scales.",
       "board": {
         "type": "flow",
         "title": "HYBRID RETRIEVAL",

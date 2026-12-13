@@ -95,7 +95,28 @@
     },
     {
       "who": "TEEN",
-      "text": "The system can retrieve a page or visual region using text and image representations, then send that evidence to a model that can inspect it."
+      "text": "The system can retrieve a page or visual region using text and image representations, then send that evidence to a model that can inspect it.",
+      "board": {
+        "type": "flow",
+        "title": "ANSWER CHECKS",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Context",
+            "cue": "context"
+          },
+          {
+            "icon": "🧠",
+            "label": "Faithfulness",
+            "cue": "faithfulness"
+          },
+          {
+            "icon": "🔗",
+            "label": "Citations",
+            "cue": "citations"
+          }
+        ]
+      }
     },
     {
       "who": "DAD",
@@ -103,13 +124,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. OCR and chart interpretation can misread labels or values. Preserve the source image and verify important numbers against the original.",
-      "board": {
-        "type": "big",
-        "icon": "🔍",
-        "text": "Keep the original evidence",
-        "cue": "original"
-      }
+      "text": "No. OCR and chart interpretation can misread labels or values. Preserve the source image and verify important numbers against the original."
     },
     {
       "who": "DAD",

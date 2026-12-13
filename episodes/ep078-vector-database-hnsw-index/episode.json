@@ -60,15 +60,22 @@
     },
     {
       "who": "TEEN",
-      "text": "Hierarchical Navigable Small World is a graph index. Each vector connects to neighbours, and links are arranged in multiple search layers.",
+      "text": "Hierarchical Navigable Small World is a graph index. Each vector connects to neighbours, and links are arranged in multiple search layers."
+    },
+    {
+      "who": "DAD",
+      "text": "Why use more than one layer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Upper layers help make long jumps across the graph. Lower layers explore nearby candidates in more detail until the search budget is reached.",
       "board": {
         "type": "flow",
-        "title": "HNSW SEARCH",
-        "packet": "🔹",
+        "title": "HNSW LAYERS",
         "items": [
           {
             "icon": "🪜",
-            "label": "Top layer",
+            "label": "Upper layer",
             "cue": "upper"
           },
           {
@@ -83,19 +90,11 @@
           },
           {
             "icon": "🎯",
-            "label": "Nearest",
-            "cue": "nearest"
+            "label": "Search",
+            "cue": "search"
           }
         ]
       }
-    },
-    {
-      "who": "DAD",
-      "text": "Why use more than one layer?"
-    },
-    {
-      "who": "TEEN",
-      "text": "Upper layers help make long jumps across the graph. Lower layers explore nearby candidates in more detail until the search budget is reached."
     },
     {
       "who": "DAD",

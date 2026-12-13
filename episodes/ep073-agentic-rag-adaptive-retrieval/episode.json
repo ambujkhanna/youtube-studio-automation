@@ -52,29 +52,15 @@
     },
     {
       "who": "TEEN",
-      "text": "Agentic RAG adds a decision loop. An agent inspects retrieved passages and chooses whether to answer, rewrite the query or search another source."
-    },
-    {
-      "who": "DAD",
-      "text": "How might it improve a weak search?"
-    },
-    {
-      "who": "TEEN",
-      "text": "It can identify a missing concept, expand the query with related terms and run retrieval again, then compare the new evidence.",
+      "text": "Agentic RAG adds a decision loop. An agent inspects retrieved passages and chooses whether to answer, rewrite the query or search another source.",
       "board": {
         "type": "flow",
         "title": "ADAPTIVE RETRIEVAL",
-        "packet": "🔹",
         "items": [
           {
-            "icon": "🔎",
-            "label": "Search",
-            "cue": "search"
-          },
-          {
-            "icon": "🧪",
+            "icon": "👀",
             "label": "Inspect",
-            "cue": "inspect"
+            "cue": "inspects"
           },
           {
             "icon": "✏️",
@@ -82,12 +68,25 @@
             "cue": "rewrite"
           },
           {
-            "icon": "🔁",
-            "label": "Search again",
-            "cue": "again"
+            "icon": "🔎",
+            "label": "Search",
+            "cue": "search"
+          },
+          {
+            "icon": "💬",
+            "label": "Answer",
+            "cue": "answer"
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "How might it improve a weak search?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It can identify a missing concept, expand the query with related terms and run retrieval again, then compare the new evidence."
     },
     {
       "who": "DAD",
@@ -108,7 +107,7 @@
         "type": "big",
         "icon": "⏱️",
         "text": "More searches = more cost",
-        "cue": "searches"
+        "cue": "cost"
       }
     },
     {

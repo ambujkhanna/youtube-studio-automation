@@ -52,19 +52,10 @@
     },
     {
       "who": "TEEN",
-      "text": "Use two stages. A fast retriever finds a candidate set, then a reranker examines each candidate against the exact question."
-    },
-    {
-      "who": "DAD",
-      "text": "Why not use the reranker for the whole database?"
-    },
-    {
-      "who": "TEEN",
-      "text": "A cross-encoder is more expensive because it processes the query and passage together. So the system first narrows millions of records to a smaller candidate set.",
+      "text": "Use two stages. A fast retriever finds a candidate set, then a reranker examines each candidate against the exact question.",
       "board": {
         "type": "flow",
         "title": "TWO-STAGE SEARCH",
-        "packet": "🔹",
         "items": [
           {
             "icon": "⚡",
@@ -80,14 +71,17 @@
             "icon": "🎯",
             "label": "Rerank",
             "cue": "reranker"
-          },
-          {
-            "icon": "🧠",
-            "label": "Context",
-            "cue": "context"
           }
         ]
       }
+    },
+    {
+      "who": "DAD",
+      "text": "Why not use the reranker for the whole database?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A cross-encoder is more expensive because it processes the query and passage together. So the system first narrows millions of records to a smaller candidate set."
     },
     {
       "who": "DAD",
@@ -108,7 +102,7 @@
         "type": "big",
         "icon": "⚠️",
         "text": "Rerank cannot find missing evidence",
-        "cue": "missing"
+        "cue": "missed"
       }
     },
     {
