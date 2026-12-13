@@ -157,21 +157,6 @@
       "initial_state": "hidden"
     },
     {
-      "id": "rerank",
-      "kind": "process",
-      "label": "Filter / rerank",
-      "detail": "optional stage",
-      "lane": "online",
-      "position": {
-        "x": 2.84,
-        "y": 0.78,
-        "width": 0.38,
-        "height": 0.1
-      },
-      "initial_state": "hidden",
-      "style": "optional"
-    },
-    {
       "id": "context",
       "kind": "data",
       "label": "Selected context",
@@ -293,18 +278,8 @@
     {
       "id": "c7",
       "from": "retriever",
-      "to": "rerank",
-      "label": "topK",
-      "kind": "optional",
-      "lane": "online",
-      "initial_state": "hidden",
-      "route": "elbow"
-    },
-    {
-      "id": "c8",
-      "from": "rerank",
       "to": "context",
-      "label": "pass",
+      "label": "optional rerank",
       "kind": "optional",
       "lane": "online",
       "initial_state": "hidden",
@@ -534,14 +509,6 @@
       "order": 10
     },
     {
-      "id": "a14",
-      "line_id": "L10",
-      "cue": "rerank",
-      "type": "reveal_object",
-      "target": "rerank",
-      "order": 1
-    },
-    {
       "id": "a15",
       "line_id": "L10",
       "cue": "rerank",
@@ -556,14 +523,6 @@
       "type": "reveal_object",
       "target": "context",
       "order": 3
-    },
-    {
-      "id": "a17",
-      "line_id": "L10",
-      "cue": "context",
-      "type": "reveal_connector",
-      "target": "c8",
-      "order": 4
     },
     {
       "id": "a18",
@@ -596,14 +555,6 @@
       "type": "reveal_connector",
       "target": "c11",
       "order": 8
-    },
-    {
-      "id": "focus08",
-      "line_id": "L10",
-      "cue": "rerank",
-      "type": "highlight_object",
-      "target": "rerank",
-      "order": 49
     },
     {
       "id": "focus09",
@@ -756,11 +707,12 @@
     "requireIndexCrossLaneRead": true,
     "requireQuestionAndContextJoin": true,
     "requireApplicationBoundary": true,
-    "optionalObjectIds": [
-      "rerank"
-    ],
+    "optionalObjectIds": [],
     "noInventedMetrics": true,
-    "noDirectModelToVectorStoreEdge": true
+    "noDirectModelToVectorStoreEdge": true,
+    "optionalConnectorIds": [
+      "c7"
+    ]
   },
   "opening_label": "ONE CONNECTED RAG PIPELINE"
 }
