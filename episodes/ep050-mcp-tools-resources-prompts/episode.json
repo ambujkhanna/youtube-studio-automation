@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "Is every MCP capability just a tool?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
