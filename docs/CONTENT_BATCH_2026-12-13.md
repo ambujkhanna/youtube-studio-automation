@@ -133,3 +133,9 @@ For each representative render:
 - [ ] Run a representative render-only test for MCP, agent, RAG and inference topics.
 - [ ] Inspect actual output frames and confirm the new technical visuals are genuinely present.
 - [ ] Obtain owner approval before merge or publishing.
+
+
+## 2026-12-13 — Parser compatibility follow-up
+- [x] Updated all 40 `TITLE_BOARD` headers to use the parser's supported `->` delimiter, enabling the intended two-sided title board instead of silently falling back to the default title.
+- [x] Rechecked all 40 titles, spoken-word counts, dialogue line counts, hint counts and opening-board delimiters.
+- [ ] Actual Python parser execution and render-only MP4 review remain pending.

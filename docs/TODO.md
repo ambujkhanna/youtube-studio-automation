@@ -82,3 +82,8 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Fact-check all technical explanations and refresh time-sensitive WebMCP/model support claims before render.
 - [ ] Render-only samples for MCP, agent, RAG and inference episodes; inspect actual MP4 frames for real diagrams/process visuals.
 - [ ] Owner reviews the 40-day sequence and representative videos; no merge or publishing until approval.
+
+
+## 2026-12-13 — Additional script-format check
+- [x] Confirmed all 40 opening boards use the custom converter's supported ASCII `->` delimiter.
+- [ ] Run `python pipeline/script2episode.py scripts/tech-*.txt --check` one file at a time in a local checkout or CI; the CLI accepts one script path per invocation.

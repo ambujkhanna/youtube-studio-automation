@@ -504,3 +504,9 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [ ] Run the repository's actual `pipeline/script2episode.py --check` parser against every script in CI or a local checkout.
 - [ ] Fact-check each technical script against the source register and review the visual cue timing in rendered output.
 - [ ] Render representative MCP, agent, RAG and inference scripts in render-only mode; inspect actual MP4 frames before owner approval.
+
+
+## 2026-12-13 — Custom-script parser compatibility review
+- [x] Confirmed all 40 `TITLE_BOARD` values use the converter's supported `left -> right` syntax, so the intended two-part opening board is actually parsed.
+- [x] Confirmed all 40 scripts retain the expected `TITLE`, `COVER`, `HASHTAGS`, `DESCRIPTION`, `TAGS`, `TITLE_BOARD` and Dad/Teen dialogue structure.
+- [ ] Actual Python `script2episode.py --check` execution is still pending; static inspection is not a substitute for running the repository parser.
