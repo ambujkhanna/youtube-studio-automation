@@ -121,7 +121,7 @@ def typewriter_text(text, elapsed, duration=.55):
     """Reveal a label progressively, returning the visible prefix for this frame."""
     text = str(text)
     progress = reveal_progress(elapsed, duration)
-    return text[:int(len(text) * progress + 0.999)]
+    return text[:int(len(text) * progress)]
 
 
 def packet_position(source, target, elapsed, duration=.85):
