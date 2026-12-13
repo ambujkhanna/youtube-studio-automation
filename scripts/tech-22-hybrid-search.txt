@@ -3,7 +3,7 @@ COVER: HYBRID SEARCH
 HASHTAGS: #AI #RAG #VectorSearch #Search
 DESCRIPTION: Understand why keyword search and semantic vector search complement each other in RAG.
 TAGS: hybrid search, vector search, BM25, RAG retrieval
-TITLE_BOARD: 🔍 Keyword + Vector → Combined results
+TITLE_BOARD: 🔤 Keywords -> 🧠 Vectors
 ---
 DAD: If vector search understands meaning, why do RAG systems still need keyword search?
 TEEN: Because semantic similarity and exact matching solve different problems. A vector can find related ideas, while keyword search finds exact terms. | 🔍 Two search methods

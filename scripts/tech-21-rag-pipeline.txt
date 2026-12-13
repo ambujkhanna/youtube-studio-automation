@@ -3,7 +3,7 @@ COVER: RAG PIPELINE
 HASHTAGS: #AI #RAG #LLM #AIEngineering
 DESCRIPTION: Go beyond the RAG definition and follow the complete indexing and query pipeline.
 TAGS: advanced RAG, RAG architecture, indexing pipeline, retrieval pipeline
-TITLE_BOARD: 📚 Ingest → Index → Retrieve → Generate
+TITLE_BOARD: 📥 Indexing -> 🔎 Retrieval
 ---
 DAD: We covered RAG basics. What does a real RAG pipeline actually contain?
 TEEN: It has two paths. Offline indexing prepares knowledge, while the online path retrieves relevant context for each question. | 🧭 Two RAG paths

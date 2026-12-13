@@ -3,7 +3,7 @@ COVER: AGENTIC RAG
 HASHTAGS: #AI #AgenticRAG #RAG #AIAgents
 DESCRIPTION: Compare fixed RAG retrieval with an agent that can plan and repeat searches.
 TAGS: agentic RAG, adaptive retrieval, AI agents, RAG architecture
-TITLE_BOARD: 🔁 Search → Inspect → Refine → Answer
+TITLE_BOARD: 🔁 Search -> 🧠 Answer
 ---
 DAD: Traditional RAG searches once. What if the first search doesn't find enough evidence?
 TEEN: Agentic RAG lets an agent decide whether to search again, change the query or use another data source. | 🔁 Search again
