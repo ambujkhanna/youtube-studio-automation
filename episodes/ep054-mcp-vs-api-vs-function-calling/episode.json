@@ -3,7 +3,7 @@
   "slug": "mcp-vs-api-vs-function-calling",
   "status": "ready",
   "title": "MCP vs APIs vs Function Calling: Three Different Layers",
-  "cover_text": "THREE TECH LAYERS",
+  "cover_text": "MCP VS API",
   "description": "Separate the model interface, integration protocol and service contract in an AI application.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -44,11 +44,11 @@
           "label": "MODEL"
         },
         "right": {
-          "icon": "🌐",
-          "label": "API"
+          "icon": "⚙️",
+          "label": "SERVICE"
         },
         "mid": "→",
-        "subtitle": "Separate the system layers"
+        "subtitle": "Three layers, not alternatives"
       }
     },
     {
@@ -57,8 +57,8 @@
       "board": {
         "type": "big",
         "icon": "🧠",
-        "text": "Model proposes a call",
-        "cue": "function"
+        "text": "Function call = proposal",
+        "cue": "proposal"
       }
     },
     {
@@ -67,29 +67,7 @@
     },
     {
       "who": "TEEN",
-      "text": "MCP is a client-server protocol for discovering and invoking tools and accessing context. It gives an AI application a consistent integration boundary.",
-      "board": {
-        "type": "flow",
-        "title": "THREE LAYERS",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧠",
-            "label": "Model call",
-            "cue": "application"
-          },
-          {
-            "icon": "🔌",
-            "label": "MCP",
-            "cue": "MCP"
-          },
-          {
-            "icon": "🌐",
-            "label": "Service API",
-            "cue": "integration"
-          }
-        ]
-      }
+      "text": "MCP is a client-server protocol for discovering and invoking tools and accessing context. It gives an AI application a consistent integration boundary."
     },
     {
       "who": "DAD",
@@ -97,7 +75,28 @@
     },
     {
       "who": "TEEN",
-      "text": "Usually not. It can act as an adapter: receive an MCP call, validate arguments, then call an existing REST endpoint, database or local library."
+      "text": "Usually not. It can act as an adapter: receive an MCP call, validate arguments, then call an existing REST endpoint, database or local library.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "MCP ADAPTER",
+          "items": [
+            {
+              "text": "Validates + translates",
+              "icon": "🔌"
+            }
+          ]
+        },
+        "right": {
+          "label": "SERVICE API",
+          "items": [
+            {
+              "text": "Business logic",
+              "icon": "⚙️"
+            }
+          ]
+        }
+      }
     },
     {
       "who": "DAD",
@@ -107,31 +106,10 @@
       "who": "TEEN",
       "text": "The model proposes arguments; the host applies policy before invoking the MCP client. The MCP server validates again before calling the underlying API.",
       "board": {
-        "type": "flow",
-        "title": "EXECUTION BOUNDARY",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧠",
-            "label": "Propose",
-            "cue": "model"
-          },
-          {
-            "icon": "🛡️",
-            "label": "Host check",
-            "cue": "host"
-          },
-          {
-            "icon": "🔌",
-            "label": "MCP tool",
-            "cue": "MCP"
-          },
-          {
-            "icon": "🌐",
-            "label": "API call",
-            "cue": "API"
-          }
-        ]
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Host and server enforce policy",
+        "cue": "host"
       }
     },
     {
