@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-13
 **Current phase:** PR #35 caption regression fixed; awaiting automated test result and render-only visual acceptance.
-**Overall status:** PR #35 remains open/draft. Long-form ASS caption override was corrected and a focused regression test added; CI result for the new head is pending. Rendered output is not yet approved.
+**Overall status (2026-12-13):** PR #35 remains open/draft. Long-form ASS caption override and regression test are committed. All three CI workflows pass on current head `879460749ab93c6059e0d5029091a4223c1af2dd`. Render-only MP4 review remains pending; no visual approval or merge.
 
 
 
@@ -17,7 +17,7 @@
 ## Current authoritative integration status — 2026-12-13
 
 - **Single visual-engine PR:** [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`. PR is open and draft; do not merge automatically.
-- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Caption-style code and regression-test commits were added after this tested code revision; the new change still requires CI confirmation. Check the live PR metadata for the exact current branch head and ahead/behind counts.
+- **Code revision covered by the latest CI:** `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`. Caption-style code and regression-test commits are included in current head `879460749ab93c6059e0d5029091a4223c1af2dd`; all three CI workflows have passed. Check the live PR metadata for the exact current branch head and ahead/behind counts.
 - **Consolidation:** the work previously developed through PRs #38 and #41 has been integrated into #35's feature branch. Continue visual-engine work on #35 only; do not treat #38/#41 as active parallel implementation tracks.
 - **Owner's conflict-resolution instruction:** during conflict resolution the owner explicitly accepted **both the incoming and current versions**. Record this as an intentional keep-both resolution, not as one side being discarded. Do not later “clean up” either side on the assumption that one was accidental. If a specific duplicate or semantic conflict is discovered, inspect the actual code and ask before removing either behavior.
 - **Latest code CI:** all three workflows passed on code revision `eaca37a7bbc8f1205c942e480d1c4ba4efc79c6f`: Visual explanation engine checks (run `49017291399`), Automatic visual planner checks (run `49017291452`), and Growth engine tests (run `49017291335`). These are code/CI checks, not visual acceptance.
