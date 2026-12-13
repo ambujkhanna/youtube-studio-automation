@@ -12,7 +12,7 @@ TEEN: No. Training changes model parameters. Test-time compute uses more computa
 DAD: Why might that help?
 TEEN: Hard maths, coding or planning tasks may benefit from exploring intermediate steps before producing a final answer.
 DAD: Is more thinking always better?
-TEEN: No. It can increase latency and cost, and the model can still make mistakes. Simple tasks may not need it.
+TEEN: No. It can increase latency and cost, and the model can still make mistakes. Simple tasks may not need it. | ⏱️ Latency and cost
 DAD: How should a system choose?
 TEEN: Use task difficulty, budgets and evaluation results to decide when deeper reasoning is worth the extra compute.
 DAD: What should we explain next? Drop a topic in the comment section!

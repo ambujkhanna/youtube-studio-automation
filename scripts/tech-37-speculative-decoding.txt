@@ -14,6 +14,6 @@ TEEN: No. It accepts a compatible prefix and handles rejected proposals accordin
 DAD: Is the draft model always useful?
 TEEN: It helps when draft tokens are accepted often enough and verification overhead is worthwhile. Poor agreement can erase the speed gain.
 DAD: So what should engineers measure?
-TEEN: Compare tokens per second, latency, acceptance rate and memory use on the real workload and hardware.
+TEEN: Compare tokens per second, latency, acceptance rate and memory use on the real workload and hardware. | 📊 Acceptance rate
 DAD: What should we explain next? Drop a topic in the comment section!
 TEEN: Subscribe to AI Nation Studio, and share this with a friend!

@@ -14,6 +14,6 @@ TEEN: It indexes documents ahead of time, retrieves a smaller set for each query
 DAD: Which one is more accurate?
 TEEN: Neither wins automatically. Long context can preserve broad relationships, while RAG can focus evidence and support source references.
 DAD: Can we combine them?
-TEEN: Yes. Retrieve the most useful material, then use a larger context window for synthesis when the task needs it.
+TEEN: Yes. Retrieve the most useful material, then use a larger context window for synthesis when the task needs it. | 📚 Larger context
 DAD: What should we explain next? Drop a topic in the comment section!
 TEEN: Subscribe to AI Nation Studio, and share this with a friend!

@@ -6,7 +6,7 @@ TAGS: MCP lifecycle, JSON-RPC, MCP initialize, tools list, tools call
 TITLE_BOARD: 🔄 Initialize → Discover → Call
 ---
 DAD: When an AI connects to an MCP server, does it just start calling tools?
-TEEN: First, the client and server establish a session. They exchange initialization details and negotiate supported protocol capabilities. | 🤝 Initialize session
+TEEN: The client and server initialize a session and negotiate supported capabilities. | 🤝 Initialize session
 DAD: What happens after that?
 TEEN: The client can ask what the server supports, such as available tools, resources or prompts. | 📋 Discover capabilities
 DAD: How are those messages structured?

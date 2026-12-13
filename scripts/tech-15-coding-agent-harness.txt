@@ -14,6 +14,6 @@ TEEN: Not automatically. The harness helps retrieve files, maintain task state a
 DAD: Why are tests so important?
 TEEN: Tests provide feedback beyond the model's confidence. The agent can use failures to revise its changes, but humans still review the result.
 DAD: So the harness shapes reliability?
-TEEN: Exactly. Permissions, repository context, tool design, test feedback and safe execution matter as much as model capability.
+TEEN: Exactly. Permissions, repository context, tool design, test feedback and safe execution matter as much as model capability. | 🧪 Tests and permissions
 DAD: What should we explain next? Drop a topic in the comment section!
 TEEN: Subscribe to AI Nation Studio, and share this with a friend!
