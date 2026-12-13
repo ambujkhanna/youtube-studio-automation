@@ -97,9 +97,9 @@ for ln in T["lines"]:
                 token = w2[0]
                 key = re.sub(r"[^A-Z0-9]", "", token.upper())
                 if wj == wi:
-                    parts.append("{\\c" + HL[ln["speaker"]] + "\\fscx112\\fscy112\\b1\\i1}" + token + "{\\c&H00FFFFFF&\\fscx100\\fscy100\\b0\\i0}")
+                    parts.append("{\\fnPoppins ExtraBold\\c" + HL[ln["speaker"]] + "\\fs" + str(fs+8) + "\\fscx112\\fscy112\\b1\\i1}" + token + "{\\fnPoppins\\c&H00FFFFFF&\\fs" + str(fs) + "\\fscx100\\fscy100\\b0\\i0}")
                 elif key in emphasis:
-                    parts.append("{\\b1\\i1}" + token + "{\\b0\\i0}")
+                    parts.append("{\\fnPoppins ExtraBold\\c&H00D7A45A&\\fs" + str(fs+3) + "\\b1}" + token + "{\\fnPoppins\\c&H00FFFFFF&\\fs" + str(fs) + "\\b0}")
                 else:
                     parts.append(token)
             rows_out, cursor = [], 0
