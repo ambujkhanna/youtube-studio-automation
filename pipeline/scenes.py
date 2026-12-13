@@ -679,3 +679,44 @@ def build_architecture(E, i, t0, t1, sc):
 
 
 BUILDERS.update({"architecture": build_architecture})
+
+
+# ------------------------------------------------------------------ evidence-led case study (AInation)
+def build_case_study(E, i, t0, t1, sc):
+    """Phone-readable product screen for one concrete evidence-grounding beat."""
+    stages = {
+        "document": ("SOURCE DOCUMENT", "#3273C7"),
+        "question": ("VIEWER QUESTION", "#6757C5"),
+        "search": ("SEARCH QUERY", "#3273C7"),
+        "evidence": ("MATCHED PASSAGE", "#21836B"),
+        "context": ("MODEL CONTEXT", "#6757C5"),
+        "answer": ("ANSWER WITH SOURCE", "#21836B"),
+        "caveat": ("WHEN RETRIEVAL MISSES", "#C26A2B"),
+    }
+    stage = sc.get("stage", "document")
+    label, accent = stages.get(stage, stages["document"])
+    cue = E.cue_t(i, sc, t0 + 0.35)
+    x = E.BX + 42
+    w = E.BW - 84
+    h = min(500, E.BH - 145)
+    y = E.BY + 112
+    def draw(c, t, e):
+        u = _smooth((t - cue) / 0.32)
+        if u <= 0: return
+        c.save()
+        c.translate(E.BCX, y + h / 2)
+        c.scale(0.97 + 0.03 * u, 0.97 + 0.03 * u)
+        c.translate(-E.BCX, -(y + h / 2))
+        c.drawRRect(_rr(x, y, w, h, 30), _p("#1F2D44", 0.12, blur=16))
+        c.drawRRect(_rr(x, y, w, h, 30), _p("#FFFFFF", 1))
+        c.drawRRect(_rr(x, y, w, 12, 8), _p(accent, 1))
+        E.big_text(c, label, E.BCX, y + 62, 25, accent, w - 54, lines=1, min_size=21)
+        c.drawRRect(_rr(x + 28, y + 100, w - 56, h - 142, 22), _p("#F3F6FA", 1))
+        E.big_text(c, sc.get("text", ""), E.BCX, y + h * 0.55, 39, "#1F2D44", w - 104, lines=5, min_size=30)
+        if sc.get("source"):
+            E.big_text(c, sc["source"], E.BCX, y + h - 70, 21, "#64748B", w - 80, lines=1, min_size=18)
+        c.restore()
+    E.el(t0, t1, _safe(draw), None, (E.BCX, y + h / 2))
+
+
+BUILDERS.update({"case_study": build_case_study})

@@ -43,7 +43,7 @@ EMOJI = {  # keyword -> picture, for boards the script didn't specify
 }
 
 
-HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE", "COVER", "DESCRIPTION_HI", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD")
+HEAD_KEYS = ("TITLE_BOARD", "TITLE_HI", "TITLE", "COVER", "DESCRIPTION_HI", "DESCRIPTION", "HASHTAGS", "TAGS", "BOARD", "VISUAL_MODE")
 
 
 def from_pasted(text):
@@ -69,7 +69,7 @@ def parse(text):
         if not m:
             probs.append(f"line {n}: not understood - expected 'NAME: text' (e.g. 'MIA: Hello!'): {s[:60]}"); continue
         key, val = m.group(1).strip().upper().replace(" ", "_"), m.group(2).strip()
-        if not body and key in ("TITLE", "COVER", "DESCRIPTION", "HASHTAGS", "TAGS", "TITLE_BOARD", "TITLE_HI", "DESCRIPTION_HI", "BOARD"):
+        if not body and key in ("TITLE", "COVER", "DESCRIPTION", "HASHTAGS", "TAGS", "TITLE_BOARD", "TITLE_HI", "DESCRIPTION_HI", "BOARD", "VISUAL_MODE"):
             head[key] = val; continue
         body = True
         if key == "HI":
@@ -131,6 +131,8 @@ def build(path):
     if not title: probs.append("TITLE: is missing (first line, e.g. 'TITLE: How Do Bees Make Honey? 🐝')")
     elif len(title) > 70: probs.append(f"TITLE is {len(title)} characters - keep it to 70")
     if not lines: probs.append("no dialogue lines found (after '---', lines like 'LEO: ...')")
+    visual_mode = head.get("VISUAL_MODE", "").strip().lower()
+    if visual_mode and visual_mode != "case_study": probs.append("VISUAL_MODE must be case_study when set")
     if probs: return None, None, probs
     cast = list(dict.fromkeys(l["who"] for l in lines))
     if len(cast) > 2: probs.append(f"use 1 or 2 characters per video (found {', '.join(cast)})")
@@ -148,9 +150,18 @@ def build(path):
         bad = [x for x in re.findall(r"\[([^\]]*)\]", t) if x.lower() not in TAGS_OK]
         if bad: probs.append(f"{where}: unknown sound tag [{bad[0]}] - use [laugh] [chuckle] [gasp] [sigh] [cough]")
         if l["hint"]:
-            ic, ht = icon_of(l["hint"].split(";")[0])
-            if not ic: probs.append(f"{where}: picture hint must start with an emoji, e.g. '| 🐝 Busy bees'")
-            if len(ht) > 32: probs.append(f"{where}: board text '{ht[:20]}…' is {len(ht)} characters - max 32 (about 5 words)")
+            if visual_mode == "case_study":
+                spec, sep, screen = l["hint"].partition(";")
+                stage, at, cue = spec.partition("@")
+                if stage not in {"document", "question", "search", "evidence", "context", "answer", "caveat"}:
+                    probs.append(f"{where}: unknown case-study stage {stage}")
+                if not at or not cue.strip(): probs.append(f"{where}: case-study hint must be stage@spoken cue; screen text")
+                if not screen.strip(): probs.append(f"{where}: case-study hint needs screen text after semicolon")
+                if len(screen.strip()) > 160: probs.append(f"{where}: case-study screen text exceeds 160 characters")
+            else:
+                ic, ht = icon_of(l["hint"].split(";")[0])
+                if not ic: probs.append(f"{where}: picture hint must start with an emoji")
+                if len(ht) > 32: probs.append(f"{where}: board text exceeds 32 characters")
         if use_hi and not l["hi"]: probs.append(f"{where}: Hindi line missing - add 'HI: ...' after it (all lines need one, or none)")
     if use_hi and not KIDS: probs.append("Hindi (HI:) lines are only supported on the kids channel")
     if use_hi and not head.get("TITLE_HI"): probs.append("TITLE_HI: is missing (needed for the Hindi version)")
@@ -167,6 +178,15 @@ def build(path):
     eps = []; last_board = -9
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
+        if visual_mode == "case_study":
+            if l["hint"]:
+                spec, _, screen = l["hint"].partition(";")
+                stage, _, cue = spec.partition("@")
+                e["board"] = {"type": "case_study", "stage": stage.strip(), "text": screen.strip(), "cue": cue.strip()}
+            elif i == 0:
+                e["board"] = {"type": "big", "icon": "📄", "text": q}
+            eps.append(e)
+            continue
         if l["hint"] or i == 0:
             if l["hint"]:
                 main, _, sub = l["hint"].partition(";"); ic, ht = icon_of(main)

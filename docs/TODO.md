@@ -1,3 +1,13 @@
+## Owner direction update — 2026-12-13
+
+The owner rejected the latest RAG output as non-presentable and asked to stop spending effort on complex diagram explanations. This supersedes the diagram-first priorities below for the RAG pilot.
+
+**Pilot treatment:** an evidence-led case study shown as consistent, phone-readable app screens: source document → viewer question → search query → selected passage → model context → cited answer → retrieval failure caveat. No architecture diagram. Keep the example clearly hypothetical and the spoken facts accurate.
+
+**Next gate:** render `scripts/what-is-rag-evidence.txt` in render-only mode and inspect the complete video at phone size. Fix visible issues before generalizing. Do not merge or publish.
+
+---
+
 # AUTHORITATIVE STATUS — 2026-12-13 (supersedes contradictory older snapshots below)
 
 **PR #35 / `feature/visual-storytelling-engine` is NOT output-accepted and must not be merged yet.** CI success means code tests passed only. The current RAG render run #49129595981 must be checked for final status, exact checked-out SHA and artifact before any visual claim.

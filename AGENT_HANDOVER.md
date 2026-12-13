@@ -1,3 +1,13 @@
+## Owner direction update — 2026-12-13
+
+The owner rejected the latest RAG output as non-presentable and asked to stop spending effort on complex diagram explanations. This supersedes the diagram-first priorities below for the RAG pilot.
+
+**Pilot treatment:** an evidence-led case study shown as consistent, phone-readable app screens: source document → viewer question → search query → selected passage → model context → cited answer → retrieval failure caveat. No architecture diagram. Keep the example clearly hypothetical and the spoken facts accurate.
+
+**Next gate:** render `scripts/what-is-rag-evidence.txt` in render-only mode and inspect the complete video at phone size. Fix visible issues before generalizing. Do not merge or publish.
+
+---
+
 ## Authoritative correction — 2026-12-13
 
 **Do not treat PR #35 as ready to merge.** Earlier status entries contain stale/mixed snapshots. The current visual output has not been accepted. First verify run #49129595981 conclusion, checked-out SHA and artifact; then inspect the complete MP4 frame-by-frame at phone size.

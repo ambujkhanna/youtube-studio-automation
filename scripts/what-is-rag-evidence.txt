@@ -1,0 +1,20 @@
+TITLE: RAG in Practice: Answer From a Travel Policy
+COVER: RAG IN PRACTICE
+DESCRIPTION: Follow one question from a travel policy to an answer with a source, then see what happens when retrieval misses.
+HASHTAGS: #RAG #AIArchitecture #GenerativeAI
+TAGS: retrieval augmented generation, RAG example, vector search, AI systems
+VISUAL_MODE: case_study
+---
+DAD: Your company has a travel policy. How can an AI answer from it?
+TEEN: Imagine this handbook says expense claims are due within 30 days after a trip. That's our example. | document@handbook; Travel policy · Section 4
+DAD: I need the deadline. How many days do I have to file? | question@days; How many days to file an expense claim?
+TEEN: RAG searches the indexed handbook for a passage related to your question. | search@searches; Expense claim deadline
+DAD: It needs the passage that actually answers me.
+TEEN: Right. Here the source says, “Submit expense claims within 30 days after the trip.” | evidence@source; Submit expense claims within 30 days after the trip.
+DAD: What does the model receive?
+TEEN: The app pairs your question with that selected passage as context. | context@passage; Question + selected passage
+DAD: And what can it answer?
+TEEN: “File within 30 days,” with a citation to Travel Policy, section 4. | answer@citation; File within 30 days after your trip.
+DAD: Does retrieval guarantee the answer is correct?
+TEEN: No. If it misses the relevant rule, the answer can still be wrong. RAG retrieves evidence; it does not guarantee truth. | caveat@misses; Missing or wrong evidence can mislead.
+DAD: One question, one source, one grounded answer. Subscribe to AI Nation Studio and share this with a friend!
