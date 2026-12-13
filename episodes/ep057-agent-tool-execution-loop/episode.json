@@ -103,13 +103,7 @@
     },
     {
       "who": "TEEN",
-      "text": "Set budgets for steps, elapsed time and cost. Stop on goal completion, policy denial, repeated failure or a required human decision.",
-      "board": {
-        "type": "big",
-        "icon": "⏱️",
-        "text": "Bound steps · time · cost",
-        "cue": "steps"
-      }
+      "text": "Set budgets for steps, elapsed time and cost. Stop on goal completion, policy denial, repeated failure or a required human decision."
     },
     {
       "who": "DAD",
