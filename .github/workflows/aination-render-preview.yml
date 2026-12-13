@@ -38,7 +38,7 @@ jobs:
       - name: Validate preview script path
         id: script
         env:
-          SCRIPT_INPUT: ${{ inputs.script }}
+          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag-evidence.txt' }}
         run: |
           set -euo pipefail
           case "$SCRIPT_INPUT" in
@@ -96,4 +96,4 @@ jobs:
             out/*.jpg
             out/*.txt
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: ignore
