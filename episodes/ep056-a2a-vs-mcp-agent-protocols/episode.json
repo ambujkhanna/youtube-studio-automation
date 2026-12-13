@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "How can two AI agents delegate work?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
