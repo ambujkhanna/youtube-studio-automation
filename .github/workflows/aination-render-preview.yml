@@ -9,8 +9,11 @@ on:
       - "pipeline/script2episode.py"
       - "pipeline/scenes.py"
       - "pipeline/episode_engine.py"
+      - "pipeline/storyboard_runtime.py"
+      - "storyboards/**"
       - "pipeline/finish.py"
       - "tests/test_rag_evidence_script.py"
+      - "tests/test_storyboard_runtime.py"
   workflow_dispatch:
     inputs:
       script:
