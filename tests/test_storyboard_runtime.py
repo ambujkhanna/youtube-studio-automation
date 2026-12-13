@@ -128,6 +128,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
   episode={"id":"ep014-s-what-is-rag","slug":"ep014-s-what-is-rag"}
   with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
    self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
+ def test_rag_sidecar_is_not_auto_selected_for_other_rag_case_studies(self):
+  episode={"id":"s-what-is-rag-evidence","slug":"what-is-rag-evidence","title":"RAG in Practice: Answer From a Travel Policy"}
+  from unittest.mock import patch
+  with patch.dict(os.environ, {"STORYBOARD":""}, clear=False):
+   self.assertIsNone(storyboard_runtime.load_for_episode(episode))
  def test_load_for_episode_is_independent_of_working_directory(self):
   import tempfile
   from unittest.mock import patch
