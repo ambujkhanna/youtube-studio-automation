@@ -29,7 +29,7 @@
   },
   "loop_card": {
     "text": "If I sign in, are all tool calls safe?",
-    "cue": "next",
+    "cue": "subscribe",
     "left": "brain",
     "right": "robot"
   },
@@ -114,7 +114,7 @@
     },
     {
       "who": "TEEN",
-      "text": "No. Trusted application code and the server enforce authorization. Keep secrets out of model context and tool results.",
+      "text": "No. The model may request an action, but trusted application code must validate it, obtain any required approval and execute it under server-enforced policy. Keep secrets out of model context and tool results.",
       "board": {
         "type": "flow",
         "title": "ENFORCE EACH CALL",
