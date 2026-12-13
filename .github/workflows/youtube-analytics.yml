@@ -107,7 +107,7 @@ jobs:
             python pipeline/growth.py --csv "$CSV" --channel-key aination-studio --reach-csv out/analytics/reach_by_video.csv --output-dir out/analytics
           fi
 
-      - name: Build revielanguage playlist planw-only topic and 
+      - name: Build review-only topic and language playlist plan
         if: success()
         run: python pipeline/playlist_plan.py --output-dir out/analytics
 
