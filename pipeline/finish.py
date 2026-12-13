@@ -63,9 +63,9 @@ WORD_SEP = " \\h"  # a normal + a hard space: keeps a clear gap between outlined
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,M PLUS U Bold,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,64,64,300,1",
-       "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
-       "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
+       "Style: Cap,Poppins,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,64,64,300,1",
+       "Style: Who,Poppins,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
+       "Style: Hook,Poppins ExtraBold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, shifted left to reserve board space
     ass = long_form_ass_styles(ass)
@@ -73,7 +73,7 @@ HL = {"DAD": "&H0000D6FF&", "TEEN": "&H0000D6FF&"}  # shared gold/yellow active-
 import theme as _TH
 if _TH.HL:  # retain high-contrast yellow active-word highlighting in every studio look
     HL = {"DAD": "&H0000D6FF&", "TEEN": "&H0000D6FF&"}
-    ass = [l.replace("Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
+    ass = [l.replace("Style: Hook,Poppins ExtraBold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,Poppins ExtraBold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
 for ln in T["lines"]:
     words = []
     for w in ln["words"]:
@@ -135,7 +135,7 @@ if _hk:
     _fs = 84 if len(_hk) <= 34 else 70
     ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
 if os.environ.get("DOODLE") == "1":
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,Patrick Hand,96,") for l in ass]
+    ass = [l.replace("Style: Cap,Poppins,96,", "Style: Cap,Patrick Hand,108,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
 
 # ---------------------------------------------------------------- encode
