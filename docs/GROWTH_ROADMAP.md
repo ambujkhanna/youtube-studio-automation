@@ -1,6 +1,6 @@
 # AInation Studio — channel growth roadmap
 
-**Status:** implemented on the shared feature branch; analytics artifacts and CI validated. Reach API enablement and render-only visual checks remain pending.  
+**Status:** implemented on the shared feature branch; latest conflict-resolution fixes are committed and fresh CI verification is pending. Reach API enablement and render-only visual checks remain pending.  
 **Updated:** 2026-11-25  
 **Scope:** AInation Studio only. Multilingual expansion is not part of this plan.
 
@@ -53,8 +53,8 @@ Practical, understandable AI explained through the established Dad–Teen format
 
 ### 7. Language policy
 - Keep AInation English-only. Do not introduce multilingual production or new language tracks as part of this roadmap.
-- If the owner later approves a market expansion, target one primary language per country (for example, Hindi for India, English for the United States and Indonesian for Indonesia); do not create secondary/regional-language variants by default.
-- Keep the current language strategy. Do not introduce multilingual production or new language tracks as part of this roadmap.
+- Audience reports may identify one primary language per country (for example, Hindi for India, English for the United States and Indonesian for Indonesia); these are audience insights, not production approval. Any language expansion requires a separate owner decision.
+- Do not create secondary/regional-language variants by default.
 - Revisit only if the owner requests it and audience evidence supports a separate decision.
 
 ## Experiments and measures
