@@ -76,7 +76,7 @@
           {
             "icon": "🧠",
             "label": "Model call",
-            "cue": "model"
+            "cue": "application"
           },
           {
             "icon": "🔌",
@@ -86,7 +86,7 @@
           {
             "icon": "🌐",
             "label": "Service API",
-            "cue": "service"
+            "cue": "integration"
           }
         ]
       }
@@ -105,7 +105,7 @@
     },
     {
       "who": "TEEN",
-      "text": "The host applies policy before invoking the MCP client. The MCP server should validate again before touching the underlying service.",
+      "text": "The model proposes arguments; the host applies policy before invoking the MCP client. The MCP server validates again before calling the underlying API.",
       "board": {
         "type": "flow",
         "title": "EXECUTION BOUNDARY",
@@ -114,7 +114,7 @@
           {
             "icon": "🧠",
             "label": "Propose",
-            "cue": "proposes"
+            "cue": "model"
           },
           {
             "icon": "🛡️",
