@@ -104,7 +104,7 @@
         "type": "big",
         "icon": "🔗",
         "text": "Request ID ↔ response ID",
-        "cue": "request ID"
+        "cue": "request"
       }
     },
     {
