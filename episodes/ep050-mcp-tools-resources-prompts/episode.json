@@ -36,11 +36,30 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?"
+      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🛠️",
+          "label": "TOOL"
+        },
+        "right": {
+          "icon": "📄",
+          "label": "DATA"
+        },
+        "mid": "→",
+        "subtitle": "Three primitives, different jobs"
+      }
     },
     {
       "who": "TEEN",
-      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it."
+      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it.",
+      "board": {
+        "type": "big",
+        "icon": "🛠️",
+        "text": "Tool = callable operation",
+        "cue": "tool"
+      }
     },
     {
       "who": "DAD",
