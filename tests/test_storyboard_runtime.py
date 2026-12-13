@@ -58,6 +58,18 @@ class StoryboardRuntimeTests(unittest.TestCase):
     overlap_x=max(p["x"],q["x"]) < min(p["x"]+p["width"],q["x"]+q["width"])
     overlap_y=max(p["y"],q["y"]) < min(p["y"]+p["height"],q["y"]+q["height"])
     self.assertFalse(overlap_x and overlap_y, f"{a['id']} overlaps {b['id']}")
+ def test_rag_layout_uses_two_rows_per_stage_and_keeps_cards_separated(self):
+  by_id={o["id"]:o["position"] for o in self.data["objects"]}
+  self.assertEqual(self.data["canvas"]["layout"],"two-column-staged")
+  for left,right in (("source_docs","extract_chunk"),("doc_embed","vector_index"),
+                     ("user_query","query_embed"),("retriever","rerank"),
+                     ("app_boundary","llm")):
+   self.assertNotEqual(by_id[left]["y"],by_id[right]["y"]) if left in ("doc_embed","retriever","llm") else self.assertEqual(by_id[left]["y"],by_id[right]["y"])
+  for i,a in enumerate(self.data["objects"]):
+   for b in self.data["objects"][i+1:]:
+    pa,pb=a["position"],b["position"]
+    if abs((pa["x"]+pa["width"]/2)-(pb["x"]+pb["width"]/2)) < .01:
+     self.assertGreaterEqual(abs((pa["y"]+pa["height"]/2)-(pb["y"]+pb["height"]/2)),.25)
  def test_rag_uses_narration_timed_visual_actions_not_static_stage_cards(self):
   script_path=os.path.join(os.path.dirname(__file__),"..","scripts","what-is-rag.txt")
   with open(script_path,encoding="utf-8") as f: script=f.read().split("---",1)[1]
