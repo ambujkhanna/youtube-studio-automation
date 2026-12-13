@@ -1173,3 +1173,12 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - No code, state files, workflow settings, publishing configuration, PR state or `main` branch changed in this documentation-only update.
 
 _Last updated: 2026-12-13T10:32:00+05:30_
+
+
+## 2026-12-13 — Long-form caption override fix
+
+- Corrected the stale string replacements in `pipeline/finish.py` by moving widescreen ASS style changes into the pure helper `long_form_ass_styles()` in `pipeline/caption_layout.py`.
+- Long-form Cap style now uses 58px font, outline 3, shadow 2, and margins L=40 / R=800 / V=24; non-Cap styles are unchanged.
+- Added regression coverage in `tests/test_caption_layout.py` for these exact fields.
+- Commits: `672f7ff` (helper), `1569ff5` (renderer wiring), `bae94cd` (regression test).
+- CI and actual 16:9 MP4 inspection remain pending; PR #35 stays open/draft and no publishing/merge action was taken.
