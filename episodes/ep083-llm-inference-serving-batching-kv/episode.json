@@ -103,7 +103,7 @@
     },
     {
       "who": "TEEN",
-      "text": "PagedAttention organizes the KV cache in blocks. It stores keys and values from earlier tokens so the model does not recompute those states for every next token.",
+      "text": "The KV cache stores keys and values from earlier tokens. PagedAttention manages that cache in blocks, helping the server allocate GPU memory more efficiently across requests.",
       "board": {
         "type": "flow",
         "title": "MEMORY MANAGEMENT",
