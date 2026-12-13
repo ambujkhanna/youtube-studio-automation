@@ -1,5 +1,28 @@
 # To-do list (owner + Claude)
 
+## Current priority snapshot — 2026-12-13 (21:15 IST / 15:45 UTC)
+
+### P0 — Validate the current RAG render
+- [ ] Wait for run [49129595981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49129595981) to finish; confirm render-only action, checked-out SHA `13a68977d4e0f7a3b178a33d869a493d4206b311`, parameters and uploaded artifact.
+- [ ] Review the complete MP4 frame-by-frame at phone size: board whitespace/illustrations, readable inset text, node/connector clipping, collisions, progressive drawing/reveal, horizontal pan continuity, dialogue typography and narration sync.
+- [ ] Log concrete defects, fix on this branch, rerender and repeat until owner approval. Green CI alone is not approval.
+- [ ] If RAG passes, render and review tokenization separately; then review a 16:9 long-form caption sample.
+
+### P1 — Visual engine acceptance requirements (owner-confirmed)
+- [ ] Use available board whitespace for meaningful supporting 3D visuals/icons/illustrations, not empty space or diagram-only screens.
+- [ ] Keep board copy comfortably inset from edges and readable on a phone.
+- [ ] For complex diagrams, use connected multi-stage/two-row layouts; progressively draw connectors and reveal/write labels. No clipped, overlapping or abruptly disappearing content.
+- [ ] Keep a continuous horizontal canvas/pan where it aids understanding; retain earlier context as the camera moves.
+- [ ] Select the best explanatory visual grammar per topic (flow, sequence, architecture, data flow, comparison, etc.); diagram must support narration, not dominate it.
+- [ ] Improve dialogue/on-screen caption typography separately from board typography: size, font treatment, phrase grouping and meaningful keyword emphasis.
+- [ ] Make scene/render failures visible to QC; do not silently accept missing visual frames.
+
+### P2 — Existing backlog retained
+- Kaggle asset-generation investigation remains open: verify why newly created episodes were not sent to Kaggle / why no graphics were generated (reference run 49123290120).
+- Finish technical-depth rubric, sourced-claim checks and detailed-video pilot for the professional engineering audience.
+- Preserve the long-form ASS fix and tests; inspect an actual 16:9 render for caption/board collision.
+
+
 ## 2026-12-13 — Adaptive RAG board layout fix (in validation)
 
 - Reworked `storyboards/rag-architecture.json` into three narration-synced stages (offline indexing, online retrieval, grounded generation), each using a two-row layout instead of one cramped horizontal row.
