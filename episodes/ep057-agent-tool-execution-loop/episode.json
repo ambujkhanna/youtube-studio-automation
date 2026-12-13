@@ -3,7 +3,7 @@
   "slug": "agent-tool-execution-loop",
   "status": "ready",
   "title": "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
-  "cover_text": "RELIABLE AGENT TOOL EXECUTION",
+  "cover_text": "AGENT RELIABILITY",
   "description": "A professional engineering deep dive: reliable agent tool execution: validation, retries and stop rules.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -54,31 +54,10 @@
       "who": "TEEN",
       "text": "A reliable runtime treats a tool call as a state transition. The model proposes arguments; application code validates them before execution.",
       "board": {
-        "type": "flow",
-        "title": "CALL PIPELINE",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧠",
-            "label": "Propose",
-            "cue": "proposes"
-          },
-          {
-            "icon": "🔎",
-            "label": "Validate",
-            "cue": "validates"
-          },
-          {
-            "icon": "⚙️",
-            "label": "Execute",
-            "cue": "execution"
-          },
-          {
-            "icon": "📩",
-            "label": "Observe",
-            "cue": "runtime"
-          }
-        ]
+        "type": "big",
+        "icon": "🔎",
+        "text": "Validate before side effects",
+        "cue": "validates"
       }
     },
     {
@@ -99,22 +78,20 @@
       "board": {
         "type": "compare",
         "left": {
-          "label": "SAFE RETRY",
+          "label": "SAFE TO RETRY",
           "items": [
             {
               "text": "Idempotent read",
-              "icon": "🔁",
-              "cue": "idempotency"
+              "icon": "🔁"
             }
           ]
         },
         "right": {
-          "label": "CHECK FIRST",
+          "label": "RECONCILE FIRST",
           "items": [
             {
               "text": "Payment write",
-              "icon": "💳",
-              "cue": "payment"
+              "icon": "💳"
             }
           ]
         }
@@ -128,26 +105,10 @@
       "who": "TEEN",
       "text": "Set budgets for steps, elapsed time and cost. Stop on goal completion, policy denial, repeated failure or a required human decision.",
       "board": {
-        "type": "flow",
-        "title": "STOP CONDITIONS",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🎯",
-            "label": "Goal met",
-            "cue": "goal"
-          },
-          {
-            "icon": "⏱️",
-            "label": "Budget",
-            "cue": "budget"
-          },
-          {
-            "icon": "👤",
-            "label": "Approval",
-            "cue": "human"
-          }
-        ]
+        "type": "big",
+        "icon": "⏱️",
+        "text": "Bound steps · time · cost",
+        "cue": "steps"
       }
     },
     {
@@ -156,7 +117,13 @@
     },
     {
       "who": "TEEN",
-      "text": "The runtime verifies the postcondition, such as reading the record back. Do not infer success from a confident model sentence."
+      "text": "The runtime verifies the postcondition, such as reading the record back. Do not infer success from a confident model sentence.",
+      "board": {
+        "type": "big",
+        "icon": "✅",
+        "text": "Verify the postcondition",
+        "cue": "postcondition"
+      }
     },
     {
       "who": "DAD",
