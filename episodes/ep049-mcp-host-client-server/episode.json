@@ -36,11 +36,30 @@
   "lines": [
     {
       "who": "DAD",
-      "text": "An agent calls a calendar tool. Is the model talking straight to the calendar, or is another component in the middle?"
+      "text": "An agent calls a calendar tool. Is the model talking straight to the calendar, or is another component in the middle?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧠",
+          "label": "MODEL"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "SERVER"
+        },
+        "mid": "→",
+        "subtitle": "Trace the real boundary"
+      }
     },
     {
       "who": "TEEN",
-      "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle."
+      "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle.",
+      "board": {
+        "type": "big",
+        "icon": "🧭",
+        "text": "Host owns orchestration",
+        "cue": "host"
+      }
     },
     {
       "who": "DAD",
