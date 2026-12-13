@@ -3,7 +3,7 @@ COVER: CODING AGENT
 HASHTAGS: #AI #CodingAgents #AgenticCoding #SoftwareEngineering
 DESCRIPTION: Understand why reliable coding agents need more than a powerful language model.
 TAGS: coding agents, agent harness, software engineering, code agents
-TITLE_BOARD: 💻 Model + Repo + Tools + Tests
+TITLE_BOARD: 💻 Code Agent -> 🧪 Tests
 ---
 DAD: If a coding model can write code, why does it need an agent harness?
 TEEN: Because software work needs context and feedback. A harness connects the model to the repository, terminal, editor, tools and tests. | 🔗 Repository and tools

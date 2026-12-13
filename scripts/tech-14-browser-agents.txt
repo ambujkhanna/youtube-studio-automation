@@ -3,7 +3,7 @@ COVER: BROWSER AGENTS
 HASHTAGS: #AI #BrowserAgents #AIAgents #Automation
 DESCRIPTION: Explore how browser agents interpret pages, interact with controls and verify results.
 TAGS: browser agents, browser automation, DOM, computer use
-TITLE_BOARD: 🌐 Observe → Locate → Act → Verify
+TITLE_BOARD: 🌐 Browser -> 👀 Observe and Act
 ---
 DAD: How can an AI agent book something on a website?
 TEEN: A browser agent observes the page, identifies useful controls, performs an action and checks whether the page changed as expected. | 🌐 Browser action loop

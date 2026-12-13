@@ -3,7 +3,7 @@ COVER: MULTI-AGENT AI
 HASHTAGS: #AI #MultiAgent #AIAgents #AIArchitecture
 DESCRIPTION: Compare common multi-agent coordination patterns and their trade-offs.
 TAGS: multi-agent systems, supervisor agent, agent handoff, agent swarm
-TITLE_BOARD: 👥 Supervisor / Handoff / Parallel
+TITLE_BOARD: 👥 Supervisor -> 🔀 Handoff
 ---
 DAD: Why would one AI system use several agents instead of one?
 TEEN: Different agents can specialise in research, coding or review. But they need a coordination pattern so work doesn't become chaos. | 👥 Specialist agents

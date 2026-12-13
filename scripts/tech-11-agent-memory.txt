@@ -3,7 +3,7 @@ COVER: AGENT MEMORY
 HASHTAGS: #AI #AIAgents #AgentMemory #AIEngineering
 DESCRIPTION: Learn how agent systems store task context and retrieve useful information over time.
 TAGS: AI agent memory, working memory, episodic memory, semantic memory
-TITLE_BOARD: 🧠 Working | Episodic | Semantic
+TITLE_BOARD: 🧠 Working Memory -> 🗂️ Long-Term Memory
 ---
 DAD: People say AI agents need memory. Does that mean saving every conversation?
 TEEN: Not necessarily. Memory is designed storage that helps an agent use relevant information later, not an unlimited transcript. | 🧠 Memory layers
