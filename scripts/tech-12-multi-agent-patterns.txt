@@ -8,7 +8,7 @@ TITLE_BOARD: 👥 Supervisor / Handoff / Parallel
 DAD: Why would one AI system use several agents instead of one?
 TEEN: Different agents can specialise in research, coding or review. But they need a coordination pattern so work doesn't become chaos. | 👥 Specialist agents
 DAD: What's a supervisor pattern?
-TEEN: One coordinator assigns tasks to specialists, checks their results and decides what happens next. | 🎛️ Supervisor routing
+TEEN: One coordinator assigns tasks to specialists, checks their results and decides what happens next. | 🎛️ Coordinator assigns tasks
 DAD: And a handoff?
 TEEN: One agent transfers control and context to another specialist, such as a planner handing a task to a booking agent. | 🔀 Agent handoff
 DAD: What about parallel agents?

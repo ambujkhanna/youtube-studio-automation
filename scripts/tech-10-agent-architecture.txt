@@ -6,7 +6,7 @@ TAGS: AI agent architecture, model, tools, state, policy
 TITLE_BOARD: 🏗️ Model + Tools + State + Policy
 ---
 DAD: If I wanted to build a production AI agent, what components would I need?
-TEEN: Start with a model for decisions, tools for actions, state for task context, and policy for what the agent may do. | 🏗️ Four components
+TEEN: Start with a model for decisions, tools for actions, state for task context, and policy for what the agent may do. | 🏗️ Model and tools
 DAD: Is the model responsible for everything?
 TEEN: No. The model proposes the next step, but the application controls execution, validates arguments and handles failures. | 🧠 Model decision
 DAD: Why does the agent need state?

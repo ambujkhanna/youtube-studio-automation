@@ -6,7 +6,7 @@ TAGS: coding agents, agent harness, software engineering, code agents
 TITLE_BOARD: 💻 Model + Repo + Tools + Tests
 ---
 DAD: If a coding model can write code, why does it need an agent harness?
-TEEN: Because software work needs context and feedback. A harness connects the model to the repository, terminal, editor, tools and tests. | 💻 Coding agent system
+TEEN: Because software work needs context and feedback. A harness connects the model to the repository, terminal, editor, tools and tests. | 🔗 Repository and tools
 DAD: What happens when it receives a task?
 TEEN: It inspects relevant files, forms a plan, edits code, runs checks and reads the results before deciding the next step. | 🔁 Edit and test loop
 DAD: Does the model know the whole codebase?

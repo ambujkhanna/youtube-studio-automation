@@ -12,7 +12,7 @@ TEEN: Some agents inspect the DOM, which exposes page structure and accessible l
 DAD: Which approach is better?
 TEEN: DOM access can be precise when the page is well structured. Vision can help with complex layouts, but coordinates may be fragile.
 DAD: What if the page changes after a click?
-TEEN: The agent should observe again instead of assuming success. It needs timeouts, retries and checks for unexpected navigation. | 🔍 Verify page state
+TEEN: The agent should observe again instead of assuming success. It needs timeouts, retries and checks for unexpected navigation. | 👀 Observe again
 DAD: Is it safe to let it submit payments?
 TEEN: High-impact actions need explicit user approval and secure handling of accounts and payment details.
 DAD: What should we explain next? Drop a topic in the comment section!
