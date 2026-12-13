@@ -128,3 +128,10 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - [ ] Confirm fresh PR CI passes with the new guards.
 - [ ] Render-only EP049, EP061, EP070 and EP083; inspect the MP4s, captions and narration sync.
 - [ ] Keep PR #42 draft until owner reviews representative outputs.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
