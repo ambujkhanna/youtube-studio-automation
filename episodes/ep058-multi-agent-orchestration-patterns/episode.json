@@ -3,7 +3,7 @@
   "slug": "multi-agent-orchestration-patterns",
   "status": "ready",
   "title": "Multi-Agent Orchestration: Supervisor, Handoff or Parallel?",
-  "cover_text": "MULTIAGENT ORCHESTRATION SUPERVISOR HANDOFF",
+  "cover_text": "MULTI-AGENT DESIGN",
   "description": "A professional engineering deep dive: multi-agent orchestration: supervisor, handoff or parallel?.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#AI",
@@ -54,26 +54,10 @@
       "who": "TEEN",
       "text": "A supervisor keeps central ownership, delegates bounded subtasks and evaluates each result before routing the next step.",
       "board": {
-        "type": "flow",
-        "title": "SUPERVISOR",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "🧭",
-            "label": "Assign",
-            "cue": "supervisor"
-          },
-          {
-            "icon": "🧪",
-            "label": "Review",
-            "cue": "evaluates"
-          },
-          {
-            "icon": "📋",
-            "label": "Route",
-            "cue": "routing"
-          }
-        ]
+        "type": "big",
+        "icon": "🧭",
+        "text": "Supervisor owns routing",
+        "cue": "supervisor"
       }
     },
     {
@@ -82,7 +66,13 @@
     },
     {
       "who": "TEEN",
-      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control."
+      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control.",
+      "board": {
+        "type": "big",
+        "icon": "🤝",
+        "text": "Handoff transfers control",
+        "cue": "handoff"
+      }
     },
     {
       "who": "DAD",
@@ -103,7 +93,7 @@
           },
           {
             "icon": "👥",
-            "label": "Run parallel",
+            "label": "Parallel",
             "cue": "parallel"
           },
           {
@@ -128,7 +118,13 @@
     },
     {
       "who": "TEEN",
-      "text": "No. Coordination, context transfer, retries and model calls add latency and cost. Parallelism helps only when tasks are independent."
+      "text": "No. Coordination, context transfer, retries and model calls add latency and cost. Parallelism helps only when tasks are independent.",
+      "board": {
+        "type": "big",
+        "icon": "⚖️",
+        "text": "Parallelism adds coordination cost",
+        "cue": "cost"
+      }
     },
     {
       "who": "DAD",
