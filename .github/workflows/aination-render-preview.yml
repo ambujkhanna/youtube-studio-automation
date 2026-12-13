@@ -1,6 +1,21 @@
 name: AInation Render Preview (isolated)
 
 on:
+  push:
+    branches:
+      - feature/visual-storytelling-engine
+    paths:
+      - ".github/workflows/aination-render-preview.yml"
+      - "scripts/what-is-rag-evidence.txt"
+      - "pipeline/daily.py"
+      - "pipeline/script2episode.py"
+      - "pipeline/scenes.py"
+      - "pipeline/episode_engine.py"
+      - "pipeline/finish.py"
+      - "pipeline/storyboard_runtime.py"
+      - "storyboards/**"
+      - "tests/test_rag_evidence_script.py"
+      - "tests/test_storyboard_runtime.py"
   pull_request:
     paths:
       - ".github/workflows/aination-render-preview.yml"
