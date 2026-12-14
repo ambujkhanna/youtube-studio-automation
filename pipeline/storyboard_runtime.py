@@ -75,6 +75,16 @@ def load_for_episode(episode):
     relative storyboards/<slug>.json path otherwise resolves to pipeline/storyboards.
     """
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # Case-study boards define their own complete, line-synced visual sequence.
+    # An episode-wide storyboard would replace those screens in episode_engine.
+    if any(
+        isinstance(line, dict)
+        and isinstance(line.get("board"), dict)
+        and line["board"].get("type") == "case_study"
+        for line in episode.get("lines", [])
+    ):
+        print("storyboard sidecar: skipped; case-study boards are authoritative")
+        return None
     explicit = os.environ.get("STORYBOARD") or episode.get("storyboard")
     slug = str(episode.get("slug") or episode.get("id") or "").lower()
     slug = re.sub(r"^(ep\d+[-_])", "", slug)
