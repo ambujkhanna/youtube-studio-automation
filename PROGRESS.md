@@ -1,3 +1,15 @@
+## Latest progress — 2026-12-15
+
+- Correctly rendered and reviewed the evidence-led RAG case-study script with isolated workflow run [#49374294358](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374294358), artifact `aination-preview-31`. Output: 1080×1920, 24 fps, 75.989 seconds with audio.
+- Reviewed 76 one-second timeline samples plus full-resolution screen/caption crops. Dad–Teen continuity, stage sequence, screen typography and keyword-emphasis captions are materially improved. Acceptance is still open.
+- Found blank screen intervals when dialogue lines had no new visual hint. Fixed parser/renderer persistence and added regression coverage in commits `ff844d1`, `1fb59db`, `598ca85`.
+- CI run [#49377501662](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49377501662) and isolated rerender [#49377501617](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49377501617) must be checked before claiming validation.
+- Workflow safety confirmed: read-only token, no publishing secrets, no publish/post/notify/state-commit step; only review artifacts are uploaded. No public posting or persistent state mutation.
+
+Detailed review and next gate: `docs/RENDER_QA_2026-12-15.md`.
+
+---
+
 ## Latest implementation status — 2026-12-15
 
 **Implementation:** [bb44486](https://github.com/ambujkhanna/youtube-studio-automation/commit/bb44486cbb45f6bb5d3c6c4b55fb79145ec2621b).
