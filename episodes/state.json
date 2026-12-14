@@ -713,7 +713,7 @@
       "video_id": "Ft8GSk9NANI",
       "url": "https://www.youtube.com/shorts/Ft8GSk9NANI",
       "uploaded_at": "2026-12-12T08:21:32+05:30",
-      "thumbnail_checked": "2026-12-13T07:04+05:30 set"
+      "thumbnail_checked": "2026-12-14T07:00+05:30 set"
     },
     "ep043": {
       "voices": "chatterbox",
@@ -732,7 +732,27 @@
       "status": "uploaded",
       "video_id": "nq91Zuhe0So",
       "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
-      "uploaded_at": "2026-12-13T07:03:54+05:30"
+      "uploaded_at": "2026-12-13T07:03:54+05:30",
+      "thumbnail_checked": "2026-12-14T06:59+05:30 set"
+    },
+    "ep044": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Using AI for Your Job Search (the Right Way)",
+      "rendered_at": "2026-12-14T06:57:28+05:30",
+      "duration_s": 62.21,
+      "publish_at_ist": "2026-12-14T17:05+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2948584428843560), cover set",
+      "instagram": "posted (reel 18124061501060311) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "6yrG7NSW10A",
+      "url": "https://www.youtube.com/shorts/6yrG7NSW10A",
+      "uploaded_at": "2026-12-14T06:59:29+05:30"
     }
   }
 }
