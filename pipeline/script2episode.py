@@ -190,7 +190,8 @@ def build(path):
             elif last_case_study_board:
                 # Keep the last authored product screen visible while the other
                 # speaker asks a follow-up; do not blank the board between beats.
-                e["board"] = {**last_case_study_board, "hold": True}
+                e["board"] = {k: v for k, v in last_case_study_board.items() if k != "cue"}
+                e["board"]["hold"] = True
             eps.append(e)
             continue
         if l["hint"] or i == 0:
