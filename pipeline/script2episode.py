@@ -175,7 +175,7 @@ def build(path):
     if "?" in q: q = q[:q.index("?") + 1]  # the board shows just the question
     q = re.sub(r"\s{2,}", " ", q)
     from visual_planner import plan_board
-    eps = []; last_board = -9
+    eps = []; last_board = -9; last_case_study_board = None
     for i, l in enumerate(lines):
         e = {"who": l["who"], "text": l["text"]}
         if visual_mode == "case_study":
@@ -183,8 +183,14 @@ def build(path):
                 spec, _, screen = l["hint"].partition(";")
                 stage, _, cue = spec.partition("@")
                 e["board"] = {"type": "case_study", "stage": stage.strip(), "text": screen.strip(), "cue": cue.strip()}
+                last_case_study_board = e["board"]
             elif i == 0:
                 e["board"] = {"type": "big", "icon": "📄", "text": q}
+                last_case_study_board = e["board"]
+            elif last_case_study_board:
+                # Keep the last authored product screen visible while the other
+                # speaker asks a follow-up; do not blank the board between beats.
+                e["board"] = {**last_case_study_board, "hold": True}
             eps.append(e)
             continue
         if l["hint"] or i == 0:
