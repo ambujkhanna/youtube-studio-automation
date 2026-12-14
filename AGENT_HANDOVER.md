@@ -1,6 +1,6 @@
 ## 2026-12-14 — Motion Canvas evidence-led pilot handoff
 
-**Scene code revision:** `6047aa2be082ad17b57198496686311fe5e215f9` (latest Motion Canvas scene change). The isolated `motion-canvas/` package contains an authored RAG case-study scene in `src/scenes/rag-overview.tsx`.
+**Scene code revision:** `1c23a7401accb4d684033296e51c4f12bc8a181d` (latest Motion Canvas scene change). The isolated `motion-canvas/` package contains an authored RAG case-study scene in `src/scenes/rag-overview.tsx`.
 
 - Replaces the generic three-card overview with seven sequential, phone-first beats: source rule → question → retrieval query → selected passage → model context → cited answer → retrieval caveat.
 - Uses one clean app-like surface at a time; no architecture map or connector web. Evidence highlight and text now animate together.
