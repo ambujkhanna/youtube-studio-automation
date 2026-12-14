@@ -27,7 +27,7 @@ const beats = [
     kicker: 'THE QUESTION',
     title: 'Ask for what you need',
     body: 'How many days do I have to file an expense claim?',
-    quote: '',
+    quote: 'Find the deadline rule, not every rule in the handbook.',
     foot: 'A specific question gives retrieval a target.',
     mode: 'question',
   },
