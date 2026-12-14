@@ -1,3 +1,13 @@
+## Latest render review — run #49374843517 (2026-12-15)
+
+- Run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374843517
+- Checked out `feature/visual-storytelling-engine` at `9514b5d01212b26190eff1be72417fc7ba65f9f3`.
+- Inputs verified in logs: `Dry run (render only, nothing uploaded)`; `scripts/what-is-rag-evidence.txt`; `MOTION_CANVAS_PREVIEW=1`; no explicit episode ID. Job succeeded; output was `s-what-is-rag-evidence`.
+- Main MP4: 1080×1920, 24 fps, 63.333 sec, with audio. Reviewed the timeline at 2-second intervals and a full-resolution board crop.
+- **Assessment:** the evidence-led, staged case study removes the dense architecture diagram and crossing connectors. Key passage text is readable at full resolution. This is a clear improvement and the right visual direction. Large blank-board waits remain around 10–14 sec, 22–24 sec and 30–36 sec; stage reveals need to line up more closely with the question/explanation. Keep output acceptance open until pacing and transitions are refined.
+- Motion Canvas artifact remains a separate 16.533-sec silent, hard-coded pilot; it is not script- or narration-synchronized and is not the main MP4.
+- Next implementation: adjust cue timing and board holds to prevent blank, stalled visuals; keep the evidence-card treatment and review another render. No new video library is needed for this fix.
+
 ## Latest render review — 2026-12-15
 
 Reviewed [run #49366998254](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49366998254), branch `feature/visual-storytelling-engine`, commit `860723adb09f23d086f14ea7ece1f9978e71239a`.
