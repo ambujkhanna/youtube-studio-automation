@@ -342,7 +342,7 @@ def main():
         render({"TTS_ENGINE": "kokoro"})
     if mc_preview:
         mc_mp4 = os.path.join(OUT, f"AInation_motion-canvas_{eid}_preview.mp4")
-        print("Motion Canvas preview enabled (separate render-only artifact; standard pipeline output remains authoritative).")
+        print("Motion Canvas preview enabled: fixed silent demo, independent of selected script/narration; separate artifact only.")
         sh([sys.executable, os.path.join(PIPE, "motion_canvas_preview.py"), mc_mp4])
     import bumpers  # "Welcome to …" logo intro + "Find us online" links card (repo variables INTRO / OUTRO)
     try:
