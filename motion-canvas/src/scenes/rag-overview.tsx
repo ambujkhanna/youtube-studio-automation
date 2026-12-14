@@ -83,6 +83,7 @@ export default makeScene2D(function* (view) {
   const titles = beats.map(() => createRef<Txt>());
   const bodies = beats.map(() => createRef<Txt>());
   const quotes = beats.map(() => createRef<Txt>());
+  const quoteCards = beats.map(() => createRef<Rect>());
   const footers = beats.map(() => createRef<Txt>());
   const progress = beats.map(() => createRef<Rect>());
   const page = beats.map(() => createRef<Txt>());
@@ -112,6 +113,7 @@ export default makeScene2D(function* (view) {
           <Txt ref={titles[index]} text={beat.title} x={0} y={-335} width={760} fontSize={47} fontWeight={700} fill={palette.ink} textWrap textAlign="left" opacity={0} />
           <Txt ref={bodies[index]} text={beat.body} x={0} y={-100} width={740} fontSize={beat.mode === 'question' || beat.mode === 'answer' ? 46 : 34} fontWeight={beat.mode === 'document' || beat.mode === 'evidence' ? 600 : 500} lineHeight={1.25} fill={palette.ink} textWrap textAlign="left" opacity={0} />
           <Rect
+            ref={quoteCards[index]}
             x={0}
             y={150}
             width={740}
@@ -142,6 +144,7 @@ export default makeScene2D(function* (view) {
       titles[index]().opacity(1, 0.28),
       bodies[index]().opacity(1, 0.28),
       quotes[index]().opacity(1, 0.28),
+      quoteCards[index]().opacity(1, 0.28),
       footers[index]().opacity(1, 0.28),
       page[index]().opacity(1, 0.28),
       progress[index]().opacity(1, 0.28),
@@ -153,6 +156,7 @@ export default makeScene2D(function* (view) {
       titles[index]().opacity(0, 0.22),
       bodies[index]().opacity(0, 0.22),
       quotes[index]().opacity(0, 0.22),
+      quoteCards[index]().opacity(0, 0.22),
       footers[index]().opacity(0, 0.22),
       page[index]().opacity(0, 0.22),
       progress[index]().opacity(0, 0.22),
