@@ -1,3 +1,15 @@
+# Current execution snapshot — 2026-12-15
+
+- Continue only on PR #35 / `feature/visual-storytelling-engine`; PR is draft, open and unmerged.
+- RAG evidence pilot baseline run #49374294358 reviewed from the correct script. The screen content and Dad–Teen style are improved, but blank-board gaps on unannotated dialogue lines were found.
+- Persistence fix is committed in `598ca85be248f1321035947d8d490dd44e3c4edd`; its CI and fresh isolated render are pending. Verify the rerender before marking the fix complete.
+- P0: validate persistent screen continuity and phone readability on the fresh artifact. P1: add restrained evidence-selection/highlight cues and purposeful transitions. Keep Motion Canvas prototype/audio integration separate. Defer tokenization until RAG acceptance.
+- Isolated render workflow is least-privilege and artifact-only; never use the production publishing workflow for visual QA.
+
+Full evidence: `docs/RENDER_QA_2026-12-15.md`.
+
+---
+
 # Project Plan — YouTube Studio Automation
 
 ## Current execution snapshot — 2026-12-13 (21:15 IST / 15:45 UTC)
