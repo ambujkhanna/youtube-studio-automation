@@ -20,6 +20,7 @@ class RagEvidenceScriptTests(unittest.TestCase):
             line.get("board", {}).get("stage")
             for line in lines
             if line.get("board", {}).get("type") == "case_study"
+            and not line.get("board", {}).get("hold")
         ]
         self.assertEqual(
             stages,
@@ -27,11 +28,28 @@ class RagEvidenceScriptTests(unittest.TestCase):
         )
         for line in lines:
             board = line.get("board", {})
+            self.assertIsNotNone(board, "case-study screen should remain visible on every dialogue line")
             if board.get("type") != "case_study":
                 continue
-            self.assertTrue(board.get("cue"))
-            self.assertIn(board["cue"].casefold(), line["text"].casefold())
             self.assertTrue(board.get("text"))
+            if not board.get("hold"):
+                self.assertTrue(board.get("cue"))
+                self.assertIn(board["cue"].casefold(), line["text"].casefold())
+
+    def test_last_case_study_screen_is_held_during_unannotated_follow_up_lines(self):
+        path = os.path.join(ROOT, "scripts", "what-is-rag-evidence.txt")
+        episode, _, problems = script2episode.build(path)
+
+        self.assertEqual(problems, [])
+        by_text = {line["text"]: line.get("board", {}) for line in episode["lines"]}
+        follow_up = by_text["It needs the passage that actually answers me."]
+        self.assertEqual(follow_up.get("type"), "case_study")
+        self.assertEqual(follow_up.get("stage"), "search")
+        self.assertTrue(follow_up.get("hold"))
+
+        next_follow_up = by_text["What does the model receive?"]
+        self.assertEqual(next_follow_up.get("stage"), "evidence")
+        self.assertTrue(next_follow_up.get("hold"))
 
 
 if __name__ == "__main__":
