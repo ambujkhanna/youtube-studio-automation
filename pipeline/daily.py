@@ -275,6 +275,10 @@ def main():
     if "--refresh-thumbnails" in args:  # with 'episode' filled in: only that video (e.g. s-ollama)
         return refresh_thumbnails(args[args.index("--episode") + 1] if "--episode" in args else None)
     dry = "--dry-run" in args
+    mc_preview = os.environ.get("MOTION_CANVAS_PREVIEW", "").strip().lower() in ("1", "true", "yes", "on")
+    if mc_preview and not dry:
+        print("MOTION_CANVAS_PREVIEW is render-only; select the dry-run action.", file=sys.stderr)
+        return 2
     forced = args[args.index("--episode") + 1] if "--episode" in args else None
     now_mode = "--now" in args
     state = load_state()
@@ -336,6 +340,10 @@ def main():
             float(probe(mp4)["format"]["duration"]) > (900 if LONG else 180):  # too long with the expressive voices
         print("note: video too long with Chatterbox voices - re-rendering with Kokoro voices")
         render({"TTS_ENGINE": "kokoro"})
+    if mc_preview:
+        mc_mp4 = os.path.join(OUT, f"AInation_motion-canvas_{eid}_preview.mp4")
+        print("Motion Canvas preview enabled (separate render-only artifact; standard pipeline output remains authoritative).")
+        sh([sys.executable, os.path.join(PIPE, "motion_canvas_preview.py"), mc_mp4])
     import bumpers  # "Welcome to …" logo intro + "Find us online" links card (repo variables INTRO / OUTRO)
     try:
         topic = bumpers.topic_from(ep, bool(globals().get("HI")))
