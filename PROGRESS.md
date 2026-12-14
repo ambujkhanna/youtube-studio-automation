@@ -1,3 +1,14 @@
+## Latest implementation status — 2026-12-15
+
+**Implementation:** [bb44486](https://github.com/ambujkhanna/youtube-studio-automation/commit/bb44486cbb45f6bb5d3c6c4b55fb79145ec2621b).
+
+- Added an opt-in Python hook and GitHub Actions checkbox to export a separate Motion Canvas pilot artifact. It is accepted only with the render-only dry-run action; ordinary Python output remains unchanged.
+- Cloud render verified: 1080×1920, 30 fps, 16.534 sec, 496 frames. Reviewed one full-resolution sample from each of the seven stages.
+- Fixed editor startup dependency, invalid transparent color, invisible mapped stage nodes, overlapping multi-line copy, and a clipped stage label.
+- **Still not production-ready:** the pilot is silent and not synchronized to narration/captions. Run the workflow dry-run with `motion_canvas_preview=true`, compare both artifacts at phone size, then decide whether to build full timing/audio integration. No merge or publishing.
+
+---
+
 ## Owner direction update — 2026-12-13
 
 The owner rejected the latest RAG output as non-presentable and asked to stop spending effort on complex diagram explanations. This supersedes the diagram-first priorities below for the RAG pilot.
