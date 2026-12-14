@@ -1,3 +1,7 @@
+## Branch drift — 2026-12-15
+
+PR #35 remains open/draft/unmerged, base `main`. Live compare shows `feature/visual-storytelling-engine` is diverged: 378 commits ahead, 3 behind. PRs #36, #37 and #38 have already been merged by the owner; no active dependency chain remains. Do not blindly rebase. Inspect the three main-only commits and reconcile the feature-branch `custom/state.json` deliberately before any integration. No integration action was taken.
+
 ## Latest render review — run #49374843517 (2026-12-15)
 
 - Run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374843517
