@@ -1,3 +1,9 @@
+## Independent case-study content improvement — 2026-12-15
+
+- Commit [6646ab6](https://github.com/ambujkhanna/youtube-studio-automation/commit/6646ab66b409953249747af7a8329b50adbf12ed) changes the MODEL CONTEXT card from the generic phrase “Question + selected passage” to the actual question and retrieved policy passage. This gives viewers a concrete view of what is sent to the model.
+- This edit landed after run #49381197839 started, so that run will not contain this card-content change. It does include the earlier cue-timing fix at commit 891ffd9.
+- **Status: implemented, not output-validated.** Confirm line fit on the next render before generalizing.
+
 ## Latest implementation — 2026-12-15
 
 - Commit [891ffd9](https://github.com/ambujkhanna/youtube-studio-automation/commit/891ffd95c3192075fd559e64a4248abc9952fd7b) moves the seven evidence-card reveal cues to the beginning of their spoken beats in `scripts/what-is-rag-evidence.txt` (document, question, search, evidence, context, answer, caveat). This targets the long blank-board waits in run #49374843517.
