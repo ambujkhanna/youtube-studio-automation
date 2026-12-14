@@ -1,3 +1,19 @@
+## Current execution snapshot — 2026-12-15
+
+- Active visual work remains PR [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`; it is open, draft and unmerged.
+- The correct evidence-led RAG pilot was rendered by isolated preview run [#49374294358](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374294358) from `scripts/what-is-rag-evidence.txt`, checked-out head `9514b5d01212b26190eff1be72417fc7ba65f9f3`. Artifact `aination-preview-31` (ID `16801477496`) contains a 1080×1920, 24 fps, 75.989-second MP4 with audio.
+- A 1 fps review of all 76 timeline seconds found the evidence-led app-screen treatment, Dad–Teen continuity and caption emphasis are materially improved. Full-resolution screen copy is readable. A specific defect was found: the screen blanks during unannotated Dad follow-up lines (notably around 37–39s and 45–46s).
+- Fixed the defect in code on this branch: last case-study screen is carried forward over unannotated dialogue, with held screens rendered without replaying their entrance. Commits: `ff844d1`, `1fb59db`, `598ca85`. Regression tests cover the seven authored stages and persistence.
+- Validation for head `598ca85be248f1321035947d8d490dd44e3c4edd`: visual-engine CI run [#49377501662](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49377501662) and isolated render preview run [#49377501617](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49377501617) were pending/queued at handoff. Confirm final conclusions and inspect the new artifact before claiming the fix works.
+- The isolated preview workflow is read-only and artifact-only: no publishing secrets, no public upload/post, no state-commit step. Its Python dry-run writes only to the ephemeral runner checkout; no persistent state is committed.
+- Motion Canvas remains a separate prototype, not validated by the Python preview render; it is not yet narration/audio/caption synchronized. Do not conflate the two outputs.
+- Next: inspect the new preview artifact, verify the former blank gaps are gone, then add a subtle evidence-selection cue and more purposeful screen transitions if the result warrants it. Keep the case-study treatment; do not revert to dense architecture diagrams. Tokenization remains deferred until RAG passes.
+- No merge, publish, schedule, production-state mutation, secrets/settings change, or paid model call was made.
+
+See [`docs/RENDER_QA_2026-12-15.md`](docs/RENDER_QA_2026-12-15.md) for the full run/artifact details, timeline review, defects and fix evidence.
+
+---
+
 ## Latest render review — 2026-12-15
 
 Reviewed [run #49366998254](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49366998254), branch `feature/visual-storytelling-engine`, commit `860723adb09f23d086f14ea7ece1f9978e71239a`.
