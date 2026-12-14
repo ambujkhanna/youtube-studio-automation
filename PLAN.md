@@ -511,3 +511,8 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 - The first full-suite run found the new test imported `scenes.py` in a minimal test environment without Skia. Removed that unnecessary import; the test now verifies script conversion only. The latest unit-tests run `49156821320` and visual-engine run `49156821326` passed on the corrected test head `aef8a0875cba7406b3e100a18bc8043081d3db24`; planner checks passed on the preceding code head. This includes the sidecar non-selection regression.
 - Updated isolated preview workflow to use the evidence script by default for PR events and to trigger on scoped feature-branch pushes; it remains read-only, secret-free and artifact-only. Latest preview run `49156821343` is queued/pending at this snapshot. No successful evidence MP4 exists yet.
 - Prior preview attempt #1 failed on empty PR inputs; attempt #2 failed on the sidecar collision described above. Neither is visual acceptance. Full run evidence: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
+
+
+## Authoritative cross-workstream audit — 2026-12-14
+
+See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md) for the refreshed repository-backed status of PRs #35, #42 and #11, the Motion Canvas/Python preview gap, the 40-episode validation/render gates, branch drift, and the prioritized remaining execution plan. This audit supersedes conflicting older snapshots; preserve older entries as history. The latest observed preview run #49355255527 was still rendering when audited and had no artifact listed yet.
