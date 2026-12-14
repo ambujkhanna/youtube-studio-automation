@@ -1,3 +1,12 @@
+## Latest render review — 2026-12-15
+
+Reviewed [run #49366998254](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49366998254), branch `feature/visual-storytelling-engine`, commit `860723adb09f23d086f14ea7ece1f9978e71239a`.
+
+- The selected script was `scripts/what-is-rag.txt`; the documented case-study acceptance script is `scripts/what-is-rag-evidence.txt`.
+- Main Python output: 1080×1920, 24 fps, 89.728 sec with audio. Timeline review at 3-second intervals found board text too small for phone viewing, long repeated/static board holds, and crossing connectors from about 0:54 through the later answer scenes. **Output rejected; visual acceptance remains open.**
+- Motion Canvas sidecar: 1080×1920, 30 fps, 16.533 sec, no audio. The seven-card travel-policy example is clearer and more legible, but is a hard-coded silent pilot; it does not consume the selected script or narration timing. **Prototype only; not a replacement for the main output.**
+- Next gate: render the main pipeline with `scripts/what-is-rag-evidence.txt` in dry-run mode and review its output. Then make the card-based visual treatment script-aware and synchronized to generated narration/captions before considering production integration.
+
 ## Latest implementation status — 2026-12-15
 
 **Implementation:** [bb44486](https://github.com/ambujkhanna/youtube-studio-automation/commit/bb44486cbb45f6bb5d3c6c4b55fb79145ec2621b).
