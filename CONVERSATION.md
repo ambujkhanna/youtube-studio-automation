@@ -1222,3 +1222,15 @@ _Last updated: 2026-12-13T10:32:00+05:30_
 - The first full-suite run found the new test imported `scenes.py` in a minimal test environment without Skia. Removed that unnecessary import; the test now verifies script conversion only. The latest unit-tests run `49156821320` and visual-engine run `49156821326` passed on the corrected test head `aef8a0875cba7406b3e100a18bc8043081d3db24`; planner checks passed on the preceding code head. This includes the sidecar non-selection regression.
 - Updated isolated preview workflow to use the evidence script by default for PR events and to trigger on scoped feature-branch pushes; it remains read-only, secret-free and artifact-only. Latest preview run `49156821343` is queued/pending at this snapshot. No successful evidence MP4 exists yet.
 - Prior preview attempt #1 failed on empty PR inputs; attempt #2 failed on the sidecar collision described above. Neither is visual acceptance. Full run evidence: `docs/RENDER_FOLLOWUP_2026-12-14.md`.
+
+## 2026-12-15 — Evidence-led RAG render review and continuity fix
+
+- Resumed from live repository state rather than the older 2026-12-10 snapshot. PR #38 was already merged by the repository owner on 2026-12-12; PR #35 is the active visual-engine draft and remains open/unmerged.
+- Verified isolated preview run [#49374294358](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374294358) used `scripts/what-is-rag-evidence.txt` at branch head `9514b5d01212b26190eff1be72417fc7ba65f9f3`. Downloaded artifact `aination-preview-31` and reviewed 76 samples at one-second intervals plus full-resolution crops.
+- Owner-directed app-screen case study is a better fit than the former dense architecture board. Dad–Teen continuity, phone-readable board text, stage sequence and keyword-highlighted captions are visible. Full acceptance remains pending.
+- Found that unannotated Dad follow-up lines cleared the last product screen, producing blank intervals. Updated `script2episode.py` to carry forward the last case-study screen, updated `scenes.py` to hold it without replaying the reveal, and added regression tests.
+- Code commits: `ff844d1`, `1fb59db`, `598ca85`. Latest head's visual-engine CI and isolated preview are pending; inspect the new artifact before claiming the fix is validated.
+- The isolated workflow is safe for render-only review: read-only permissions, no publish secrets, no publishing/posting/notification/state-commit step, artifact-only output. The runner's temporary dry-run state file is not committed or persisted.
+- Keep the visual branch and PR #35 draft/unmerged. Do not publish or mutate production state. Defer tokenization until the RAG case study passes.
+
+See `docs/RENDER_QA_2026-12-15.md` for the full review record.
