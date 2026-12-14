@@ -1,3 +1,8 @@
+## Latest implementation — 2026-12-15
+
+- Commit [891ffd9](https://github.com/ambujkhanna/youtube-studio-automation/commit/891ffd95c3192075fd559e64a4248abc9952fd7b) moves the seven evidence-card reveal cues to the beginning of their spoken beats in `scripts/what-is-rag-evidence.txt` (document, question, search, evidence, context, answer, caveat). This targets the long blank-board waits in run #49374843517.
+- **Status: implemented, not output-validated.** No tests or render have been run for this edit. Next: render this exact script on the updated branch and check whether the card appears with the narration and the blank holds are gone.
+
 ## Latest render review — run #49374843517 (2026-12-15)
 
 - Run: https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374843517
