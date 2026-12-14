@@ -217,20 +217,15 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh,max(112 if objects[oid].get("style")=="optional" else 156,p["width"]*bw/viewport_width),max(72 if objects[oid].get("style")=="optional" else 104,p["height"]*bh))
+            p=objects[oid]["position"]; optional=objects[oid].get("style")=="optional"; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh-(12 if optional else 22),64 if optional else 88,56 if optional else 88)
         for lane in data["lanes"]:
             p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
             lane_starts=[first_seen_o[oid] for oid,obj in objects.items() if obj.get("lane")==lane["id"] and oid in first_seen_o]
             if not lane_starts: continue
             lane_age=max(0.0,t-min(lane_starts)); lane_progress=reveal_progress(lane_age,.62)
             if lane_progress <= 0: continue
-            c.save()
-            c.clipRect(skia_module.Rect.MakeXYWH(x,y,max(1,w*lane_progress),h))
-            r=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x,y,w,h),16,16)
-            c.drawRRect(r,paint("#EEF4FB",.42)); c.drawRRect(r,paint("#B8C9DD",.55,2))
             lane_label=typewriter_text(lane["label"].upper(),lane_age-.12,.5)
-            if lane_label: E.big_text(c,lane_label,x+w/2,y+26,36,"#38516F",w-32,lines=1,min_size=27)
-            c.restore()
+            if lane_label: E.big_text(c,lane_label,x+w/2,y+26,34,"#38516F",w-32,lines=1,min_size=26)
         if not visible_o:
             E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
@@ -253,30 +248,12 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             if connector_progress >= 1.0:
                 ang=math.atan2(y1-y0,x1-x0); ah=14
                 tri=skia_module.Path(); tri.moveTo(x1,y1); tri.lineTo(x1-ah*math.cos(ang-.55),y1-ah*math.sin(ang-.55)); tri.lineTo(x1-ah*math.cos(ang+.55),y1-ah*math.sin(ang+.55)); tri.close(); c.drawPath(tri,paint(col))
-            if con.get("label") and connector_age > .12:
-                # Compact label chips are typed on only after most of the connector has drawn.
-                lx=(x0+x1)/2 + con.get("label_dx",0)
-                ly=(route_y-24 if route_y is not None else (y0+y1)/2 - 24) + con.get("label_dy",0)
-                label=typewriter_text(con["label"],connector_age-.12,.42)
-                if label:
-                    chip_w=min(104,max(58,len(con["label"])*12+18))
-                    chip=skia_module.RRect.MakeRectXY(
-                        skia_module.Rect.MakeXYWH(lx-chip_w/2,ly-17,chip_w,32),10,10)
-                    c.drawRRect(chip,paint("#FFFFFF",.96))
-                    E.big_text(c,label,lx,ly,25,"#53657D",chip_w-10,lines=1,min_size=19)
+            # The narrated steps name each transfer; skip tiny connector-label chips so arrows stay clean.
         for oid in visible_o:
             obj=objects[oid]; x,y,w,h=geom[oid]; optional=obj.get("style")=="optional"
             age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24); scale=(.66 if optional else .84)+(.34 if optional else .16)*alpha
-            draw_progress=reveal_progress(age,.68)
             icon_y=y-(12 if optional else 22); icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
-            # Reveal the icon/card from left to right, like its outline is being drawn.
-            c.save()
-            c.clipRect(skia_module.Rect.MakeXYWH(x-w/2-4,icon_y-(34 if optional else 54),max(1,w*draw_progress),108 if optional else 158))
-            # Bounded cards reserve clear space for each label and detail.
-            card_h=104 if optional else 150
-            card=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-w/2,icon_y-(34 if optional else 52),w,card_h),16,16)
-            c.drawRRect(card,paint("#FFFFFF",.97*alpha))
-            c.drawRRect(card,paint("#D7E2EF",alpha,2))
+            # Text-only nodes keep labels readable without clipping them to decorative cards.
             c.drawCircle(x,icon_y,(29 if optional else 43)*scale,paint("#EAF3F7",alpha))
             if obj["kind"]=="document":
                 for off in (-9,0,9):
@@ -312,13 +289,9 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             if obj.get("detail"):
                 detail_text=typewriter_text(obj["detail"],age-.48,.52)
                 if detail_text: E.big_text(c,detail_text,x,y+(54 if optional else 82),20 if optional else 27,"#5A6B80",w-14,lines=2,min_size=16 if optional else 21)
-            c.restore()
         if note:
-            # Dedicated explanation strip uses the board's lower safe area; architecture stays visible above.
-            nx=bx+bw*.05; nw=bw*.90; nh=bh*.12; ny=by+bh*.025
-            panel=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(nx,ny,nw,nh),18,18)
-            c.drawRRect(panel,paint("#EAF3FB",.98)); c.drawRRect(panel,paint("#7BA5CE",.95,2))
-            E.big_text(c,note,bx+bw*.5,ny+nh*.55,38,"#173B63",nw-40,lines=2,min_size=28)
+            # Plain-language takeaway, without a surrounding text card.
+            E.big_text(c,note,bx+bw*.5,by+bh*.09,34,"#173B63",bw*.90,lines=2,min_size=26)
         for at,cid,label in packets:
             if t-at > .9: continue
             con=connectors[cid]
