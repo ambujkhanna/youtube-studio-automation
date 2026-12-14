@@ -15,12 +15,12 @@ npm ci
 npm run serve
 ```
 
-Open the local Vite URL printed by the command. The starter scene is `src/scenes/rag-overview.tsx` and shows a deliberately small, readable three-step RAG explanation. Use it as a reference for scene composition, not as an automatically selected production scene.
+Open the local Vite URL printed by the command. The pilot scene is `src/scenes/rag-overview.tsx`. It tells one evidence-led RAG example through seven staged app-like screens: source, question, retrieval, selected passage, model context, cited answer, and retrieval caveat. It targets a portrait 1080×1920 composition.
 
 ## Export video
 
-Use the Motion Canvas editor's **Video Settings** panel and select the **Video (FFmpeg)** exporter. `@motion-canvas/ffmpeg` is configured in `vite.config.ts` and supplies FFmpeg for export.
+Set the project/output to portrait 1080×1920 in the Motion Canvas **Video Settings** panel, then select the **Video (FFmpeg)** exporter. `@motion-canvas/ffmpeg` is configured in `vite.config.ts` and supplies FFmpeg for export.
 
 ## Integration status
 
-This is an isolated pilot workspace. The existing Python pipeline does not call it yet. Before integrating, define a scene input contract (script segment, narration timing, and approved labels), then render a sample and review legibility and timing before routing any production video through it.
+This is an isolated, not-yet-render-validated pilot. The existing Python pipeline does not call it. Render against `scripts/what-is-rag-evidence.txt`, inspect the complete video at phone size, and fix visible issues before defining an integration contract or routing production videos through it.
