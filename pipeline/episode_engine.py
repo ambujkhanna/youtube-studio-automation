@@ -12,7 +12,7 @@ Scene types: title, big, gallery, poem, steps, compare, checklist, summary (+ le
 Icons: one emoji ("🐙") or a legacy icon name.
 Items inside scenes may carry "cue": a word of that line; the item pops in when the word is spoken.
 """
-import json, math, os, random, sys
+import json, math, os, random, sys, unicodedata
 from multiprocessing import Pool
 import skia
 import kit2d as K
@@ -95,11 +95,20 @@ def ico(name):
 
 
 # ------------------------------------------------------------------ timing helpers
+def _cue_word(value):
+    word = str(value).casefold()
+    while word and unicodedata.category(word[0]).startswith("P"):
+        word = word[1:]
+    while word and unicodedata.category(word[-1]).startswith("P"):
+        word = word[:-1]
+    return word
+
+
 def wt(i, prefix, nth=0, end=False):
     if not prefix:
         return LN[i]["end"] if end else LN[i]["start"] + 0.1
-    pre = prefix.lower().strip(".,!?")
-    ws = [w for w in LN[i]["words"] if w[0].lower().strip(".,!?'\"").startswith(pre)]
+    pre = _cue_word(prefix)
+    ws = [w for w in LN[i]["words"] if _cue_word(w[0]).startswith(pre)]
     if len(ws) <= nth:
         return LN[i]["end"] if end else LN[i]["start"] + 0.1
     return ws[nth][2] if end else ws[nth][1]
