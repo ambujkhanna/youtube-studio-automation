@@ -12,7 +12,7 @@ TEEN: RAG searches the indexed handbook for a passage related to your question. 
 DAD: It needs the passage that actually answers me.
 TEEN: Right. Here the source says, “Submit expense claims within 30 days after the trip.” | evidence@right; Submit expense claims within 30 days after the trip.
 DAD: What does the model receive?
-TEEN: The app pairs your question with that selected passage as context. | context@pairs; Question + selected passage
+TEEN: The app pairs your question with that selected passage as context. | context@pairs; QUESTION: How many days to file? / PASSAGE: Submit expense claims within 30 days after the trip.
 DAD: And what can it answer?
 TEEN: “File within 30 days,” with a citation to Travel Policy, section 4. | answer@file; File within 30 days after your trip.
 DAD: Does retrieval guarantee the answer is correct?
