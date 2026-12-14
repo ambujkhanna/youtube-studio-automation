@@ -1,3 +1,11 @@
+## Latest validation correction — 2026-12-15
+
+The first persistence-fix render failed during episode validation because held screens retained stale spoken cues. Corrected in code commit `02df08a54760e9f8e101eb5d08d306009721fa2c`. Visual engine and growth engine checks pass; automatic planner job passed. Fresh isolated preview [#49378139985](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139985) was still running. Acceptance remains open until its artifact is inspected.
+
+See `docs/RENDER_QA_2026-12-15.md`.
+
+---
+
 # Current execution snapshot — 2026-12-15
 
 - Continue only on PR #35 / `feature/visual-storytelling-engine`; PR is draft, open and unmerged.
