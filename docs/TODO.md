@@ -1,3 +1,10 @@
+## Run #49381197839 result and cue-normalization fix — 2026-12-15
+
+- Run #49381197839 used branch `feature/visual-storytelling-engine`, commit `04a265e`, action Dry run, script `scripts/what-is-rag-evidence.txt`, and Motion Canvas preview disabled.
+- It failed before rendering. The episode validator rejected cue `file` because the spoken word is curly-quoted as `“File`; both validator and renderer previously stripped only straight punctuation.
+- Commits [480e49d](https://github.com/ambujkhanna/youtube-studio-automation/commit/480e49d3fc9052e7a7ea149378f49d71a93e2cfd) and [688f657](https://github.com/ambujkhanna/youtube-studio-automation/commit/688f6570effa500ded0e48ab1b9477ccf9db0c75) normalize Unicode punctuation at cue-token edges in validation and timing lookup.
+- **Status: fix pushed, not rendered or tested.** The failed run does not validate the cue timing or visual output. Rerun the dry run on the latest branch head after these commits.
+
 ## Additional fixes while run #49381197839 is running — 2026-12-15
 
 - The MODEL CONTEXT card now shows the actual question and retrieved passage instead of a generic placeholder (commit [6646ab6](https://github.com/ambujkhanna/youtube-studio-automation/commit/6646ab66b409953249747af7a8329b50adbf12ed)).
