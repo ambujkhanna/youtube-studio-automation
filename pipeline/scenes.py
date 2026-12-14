@@ -696,12 +696,13 @@ def build_case_study(E, i, t0, t1, sc):
     stage = sc.get("stage", "document")
     label, accent = stages.get(stage, stages["document"])
     cue = E.cue_t(i, sc, t0 + 0.35)
+    held = bool(sc.get("hold"))
     x = E.BX + 42
     w = E.BW - 84
     h = min(500, E.BH - 145)
     y = E.BY + 112
     def draw(c, t, e):
-        u = _smooth((t - cue) / 0.32)
+        u = 1.0 if held else _smooth((t - cue) / 0.32)
         if u <= 0: return
         c.save()
         c.translate(E.BCX, y + h / 2)
