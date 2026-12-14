@@ -1234,3 +1234,12 @@ _Last updated: 2026-12-13T10:32:00+05:30_
 - Keep the visual branch and PR #35 draft/unmerged. Do not publish or mutate production state. Defer tokenization until the RAG case study passes.
 
 See `docs/RENDER_QA_2026-12-15.md` for the full review record.
+
+## 2026-12-15 — Corrected held-screen cue validation
+
+- First persistence rerender failed before rendering because the validator checked the previous stage's spoken cue against the next dialogue line. This was introduced by the hold-forward fix.
+- Corrected `script2episode.py` to remove cue metadata from held screen copies; the stage and screen copy persist, but the old cue is not revalidated against a new speaker line. Fix commit: `02df08a54760e9f8e101eb5d08d306009721fa2c`.
+- On the corrected head, visual-engine checks and growth tests passed; automatic planner job passed. Isolated preview run [#49378139985](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139985) was still running.
+- Failed run #49377501617 produced no MP4. Wait for the corrected preview artifact and inspect it before visual acceptance.
+
+Full details: `docs/RENDER_QA_2026-12-15.md`.
