@@ -33,7 +33,7 @@ on:
           - "Facebook only"
           - "Instagram only"
       motion_canvas_preview:
-        description: "Also render the isolated Motion Canvas RAG pilot as a separate artifact (dry-run action only)"
+        description: "Also render a separate silent, hard-coded Motion Canvas RAG demo (not tied to the selected script or narration)"
         type: boolean
         required: false
         default: false
