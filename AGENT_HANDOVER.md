@@ -1,3 +1,13 @@
+## 2026-12-14 — Motion Canvas evidence-led pilot handoff
+
+**Current code:** branch head `6047aa2be082ad17b57198496686311fe5e215f9`. The isolated `motion-canvas/` package now opens with an authored RAG case-study scene in `src/scenes/rag-overview.tsx` (commits `8b1f49b`, `6047aa2`).
+
+- Replaces the generic three-card overview with seven sequential, phone-first beats: source rule → question → retrieval query → selected passage → model context → cited answer → retrieval caveat.
+- Uses one clean app-like surface at a time; no architecture map or connector web. Evidence highlight and text now animate together.
+- The scene is an isolated renderer pilot. It is not connected to the Python pipeline and has **not** been rendered or visually accepted.
+- Next: compile the Motion Canvas package; set portrait output to 1080×1920; render with narration/timing from `scripts/what-is-rag-evidence.txt`; review the whole MP4 at phone size and correct text fit, pacing, safe margins, transitions and caption interaction. Keep acceptance open until the artifact is reviewed.
+- Continue improving the authored scene/package without changing `pipeline/storyboard_runtime.py` while the other agent investigates the legacy output.
+
 ## Owner direction update — 2026-12-13
 
 The owner rejected the latest RAG output as non-presentable and asked to stop spending effort on complex diagram explanations. This supersedes the diagram-first priorities below for the RAG pilot.
