@@ -1,3 +1,10 @@
+## Latest run #49383560849 review and follow-up — 2026-12-15
+
+- Run #49383560849 used `feature/visual-storytelling-engine` at `f80492e`, Dry run, `scripts/what-is-rag-evidence.txt`, and Motion Canvas preview disabled. It completed successfully; the main MP4 passed automated QC (1080×1920, 24 fps, 63.333 sec, audio).
+- Reviewed the timeline at two-second intervals in a cloud sandbox. Earlier cue starts moved the stage cards sooner, but some empty transition frames remained. The expanded MODEL CONTEXT sentence also shrank to unreadable text.
+- Commit [5bcf527](https://github.com/ambujkhanna/youtube-studio-automation/commit/5bcf5271fd43a6aea1a2c85c76d1422d62f7b2b0) registers case-study card elements from their actual reveal cue so the existing board bridge can retain the prior card until that reveal. It also lays out the context query and passage as separate readable sections.
+- **Status: implemented, not output-validated.** No tests or render have run after 5bcf527. Next: dry-run the same script on the updated branch and visually check transition continuity and context-card legibility.
+
 ## Run #49381197839 result and cue-normalization fix — 2026-12-15
 
 - Run #49381197839 used branch `feature/visual-storytelling-engine`, commit `04a265e`, action Dry run, script `scripts/what-is-rag-evidence.txt`, and Motion Canvas preview disabled.
