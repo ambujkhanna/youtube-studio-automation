@@ -1,3 +1,8 @@
+## Latest implementation — 2026-12-15
+
+- Commit [891ffd9](https://github.com/ambujkhanna/youtube-studio-automation/commit/891ffd95c3192075fd559e64a4248abc9952fd7b) moves the seven evidence-card reveal cues to the beginning of their spoken beats in `scripts/what-is-rag-evidence.txt` (document, question, search, evidence, context, answer, caveat). This targets the long blank-board waits in run #49374843517.
+- **Status: implemented, not output-validated.** No tests or render have been run for this edit. Next: render this exact script on the updated branch and check whether the card appears with the narration and the blank holds are gone.
+
 ## Branch drift — 2026-12-15
 
 PR #35 remains open/draft/unmerged, base `main`. Live compare shows `feature/visual-storytelling-engine` is diverged: 378 commits ahead, 3 behind. PRs #36, #37 and #38 have already been merged by the owner; no active dependency chain remains. Do not blindly rebase. Inspect the three main-only commits and reconcile the feature-branch `custom/state.json` deliberately before any integration. No integration action was taken.
