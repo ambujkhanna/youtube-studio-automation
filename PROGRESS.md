@@ -1,3 +1,13 @@
+## Validation correction — 2026-12-15
+
+- Preview #49377501617 failed before render because held screens retained old cue metadata, which the line-level validator rejected on subsequent dialogue. Fixed in `02df08a54760e9f8e101eb5d08d306009721fa2c` by omitting the cue from held copies.
+- Corrected-head visual-engine CI [#49378139902](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139902) and growth tests [#49378140326](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378140326) passed. Automatic planner job [#49378140017](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378140017) passed.
+- Fresh isolated preview [#49378139985](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139985) was still running. Its artifact is the remaining immediate gate; no visual acceptance yet.
+
+---
+
+---
+
 ## Latest progress — 2026-12-15
 
 - Correctly rendered and reviewed the evidence-led RAG case-study script with isolated workflow run [#49374294358](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49374294358), artifact `aination-preview-31`. Output: 1080×1920, 24 fps, 75.989 seconds with audio.
