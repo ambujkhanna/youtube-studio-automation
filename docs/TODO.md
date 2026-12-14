@@ -1,3 +1,9 @@
+## Additional fixes while run #49381197839 is running — 2026-12-15
+
+- The MODEL CONTEXT card now shows the actual question and retrieved passage instead of a generic placeholder (commit [6646ab6](https://github.com/ambujkhanna/youtube-studio-automation/commit/6646ab66b409953249747af7a8329b50adbf12ed)).
+- The workflow input and render log now state that the Motion Canvas output is a fixed silent demo, independent of the selected script and narration (commits [8827999](https://github.com/ambujkhanna/youtube-studio-automation/commit/8827999d3a4559b890ee287bc40c76f9ed73ed06), [31a39fa](https://github.com/ambujkhanna/youtube-studio-automation/commit/31a39fad19b419489faafc3c8a244cbd9f4ba5ba)).
+- These changes landed after run #49381197839 started; it remains pinned to commit `04a265e` and validates only the earlier cue-timing change. The context-card and preview-label changes remain unvalidated.
+
 ## Independent case-study content improvement — 2026-12-15
 
 - Commit [6646ab6](https://github.com/ambujkhanna/youtube-studio-automation/commit/6646ab66b409953249747af7a8329b50adbf12ed) changes the MODEL CONTEXT card from the generic phrase “Question + selected passage” to the actual question and retrieved policy passage. This gives viewers a concrete view of what is sent to the model.
