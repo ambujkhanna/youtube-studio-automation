@@ -1,3 +1,13 @@
+## Corrected persistence validation — 2026-12-15
+
+- Current code head: `02df08a54760e9f8e101eb5d08d306009721fa2c` (subsequent documentation commits may move the branch head).
+- First preview attempt [#49377501617](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49377501617) failed at validation because held boards retained stale spoken cues. Fixed in `02df08a` by stripping cue metadata from held copies; the visual screen/stage still persists.
+- Visual engine [#49378139902](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139902) passed; growth engine [#49378140326](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378140326) passed; automatic visual planner [#49378140017](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378140017) job passed.
+- Isolated render preview [#49378139985](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49378139985) was still running at the last check. Download and inspect its artifact before declaring the persistence fix validated.
+- No artifact exists from failed preview #49377501617. See `docs/RENDER_QA_2026-12-15.md` for failure details and the next review gate.
+
+---
+
 ## Current execution snapshot — 2026-12-15
 
 - Active visual work remains PR [#35](https://github.com/ambujkhanna/youtube-studio-automation/pull/35), branch `feature/visual-storytelling-engine`, base `main`; it is open, draft and unmerged.
