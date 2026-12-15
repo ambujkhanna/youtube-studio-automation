@@ -805,3 +805,12 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Motion Canvas is not included in the latest Python preview; its silent fixed demo remains separate and is not narration/caption synchronized. Do not claim integration.
 - Next: fix CTA placement/trigger, add subtle selected-passage highlight without clutter, rerender the same evidence script and review. Then render a deeper technical sample (e.g. hybrid retrieval or coding-agent harness) to assess the actual professional/architect audience goal. Keep PR #35 draft; no merge/publish.
 - PR #42 and #11 remain separate draft tracks. Current comparisons: #42 146 ahead / 3 behind main; #11 119 ahead / 3 behind. Inspect drift/conflicts only when integration is being prepared.
+
+
+## 2026-12-16 — latest verified handoff after artifact 41
+
+- Run #49378139985 / artifact `aination-preview-41` (ID 16802449323) is successful; exact code SHA 02df08a54760e9f8e101eb5d08d306009721fa2c. 1080×1920, 24fps, 75.989s, audio. 76 one-second samples plus targeted full-res frames reviewed.
+- Important correction: the 40s MODEL CONTEXT card is still the generic “Question + selected passage” text, not the actual authored question/passage. Do not rely on the earlier #493872 note as evidence for this artifact. Inspect `pipeline/script2episode.py` case-study board mapping and `pipeline/scenes.py` case-study rendering; find where stage.text is replaced by a generic label.
+- Persistence works through many follow-up lines but brief blank intervals remain around stage boundaries. Red SUBSCRIBE overlay covers board around 32–38s; subscribe/share prompts enter teaching area around 68–72s. TTS log reports weighted fallback for two lines.
+- Next: fix context text propagation + test exact output text; suppress teaching-area CTA graphics in case-study mode; tighten transition holds/cue anchors; run visual-engine/planner/growth tests; isolated preview same script; download and re-review changed artifact. Do not expand tokenization yet.
+- Workflow safety confirmed from YAML and job log: contents/actions read-only, no publish secrets or publish steps, ephemeral dry-run state only, artifact allowlist only. Keep PR #35 draft/unmerged and no production mutations.
