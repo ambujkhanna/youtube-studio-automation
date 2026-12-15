@@ -793,3 +793,15 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 ## Authoritative cross-workstream audit — 2026-12-14
 
 See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md) for the refreshed repository-backed status of PRs #35, #42 and #11, the Motion Canvas/Python preview gap, the 40-episode validation/render gates, branch drift, and the prioritized remaining execution plan. This audit supersedes conflicting older snapshots; preserve older entries as history. The latest observed preview run #49355255527 was still rendering when audited and had no artifact listed yet.
+
+
+## Latest verified continuation point — 2026-12-15
+
+- Live PR #35 head: `021ec0c8ee73a2c5d7cb2fc90b54693c4f6c6d6c`; open/draft; GitHub currently reports not mergeable. Compare to main: 399 ahead / 4 behind.
+- Latest code CI on this head passed: visual engine run #49387245901, planner run #49387245911, growth/unit tests #49387245912.
+- Latest isolated RAG evidence render: run [#49387247369](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49387247369), artifact `aination-preview-63` (ID `16807222323`). Exact script `scripts/what-is-rag-evidence.txt`; 1080×1920, 24 fps, 75.989 sec, audio.
+- Reviewed 76 one-second timeline samples plus targeted full-resolution crops. The previous blank-screen persistence defect is visually fixed. Context card now contains actual question + selected passage. Dad–Teen continuity and caption emphasis are improved.
+- Still open: mid-content SUBSCRIBE overlay intrudes on the teaching board (~31s), static stage changes need a restrained evidence-selection cue, and weighted word-timing fallback occurs on at least two narration lines. This is a coherent introductory practical RAG story, not sufficient proof of channel-wide professional engineering depth.
+- Motion Canvas is not included in the latest Python preview; its silent fixed demo remains separate and is not narration/caption synchronized. Do not claim integration.
+- Next: fix CTA placement/trigger, add subtle selected-passage highlight without clutter, rerender the same evidence script and review. Then render a deeper technical sample (e.g. hybrid retrieval or coding-agent harness) to assess the actual professional/architect audience goal. Keep PR #35 draft; no merge/publish.
+- PR #42 and #11 remain separate draft tracks. Current comparisons: #42 146 ahead / 3 behind main; #11 119 ahead / 3 behind. Inspect drift/conflicts only when integration is being prepared.
