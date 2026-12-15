@@ -536,3 +536,8 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 ## Authoritative cross-workstream audit — 2026-12-14
 
 See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md) for the refreshed repository-backed status of PRs #35, #42 and #11, the Motion Canvas/Python preview gap, the 40-episode validation/render gates, branch drift, and the prioritized remaining execution plan. This audit supersedes conflicting older snapshots; preserve older entries as history. The latest observed preview run #49355255527 was still rendering when audited and had no artifact listed yet.
+
+
+## Latest acceptance correction — 2026-12-15
+
+The current RAG evidence pilot has now been rendered and reviewed from the latest PR #35 head. The hold-screen persistence defect is visually fixed. The output is substantially improved but not yet final acceptance: remove/reposition mid-content subscribe overlays, improve evidence-selection transitions, and verify word timing. The clip is a practical introductory case study; it does not by itself satisfy the channel-wide professional technical-depth goal. Motion Canvas and 16:9 caption outputs remain separate acceptance gates. See `docs/RENDER_QA_2026-12-15.md`.
