@@ -541,3 +541,10 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 ## Latest acceptance correction — 2026-12-15
 
 The current RAG evidence pilot has now been rendered and reviewed from the latest PR #35 head. The hold-screen persistence defect is visually fixed. The output is substantially improved but not yet final acceptance: remove/reposition mid-content subscribe overlays, improve evidence-selection transitions, and verify word timing. The clip is a practical introductory case study; it does not by itself satisfy the channel-wide professional technical-depth goal. Motion Canvas and 16:9 caption outputs remain separate acceptance gates. See `docs/RENDER_QA_2026-12-15.md`.
+
+
+## 2026-12-16 — corrected RAG acceptance gate
+
+Artifact 41 (run #49378139985) is a successful safe render but **not an acceptance pass**. The rendered MODEL CONTEXT board still displays the generic “Question + selected passage” placeholder at 40s despite the authored script containing actual question + passage. In-content subscribe/share overlays remain over the teaching board, and short blank transitions remain. Weighted TTS word-timing fallback is logged twice.
+
+Priority order: (1) trace and fix case-study context text propagation into renderer; (2) test exact rendered/context payload; (3) suppress teaching-area CTA overlays and retain them only in outro; (4) improve board persistence/transition timing; (5) rerender same evidence script and sample the full timeline. Defer tokenization until this RAG acceptance gate passes. Keep PR #35 draft; no merge/publish.
