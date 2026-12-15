@@ -1039,3 +1039,12 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Verdict: the RAG practical case-study output is substantially improved and its continuity fix is validated, but overall channel/renderer acceptance remains open. This is an introductory RAG explainer, not proof of the desired professional engineering depth across the channel. Motion Canvas was not included in this artifact and remains separately unvalidated.
 - Current PR #35 is open/draft and GitHub reports not mergeable; `main...feature/visual-storytelling-engine` is diverged, 399 ahead / 4 behind. PR #42 is 146 ahead / 3 behind; PR #11 is 119 ahead / 3 behind. Do not blindly rebase/merge.
 - No publishing occurred; the preview workflow was read-only/artifact-only. No production state or settings were changed.
+
+
+## 2026-12-16 — artifact 41 review correction
+
+- Isolated preview run #49378139985 completed successfully on code head 02df08a54760e9f8e101eb5d08d306009721fa2c. Artifact 41 (16802449323) was downloaded and reviewed: 76 one-second samples plus targeted full-resolution frames; MP4 1080×1920, 24 fps, 75.989s with audio.
+- Hold-forward continuity is only partial: some short blank transition beats remain. More importantly, the MODEL CONTEXT card at 40s still says “Question + selected passage” instead of showing the question and retrieved passage. This contradicts the previous #493872 review note; use the direct artifact frame as authoritative until re-rendered evidence resolves it.
+- Red SUBSCRIBE overlay intrudes over the board around 32–38s; CTA/share graphics also occupy the teaching area around 68–72s. Word timing still logs weighted fallback on two narration lines.
+- Acceptance remains blocked. Next: trace actual case-study screen text from script2episode.py into scenes.py draw logic; add regression test asserting exact context copy; isolate CTA graphics to outro for case-study videos; improve transition holds and cue timing; rerender and review. No tokenization expansion.
+- Run log confirms render/QC only and artifact upload; no publishing occurred. Full evidence in docs/RENDER_QA_2026-12-15.md.
