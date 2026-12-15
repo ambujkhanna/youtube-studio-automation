@@ -1243,3 +1243,11 @@ See `docs/RENDER_QA_2026-12-15.md` for the full review record.
 - Failed run #49377501617 produced no MP4. Wait for the corrected preview artifact and inspect it before visual acceptance.
 
 Full details: `docs/RENDER_QA_2026-12-15.md`.
+
+
+## 2026-12-16 — artifact 41 review corrected prior acceptance assumption
+
+- Run #49378139985 completed on `feature/visual-storytelling-engine` at code SHA 02df08a54760e9f8e101eb5d08d306009721fa2c. Downloaded artifact 41 and reviewed 76 one-second samples plus targeted full-resolution frames.
+- The board persistence fix is only partial; brief blank transitions remain. The MODEL CONTEXT screen at 40s visibly remains the generic “Question + selected passage” placeholder, even though the source script has the real question and passage. This conflicts with the prior #493872 review note and is recorded as a correction in RENDER_QA.
+- Red subscribe overlay covers the teaching board around 32–38s and CTA/share graphics occupy it around 68–72s. Weighted word timing fallback remains on two TTS lines.
+- Next implementation targets: context text propagation, case-study-specific CTA suppression, better stage transitions, tests and a fresh safe render. No public publishing or production changes.
