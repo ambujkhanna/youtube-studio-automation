@@ -1028,3 +1028,14 @@ _Last updated: 2026-12-13T01:24:00+05:30_
 ## Authoritative cross-workstream audit — 2026-12-14
 
 See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md) for the refreshed repository-backed status of PRs #35, #42 and #11, the Motion Canvas/Python preview gap, the 40-episode validation/render gates, branch drift, and the prioritized remaining execution plan. This audit supersedes conflicting older snapshots; preserve older entries as history. The latest observed preview run #49355255527 was still rendering when audited and had no artifact listed yet.
+
+
+## Latest verified pipeline review — 2026-12-15
+
+- Reviewed isolated preview run [#49387247369](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49387247369) from exact PR #35 head `021ec0c8ee73a2c5d7cb2fc90b54693c4f6c6d6c`. All three code CI jobs passed on that head: visual engine, automatic planner and growth/unit tests.
+- Downloaded artifact `aination-preview-63` (ID `16807222323`). MP4: 1080×1920, 24 fps, 75.989 sec, audio. The correct `scripts/what-is-rag-evidence.txt` was used; logs confirm case-study boards authoritative and legacy architecture sidecar skipped.
+- Sampled the complete timeline at 1 fps (76 samples) and inspected targeted full-resolution frames. Previous blank-board gaps during unannotated Dad follow-ups are fixed in this render; the model-context card contains the actual question and selected passage. Dad–Teen continuity, board readability and keyword-emphasis captions are materially improved.
+- Remaining visual defects: large red subscribe overlay intrudes into the board during the matched-passage explanation (~31s); static stage holds/hard changes lack an evidence-selection highlight; word timing uses weighted fallback on at least two lines. Full review: `docs/RENDER_QA_2026-12-15.md`.
+- Verdict: the RAG practical case-study output is substantially improved and its continuity fix is validated, but overall channel/renderer acceptance remains open. This is an introductory RAG explainer, not proof of the desired professional engineering depth across the channel. Motion Canvas was not included in this artifact and remains separately unvalidated.
+- Current PR #35 is open/draft and GitHub reports not mergeable; `main...feature/visual-storytelling-engine` is diverged, 399 ahead / 4 behind. PR #42 is 146 ahead / 3 behind; PR #11 is 119 ahead / 3 behind. Do not blindly rebase/merge.
+- No publishing occurred; the preview workflow was read-only/artifact-only. No production state or settings were changed.
