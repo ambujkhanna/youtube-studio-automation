@@ -733,7 +733,7 @@
       "video_id": "nq91Zuhe0So",
       "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
       "uploaded_at": "2026-12-13T07:03:54+05:30",
-      "thumbnail_checked": "2026-12-14T06:59+05:30 set"
+      "thumbnail_checked": "2026-12-15T12:39+05:30 set"
     },
     "ep044": {
       "voices": "chatterbox",
@@ -752,7 +752,27 @@
       "status": "uploaded",
       "video_id": "6yrG7NSW10A",
       "url": "https://www.youtube.com/shorts/6yrG7NSW10A",
-      "uploaded_at": "2026-12-14T06:59:29+05:30"
+      "uploaded_at": "2026-12-14T06:59:29+05:30",
+      "thumbnail_checked": "2026-12-15T12:39+05:30 set"
+    },
+    "ep045": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "How Face Unlock Works",
+      "rendered_at": "2026-12-15T12:37:17+05:30",
+      "duration_s": 60.91,
+      "publish_at_ist": "2026-12-15T19:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 995038003363486), cover set",
+      "instagram": "posted (reel 17935054653429990) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "eJzUxFjoTC0",
+      "url": "https://www.youtube.com/shorts/eJzUxFjoTC0",
+      "uploaded_at": "2026-12-15T12:39:04+05:30"
     }
   }
 }
