@@ -683,52 +683,149 @@ BUILDERS.update({"architecture": build_architecture})
 
 # ------------------------------------------------------------------ evidence-led case study (AInation)
 def build_case_study(E, i, t0, t1, sc):
-    """Phone-readable product screen for one concrete evidence-grounding beat."""
+    """Illustrated, cue-driven RAG case study. Text supports the diagram; it is not the diagram."""
     stages = {
         "document": ("SOURCE DOCUMENT", "#3273C7"),
         "question": ("VIEWER QUESTION", "#6757C5"),
-        "search": ("SEARCH QUERY", "#3273C7"),
-        "evidence": ("MATCHED PASSAGE", "#21836B"),
-        "context": ("MODEL CONTEXT", "#6757C5"),
-        "answer": ("ANSWER WITH SOURCE", "#21836B"),
-        "caveat": ("WHEN RETRIEVAL MISSES", "#C26A2B"),
+        "search": ("SEARCH THE INDEX", "#3273C7"),
+        "evidence": ("RETRIEVED EVIDENCE", "#21836B"),
+        "context": ("CONTEXT TO THE MODEL", "#6757C5"),
+        "answer": ("GROUNDED ANSWER", "#21836B"),
+        "caveat": ("RETRIEVAL CAN MISS", "#C26A2B"),
     }
     stage = sc.get("stage", "document")
     label, accent = stages.get(stage, stages["document"])
     cue = E.cue_t(i, sc, t0 + 0.35)
     held = bool(sc.get("hold"))
-    x = E.BX + 42
-    w = E.BW - 84
-    h = min(500, E.BH - 145)
-    y = E.BY + 112
+    x = E.BX + 30
+    w = E.BW - 60
+    h = min(540, E.BH - 100)
+    y = E.BY + 70
+    cx = E.BCX
+    top = y + 112
+    bottom = y + h - 68
+    mid = (top + bottom) / 2
+
+    def arrow(c, x1, y1, x2, y2, color=accent, width=8):
+        c.drawLine(x1, y1, x2, y2, _p(color, 0.95, width))
+        ang = math.atan2(y2-y1, x2-x1)
+        size = 20
+        p = skia.Path()
+        p.moveTo(x2, y2)
+        p.lineTo(x2-size*math.cos(ang-0.55), y2-size*math.sin(ang-0.55))
+        p.lineTo(x2-size*math.cos(ang+0.55), y2-size*math.sin(ang+0.55))
+        p.close()
+        c.drawPath(p, _p(color))
+
+    def paper(c, px, py, pw, ph, highlight=False):
+        c.drawRRect(_rr(px, py, pw, ph, 16), _p("#FFFFFF", 1))
+        c.drawRRect(_rr(px, py, pw, ph, 16), _p("#AAB8C8", 1, 3))
+        # folded page corner
+        fold = skia.Path()
+        fold.moveTo(px+pw-42, py+2); fold.lineTo(px+pw-2, py+42); fold.lineTo(px+pw-42, py+42); fold.close()
+        c.drawPath(fold, _p("#DCE7F2"))
+        c.drawLine(px+22, py+62, px+pw-28, py+62, _p("#8EA1B8", 5))
+        for row in range(3):
+            yy = py+92+row*32
+            if highlight and row == 1:
+                c.drawRRect(_rr(px+14, yy-18, pw-28, 27, 8), _p("#FFE58A", 1))
+            c.drawLine(px+25, yy, px+pw-30-(row%2)*28, yy, _p("#64748B", 5))
+
     def draw(c, t, e):
-        u = 1.0 if held else _smooth((t - cue) / 0.32)
+        u = 1.0 if held else _smooth((t-cue)/0.32)
         if u <= 0: return
         c.save()
-        c.translate(E.BCX, y + h / 2)
-        c.scale(0.97 + 0.03 * u, 0.97 + 0.03 * u)
-        c.translate(-E.BCX, -(y + h / 2))
-        c.drawRRect(_rr(x, y, w, h, 30), _p("#1F2D44", 0.12, blur=16))
-        c.drawRRect(_rr(x, y, w, h, 30), _p("#FFFFFF", 1))
+        c.translate(cx, y+h/2)
+        c.scale(0.96+0.04*u, 0.96+0.04*u)
+        c.translate(-cx, -(y+h/2))
+        c.drawRRect(_rr(x, y, w, h, 28), _p("#1F2D44", 0.12, blur=14))
+        c.drawRRect(_rr(x, y, w, h, 28), _p("#FFFFFF", 1))
         c.drawRRect(_rr(x, y, w, 12, 8), _p(accent, 1))
-        E.big_text(c, label, E.BCX, y + 62, 25, accent, w - 54, lines=1, min_size=21)
-        c.drawRRect(_rr(x + 28, y + 100, w - 56, h - 142, 22), _p("#F3F6FA", 1))
-        if stage == "context":
-            context = {}
-            for section in sc.get("text", "").split("/"):
-                key, sep, value = section.partition(":")
-                if sep:
-                    context[key.strip().casefold()] = value.strip()
-            E.big_text(c, "QUESTION", E.BCX, y + 142, 22, accent, w - 80, lines=1, min_size=20)
-            E.big_text(c, context.get("question", ""), E.BCX, y + 190, 30, "#1F2D44", w - 104, lines=2, min_size=28)
-            E.big_text(c, "SELECTED PASSAGE", E.BCX, y + 276, 22, accent, w - 80, lines=1, min_size=20)
-            E.big_text(c, context.get("passage", ""), E.BCX, y + 333, 30, "#1F2D44", w - 104, lines=2, min_size=28)
-        else:
-            E.big_text(c, sc.get("text", ""), E.BCX, y + h * 0.55, 39, "#1F2D44", w - 104, lines=5, min_size=30)
+        E.big_text(c, label, cx, y+54, 34, accent, w-54, lines=1, min_size=27)
+
+        # The visual vocabulary is deliberately concrete: paper, speech, index,
+        # selected passage, model input, cited answer, and a retrieval miss.
+        if stage == "document":
+            pw, ph = 170, 230
+            paper(c, cx-250, mid-110, pw, ph)
+            c.drawRRect(_rr(cx+5, mid-88, 230, 176, 20), _p("#EEF4FA"))
+            E.big_text(c, "TRAVEL POLICY", cx+120, mid-42, 30, "#1F2D44", 200, lines=2, min_size=24)
+            E.big_text(c, "SECTION 4", cx+120, mid+35, 27, "#3273C7", 190, lines=1, min_size=23)
+            arrow(c, cx-55, mid, cx-2, mid)
+        elif stage == "question":
+            # Person + speech bubble makes the question an input from a real user.
+            c.drawCircle(cx-205, mid-52, 42, _p("#F4C7A1"))
+            c.drawRRect(_rr(cx-252, mid-4, 94, 112, 28), _p("#4F83CC"))
+            c.drawRRect(_rr(cx-65, mid-105, 300, 190, 28), _p("#F1EDFF"))
+            c.drawRRect(_rr(cx-65, mid-105, 300, 190, 28), _p("#8B79D6", 1, 4))
+            bubble = skia.Path(); bubble.moveTo(cx-65,mid+34); bubble.lineTo(cx-104,mid+72); bubble.lineTo(cx-55,mid+64); bubble.close()
+            c.drawPath(bubble,_p("#F1EDFF"))
+            E.big_text(c, "?", cx+82, mid-8, 112, "#6757C5", 160, lines=1, min_size=90)
+            E.big_text(c, "USER QUESTION", cx+82, mid+58, 25, "#6757C5", 220, lines=1, min_size=22)
+        elif stage == "search":
+            # Query travels into an indexed collection; the magnifier makes retrieval explicit.
+            c.drawRRect(_rr(cx-300,mid-56,190,112,24),_p("#EAF3FF"))
+            E.big_text(c,"QUERY",cx-205,mid,34,"#245FA8",160,lines=1,min_size=28)
+            arrow(c,cx-95,mid,cx-25,mid)
+            for k in range(3):
+                yy=mid-90+k*64
+                c.drawOval(skia.Rect.MakeXYWH(cx+20,yy,205,48),_p("#BBD5F2" if k==0 else "#DCE7F2"))
+                c.drawRect(skia.Rect.MakeXYWH(cx+20,yy+24,205,35),_p("#DCE7F2"))
+                c.drawArc(skia.Rect.MakeXYWH(cx+20,yy+2,205,48),0,180,False,_p("#8BA7C8",1,4))
+            c.drawCircle(cx+220,mid-25,42,_p("#FFFFFF",1,8))
+            c.drawLine(cx+250,mid+8,cx+292,mid+50,_p("#3273C7",1,14))
+            E.big_text(c,"INDEX",cx+120,mid+130,28,"#3273C7",200,lines=1,min_size=24)
+        elif stage == "evidence":
+            # One passage is selected out of several; the highlight is the key action.
+            paper(c,cx-175,mid-128,350,260,True)
+            c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#E5F7EF"))
+            c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#21836B",1,4))
+            E.big_text(c,"MATCH",cx+170,mid+34,31,"#176B56",165,lines=1,min_size=25)
+            arrow(c,cx+8,mid,cx+68,mid)
+        elif stage == "context":
+            # Two separate inputs are visibly assembled before they enter the model.
+            c.drawRRect(_rr(cx-310,mid-108,220,82,18),_p("#F1EDFF"))
+            E.big_text(c,"QUESTION",cx-200,mid-66,27,"#6757C5",195,lines=1,min_size=23)
+            c.drawRRect(_rr(cx-310,mid+20,220,104,18),_p("#E5F7EF"))
+            E.big_text(c,"PASSAGE",cx-200,mid+72,27,"#21836B",195,lines=1,min_size=23)
+            arrow(c,cx-80,mid-66,cx+12,mid-12,"#6757C5",7)
+            arrow(c,cx-80,mid+70,cx+12,mid+12,"#21836B",7)
+            c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#EAF3FF"))
+            c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#3273C7",1,5))
+            # stylised model/network nodes
+            for ox,oy in [(cx+86,mid-38),(cx+195,mid-38),(cx+140,mid+28)]:
+                c.drawCircle(ox,oy,19,_p("#3273C7"))
+            c.drawLine(cx+105,mid-38,cx+176,mid-38,_p("#7FA9D8",1,5))
+            c.drawLine(cx+96,mid-22,cx+128,mid+12,_p("#7FA9D8",1,5))
+            c.drawLine(cx+184,mid-22,cx+153,mid+12,_p("#7FA9D8",1,5))
+            E.big_text(c,"LLM",cx+142,mid+66,29,"#245FA8",180,lines=1,min_size=24)
+        elif stage == "answer":
+            c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#E5F7EF"))
+            c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#21836B",1,4))
+            E.big_text(c,"30 DAYS",cx,mid-25,72,"#176B56",500,lines=1,min_size=58)
+            c.drawRRect(_rr(cx-170,mid+82,340,62,16),_p("#F1F5F9"))
+            _icon(E,c,"📄",cx-125,mid+112,0.55,1)
+            E.big_text(c,"TRAVEL POLICY · §4",cx+28,mid+112,25,"#475569",265,lines=1,min_size=21)
+        elif stage == "caveat":
+            paper(c,cx-245,mid-112,180,224,False)
+            # Broken connector communicates a retrieval miss; warning is not a claim of certainty.
+            c.drawLine(cx-48,mid,cx+36,mid,_p("#C26A2B",1,8))
+            c.drawLine(cx-8,mid-22,cx+8,mid+22,_p("#C26A2B",1,9))
+            tri=skia.Path(); tri.moveTo(cx+130,mid-112); tri.lineTo(cx+35,mid+70); tri.lineTo(cx+225,mid+70); tri.close()
+            c.drawPath(tri,_p("#FFF0D9"))
+            c.drawPath(tri,_p("#C26A2B",1,7))
+            E.big_text(c,"!",cx+130,mid+12,94,"#C26A2B",100,lines=1,min_size=76)
+            E.big_text(c,"NO MATCH",cx+130,mid+116,25,"#9A4F1F",180,lines=1,min_size=22)
+
+        # Keep the exact authored claim visible as a concise footer under the illustration.
+        detail = sc.get("text", "")
+        if detail:
+            E.big_text(c, detail, cx, bottom+22, 30, "#334155", w-80, lines=2, min_size=25)
         if sc.get("source"):
-            E.big_text(c, sc["source"], E.BCX, y + h - 70, 21, "#64748B", w - 80, lines=1, min_size=18)
+            E.big_text(c, sc["source"], cx, y+h-28, 20, "#64748B", w-80, lines=1, min_size=18)
         c.restore()
-    E.el(cue, t1, _safe(draw), None, (E.BCX, y + h / 2))
+
+    E.el(cue, t1, _safe(draw), None, (cx, y+h/2))
 
 
 BUILDERS.update({"case_study": build_case_study})
