@@ -833,3 +833,10 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Frame review of the owner-supplied MP4 showed the red Subscribe reminder was a deliberately scheduled mid-roll at 42% of the runtime, not a random overlay. Removed that AInation reminder from `pipeline/episode_engine.py`; the final spoken CTA/end card remains the only engagement prompt.
 - Commit: `466ebddf49f314ff4263e4ebbcadb322ff9399d9`.
 - Preview run #49840023636 started on the preceding visual commit `b92c914`; it does not include this CTA change. A subsequent push-triggered run for `466ebdd` was cancelled before jobs/artifacts were created. Need a fresh isolated render on the latest code head before visual acceptance.
+
+
+## Handoff — 2026-12-16 RAG visual regression
+- User reviewed the prior output and reported the technical graphics had been replaced by simple board text. The uploaded MP4 review confirms the first restored-graphics preview improved this but still failed: diagrams too small, blank board intervals, and mid-video Subscribe pill.
+- Current branch commit `f5dc43692f8957083956364e804fe60e414eaf4f` enlarges case-study stage illustrations 1.28x and starts them at dialogue-line start to prevent blank gaps. Renderer file: `pipeline/scenes.py`.
+- Isolated preview run `49845047415` is in progress. Check its exact head SHA and artifact, then inspect full timeline (not just CI). Accept only if diagrams are large/readable, no blank board gaps, captions/footer safe, and no CTA over the technical explanation.
+- Do not merge PR #35, publish, update production episode state, or change channel settings. If accepted, continue with EP049/EP061/EP070/EP083 representative renders.
