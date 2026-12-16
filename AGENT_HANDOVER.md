@@ -840,3 +840,13 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Current branch commit `f5dc43692f8957083956364e804fe60e414eaf4f` enlarges case-study stage illustrations 1.28x and starts them at dialogue-line start to prevent blank gaps. Renderer file: `pipeline/scenes.py`.
 - Isolated preview run `49845047415` is in progress. Check its exact head SHA and artifact, then inspect full timeline (not just CI). Accept only if diagrams are large/readable, no blank board gaps, captions/footer safe, and no CTA over the technical explanation.
 - Do not merge PR #35, publish, update production episode state, or change channel settings. If accepted, continue with EP049/EP061/EP070/EP083 representative renders.
+
+## Latest owner feedback and animated RAG visual correction — 2026-12-17
+
+- Owner rejected the text-card-like RAG result and clarified that visual explanations must not be removed. Continue on `feature/visual-storytelling-engine` / PR #35 only.
+- Newer graphics commit `b92c914813aec9036c6a01367fe2a046fe01adb4` restored seven distinct vector illustrations. Artifact `aination-preview-71` (run `49840023636`) was downloaded and reviewed at 1 fps across the full 76-second timeline using four contact sheets. It confirms graphics exist, but the diagrams remain relatively static/small and not yet sufficient as an engaging visual explanation. It also predates CTA removal and shows a mid-roll Subscribe overlay; do not use it to judge the current CTA fix.
+- CTA removal commit `466ebddf49f314ff4263e4ebbcadb322ff9399d9` is present in the current branch.
+- Latest renderer commit `9167291dcc8a363f08c7955cb684ae23ef2e71aa` adds animated query packets, index-layer pulse, evidence-selection sweep, converging question/passage packets, model pulse, cited-answer reveal and retrieval-miss pulse in `pipeline/scenes.py`.
+- Exact-head validation is in progress: preview run `49884860554` (run 82); visual-engine CI `49884872331`; planner CI `49884872277` (passed); growth tests `49884872366` (passed). Visual-engine and render were still running at handoff. Fetch the preview artifact after completion, verify its workflow run head SHA is `9167291...`, then review systematically at 1 fps and inspect full-resolution crops. No visual acceptance yet.
+- Do not merge PR #35 or publish. Keep RAG acceptance open; do not expand tokenization before this pilot passes.
+
