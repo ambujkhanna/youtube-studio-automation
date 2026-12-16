@@ -605,3 +605,9 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Parked RAG: latest known RAG preview remains `aination-preview-78` on renderer commit `f5dc436`. Resume only after the non-RAG closure sprint; preserve prior findings and do not mark RAG accepted.
 - Next closure sequence: (1) safe artifact-only previews for EP049/EP059/EP061/EP083, (2) inspect actual MP4s at phone size for captions, cue timing, board readability, overlap and audio, (3) close shared defects, (4) complete PR #42 content/editorial review, (5) separately review PR #11 growth work and PR #35 renderer integration.
 - Safety unchanged: no merge, upload, publishing, scheduling, episode queue/state mutation, secrets, OAuth, production settings or billing changes.
+
+
+### Render workflow compatibility check (2026-12-16)
+- Inspected `.github/workflows/aination-render-preview.yml` on `feature/visual-storytelling-engine`. It is isolated/read-only, but it accepts only `scripts/*.txt`, hard-disables subtitles (`SUBS: off`), and does not accept native episode IDs or check out PR #42 content. Therefore it cannot validate EP049/059/061/083 as requested.
+- The ordinary `daily-short.yml` supports native episode IDs and dry-run mode, but has write permissions and runs `pipeline/save_state.py` unconditionally. It is not a safe substitute without an isolated adaptation.
+- Result: no representative render was dispatched. Required prerequisite is a dedicated native-episode preview workflow that checks out the intended content and renderer refs, runs one specified `epNNN` with `--dry-run`, has read-only permissions, never invokes publishing or state-save code, and uploads a private short-retention artifact. Captions must remain enabled so caption QA is meaningful.
