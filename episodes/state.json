@@ -753,7 +753,7 @@
       "video_id": "6yrG7NSW10A",
       "url": "https://www.youtube.com/shorts/6yrG7NSW10A",
       "uploaded_at": "2026-12-14T06:59:29+05:30",
-      "thumbnail_checked": "2026-12-15T12:39+05:30 set"
+      "thumbnail_checked": "2026-12-16T10:16+05:30 set"
     },
     "ep045": {
       "voices": "chatterbox",
@@ -772,7 +772,27 @@
       "status": "uploaded",
       "video_id": "eJzUxFjoTC0",
       "url": "https://www.youtube.com/shorts/eJzUxFjoTC0",
-      "uploaded_at": "2026-12-15T12:39:04+05:30"
+      "uploaded_at": "2026-12-15T12:39:04+05:30",
+      "thumbnail_checked": "2026-12-16T10:15+05:30 set"
+    },
+    "ep046": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Plan a Trip With AI (and Avoid Mistakes)",
+      "rendered_at": "2026-12-16T10:13:17+05:30",
+      "duration_s": 60.07,
+      "publish_at_ist": "2026-12-16T17:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1148868944433128), cover set",
+      "instagram": "posted (reel 18126335416985999) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "nxSIHUBOdi4",
+      "url": "https://www.youtube.com/shorts/nxSIHUBOdi4",
+      "uploaded_at": "2026-12-16T10:15:06+05:30"
     }
   }
 }
