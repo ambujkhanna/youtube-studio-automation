@@ -30,12 +30,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render-native-episode:
+  resolve:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 42 }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    outputs:
+      content_ref: ${{ steps.request.outputs.content_ref }}
+      renderer_ref: ${{ steps.request.outputs.renderer_ref }}
+      episodes: ${{ steps.request.outputs.episodes }}
     steps:
-      - name: Resolve requested refs and episode
+      - name: Resolve refs and sample episodes
         id: request
         shell: bash
         env:
@@ -49,33 +52,42 @@ jobs:
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             echo "content_ref=$PR_HEAD" >> "$GITHUB_OUTPUT"
             echo "renderer_ref=feature/visual-storytelling-engine" >> "$GITHUB_OUTPUT"
-            echo "episode=ep049" >> "$GITHUB_OUTPUT"
+            echo 'episodes=["ep049","ep059","ep061","ep083"]' >> "$GITHUB_OUTPUT"
           else
             [[ "$INPUT_EPISODE" =~ ^ep[0-9]{3}$ ]] || { echo "::error::Episode must match epNNN."; exit 1; }
             [[ -n "$INPUT_CONTENT_REF" && -n "$INPUT_RENDERER_REF" ]] || { echo "::error::Both refs are required."; exit 1; }
             echo "content_ref=$INPUT_CONTENT_REF" >> "$GITHUB_OUTPUT"
             echo "renderer_ref=$INPUT_RENDERER_REF" >> "$GITHUB_OUTPUT"
-            echo "episode=$INPUT_EPISODE" >> "$GITHUB_OUTPUT"
+            printf 'episodes=["%s"]\n' "$INPUT_EPISODE" >> "$GITHUB_OUTPUT"
           fi
 
+  render-native-episode:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ${{ fromJSON(needs.resolve.outputs.episodes) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
       - name: Check out renderer source
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.request.outputs.renderer_ref }}
+          ref: ${{ needs.resolve.outputs.renderer_ref }}
           path: renderer-src
           persist-credentials: false
 
       - name: Check out native episode content
         uses: actions/checkout@v4
         with:
-          ref: ${{ steps.request.outputs.content_ref }}
+          ref: ${{ needs.resolve.outputs.content_ref }}
           path: content-src
           persist-credentials: false
 
       - name: Stage exactly one native episode and isolate state
         working-directory: renderer-src
         env:
-          EPISODE_ID: ${{ steps.request.outputs.episode }}
+          EPISODE_ID: ${{ matrix.episode }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -96,8 +108,8 @@ jobs:
           if os.path.exists(target_dir):
               shutil.rmtree(target_dir)
           shutil.copytree(source_dir, target_dir)
-          # daily.py writes a render record even in --dry-run mode. Use a fresh,
-          # runner-local state file; it is never committed or included in artifacts.
+          # daily.py writes a render record even in --dry-run mode. Use fresh
+          # runner-local state; it is never committed or included in artifacts.
           os.makedirs("episodes", exist_ok=True)
           with open("episodes/state.json", "w", encoding="utf-8") as f:
               json.dump({"episodes": {}}, f)
@@ -131,7 +143,7 @@ jobs:
       - name: Render and QC only — no publishing credentials
         working-directory: renderer-src
         env:
-          EPISODE_ID: ${{ steps.request.outputs.episode }}
+          EPISODE_ID: ${{ matrix.episode }}
           TTS_ENGINE: kokoro
           SELFCHECK: "off"
           SUBS: "on"
@@ -155,7 +167,7 @@ jobs:
           import json
           with open("episodes/state.json", encoding="utf-8") as f:
               state = json.load(f)
-          print("Temporary runner-local episode state keys:", list(state.get("episodes", {}).keys()))
+          print("Temporary runner-local state keys:", list(state.get("episodes", {}).keys()))
           PY
           test -n "$(find out -maxdepth 1 -type f -name '*.mp4' -print -quit)"
 
@@ -163,7 +175,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aination-native-preview-${{ steps.request.outputs.episode }}-${{ github.run_number }}
+          name: aination-native-preview-${{ matrix.episode }}-${{ github.run_number }}
           path: |
             renderer-src/out/*.mp4
             renderer-src/out/*_thumbnail.jpg
