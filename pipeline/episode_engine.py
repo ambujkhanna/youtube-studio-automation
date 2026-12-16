@@ -626,13 +626,10 @@ if os.environ.get("CAM_STYLE", "steady").strip().lower() == "steady" and os.envi
     K.STEADY = True
 PUNCH = [wt(i, l["punch"]) for i, l in enumerate(ELINES) if l.get("punch")]
 
+# AInation CTA is reserved for the final spoken CTA/outro. Do not place a
+# mid-roll Subscribe pill over the technical explanation or its board.
 _top1 = K.draw_top
 K.draw_top = lambda c, t: (_top1(c, t), cta.end_card(c, t, T_FOLLOW, K, KIDS_CTA, cy=BY + BH - 110) if T_FOLLOW else None)
-if not KIDS_CTA:
-    T_REMIND = DUR * 0.42
-    if T_FOLLOW is None or T_REMIND + 3.5 < T_FOLLOW:
-        _top0 = K.draw_top
-        K.draw_top = lambda c, t: (_top0(c, t), cta.reminder(c, t, T_REMIND, K))
 def _speaker_x(t):
     cur = LN[0]
     for ln in LN:
