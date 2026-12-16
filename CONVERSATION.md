@@ -1251,3 +1251,10 @@ Full details: `docs/RENDER_QA_2026-12-15.md`.
 - The board persistence fix is only partial; brief blank transitions remain. The MODEL CONTEXT screen at 40s visibly remains the generic “Question + selected passage” placeholder, even though the source script has the real question and passage. This conflicts with the prior #493872 review note and is recorded as a correction in RENDER_QA.
 - Red subscribe overlay covers the teaching board around 32–38s and CTA/share graphics occupy it around 68–72s. Weighted word timing fallback remains on two TTS lines.
 - Next implementation targets: context text propagation, case-study-specific CTA suppression, better stage transitions, tests and a fresh safe render. No public publishing or production changes.
+
+## Owner correction: restore actual animated visual explanations — 2026-12-17
+
+The owner rejected the text-card-like RAG output: earlier visual explanations had been removed and replaced with simple text on a board. The clarified requirement is to restore clear, purposeful graphics and improve them—not to revert to dense, cluttered architecture diagrams. Keep the Dad–Teen/studio presentation and use concise labels as support for animated visual mechanisms.
+
+Artifact `aination-preview-71` from run `49840023636` was reviewed. It contains seven stage illustrations, but they are mostly static/small and the artifact predates the current CTA-removal commit. Renderer commit `9167291dcc8a363f08c7955cb684ae23ef2e71aa` adds stage-specific motion. Exact-head render and CI are pending; acceptance remains open.
+
