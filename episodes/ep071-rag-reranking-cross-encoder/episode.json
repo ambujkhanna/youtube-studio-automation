@@ -1,0 +1,125 @@
+{
+  "id": "ep071",
+  "slug": "rag-reranking-cross-encoder",
+  "status": "ready",
+  "title": "RAG Reranking: Why the First Search Order Can Be Wrong",
+  "cover_text": "RERANK RESULTS",
+  "description": "Understand the two-stage retrieval pattern: fast candidate search followed by query-aware cross-encoder reranking.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "RAG reranking",
+    "cross encoder vs bi encoder",
+    "retrieval ranking"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Why search first, then rank again?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A RAG search returns ten passages. How does it decide which ones the model should actually read?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📚",
+          "label": "📚"
+        },
+        "right": {
+          "icon": "🎯",
+          "label": "🎯"
+        },
+        "mid": "→",
+        "subtitle": "Retrieve first, rerank second"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Use two stages. A fast retriever finds a candidate set, then a reranker examines each candidate against the exact question.",
+      "board": {
+        "type": "flow",
+        "title": "TWO-STAGE SEARCH",
+        "items": [
+          {
+            "icon": "⚡",
+            "label": "Retrieve",
+            "cue": "retriever"
+          },
+          {
+            "icon": "📚",
+            "label": "Candidates",
+            "cue": "candidate"
+          },
+          {
+            "icon": "🎯",
+            "label": "Rerank",
+            "cue": "reranker"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why not use the reranker for the whole database?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A cross-encoder is more expensive because it processes the query and passage together. So the system first narrows millions of records to a smaller candidate set."
+    },
+    {
+      "who": "DAD",
+      "text": "How is that different from the first vector search?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A bi-encoder embeds query and documents separately. A cross-encoder reads the pair together and scores their relevance more directly."
+    },
+    {
+      "who": "DAD",
+      "text": "Does reranking guarantee the right answer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It can reorder only the passages it receives. If retrieval missed the evidence, reranking cannot invent or recover it.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Rerank cannot find missing evidence",
+        "cue": "missed"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should engineers tune?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Measure candidate recall, reranker quality, latency and context size. Choose the candidate count based on your data and real query set."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a search result looks wrong, remember that retrieval and reranking are separate stages."
+    }
+  ]
+}

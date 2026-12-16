@@ -1,0 +1,133 @@
+{
+  "id": "ep055",
+  "slug": "webmcp-websites-agent-tools",
+  "status": "ready",
+  "title": "WebMCP: Structured Website Actions for Agents",
+  "cover_text": "WEBMCP ACTIONS",
+  "description": "Explore structured page tools, their execution boundary and the security controls they still require.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "WebMCP",
+    "browser agents",
+    "structured tools",
+    "AI engineering"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Could a website expose its actions directly to an AI?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A browser agent clicks checkout by guessing from pixels. Could a website expose a typed action instead?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🌐",
+          "label": "WEBSITE"
+        },
+        "right": {
+          "icon": "🤖",
+          "label": "AGENT"
+        },
+        "mid": "→",
+        "subtitle": "From guessed clicks to contracts"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "WebMCP explores page-registered tools that an agent can discover and invoke in browser context, rather than inferring every control.",
+      "board": {
+        "type": "big",
+        "icon": "🧰",
+        "text": "Typed action contract",
+        "cue": "tools"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does a structured tool add beyond a button label?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A name, description and input contract. searchProducts might require a query string and return structured product data, not a screenshot."
+    },
+    {
+      "who": "DAD",
+      "text": "Does that let the agent bypass the page's normal rules?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. The page still validates inputs and applies authorization and business logic. A tool schema describes an interface; it is not a security boundary."
+    },
+    {
+      "who": "DAD",
+      "text": "What about purchase or delete actions?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Treat them as high impact. Preview the target, validate the final amount, require confirmation and make the outcome visible.",
+      "board": {
+        "type": "flow",
+        "title": "HIGH-IMPACT ACTION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧾",
+            "label": "Preview",
+            "cue": "preview"
+          },
+          {
+            "icon": "🔎",
+            "label": "Validate",
+            "cue": "validate"
+          },
+          {
+            "icon": "👤",
+            "label": "Confirm",
+            "cue": "confirmation"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Is WebMCP available on every browser today?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. It is evolving, and browser support can change. Check implementation status before designing around it.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Check browser support",
+        "cue": "support"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the main engineering insight?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Structured actions reduce interface guessing, but do not remove authorization, consent or testing. Subscribe to AInation Studio."
+    }
+  ]
+}

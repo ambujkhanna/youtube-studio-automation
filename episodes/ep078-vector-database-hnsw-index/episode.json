@@ -1,0 +1,130 @@
+{
+  "id": "ep078",
+  "slug": "vector-database-hnsw-index",
+  "status": "ready",
+  "title": "Vector Databases: How HNSW Searches Millions of Vectors",
+  "cover_text": "HNSW SEARCH",
+  "description": "Learn how HNSW uses a layered graph for approximate nearest-neighbour search and trades exactness for speed and memory.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "HNSW explained",
+    "vector database ANN search",
+    "nearest neighbor index"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does a vector database compare every vector?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A vector database stores millions of embeddings. Does it compare every vector whenever I ask a question?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🗄️",
+          "label": "🗄️"
+        },
+        "right": {
+          "icon": "🕸️",
+          "label": "🕸️"
+        },
+        "mid": "→",
+        "subtitle": "Fast search needs an index"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "It could do an exact scan, but that becomes expensive. Many databases use approximate nearest-neighbour indexes to search faster."
+    },
+    {
+      "who": "DAD",
+      "text": "What is HNSW?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Hierarchical Navigable Small World is a graph index. Each vector connects to neighbours, and links are arranged in multiple search layers."
+    },
+    {
+      "who": "DAD",
+      "text": "Why use more than one layer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Upper layers help make long jumps across the graph. Lower layers explore nearby candidates in more detail until the search budget is reached.",
+      "board": {
+        "type": "flow",
+        "title": "HNSW LAYERS",
+        "items": [
+          {
+            "icon": "🪜",
+            "label": "Upper layer",
+            "cue": "upper"
+          },
+          {
+            "icon": "🔗",
+            "label": "Navigate",
+            "cue": "jumps"
+          },
+          {
+            "icon": "🕸️",
+            "label": "Lower layer",
+            "cue": "lower"
+          },
+          {
+            "icon": "🎯",
+            "label": "Search",
+            "cue": "search"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Is the closest result guaranteed?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. HNSW is approximate. It trades some recall for speed and memory efficiency, so the returned neighbours may not be the exact closest ones."
+    },
+    {
+      "who": "DAD",
+      "text": "What settings change the trade-off?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Graph construction and search parameters affect connections, search effort, recall, latency and memory. Benchmark them with your real workload.",
+      "board": {
+        "type": "big",
+        "icon": "⚖️",
+        "text": "Recall vs speed vs memory",
+        "cue": "recall"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a vector database answers quickly, remember the graph index guiding its search."
+    }
+  ]
+}

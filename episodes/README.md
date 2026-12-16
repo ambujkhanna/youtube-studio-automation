@@ -75,3 +75,16 @@ Many emoji now draw as our own realistic 3D icon automatically (curated: weather
 ## Real photos and NASA clips (since 2026-11-21)
 
 `{"type": "photo", "query": "...", "caption": "...", "cue": "...", "icon": "..."}` and `{"type": "clip", ...}` show a real photo (Openverse / NASA) or a NASA video in the card, credited automatically. Use them where real footage explains better than a drawing (space, animals, nature, machines). Rules: `docs/ANIMATED_SCENES.md` → Real photos and video clips.
+
+
+## 2026-12-13 — Native technical episode batch
+- New ready episodes EP049–EP088 are stored as `episodes/epNNN-topic/episode.json`.
+- EP044–EP048 remain ahead of this batch in the existing queue; do not edit `episodes/state.json` to change selection.
+- New episodes use 12 Dad–Teen dialogue lines, renderer-supported `title`, `big`, `flow` and `compare` boards, and word-synced cues.
+- Validate with `python pipeline/validate_episode.py episodes/ep049-*/episode.json ... episodes/ep088-*/episode.json` before rendering.
+
+
+## 2026-12-13 — Validation result
+- CI run 49075195398 passed `pipeline/validate_episode.py` for all 40 new episodes EP049–EP088.
+- Static content gates also passed: 12 dialogue lines, 160–205 words and 3–4 boards per episode.
+- Rendered MP4 review is still required before merge.

@@ -1,0 +1,132 @@
+{
+  "id": "ep054",
+  "slug": "mcp-vs-api-vs-function-calling",
+  "status": "ready",
+  "title": "MCP vs APIs vs Function Calling: Three Different Layers",
+  "cover_text": "MCP VS API",
+  "description": "Separate the model interface, integration protocol and service contract in an AI application.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP vs API",
+    "function calling",
+    "AI architecture",
+    "AI engineering"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does MCP replace APIs?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "MCP, APIs and function calling are often compared as alternatives. Are they solving the same problem?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧠",
+          "label": "MODEL"
+        },
+        "right": {
+          "icon": "⚙️",
+          "label": "SERVICE"
+        },
+        "mid": "→",
+        "subtitle": "Three layers, not alternatives"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Function calling is a model interface: the model emits a structured proposal with a function name and arguments. It does not execute the function.",
+      "board": {
+        "type": "big",
+        "icon": "🧠",
+        "text": "Function call = proposal",
+        "cue": "proposal"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then what role does MCP play?"
+    },
+    {
+      "who": "TEEN",
+      "text": "MCP is a client-server protocol for discovering and invoking tools and accessing context. It gives an AI application a consistent integration boundary."
+    },
+    {
+      "who": "DAD",
+      "text": "Does an MCP server replace the service API?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Usually not. It can act as an adapter: receive an MCP call, validate arguments, then call an existing REST endpoint, database or local library.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "MCP ADAPTER",
+          "items": [
+            {
+              "text": "Validates + translates",
+              "icon": "🔌"
+            }
+          ]
+        },
+        "right": {
+          "label": "SERVICE API",
+          "items": [
+            {
+              "text": "Business logic",
+              "icon": "⚙️"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Who decides whether the proposed arguments are safe?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The model proposes arguments; the host applies policy before invoking the MCP client. The MCP server validates again before calling the underlying API.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Host and server enforce policy",
+        "cue": "host"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So which should a team choose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Choose by boundary: model interface, integration protocol or service contract. They compose; replacing one does not replace the others."
+    },
+    {
+      "who": "DAD",
+      "text": "What is the takeaway for architects?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Draw the layers separately before selecting a framework. Subscribe to AInation Studio."
+    }
+  ]
+}

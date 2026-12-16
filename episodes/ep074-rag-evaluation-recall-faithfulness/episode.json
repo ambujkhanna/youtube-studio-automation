@@ -1,0 +1,141 @@
+{
+  "id": "ep074",
+  "slug": "rag-evaluation-recall-faithfulness",
+  "status": "ready",
+  "title": "RAG Evaluation: Test Retrieval and Answers Separately",
+  "cover_text": "TEST BOTH STAGES",
+  "description": "Learn how recall, precision, faithfulness and citation checks reveal different failure modes in retrieval-augmented generation.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#RAG",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "RAG evaluation metrics",
+    "recall at k precision",
+    "faithfulness citations"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "A fluent RAG answer can still be wrong. How?",
+    "cue": "next",
+    "left": "book",
+    "right": "brain"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Our RAG demo gives a fluent answer. How do we know the system actually found the right evidence?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔎",
+          "label": "🔎"
+        },
+        "right": {
+          "icon": "🧪",
+          "label": "🧪"
+        },
+        "mid": "→",
+        "subtitle": "Evaluate retrieval and generation separately"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Test two stages separately. First ask whether retrieval found the relevant passages. Then check whether the answer used those passages correctly."
+    },
+    {
+      "who": "DAD",
+      "text": "How do we score retrieval?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Recall at K checks whether relevant evidence appears in the first K results. Precision checks how many retrieved passages are relevant.",
+      "board": {
+        "type": "flow",
+        "title": "RETRIEVAL METRICS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🎯",
+            "label": "Recall at K",
+            "cue": "recall"
+          },
+          {
+            "icon": "📚",
+            "label": "Relevant docs",
+            "cue": "relevant"
+          },
+          {
+            "icon": "📏",
+            "label": "Precision",
+            "cue": "precision"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What about the generated answer?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Check faithfulness: are its claims supported by retrieved context? Also test answer relevance and whether citations point to the correct source.",
+      "board": {
+        "type": "flow",
+        "title": "ANSWER CHECKS",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Context",
+            "cue": "context"
+          },
+          {
+            "icon": "🧠",
+            "label": "Faithfulness",
+            "cue": "faithfulness"
+          },
+          {
+            "icon": "🔗",
+            "label": "Citations",
+            "cue": "citations"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Can a model grade those answers?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A model judge can help, but compare it with human-reviewed examples and objective checks. A judge can also be biased or wrong."
+    },
+    {
+      "who": "DAD",
+      "text": "What should a useful test set include?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Include hard questions, missing evidence, confusing sources and cases where the correct answer is 'I don't know'. Track results across versions."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a RAG answer sounds confident, ask whether retrieval and faithfulness were both tested."
+    }
+  ]
+}
