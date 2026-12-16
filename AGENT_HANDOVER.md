@@ -325,3 +325,12 @@ Inspection of `.github/workflows/aination-render-preview.yml` on `feature/visual
 The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-run, but it grants `contents: write` and unconditionally runs `pipeline/save_state.py`; do not use it as-is for a supposedly isolated review render.
 
 **Required next engineering task:** add a dedicated native-episode preview workflow with explicit content-ref and renderer-ref inputs (or a safely pinned pair), one `epNNN` per run, `--dry-run`, read-only permissions, no secrets or publishing step, no state-save step, captions enabled, and private artifact retention. Then render EP049, EP059, EP061 and EP083 and inspect actual MP4s. Keep this workflow separate from the production daily scheduler.
+
+
+### Native episode preview workflow added (2026-12-16)
+- New workflow: `.github/workflows/aination-native-episode-preview.yml`, implementation commit `d9bd021ce92a1d33aaf9f3f0a2237a7d213b17ee`.
+- PR #42 event matrix intends to render EP049, EP059, EP061 and EP083. Manual dispatch accepts one episode ID and explicit content/renderer refs.
+- It checks out the renderer and content refs separately, stages only the selected episode, resets state to an empty runner-local JSON, runs `daily.py --dry-run --episode`, and uploads a 7-day artifact.
+- Read-only `contents: read`; no secrets, no publish step, no state-save/commit. The dry-run renderer writes only to ephemeral runner state. Captions are enabled.
+- Workflow is not yet execution-validated: workflow-run lookup for the workflow commit returned no associated PR run. First confirm PR #42 event actually triggers it and inspect YAML parsing/matrix/checkout SHAs in logs. If no PR run appears, do not push directly to main; pause and get approval for an alternate workflow activation route.
+- No sample MP4s have been generated or visually accepted by this workflow yet. Continue to call previews pending until actual artifacts exist.
