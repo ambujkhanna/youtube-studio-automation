@@ -733,6 +733,7 @@ def build_case_study(E, i, t0, t1, sc):
 
     def draw(c, t, e):
         u = 1.0 if held else _smooth((t-t0)/0.32)
+        motion = _smooth((t-cue)/0.85)
         if u <= 0: return
         c.save()
         c.translate(cx, y+h/2)
@@ -770,17 +771,28 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawRRect(_rr(cx-300,mid-56,190,112,24),_p("#EAF3FF"))
             E.big_text(c,"QUERY",cx-205,mid,34,"#245FA8",160,lines=1,min_size=28)
             arrow(c,cx-95,mid,cx-25,mid)
+            # A moving query packet makes the search action visible, rather than
+            # leaving a static arrow between two labels.
+            packet_x = (cx-95) + 70 * motion
+            c.drawCircle(packet_x, mid, 17 + 4*math.sin(t*7), _p("#2F6BFF", 0.22, blur=10))
+            c.drawCircle(packet_x, mid, 10, _p("#2F6BFF"))
             for k in range(3):
                 yy=mid-90+k*64
                 c.drawOval(skia.Rect.MakeXYWH(cx+20,yy,205,48),_p("#BBD5F2" if k==0 else "#DCE7F2"))
                 c.drawRect(skia.Rect.MakeXYWH(cx+20,yy+24,205,35),_p("#DCE7F2"))
                 c.drawArc(skia.Rect.MakeXYWH(cx+20,yy+2,205,48),0,180,False,_p("#8BA7C8",1,4))
+            # Pulse one indexed layer as the query reaches the collection.
+            active_layer = int(min(2, motion * 3))
+            c.drawRRect(_rr(cx+14, mid-96+active_layer*64, 217, 54, 18), _p("#77B7FF", 0.28 + 0.22*math.sin(t*6)))
             c.drawCircle(cx+220,mid-25,42,_p("#FFFFFF",1,8))
             c.drawLine(cx+250,mid+8,cx+292,mid+50,_p("#3273C7",1,14))
             E.big_text(c,"INDEX",cx+120,mid+130,28,"#3273C7",200,lines=1,min_size=24)
         elif stage == "evidence":
             # One passage is selected out of several; the highlight is the key action.
-            paper(c,cx-175,mid-128,350,260,True)
+            paper(c,cx-175,mid-128,350,260,False)
+            # Sweep the selection across the source passage as retrieval resolves.
+            sweep_w = max(8, 320 * motion)
+            c.drawRRect(_rr(cx-160,mid-18,sweep_w,30,8),_p("#FFE58A",0.62))
             c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#E5F7EF"))
             c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#21836B",1,4))
             E.big_text(c,"MATCH",cx+170,mid+34,31,"#176B56",165,lines=1,min_size=25)
@@ -793,11 +805,16 @@ def build_case_study(E, i, t0, t1, sc):
             E.big_text(c,"PASSAGE",cx-200,mid+72,27,"#21836B",195,lines=1,min_size=23)
             arrow(c,cx-80,mid-66,cx+12,mid-12,"#6757C5",7)
             arrow(c,cx-80,mid+70,cx+12,mid+12,"#21836B",7)
+            # Separate moving packets preserve the distinction between question
+            # and retrieved evidence until they converge at the model input.
+            c.drawCircle(cx-80+92*motion, mid-66+54*motion, 10, _p("#6757C5"))
+            c.drawCircle(cx-80+92*motion, mid+70-58*motion, 10, _p("#21836B"))
             c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#EAF3FF"))
             c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#3273C7",1,5))
             # stylised model/network nodes
+            model_pulse = 1.0 + 0.10 * math.sin(t*6)
             for ox,oy in [(cx+86,mid-38),(cx+195,mid-38),(cx+140,mid+28)]:
-                c.drawCircle(ox,oy,19,_p("#3273C7"))
+                c.drawCircle(ox,oy,19*model_pulse,_p("#3273C7"))
             c.drawLine(cx+105,mid-38,cx+176,mid-38,_p("#7FA9D8",1,5))
             c.drawLine(cx+96,mid-22,cx+128,mid+12,_p("#7FA9D8",1,5))
             c.drawLine(cx+184,mid-22,cx+153,mid+12,_p("#7FA9D8",1,5))
@@ -806,9 +823,12 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#E5F7EF"))
             c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#21836B",1,4))
             E.big_text(c,"30 DAYS",cx,mid-25,72,"#176B56",500,lines=1,min_size=58)
+            citation_alpha = int(255 * _smooth((t-cue-0.25)/0.45))
+            c.saveLayerAlpha(None, citation_alpha)
             c.drawRRect(_rr(cx-170,mid+82,340,62,16),_p("#F1F5F9"))
             _icon(E,c,"📄",cx-125,mid+112,0.55,1)
             E.big_text(c,"TRAVEL POLICY · §4",cx+28,mid+112,25,"#475569",265,lines=1,min_size=21)
+            c.restore()
         elif stage == "caveat":
             paper(c,cx-245,mid-112,180,224,False)
             # Broken connector communicates a retrieval miss; warning is not a claim of certainty.
@@ -819,6 +839,8 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawPath(tri,_p("#C26A2B",1,7))
             E.big_text(c,"!",cx+130,mid+12,94,"#C26A2B",100,lines=1,min_size=76)
             E.big_text(c,"NO MATCH",cx+130,mid+116,25,"#9A4F1F",180,lines=1,min_size=22)
+            # A restrained warning pulse marks the missing retrieval path.
+            c.drawCircle(cx+130, mid-12, 108 + 8*math.sin(t*5), _p("#C26A2B",0.16,stroke=5))
         c.restore()  # end enlarged illustration area; footer stays within its safe layout
 
         # Keep the exact authored claim visible as a concise footer under the illustration.
