@@ -367,3 +367,9 @@ The owner has chosen to pause the time-consuming RAG work and close independent 
 The existing isolated `aination-render-preview.yml` is not compatible with this native-episode validation: it accepts only `scripts/*.txt`, disables subtitles, and checks out only the renderer branch. The production `daily-short.yml` dry-run is also unsuitable as-is because it has write permissions and a state-save step.
 
 Before representative renders, implement a separate read-only native-episode preview workflow. It must pin/select both content and renderer refs, accept one native episode ID, keep captions enabled, run render/QC only, avoid all secrets/publishing/state mutation, and upload a private review artifact. This workflow is the first implementation task in the non-RAG sprint. Do not claim the four sample renders have started until a run exists with the correct refs and inputs.
+
+
+### Native episode preview workflow implementation (2026-12-16)
+- Added `.github/workflows/aination-native-episode-preview.yml` on PR #42 branch. It defines a four-episode non-RAG matrix (EP049/EP059/EP061/EP083) for PR validation and a manual single-episode dispatch with explicit content and renderer refs.
+- Security/safety design: read-only repository permission, no secrets, checkout credentials not persisted, fresh ephemeral state file, render-only dry run, no publishing/state-save step, private artifact retention 7 days, captions enabled.
+- Status: implementation committed, execution not yet verified; no MP4s yet. Confirm a PR run appears and validate actual job logs/artifacts before using the workflow to close any episode task.
