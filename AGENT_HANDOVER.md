@@ -281,3 +281,39 @@ No genuine video-generation/character-rigging/lip-sync renderer was available in
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## 2026-12-16 — Resume from non-RAG closure sprint
+
+Owner explicitly asked to pause the time-consuming RAG work and close other AInation tasks first. Keep RAG parked; do not continue redesign iterations unless the owner asks to resume.
+
+### Verified current state
+- PR #42: open, draft, unmerged; branch `content/aination-40-technical-episodes`; current head at handoff update: `0adb3bcfe0ed7131816dec24263ffb6619b2c724`.
+- Batch: 40 native episode JSONs EP049–EP088. Historical CI passed the 40-file validator, but that is not visual acceptance.
+- Non-RAG representative sample set: EP049 (MCP host/client/server), EP059 (production-agent reliability), EP061 (coding-agent harness), EP083 (inference serving/batching/KV cache). Defer EP070 because it is explicitly hybrid RAG retrieval.
+- Static inspection of EP049/061/083 confirms 12 dialogue turns and renderer-supported board scene types; no MP4 has been generated or visually accepted for this new sample set in this handoff.
+- PR #35 remains the renderer integration track and must stay separate from PR #42 content review. PR #11 growth/analytics remains a separate review track.
+
+### Render workflow safety
+- `.github/workflows/daily-short.yml` offers `Dry run (render only, nothing uploaded)`, but it also has `contents: write` and an unconditional final `pipeline/save_state.py` step. Do not assume it is state-neutral. Avoid using it for this sprint unless the state side effect is deliberately prevented and verified.
+- Prefer the isolated artifact-only preview workflow documented on PR #35 / visual-engine branch.
+- Current GitHub connector in this session provides workflow-run/artifact read operations but no workflow-dispatch operation. Do not claim a preview was triggered. If dispatch is performed through an approved route, verify exact branch SHA, episode parameter, dry-run mode, and artifact before review.
+- No uploads, publishing, scheduling, merge, or production state changes are authorized by this task.
+
+### Acceptance checklist for each preview
+1. Correct episode and exact source commit are recorded.
+2. MP4 is playable, expected vertical dimensions/duration, audio present and no render errors.
+3. Inspect representative frames across the full timeline at phone size; include each board transition and caption-heavy dialogue.
+4. Check board legibility, safe margins, clipping/overlap, caption readability, active-word/keyword emphasis, dialogue-to-board cue alignment and no unexplained blank teaching surface.
+5. Confirm Dad–Teen voices, AInation branding and existing visual style are preserved.
+6. Record actual defects and evidence; do not infer acceptance from successful CI or a completed workflow.
+
+### Ordered next actions
+1. Find and use the isolated artifact-only preview workflow for EP049, EP059, EP061 and EP083. If it cannot accept multiple IDs safely, run one episode at a time.
+2. Inspect and record each MP4. Fix only common, evidenced defects; do not broaden scope into RAG redesign.
+3. Finish PR #42 content and representative-render review; keep it draft until owner approval.
+4. Review PR #11 growth/analytics independently.
+5. Reconcile PR #35 branch divergence and review renderer integration only after the content/visual acceptance evidence is available.
+6. Resume RAG last, using the preserved preview-78 findings and a finite acceptance checklist.
+
+Keep `PLAN.md`, `PROGRESS.md`, this handoff and the render QA log aligned after every meaningful step.
