@@ -1067,3 +1067,9 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Frame review of the owner-supplied MP4 showed the red Subscribe reminder was a deliberately scheduled mid-roll at 42% of the runtime, not a random overlay. Removed that AInation reminder from `pipeline/episode_engine.py`; the final spoken CTA/end card remains the only engagement prompt.
 - Commit: `466ebddf49f314ff4263e4ebbcadb322ff9399d9`.
 - Preview run #49840023636 started on the preceding visual commit `b92c914`; it does not include this CTA change. A subsequent push-triggered run for `466ebdd` was cancelled before jobs/artifacts were created. Need a fresh isolated render on the latest code head before visual acceptance.
+
+
+## 2026-12-16 — RAG visual regression follow-up
+- Reviewed isolated preview artifact `aination-preview-71` from run `49840023636` (75.989s, 1080x1920). It restored stage-specific illustrations, but diagrams remained undersized and the board showed blank intervals before cue words. The preview also still showed a mid-video Subscribe pill; do not accept it as final.
+- Updated `pipeline/scenes.py` in commit `f5dc43692f8957083956364e804fe60e414eaf4f`: enlarged the case-study illustration area by 1.28x while keeping header/footer layout separate, and begin the stage reveal with its dialogue line to avoid blank board gaps.
+- Isolated render run `49845047415` is validating this change. Await artifact and inspect before acceptance. No publishing or production-state changes.
