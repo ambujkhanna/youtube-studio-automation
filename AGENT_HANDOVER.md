@@ -317,3 +317,11 @@ Owner explicitly asked to pause the time-consuming RAG work and close other AIna
 6. Resume RAG last, using the preserved preview-78 findings and a finite acceptance checklist.
 
 Keep `PLAN.md`, `PROGRESS.md`, this handoff and the render QA log aligned after every meaningful step.
+
+
+### Critical correction — preview workflow does not cover native episodes
+Inspection of `.github/workflows/aination-render-preview.yml` on `feature/visual-storytelling-engine` shows it accepts only `scripts/*.txt`, renders with subtitles disabled, and checks out the visual-engine branch only. It cannot render PR #42 native episode JSONs or validate captions. Do not dispatch it for EP049/059/061/083 and do not describe it as suitable for this sprint.
+
+The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-run, but it grants `contents: write` and unconditionally runs `pipeline/save_state.py`; do not use it as-is for a supposedly isolated review render.
+
+**Required next engineering task:** add a dedicated native-episode preview workflow with explicit content-ref and renderer-ref inputs (or a safely pinned pair), one `epNNN` per run, `--dry-run`, read-only permissions, no secrets or publishing step, no state-save step, captions enabled, and private artifact retention. Then render EP049, EP059, EP061 and EP083 and inspect actual MP4s. Keep this workflow separate from the production daily scheduler.
