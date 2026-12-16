@@ -548,3 +548,15 @@ The current RAG evidence pilot has now been rendered and reviewed from the lates
 Artifact 41 (run #49378139985) is a successful safe render but **not an acceptance pass**. The rendered MODEL CONTEXT board still displays the generic “Question + selected passage” placeholder at 40s despite the authored script containing actual question + passage. In-content subscribe/share overlays remain over the teaching board, and short blank transitions remain. Weighted TTS word-timing fallback is logged twice.
 
 Priority order: (1) trace and fix case-study context text propagation into renderer; (2) test exact rendered/context payload; (3) suppress teaching-area CTA overlays and retain them only in outro; (4) improve board persistence/transition timing; (5) rerender same evidence script and sample the full timeline. Defer tokenization until this RAG acceptance gate passes. Keep PR #35 draft; no merge/publish.
+
+
+## 2026-12-16 — User-reported visual regression and illustrated RAG correction
+
+- Owner reviewed the current RAG evidence MP4 and correctly reported that the earlier graphics had disappeared: the board was effectively a white panel with a small document icon and text.
+- Reinspection confirms the case-study path in `pipeline/scenes.py` was deliberately text-card based. `VISUAL_MODE: case_study` bypasses the older architecture sidecar/renderer. Earlier QA wording that implied the board was already a strong visual explanation was too generous.
+- Replaced the text-only case-study stage treatment with distinct Skia illustrations: policy document, user/speech bubble, indexed collection plus search magnifier, highlighted retrieved passage, question and passage flowing into an LLM block, cited answer, and a broken retrieval path with warning.
+- Supporting copy remains, but the diagram now carries the explanation. Dad–Teen characters, room, board frame, brand identity, script and narration are unchanged.
+- Code commit: `b92c914813aec9036c6a01367fe2a046fe01adb4`.
+- Isolated artifact-only preview run #49840023636 is running on the exact code commit. Render artifact, full-timeline frame review, phone readability and cue/CTA overlap are pending. Do not call the graphics restored until that output is inspected.
+- PR #35 remains open/draft/unmerged. No publishing, upload, schedule, production state, settings, secrets, OAuth or billing changes.
+- Next: inspect run #49840023636 and its artifact; correct any visual/technical issues; then render representative EP049/EP061/EP070/EP083 before broader acceptance. Keep technical content and analytics PRs separate.
