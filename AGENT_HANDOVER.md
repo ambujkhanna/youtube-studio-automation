@@ -814,3 +814,15 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Persistence works through many follow-up lines but brief blank intervals remain around stage boundaries. Red SUBSCRIBE overlay covers board around 32–38s; subscribe/share prompts enter teaching area around 68–72s. TTS log reports weighted fallback for two lines.
 - Next: fix context text propagation + test exact output text; suppress teaching-area CTA graphics in case-study mode; tighten transition holds/cue anchors; run visual-engine/planner/growth tests; isolated preview same script; download and re-review changed artifact. Do not expand tokenization yet.
 - Workflow safety confirmed from YAML and job log: contents/actions read-only, no publish secrets or publish steps, ephemeral dry-run state only, artifact allowlist only. Keep PR #35 draft/unmerged and no production mutations.
+
+
+## 2026-12-16 — User-reported visual regression and illustrated RAG correction
+
+- Owner reviewed the current RAG evidence MP4 and correctly reported that the earlier graphics had disappeared: the board was effectively a white panel with a small document icon and text.
+- Reinspection confirms the case-study path in `pipeline/scenes.py` was deliberately text-card based. `VISUAL_MODE: case_study` bypasses the older architecture sidecar/renderer. Earlier QA wording that implied the board was already a strong visual explanation was too generous.
+- Replaced the text-only case-study stage treatment with distinct Skia illustrations: policy document, user/speech bubble, indexed collection plus search magnifier, highlighted retrieved passage, question and passage flowing into an LLM block, cited answer, and a broken retrieval path with warning.
+- Supporting copy remains, but the diagram now carries the explanation. Dad–Teen characters, room, board frame, brand identity, script and narration are unchanged.
+- Code commit: `b92c914813aec9036c6a01367fe2a046fe01adb4`.
+- Isolated artifact-only preview run #49840023636 is running on the exact code commit. Render artifact, full-timeline frame review, phone readability and cue/CTA overlap are pending. Do not call the graphics restored until that output is inspected.
+- PR #35 remains open/draft/unmerged. No publishing, upload, schedule, production state, settings, secrets, OAuth or billing changes.
+- Next: inspect run #49840023636 and its artifact; correct any visual/technical issues; then render representative EP049/EP061/EP070/EP083 before broader acceptance. Keep technical content and analytics PRs separate.
