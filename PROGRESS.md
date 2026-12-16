@@ -611,3 +611,15 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Inspected `.github/workflows/aination-render-preview.yml` on `feature/visual-storytelling-engine`. It is isolated/read-only, but it accepts only `scripts/*.txt`, hard-disables subtitles (`SUBS: off`), and does not accept native episode IDs or check out PR #42 content. Therefore it cannot validate EP049/059/061/083 as requested.
 - The ordinary `daily-short.yml` supports native episode IDs and dry-run mode, but has write permissions and runs `pipeline/save_state.py` unconditionally. It is not a safe substitute without an isolated adaptation.
 - Result: no representative render was dispatched. Required prerequisite is a dedicated native-episode preview workflow that checks out the intended content and renderer refs, runs one specified `epNNN` with `--dry-run`, has read-only permissions, never invokes publishing or state-save code, and uploads a private short-retention artifact. Captions must remain enabled so caption QA is meaningful.
+
+
+## 2026-12-16 — Native episode preview workflow implemented
+
+- Added `.github/workflows/aination-native-episode-preview.yml` (workflow commit `d9bd021ce92a1d33aaf9f3f0a2237a7d213b17ee`).
+- Intended PR #42 sample matrix: EP049, EP059, EP061 and EP083. Manual dispatch accepts one `epNNN` plus explicit content and renderer refs.
+- Workflow checks out renderer and content independently, copies only the selected native episode folder into an ephemeral renderer checkout, and creates a fresh runner-local `episodes/state.json`.
+- Permissions are `contents: read`; checkout credentials are not persisted; no secrets are referenced; render command is `daily.py --dry-run --episode`; no production workflow state-save/commit step exists; artifact retention is 7 days.
+- Captions are left enabled (the renderer's `finish.py` generates word-highlight ASS captions); Kokoro is selected to avoid Chatterbox setup variability.
+- The dry-run renderer itself writes a rendered record to `episodes/state.json`; the workflow deliberately isolates this file on the ephemeral runner and never commits or uploads it.
+- Workflow run lookup for the workflow commit returned no associated PR run at the time of this update. Therefore the workflow is implemented but not yet execution-validated; no MP4 previews have been produced by it yet.
+- Before accepting this workflow: verify GitHub recognizes the workflow on PR #42, validate YAML/action syntax in the run, confirm matrix resolves to four episodes, check exact renderer/content SHAs in logs, and inspect artifacts. If PR-event execution does not occur because the workflow file is not on the default branch, do not push directly to main; ask for owner approval to use a review PR/base-branch workflow strategy.
