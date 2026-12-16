@@ -361,3 +361,9 @@ The owner has chosen to pause the time-consuming RAG work and close independent 
 - In the current tool session, GitHub workflow-run/artifact reads are available but a workflow-dispatch action is not. Do not state that renders have started until a supported dispatch has actually succeeded.
 - No merge, upload, publishing, schedule, episode queue/state, credentials, OAuth, production settings or billing changes.
 - Acceptance evidence must come from the actual MP4, not static JSON or CI alone.
+
+
+### Render prerequisite correction (2026-12-16)
+The existing isolated `aination-render-preview.yml` is not compatible with this native-episode validation: it accepts only `scripts/*.txt`, disables subtitles, and checks out only the renderer branch. The production `daily-short.yml` dry-run is also unsuitable as-is because it has write permissions and a state-save step.
+
+Before representative renders, implement a separate read-only native-episode preview workflow. It must pin/select both content and renderer refs, accept one native episode ID, keep captions enabled, run render/QC only, avoid all secrets/publishing/state mutation, and upload a private review artifact. This workflow is the first implementation task in the non-RAG sprint. Do not claim the four sample renders have started until a run exists with the correct refs and inputs.
