@@ -567,3 +567,10 @@ Priority order: (1) trace and fix case-study context text propagation into rende
 - Frame review of the owner-supplied MP4 showed the red Subscribe reminder was a deliberately scheduled mid-roll at 42% of the runtime, not a random overlay. Removed that AInation reminder from `pipeline/episode_engine.py`; the final spoken CTA/end card remains the only engagement prompt.
 - Commit: `466ebddf49f314ff4263e4ebbcadb322ff9399d9`.
 - Preview run #49840023636 started on the preceding visual commit `b92c914`; it does not include this CTA change. A subsequent push-triggered run for `466ebdd` was cancelled before jobs/artifacts were created. Need a fresh isolated render on the latest code head before visual acceptance.
+
+
+## 2026-12-16 — Revised RAG visual acceptance gates
+1. Reject text-card-only boards and undersized central illustrations; diagrams must occupy the useful whiteboard area and explain the process at phone size.
+2. No blank board intervals during dialogue. Stage visuals should appear with their line; cue words may drive emphasis/highlighting, not delay the entire illustration.
+3. Validate final CTA timing separately: engagement overlays must not cover technical explanations. Keep spoken CTA/outro at the end.
+4. Re-render and inspect the entire MP4 after commit `f5dc43692f8957083956364e804fe60e414eaf4f` before resuming representative episode batch validation.
