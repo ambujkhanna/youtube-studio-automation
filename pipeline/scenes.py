@@ -732,7 +732,7 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawLine(px+25, yy, px+pw-30-(row%2)*28, yy, _p("#64748B", 5))
 
     def draw(c, t, e):
-        u = 1.0 if held else _smooth((t-cue)/0.32)
+        u = 1.0 if held else _smooth((t-t0)/0.32)
         if u <= 0: return
         c.save()
         c.translate(cx, y+h/2)
@@ -745,6 +745,9 @@ def build_case_study(E, i, t0, t1, sc):
 
         # The visual vocabulary is deliberately concrete: paper, speech, index,
         # selected passage, model input, cited answer, and a retrieval miss.
+        # Enlarge the explanatory graphic so it uses the board instead of a tiny centre tile.
+        c.save()
+        c.translate(cx, mid); c.scale(1.28, 1.28); c.translate(-cx, -mid)
         if stage == "document":
             pw, ph = 170, 230
             paper(c, cx-250, mid-110, pw, ph)
@@ -816,6 +819,7 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawPath(tri,_p("#C26A2B",1,7))
             E.big_text(c,"!",cx+130,mid+12,94,"#C26A2B",100,lines=1,min_size=76)
             E.big_text(c,"NO MATCH",cx+130,mid+116,25,"#9A4F1F",180,lines=1,min_size=22)
+        c.restore()  # end enlarged illustration area; footer stays within its safe layout
 
         # Keep the exact authored claim visible as a concise footer under the illustration.
         detail = sc.get("text", "")
@@ -825,7 +829,7 @@ def build_case_study(E, i, t0, t1, sc):
             E.big_text(c, sc["source"], cx, y+h-28, 20, "#64748B", w-80, lines=1, min_size=18)
         c.restore()
 
-    E.el(cue, t1, _safe(draw), None, (cx, y+h/2))
+    E.el(t0, t1, _safe(draw), None, (cx, y+h/2))
 
 
 BUILDERS.update({"case_study": build_case_study})
