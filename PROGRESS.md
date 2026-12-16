@@ -591,3 +591,17 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## 2026-12-16 — Non-RAG closure sprint; RAG deliberately parked
+
+- Owner direction: stop spending the next work block on repeated RAG redesign/render cycles. Close independent AInation tasks first, then resume RAG with a bounded acceptance checklist.
+- Active content PR #42 is still open and draft. Current head verified from GitHub PR API: `0adb3bcfe0ed7131816dec24263ffb6619b2c724`; branch `content/aination-40-technical-episodes`. No merge or publication.
+- PR #42 includes 40 native episode JSONs EP049–EP088. Prior CI passed all 40, but the required updated-head MP4 visual acceptance is still outstanding.
+- Non-RAG representative set for the first validation pass: EP049 (MCP boundaries), EP061 (coding-agent harness), EP083 (inference serving), plus EP059 (production-agent reliability). EP070 is deferred because it is hybrid retrieval/RAG-adjacent; do not let it pull this sprint back into RAG.
+- Static source inspection confirms the four selected files are native ready episodes with Dad–Teen dialogue and board scenes. This is not render/visual acceptance.
+- Render safety: do not use the ordinary `daily-short.yml` dry-run as a shortcut without checking its side effects; that workflow has write permission and a final state-commit step even on dry-run. Use the isolated artifact-only preview workflow associated with the visual-engine work. No dispatch has been started in this update.
+- Tool limitation in this session: the connected GitHub actions tools expose run/artifact reads but no workflow-dispatch action. Do not claim previews were triggered. Use a supported owner-triggered isolated preview run or an available dispatch capability when present; keep the requested episode IDs explicit.
+- Parked RAG: latest known RAG preview remains `aination-preview-78` on renderer commit `f5dc436`. Resume only after the non-RAG closure sprint; preserve prior findings and do not mark RAG accepted.
+- Next closure sequence: (1) safe artifact-only previews for EP049/EP059/EP061/EP083, (2) inspect actual MP4s at phone size for captions, cue timing, board readability, overlap and audio, (3) close shared defects, (4) complete PR #42 content/editorial review, (5) separately review PR #11 growth work and PR #35 renderer integration.
+- Safety unchanged: no merge, upload, publishing, scheduling, episode queue/state mutation, secrets, OAuth, production settings or billing changes.
