@@ -574,3 +574,17 @@ Priority order: (1) trace and fix case-study context text propagation into rende
 2. No blank board intervals during dialogue. Stage visuals should appear with their line; cue words may drive emphasis/highlighting, not delay the entire illustration.
 3. Validate final CTA timing separately: engagement overlays must not cover technical explanations. Keep spoken CTA/outro at the end.
 4. Re-render and inspect the entire MP4 after commit `f5dc43692f8957083956364e804fe60e414eaf4f` before resuming representative episode batch validation.
+
+## RAG visual-explanation correction — 2026-12-17
+
+The RAG pilot must retain actual visual explanations. A text-only sequence of cards is not acceptable. The target is a restrained professional hybrid: clear illustrated objects and animated data movement, supported by concise labels and evidence text. Do not replace diagrams with text cards, and do not restore the earlier crowded/crossing architecture layout.
+
+Acceptance checks for the next exact-head render:
+- Visible document/query/index/evidence/context/LLM/answer/retrieval-miss illustrations, not merely labels.
+- Animated query movement, index selection, passage highlight, question+passage convergence and cited-answer reveal must be perceptible at phone size.
+- Teaching-board content should use the available board area effectively; no tiny central diagrams surrounded by whitespace.
+- No Subscribe/Like/Share overlays during the explanation; engagement CTA belongs only in the spoken outro/final card.
+- Dad–Teen, existing room, studio logo and established look remain unchanged.
+- Dialogue captions remain readable and synchronized; diagram details must not compete with captions.
+- Human MP4 review remains mandatory; CI/QC success is not visual acceptance.
+
