@@ -329,3 +329,35 @@ Use **AImation Studio** as the working name for Channel 1. The user confirmed a 
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## AInation Studio — active delivery plan (2026-12-16)
+
+### Current execution strategy
+The owner has chosen to pause the time-consuming RAG work and close independent workstreams first. RAG is parked, not cancelled. Do not continue iterative RAG redesign until the non-RAG closure sprint is complete.
+
+### Non-RAG closure sequence
+1. **Representative technical episode validation — active next task**
+   - Render-only previews: EP049 (MCP), EP059 (production-agent reliability), EP061 (coding-agent harness), EP083 (inference serving).
+   - Inspect actual MP4s at phone size; check visual storytelling, board readability, caption styling/timing, audio, pacing and preserved branding.
+   - EP070 hybrid retrieval is intentionally deferred because it belongs to the RAG-adjacent scope.
+2. **Close common visual/caption defects**
+   - Fix only defects reproduced in the non-RAG previews.
+   - Re-render affected samples and record evidence.
+3. **Complete PR #42 review**
+   - 40 native episodes EP049–EP088; historical structural validator passed.
+   - Keep PR draft and unmerged until representative MP4 review and owner approval.
+4. **Review PR #11 growth/analytics separately**
+   - Validate data artifacts and recommendations; no live playlist, metadata, schedule or publishing changes.
+5. **Resolve PR #35 renderer integration**
+   - Reconcile branch divergence and verify exact-head CI; no blind rebase or merge.
+6. **Resume RAG**
+   - Start from `aination-preview-78` / renderer commit `f5dc436` and prior QA notes.
+   - Complete diagram readability, stage transitions, CTA, caption timing and full technical-flow acceptance with a bounded number of iterations.
+
+### Current constraints and evidence
+- PR #42 remains open/draft; latest verified head before the documentation-only updates was `0adb3bcfe0ed7131816dec24263ffb6619b2c724`.
+- Ordinary `daily-short.yml` dry-run is not assumed state-neutral: it has write permission and a final state-save step. Prefer isolated artifact-only preview workflow.
+- In the current tool session, GitHub workflow-run/artifact reads are available but a workflow-dispatch action is not. Do not state that renders have started until a supported dispatch has actually succeeded.
+- No merge, upload, publishing, schedule, episode queue/state, credentials, OAuth, production settings or billing changes.
+- Acceptance evidence must come from the actual MP4, not static JSON or CI alone.
