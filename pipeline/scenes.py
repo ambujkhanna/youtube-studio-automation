@@ -12,7 +12,10 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 """
 import math, random
 import skia
-from case_study import context_parts as _case_study_context_parts
+try:
+    from .case_study import context_parts as _case_study_context_parts
+except ImportError:  # direct execution with pipeline/ on sys.path
+    from case_study import context_parts as _case_study_context_parts
 
 NAVY = "#1F2D44"
 
