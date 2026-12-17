@@ -1090,3 +1090,10 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Corrected earlier blanket wording: the artifact has seven distinct illustrations, but they remain too small/under-explained at phone size; context inputs are tiny and a near-empty transition appears around 18s. Dad–Teen and studio identity remain stable.
 - New implementation: `bd88c6b` renders actual question and retrieved passage as separate labelled cards feeding the LLM rather than labels alone. Added extraction regression tests in `6033b5d`.
 - Latest code has not yet been rendered or CI-validated. Await automatic checks and the next artifact; acceptance remains open. Tokenization remains deferred.
+
+
+## Test isolation correction — 2026-12-18
+
+- Growth test run #50144232683 failed because the new context test imported `scenes.py` and therefore required Skia, absent from that lightweight test environment.
+- Corrected by moving context parsing into dependency-free `pipeline/case_study.py`, using package/direct-script import fallback in `scenes.py`, and importing the pure helper directly in the unit test.
+- Visual-engine checks passed on the preceding renderer commit (#50144232959). Latest corrected test head `4c13da69bb8ae5edc719a72a994582a3133984da` still needs a fresh growth CI run and isolated render; prior preview attempts were cancelled, not failed renders.
