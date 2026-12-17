@@ -1082,3 +1082,11 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Exact-head validation is now running: isolated render preview [#49884860554](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49884860554) (run 82), visual-engine checks [#49884872331](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49884872331), planner checks [#49884872277](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49884872277), and growth tests [#49884872366](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49884872366). At last check, planner and growth passed; visual-engine and render jobs were still running. No new artifact is available yet.
 - Next gate: inspect the exact-head run 82 artifact at one-second intervals and full-resolution crops. Verify the animations are visible and purposeful at phone size, no board clipping/overlap, CTA is absent from teaching scenes, captions remain legible, and Dad–Teen/studio continuity is preserved. Do not accept based on code or CI alone.
 
+
+
+## Latest RAG artifact review and implementation — 2026-12-17
+
+- Reviewed run [#49884860554](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49884860554), artifact `aination-preview-82` (ID `17040647526`), on renderer SHA `9167291dcc8a363f08c7955cb684ae23ef2e71aa`. Output is 1080×1920, 24 fps, 75.989 sec with audio. 38 two-second samples covered the full timeline.
+- Corrected earlier blanket wording: the artifact has seven distinct illustrations, but they remain too small/under-explained at phone size; context inputs are tiny and a near-empty transition appears around 18s. Dad–Teen and studio identity remain stable.
+- New implementation: `bd88c6b` renders actual question and retrieved passage as separate labelled cards feeding the LLM rather than labels alone. Added extraction regression tests in `6033b5d`.
+- Latest code has not yet been rendered or CI-validated. Await automatic checks and the next artifact; acceptance remains open. Tokenization remains deferred.
