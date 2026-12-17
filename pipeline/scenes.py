@@ -681,6 +681,17 @@ def build_architecture(E, i, t0, t1, sc):
 BUILDERS.update({"architecture": build_architecture})
 
 
+def _case_study_context_parts(text):
+    """Split the authored RAG context into its two semantically distinct inputs."""
+    value = str(text or "")
+    q_prefix = "QUESTION: "
+    separator = " / PASSAGE: "
+    if not value.startswith(q_prefix) or separator not in value:
+        return value, ""
+    question, passage = value[len(q_prefix):].split(separator, 1)
+    return question.strip(), passage.strip()
+
+
 # ------------------------------------------------------------------ evidence-led case study (AInation)
 def build_case_study(E, i, t0, t1, sc):
     """Illustrated, cue-driven RAG case study. Text supports the diagram; it is not the diagram."""
@@ -798,27 +809,28 @@ def build_case_study(E, i, t0, t1, sc):
             E.big_text(c,"MATCH",cx+170,mid+34,31,"#176B56",165,lines=1,min_size=25)
             arrow(c,cx+8,mid,cx+68,mid)
         elif stage == "context":
-            # Two separate inputs are visibly assembled before they enter the model.
-            c.drawRRect(_rr(cx-310,mid-108,220,82,18),_p("#F1EDFF"))
-            E.big_text(c,"QUESTION",cx-200,mid-66,27,"#6757C5",195,lines=1,min_size=23)
-            c.drawRRect(_rr(cx-310,mid+20,220,104,18),_p("#E5F7EF"))
-            E.big_text(c,"PASSAGE",cx-200,mid+72,27,"#21836B",195,lines=1,min_size=23)
-            arrow(c,cx-80,mid-66,cx+12,mid-12,"#6757C5",7)
-            arrow(c,cx-80,mid+70,cx+12,mid+12,"#21836B",7)
-            # Separate moving packets preserve the distinction between question
-            # and retrieved evidence until they converge at the model input.
-            c.drawCircle(cx-80+92*motion, mid-66+54*motion, 10, _p("#6757C5"))
-            c.drawCircle(cx-80+92*motion, mid+70-58*motion, 10, _p("#21836B"))
-            c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#EAF3FF"))
-            c.drawRRect(_rr(cx+24,mid-92,235,184,26),_p("#3273C7",1,5))
-            # stylised model/network nodes
+            # Show the actual question and retrieved passage, not just their labels.
+            question, passage = _case_study_context_parts(sc.get("text", ""))
+            c.drawRRect(_rr(cx-330,mid-132,260,112,18),_p("#F1EDFF"))
+            E.big_text(c,"QUESTION",cx-200,mid-112,22,"#6757C5",230,lines=1,min_size=20)
+            E.big_text(c,question or "User question",cx-200,mid-62,22,"#26364D",230,lines=3,min_size=18)
+            c.drawRRect(_rr(cx-330,mid+12,260,132,18),_p("#E5F7EF"))
+            E.big_text(c,"RETRIEVED PASSAGE",cx-200,mid+36,20,"#21836B",230,lines=1,min_size=18)
+            E.big_text(c,passage or "Selected source evidence",cx-200,mid+92,21,"#26364D",230,lines=3,min_size=17)
+            arrow(c,cx-68,mid-75,cx+8,mid-18,"#6757C5",7)
+            arrow(c,cx-68,mid+78,cx+8,mid+18,"#21836B",7)
+            # Separate moving packets converge while retaining their source colours.
+            c.drawCircle(cx-68+78*motion,mid-75+57*motion,10,_p("#6757C5"))
+            c.drawCircle(cx-68+78*motion,mid+78-60*motion,10,_p("#21836B"))
+            c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#EAF3FF"))
+            c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#3273C7",1,5))
             model_pulse = 1.0 + 0.10 * math.sin(t*6)
-            for ox,oy in [(cx+86,mid-38),(cx+195,mid-38),(cx+140,mid+28)]:
-                c.drawCircle(ox,oy,19*model_pulse,_p("#3273C7"))
-            c.drawLine(cx+105,mid-38,cx+176,mid-38,_p("#7FA9D8",1,5))
-            c.drawLine(cx+96,mid-22,cx+128,mid+12,_p("#7FA9D8",1,5))
-            c.drawLine(cx+184,mid-22,cx+153,mid+12,_p("#7FA9D8",1,5))
-            E.big_text(c,"LLM",cx+142,mid+66,29,"#245FA8",180,lines=1,min_size=24)
+            for ox,oy in [(cx+88,mid-48),(cx+202,mid-48),(cx+145,mid+30)]:
+                c.drawCircle(ox,oy,20*model_pulse,_p("#3273C7"))
+            c.drawLine(cx+108,mid-48,cx+182,mid-48,_p("#7FA9D8",1,5))
+            c.drawLine(cx+100,mid-30,cx+133,mid+12,_p("#7FA9D8",1,5))
+            c.drawLine(cx+190,mid-30,cx+157,mid+12,_p("#7FA9D8",1,5))
+            E.big_text(c,"LLM",cx+145,mid+75,29,"#245FA8",190,lines=1,min_size=24)
         elif stage == "answer":
             c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#E5F7EF"))
             c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#21836B",1,4))
