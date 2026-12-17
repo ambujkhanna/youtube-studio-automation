@@ -858,3 +858,12 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Latest reviewed render: run #49884860554 / artifact #82, SHA `9167291dcc8a363f08c7955cb684ae23ef2e71aa`. It contains stage illustrations, but they are too small at phone size; context question/passage are tiny and a near-empty transition appears around 18s. See `docs/RENDER_QA_2026-12-15.md` appended section.
 - Latest implementation commits: `bd88c6b` (separate actual question/passage cards in context illustration), `6033b5d` (unit tests). These commits have not yet been CI/render validated at handoff.
 - Check workflow runs for head `6033b5d9fac5513ed203f42c9a607027659c742b`; review exact-head artifact. Keep tokenization deferred and PR #35 draft. Never use production publishing workflow.
+
+
+## Latest handoff correction — 2026-12-18
+
+- Branch head: `4c13da69bb8ae5edc719a72a994582a3133984da`; PR #35 remains open/draft/unmerged and mergeable at last read.
+- Context-card implementation: `bd88c6b` shows actual question and passage as separate input cards. Pure parsing helper and test-isolation correction: `32157e0`, `e9f7299`, `af3c3a8`, `4c13da6`.
+- Old Growth CI #50144232683 failed because test imported Skia-dependent renderer. The test was refactored to import dependency-free `pipeline/case_study.py`; this latest correction has not yet been confirmed by a new Growth CI run.
+- Renderer checks passed on preceding code commit (#50144232959), but no fresh MP4 exists for the new context-card layout. Preview attempts #50144131583 and #50144232810 were cancelled due workflow concurrency.
+- Next: obtain green Growth tests on exact latest head, then a fresh isolated artifact; inspect context-card line fit, stage scale and transition continuity. Keep tokenization deferred; no merge or publish.
