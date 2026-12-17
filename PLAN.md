@@ -588,3 +588,10 @@ Acceptance checks for the next exact-head render:
 - Dialogue captions remain readable and synchronized; diagram details must not compete with captions.
 - Human MP4 review remains mandatory; CI/QC success is not visual acceptance.
 
+
+
+## RAG next gate — 2026-12-17
+
+- Latest inspected artifact #82 confirms illustrations are present but too small to carry the explanation; context text is undersized and a transition briefly leaves the board nearly empty.
+- Implemented explicit question/passage input cards feeding the LLM in `bd88c6b`, with unit coverage in `6033b5d`. Do not mark this fix validated until CI and a fresh MP4 from the updated head pass.
+- Next: inspect the render at phone-size; then enlarge/rebalance stage illustrations and remove blank transition holds if still present. Keep PR #35 draft; no integration/publishing.
