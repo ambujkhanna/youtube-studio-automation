@@ -850,3 +850,11 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Exact-head validation is in progress: preview run `49884860554` (run 82); visual-engine CI `49884872331`; planner CI `49884872277` (passed); growth tests `49884872366` (passed). Visual-engine and render were still running at handoff. Fetch the preview artifact after completion, verify its workflow run head SHA is `9167291...`, then review systematically at 1 fps and inspect full-resolution crops. No visual acceptance yet.
 - Do not merge PR #35 or publish. Keep RAG acceptance open; do not expand tokenization before this pilot passes.
 
+
+
+## Handoff — 2026-12-17
+
+- Active branch remains `feature/visual-storytelling-engine`; PR #35 open/draft/unmerged.
+- Latest reviewed render: run #49884860554 / artifact #82, SHA `9167291dcc8a363f08c7955cb684ae23ef2e71aa`. It contains stage illustrations, but they are too small at phone size; context question/passage are tiny and a near-empty transition appears around 18s. See `docs/RENDER_QA_2026-12-15.md` appended section.
+- Latest implementation commits: `bd88c6b` (separate actual question/passage cards in context illustration), `6033b5d` (unit tests). These commits have not yet been CI/render validated at handoff.
+- Check workflow runs for head `6033b5d9fac5513ed203f42c9a607027659c742b`; review exact-head artifact. Keep tokenization deferred and PR #35 draft. Never use production publishing workflow.
