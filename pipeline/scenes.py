@@ -12,6 +12,7 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 """
 import math, random
 import skia
+from case_study import context_parts as _case_study_context_parts
 
 NAVY = "#1F2D44"
 
@@ -679,17 +680,6 @@ def build_architecture(E, i, t0, t1, sc):
 
 
 BUILDERS.update({"architecture": build_architecture})
-
-
-def _case_study_context_parts(text):
-    """Split the authored RAG context into its two semantically distinct inputs."""
-    value = str(text or "")
-    q_prefix = "QUESTION: "
-    separator = " / PASSAGE: "
-    if not value.startswith(q_prefix) or separator not in value:
-        return value, ""
-    question, passage = value[len(q_prefix):].split(separator, 1)
-    return question.strip(), passage.strip()
 
 
 # ------------------------------------------------------------------ evidence-led case study (AInation)
