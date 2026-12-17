@@ -793,7 +793,7 @@
       "video_id": "nxSIHUBOdi4",
       "url": "https://www.youtube.com/shorts/nxSIHUBOdi4",
       "uploaded_at": "2026-12-16T10:15:06+05:30",
-      "thumbnail_checked": "2026-12-17T01:20+05:30 set"
+      "thumbnail_checked": "2026-12-17T21:37+05:30 set"
     },
     "ep047": {
       "voices": "chatterbox",
@@ -812,7 +812,27 @@
       "status": "uploaded",
       "video_id": "n48pEa3Aiew",
       "url": "https://www.youtube.com/shorts/n48pEa3Aiew",
-      "uploaded_at": "2026-12-17T01:20:05+05:30"
+      "uploaded_at": "2026-12-17T01:20:05+05:30",
+      "thumbnail_checked": "2026-12-17T21:36+05:30 set"
+    },
+    "ep048": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Helps People With Disabilities",
+      "rendered_at": "2026-12-17T21:34:35+05:30",
+      "duration_s": 54.93,
+      "publish_at_ist": "2026-12-18T19:50+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1907701453994233), cover set",
+      "instagram": "posted (reel 18176899063483044) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "M0kruwBbWrE",
+      "url": "https://www.youtube.com/shorts/M0kruwBbWrE",
+      "uploaded_at": "2026-12-17T21:36:19+05:30"
     }
   }
 }
