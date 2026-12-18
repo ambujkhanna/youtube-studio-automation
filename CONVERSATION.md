@@ -1,3 +1,12 @@
+## Current architecture preview queue — 2026-12-19
+
+- Latest push-triggered architecture preview: [run #50369976933](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369976933), pinned to script update commit `5e2062b736a33a976d105f156fc7c0b62ed3ddea`; status was pending at the latest check. No artifact is available yet.
+- Earlier evidence-case-study preview #50369318813 remains in progress and is ahead in the single preview concurrency queue. It is not the architecture acceptance render. Superseded queued runs #50369779098 and #50369914870 were cancelled before starting; no MP4 artifact was produced by those attempts.
+- Preview workflow now has only the feature-branch push trigger plus manual dispatch, avoiding redundant PR preview events. PR CI workflows remain active and green on the recent code revisions.
+- Next: wait for run #50369318813 to finish, then run #50369976933; download the resulting architecture artifact and review the full timeline at phone size. Do not mark accepted before visual review.
+
+---
+
 ## RAG architecture script clarification — 2026-12-19
 
 - Updated `scripts/what-is-rag.txt` in commit `2c8d72e` to explicitly name the **offline indexing phase**, persistent vector database, and **online phase** while preserving the exact storyboard cue words (`documents`, `chunks`, `embedding`, `vector`, `metadata`, `indexed`, `query`, `embedded`, `retriever`, `similarity`, `rerank`, `context`, `assemble`, `language model`, `generates`). The sidecar remains the existing narration-synced `storyboards/rag-architecture.json`.
