@@ -1,3 +1,11 @@
+## RAG architecture script clarification — 2026-12-19
+
+- Updated `scripts/what-is-rag.txt` in commit `2c8d72e` to explicitly name the **offline indexing phase**, persistent vector database, and **online phase** while preserving the exact storyboard cue words (`documents`, `chunks`, `embedding`, `vector`, `metadata`, `indexed`, `query`, `embedded`, `retriever`, `similarity`, `rerank`, `context`, `assemble`, `language model`, `generates`). The sidecar remains the existing narration-synced `storyboards/rag-architecture.json`.
+- Preview for this script is queued as [run #50369779098](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369779098); it is waiting behind the earlier evidence-script render #50369318813. No new architecture MP4 is available yet.
+- CI checks remain green for the latest docs/code head; visual acceptance still requires the architecture artifact and full timeline review.
+
+---
+
 ## Branch drift and state reconciliation — 2026-12-19
 
 Live compare for PR #35: feature head `1dce09df70769e19d79cb7deb5ead2e6587f4ca9`; PR base snapshot `ef1b32424bbbda066ed9a570f92ed7debf34785c`; current `main` `362a332e503c31c2a62e0193d68a581f74b37990`. The feature branch is **457 commits ahead and 8 commits behind** current main. The eight main-only commits are daily/weekly state updates (2026-12-13 through 2026-12-18), not renderer code.
