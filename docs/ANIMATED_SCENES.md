@@ -144,3 +144,16 @@ Use `mode: "hazards"` with rain, roadworks and unusual-hazard items for limitati
 
 ## Automatic visual planning
 Custom scripts are passed through `pipeline/visual_planner.py` when no explicit board hint is supplied. Manual hints remain authoritative. Conservative topic signals select dedicated scenes for road/traffic and driving hazards, the water cycle, plant growth, tokenization, and clearly signalled input-process-output flows. If no dedicated scene is a confident match, the planner uses a relevant subject icon or the existing big-board fallback. This first version is deterministic keyword-based planning, not general semantic understanding; ambiguous topics are not forced into unrelated scenes.
+
+
+## Technical architecture diagrams (AInation)
+
+Use the reusable \`architecture\` scene for software and AI systems. It renders 2–5 labelled components as a connected horizontal pipeline, with icons, concise technical details, directional connectors, progressive reveals and animated data packets. Keep labels and details short for mobile legibility.
+
+RAG is automatically mapped to two separate views:
+- **Offline indexing:** source documents → parsing/chunking → embeddings → vector store.
+- **Online retrieval:** user query → query embedding → top-K retrieval → LLM with retrieved context.
+
+The planner is deterministic and recognises RAG-related narration keywords; it is not unrestricted semantic diagram generation. For other topics, author an explicit \`architecture\` board in episode JSON. The current renderer is a single horizontal flow, not a multi-lane UML or distributed-systems canvas.
+
+Technical accuracy: the retriever supplies relevant chunks; the language model generates the response using those chunks as context. RAG can improve grounding but does not guarantee correctness.

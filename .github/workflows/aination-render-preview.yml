@@ -1,0 +1,105 @@
+name: AInation Render Preview (isolated)
+
+on:
+  push:
+    branches:
+      - feature/visual-storytelling-engine
+    paths:
+      - ".github/workflows/aination-render-preview.yml"
+      - "scripts/what-is-rag-evidence.txt"
+      - "scripts/what-is-rag.txt"
+      - "pipeline/daily.py"
+      - "pipeline/script2episode.py"
+      - "pipeline/scenes.py"
+      - "pipeline/episode_engine.py"
+      - "pipeline/finish.py"
+      - "pipeline/storyboard_runtime.py"
+      - "storyboards/**"
+      - "tests/test_rag_evidence_script.py"
+      - "tests/test_storyboard_runtime.py"
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Repository script path (scripts/*.txt only)"
+        required: true
+        default: "scripts/what-is-rag.txt"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: aination-render-preview
+  cancel-in-progress: false
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out feature branch
+        uses: actions/checkout@v4
+
+      - name: Validate preview script path
+        id: script
+        env:
+          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag.txt' }}
+        run: |
+          set -euo pipefail
+          case "$SCRIPT_INPUT" in
+            scripts/*.txt) ;;
+            *) echo "::error::Only scripts/*.txt paths are allowed."; exit 1 ;;
+          esac
+          test -f "$SCRIPT_INPUT"
+          echo "path=$SCRIPT_INPUT" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install system render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Prepare free Kokoro voice models
+        env:
+          TTS_ENGINE: kokoro
+        run: python pipeline/setup_models.py
+
+      - name: Render and QC only
+        env:
+          SCRIPT_IN: ${{ steps.script.outputs.path }}
+          TTS_ENGINE: kokoro
+          SELFCHECK: "off"
+          SUBS: "off"
+          SUBS_TRACKS: "0"
+          INTRO: "off"
+          OUTRO: "on"
+          CHAR_STYLE: doodle
+          BOARD_STYLE: hanging
+          THEME: classic
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          python pipeline/daily.py --dry-run
+
+      - name: Upload private review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aination-preview-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*_thumbnail.jpg
+            out/*.jpg
+            out/*.txt
+          retention-days: 7
+          if-no-files-found: ignore

@@ -12,7 +12,7 @@ Scene types: title, big, gallery, poem, steps, compare, checklist, summary (+ le
 Icons: one emoji ("🐙") or a legacy icon name.
 Items inside scenes may carry "cue": a word of that line; the item pops in when the word is spoken.
 """
-import json, math, os, random, sys
+import json, math, os, random, sys, unicodedata
 from multiprocessing import Pool
 import skia
 import kit2d as K
@@ -95,11 +95,20 @@ def ico(name):
 
 
 # ------------------------------------------------------------------ timing helpers
+def _cue_word(value):
+    word = str(value).casefold()
+    while word and unicodedata.category(word[0]).startswith("P"):
+        word = word[1:]
+    while word and unicodedata.category(word[-1]).startswith("P"):
+        word = word[:-1]
+    return word
+
+
 def wt(i, prefix, nth=0, end=False):
     if not prefix:
         return LN[i]["end"] if end else LN[i]["start"] + 0.1
-    pre = prefix.lower().strip(".,!?")
-    ws = [w for w in LN[i]["words"] if w[0].lower().strip(".,!?'\"").startswith(pre)]
+    pre = _cue_word(prefix)
+    ws = [w for w in LN[i]["words"] if _cue_word(w[0]).startswith(pre)]
     if len(ws) <= nth:
         return LN[i]["end"] if end else LN[i]["start"] + 0.1
     return ws[nth][2] if end else ws[nth][1]
@@ -440,15 +449,35 @@ for _name, _fn in scenes.BUILDERS.items():
     BUILD[_name] = (lambda f: (lambda i, t0, t1, sc: f(_E, i, t0, t1, sc)))(_fn)
 scenes.use_for_lists(BUILD, _E)  # lighter list boards: tiles (LIST_STYLE=classic = old rows)
 import stock  # real photos / NASA clips (roadmap R1); falls back to a big icon board
+import storyboard_runtime  # opt-in persistent storyboard sidecar adapter
 _E.BUILD_BIG = build_big
 for _n, _fn in stock.BUILDERS.items():
     BUILD[_n] = (lambda f: (lambda i, t0, t1, sc: f(_E, i, t0, t1, sc)))(_fn)
 _SCENE_EL = []  # (first element index, end index, scene end) per scene
+_STORYBOARD = None
+try:
+    import storyboard_runtime
+    _STORYBOARD = storyboard_runtime.load_for_episode(EP)
+    if _STORYBOARD:
+        print("storyboard sidecar:", _STORYBOARD.get("storyboard_id"))
+except Exception as _storyboard_error:
+    raise RuntimeError("storyboard sidecar could not be loaded/validated: " + str(_storyboard_error))
+
+_STORYBOARD_RENDERED = False
 for k in range(len(scene_starts)):
     i, t0, t1 = scene_window(k)
     sc = ELINES[i]["board"]
     _a = len(ELEMS)
-    BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
+    if _STORYBOARD:
+        if not _STORYBOARD_RENDERED:
+            storyboard_runtime.build(_E, _STORYBOARD, LN, t0, DUR + 1, wt, el, BX, BY, BW, BH, skia)
+            _STORYBOARD_RENDERED = True
+        # Preserve the authored opening title scene; the persistent sidecar starts at its first cue.
+        if sc.get("type") == "title":
+            BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
+        # Later board declarations belong to the same persistent sidecar; do not restart it.
+    else:
+        BUILD.get(sc["type"], build_big)(i, t0, t1, sc)
     _SCENE_EL.append((_a, len(ELEMS), t1))
 # No empty board while the next picture waits for its cue word (owner, 2026-11-23, as on kids): a board stays until the
 # next board's first element appears, then they cross-fade. BOARD_BRIDGE=off = old behaviour.
@@ -597,13 +626,10 @@ if os.environ.get("CAM_STYLE", "steady").strip().lower() == "steady" and os.envi
     K.STEADY = True
 PUNCH = [wt(i, l["punch"]) for i, l in enumerate(ELINES) if l.get("punch")]
 
+# AInation CTA is reserved for the final spoken CTA/outro. Do not place a
+# mid-roll Subscribe pill over the technical explanation or its board.
 _top1 = K.draw_top
 K.draw_top = lambda c, t: (_top1(c, t), cta.end_card(c, t, T_FOLLOW, K, KIDS_CTA, cy=BY + BH - 110) if T_FOLLOW else None)
-if not KIDS_CTA:
-    T_REMIND = DUR * 0.42
-    if T_FOLLOW is None or T_REMIND + 3.5 < T_FOLLOW:
-        _top0 = K.draw_top
-        K.draw_top = lambda c, t: (_top0(c, t), cta.reminder(c, t, T_REMIND, K))
 def _speaker_x(t):
     cur = LN[0]
     for ln in LN:

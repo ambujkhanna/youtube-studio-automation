@@ -12,6 +12,10 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 """
 import math, random
 import skia
+try:
+    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
+except ImportError:  # direct execution with pipeline/ on sys.path
+    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
 
 NAVY = "#1F2D44"
 
@@ -506,42 +510,96 @@ def build_timeline(E, i, t0, t1, sc):
 
 
 def build_tokens(E, i, t0, t1, sc):
-    """Show a phrase splitting into readable token chunks, then recombining into an AI-ready sequence."""
+    """Animate text becoming subword tokens; preserve the existing AInation board style."""
+    mode = sc.get("mode", "chunks")
+    top = _title(E, i, t0, t1, sc) + 34
+    start = E.cue_t(i, sc, t0 + 0.35)
+    cy = top + (E.BY + E.BH - top) * 0.43
+
+    def card(c, x, y, w, h, label, active=False, detail=None):
+        fill = "#DCEBFF" if active else "#F1F4F8"
+        edge = "#2878E8" if active else "#CBD5E1"
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p("#1F2D44", 0.08, blur=9))
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p(fill, 1))
+        c.drawRRect(_rr(x, y - h / 2, w, h, 24), _p(edge, 1, 5 if active else 2))
+        E.big_text(c, label, x + w / 2, y - (12 if detail else 0), 48, NAVY, w - 24, lines=1, min_size=28)
+        if detail:
+            E.big_text(c, detail, x + w / 2, y + 43, 25, "#53657D", w - 20, lines=1, min_size=20)
+
+    if mode == "split":
+        source = sc.get("source", "playing")
+        parts = sc.get("parts", ["play", "ing"])[:2]
+        split_at = E.cue_t(i, {"cue": "split"}, start + 0.72)
+        part_at = E.cue_t(i, {"cue": "play"}, split_at + 0.48)
+        def draw(c, t, e):
+            whole_w = min(500, E.BW - 140)
+            if t < split_at:
+                u = _back((t - start) / 0.28)
+                card(c, E.BCX - whole_w / 2, cy, whole_w, 150, source, True)
+                E.big_text(c, "ONE WORD", E.BCX, cy + 118, 30, "#53657D", E.BW - 100, lines=1)
+            else:
+                u = _smooth((t - split_at) / 0.42)
+                gap, w, h = 30, min(300, (E.BW - 150) / 2), 150
+                total = 2 * w + gap
+                x0 = E.BCX - total / 2
+                # The single word gives way to two clearly separated subword pieces.
+                card(c, x0, cy, w, h, parts[0], True)
+                card(c, x0 + w + gap, cy, w, h, parts[1], True)
+                c.drawLine(x0 + w + 4, cy, x0 + w + gap - 4, cy, _p("#2878E8", 1, 6))
+                E.big_text(c, "ONE WORD  →  TWO PIECES", E.BCX, cy + 125, 30, "#53657D", E.BW - 80, lines=1, min_size=24)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
+    if mode == "ids":
+        parts = sc.get("parts", ["play", "ing"])[:2]
+        ids = sc.get("ids", ["ID 01*", "ID 02*"])[:2]
+        gap, w, h = 30, min(300, (E.BW - 150) / 2), 170
+        x0 = E.BCX - (2 * w + gap) / 2
+        def draw(c, t, e):
+            for k in range(2):
+                card(c, x0 + k * (w + gap), cy - 18, w, h, parts[k], True, ids[k])
+            E.big_text(c, "* ILLUSTRATIVE IDS", E.BCX, cy + 150, 27, "#53657D", E.BW - 80, lines=1, min_size=22)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
+    if mode == "sequence":
+        parts = sc.get("parts", ["play", "ing"])[:6]
+        n = len(parts)
+        gap = 22
+        w = min(245, (E.BW - 100 - gap * (n - 1)) / max(1, n))
+        x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+        times = [start + k * 0.38 for k in range(n)]
+        def draw(c, t, e):
+            current = max([k for k in range(n) if t >= times[k]] or [-1])
+            for k, part in enumerate(parts):
+                if k > current: continue
+                x = x0 + k * (w + gap)
+                card(c, x, cy, w, 142, part, k == current)
+                if k < current:
+                    E.big_text(c, "→", x + w + gap / 2, cy, 38, "#2878E8", gap, lines=1)
+            if current == n - 1:
+                E.big_text(c, "TOKEN SEQUENCE", E.BCX, cy + 125, 30, "#53657D", E.BW - 80, lines=1)
+        E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+        return
+
     raw = sc.get("items") or [{"label": part} for part in sc.get("text", "I love AI").split()]
     items = raw[:6]
     n = len(items)
     if not n: return
-    top = _title(E, i, t0, t1, sc) + 34
-    # The first spoken cue starts the demonstration; subsequent chunks arrive in a deliberate sequence.
-    start = E.cue_t(i, sc, t0 + 0.35)
-    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
     gap = 18
     w = min(220, (E.BW - 100 - gap * (n - 1)) / n)
     h = 172
     x0 = E.BCX - (n * w + (n - 1) * gap) / 2
-    cy = top + (E.BY + E.BH - top) * 0.43
+    times = [E.cue_t(i, it, start + k * 0.48) if it.get("cue") else start + k * 0.48 for k, it in enumerate(items)]
     def draw(c, t, e):
         current = max([k for k in range(n) if t >= times[k]] or [-1])
-        # A scanning beam makes the segmentation visibly progress instead of leaving a static icon.
         for k, it in enumerate(items):
             if t < times[k] - 0.04: continue
-            active = k == current
-            u = _back((t - times[k]) / 0.32)
             x = x0 + k * (w + gap)
-            fill = ("#DCEBFF" if active else "#F1F4F8") if not _studio() else "#FFFFFF"
-            edge = "#2878E8" if active else "#CBD5E1"
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p("#1F2D44", 0.08, blur=10))
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(fill, 1))
-            c.drawRRect(_rr(x, cy - h / 2, w, h, 26), _p(edge, 1, 5 if active else 2))
-            c.save(); c.translate(x + w / 2, cy); c.scale(0.88 + 0.12 * u, 0.88 + 0.12 * u)
-            E.big_text(c, it.get("label", ""), 0, 0, 48, NAVY, w - 24, lines=2, min_size=28)
-            c.restore()
-            if active:
-                c.drawCircle(x + w - 18, cy - h / 2 + 18, 9 + 3 * math.sin(t * 8), _p("#2ECC71"))
+            card(c, x, cy, w, h, it.get("label", ""), k == current)
         if current >= 0:
             x = x0 + current * (w + gap) + w / 2
             c.drawLine(x0 + w / 2, cy + h / 2 + 36, x, cy + h / 2 + 36, _p("#2F80ED", 1, 9))
-        # The chunks visually become one sequence after the final piece arrives.
         if t >= times[-1] + 0.35:
             E.big_text(c, "TOKENS → AI", E.BCX, cy + h / 2 + 132, 42, "#2878E8", E.BW - 80, lines=1, min_size=28)
     E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
@@ -567,3 +625,238 @@ def use_for_lists(BUILD, E):
         if len(sc.get("rows", [])) > 4 and old["summary"]: return old["summary"](i, t0, t1, sc)
         return build_tiles(E, i, t0, t1, sc)
     BUILD.update({"steps": steps, "checklist": checklist, "summary": summary})
+
+
+# ------------------------------------------------------------------ technical architecture (AInation)
+def build_architecture(E, i, t0, t1, sc):
+    """Phone-readable technical pipeline: labelled components connected by animated data packets."""
+    items = sc.get("items", [])[:5]
+    n = len(items)
+    if n < 2: return
+    top = _title(E, i, t0, t1, sc) + 34
+    start = E.cue_t(i, sc, t0 + 0.35)
+    times = [E.cue_t(i, it, start + k * 0.55) if it.get("cue") else start + k * 0.55 for k, it in enumerate(items)]
+    gap = 22
+    w = min(205, (E.BW - 100 - gap * (n - 1)) / n)
+    h = min(340, E.BY + E.BH - top - 120)
+    x0 = E.BCX - (n * w + (n - 1) * gap) / 2
+    cy = top + (E.BY + E.BH - top) * 0.43
+    def draw(c, t, e):
+        current = max([k for k in range(n) if t >= times[k]] or [-1])
+        # Connectors are drawn first so cards sit cleanly above them.
+        midy = cy
+        for k in range(n - 1):
+            x1 = x0 + k * (w + gap) + w + 5
+            x2 = x0 + (k + 1) * (w + gap) - 8
+            c.drawLine(x1, midy, x2, midy, _p("#9AAAC0", 1, 7))
+            if current > k:
+                u = _smooth((t - times[k + 1] + 0.18) / 0.5)
+                c.drawLine(x1, midy, x1 + (x2 - x1) * u, midy, _p("#2878E8", 1, 8))
+            # Moving packet travels only after the destination component is introduced.
+            if t >= times[k] and t < times[k + 1] + 0.65:
+                u = _cl((t - times[k]) / max(0.25, times[k + 1] - times[k]))
+                px = x1 + (x2 - x1) * u
+                c.drawCircle(px, midy, 8, _p("#2878E8", 0.95, blur=5))
+        for k, it in enumerate(items):
+            if t < times[k] - 0.03: continue
+            x = x0 + k * (w + gap)
+            active = k == current
+            u = _back((t - times[k]) / 0.38)
+            a = 1.0 if active else 0.82
+            fill = "#EAF3FF" if active else "#F6F8FB"
+            if _studio(): fill = "#FFFFFF"
+            c.save()
+            c.translate(x + w / 2, cy); c.scale(0.92 + 0.08 * u, 0.92 + 0.08 * u)
+            c.translate(-(x + w / 2), -cy)
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p("#1F2D44", 0.10, blur=12))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p(fill, a))
+            c.drawRRect(_rr(x, cy - h / 2, w, h, 25), _p("#2878E8" if active else "#D5DEE9", 1, 5 if active else 2))
+            _icon(E, c, it.get("icon", "⚙️"), x + w / 2, cy - 55, min(1.65, w / 125), a)
+            _label(E, c, it.get("label", ""), x + w / 2, cy + 50, 36, w - 20, a=a, lines=2)
+            if it.get("detail"):
+                _label(E, c, it["detail"], x + w / 2, cy + 112, 24, w - 24, col="#53657D", a=a, lines=2)
+            c.restore()
+        if current >= 0:
+            E.big_text(c, sc.get("caption", "DATA FLOW"), E.BCX, min(E.BY + E.BH - 42, cy + h / 2 + 95),
+                       34, "#2878E8", E.BW - 80, lines=1, min_size=25)
+    E.el(t0, t1, _safe(draw), None, (E.BCX, cy))
+
+
+BUILDERS.update({"architecture": build_architecture})
+
+
+# ------------------------------------------------------------------ evidence-led case study (AInation)
+def build_case_study(E, i, t0, t1, sc):
+    """Illustrated, cue-driven RAG case study. Text supports the diagram; it is not the diagram."""
+    stages = {
+        "document": ("SOURCE DOCUMENT", "#3273C7"),
+        "question": ("VIEWER QUESTION", "#6757C5"),
+        "search": ("SEARCH THE INDEX", "#3273C7"),
+        "evidence": ("RETRIEVED EVIDENCE", "#21836B"),
+        "context": ("CONTEXT TO THE MODEL", "#6757C5"),
+        "answer": ("GROUNDED ANSWER", "#21836B"),
+        "caveat": ("RETRIEVAL CAN MISS", "#C26A2B"),
+    }
+    stage = sc.get("stage", "document")
+    label, accent = stages.get(stage, stages["document"])
+    cue = E.cue_t(i, sc, t0 + 0.35)
+    held = bool(sc.get("hold"))
+    x = E.BX + 30
+    w = E.BW - 60
+    h = min(540, E.BH - 100)
+    y = E.BY + 70
+    cx = E.BCX
+    top = y + 112
+    bottom = y + h - 68
+    mid = (top + bottom) / 2
+
+    def arrow(c, x1, y1, x2, y2, color=accent, width=8):
+        c.drawLine(x1, y1, x2, y2, _p(color, 0.95, width))
+        ang = math.atan2(y2-y1, x2-x1)
+        size = 20
+        p = skia.Path()
+        p.moveTo(x2, y2)
+        p.lineTo(x2-size*math.cos(ang-0.55), y2-size*math.sin(ang-0.55))
+        p.lineTo(x2-size*math.cos(ang+0.55), y2-size*math.sin(ang+0.55))
+        p.close()
+        c.drawPath(p, _p(color))
+
+    def paper(c, px, py, pw, ph, highlight=False):
+        c.drawRRect(_rr(px, py, pw, ph, 16), _p("#FFFFFF", 1))
+        c.drawRRect(_rr(px, py, pw, ph, 16), _p("#AAB8C8", 1, 3))
+        # folded page corner
+        fold = skia.Path()
+        fold.moveTo(px+pw-42, py+2); fold.lineTo(px+pw-2, py+42); fold.lineTo(px+pw-42, py+42); fold.close()
+        c.drawPath(fold, _p("#DCE7F2"))
+        c.drawLine(px+22, py+62, px+pw-28, py+62, _p("#8EA1B8", 5))
+        for row in range(3):
+            yy = py+92+row*32
+            if highlight and row == 1:
+                c.drawRRect(_rr(px+14, yy-18, pw-28, 27, 8), _p("#FFE58A", 1))
+            c.drawLine(px+25, yy, px+pw-30-(row%2)*28, yy, _p("#64748B", 5))
+
+    def draw(c, t, e):
+        u = 1.0 if held else _smooth((t-t0)/0.32)
+        motion = _smooth((t-cue)/0.85)
+        if u <= 0: return
+        c.save()
+        c.translate(cx, y+h/2)
+        c.scale(0.96+0.04*u, 0.96+0.04*u)
+        c.translate(-cx, -(y+h/2))
+        c.drawRRect(_rr(x, y, w, h, 28), _p("#1F2D44", 0.12, blur=14))
+        c.drawRRect(_rr(x, y, w, h, 28), _p("#FFFFFF", 1))
+        c.drawRRect(_rr(x, y, w, 12, 8), _p(accent, 1))
+        E.big_text(c, label, cx, y+54, 34, accent, w-54, lines=1, min_size=27)
+
+        # The visual vocabulary is deliberately concrete: paper, speech, index,
+        # selected passage, model input, cited answer, and a retrieval miss.
+        # Enlarge the explanatory graphic so it uses the board instead of a tiny centre tile.
+        c.save()
+        c.translate(cx, mid); c.scale(1.28, 1.28); c.translate(0, -24); c.translate(-cx, -mid)
+        if stage == "document":
+            pw, ph = 170, 230
+            paper(c, cx-250, mid-110, pw, ph)
+            c.drawRRect(_rr(cx+5, mid-88, 230, 176, 20), _p("#EEF4FA"))
+            E.big_text(c, "TRAVEL POLICY", cx+120, mid-42, 30, "#1F2D44", 200, lines=2, min_size=24)
+            E.big_text(c, "SECTION 4", cx+120, mid+35, 27, "#3273C7", 190, lines=1, min_size=23)
+            arrow(c, cx-55, mid, cx-2, mid)
+        elif stage == "question":
+            # Person + speech bubble makes the question an input from a real user.
+            c.drawCircle(cx-205, mid-52, 42, _p("#F4C7A1"))
+            c.drawRRect(_rr(cx-252, mid-4, 94, 112, 28), _p("#4F83CC"))
+            c.drawRRect(_rr(cx-65, mid-105, 300, 190, 28), _p("#F1EDFF"))
+            c.drawRRect(_rr(cx-65, mid-105, 300, 190, 28), _p("#8B79D6", 1, 4))
+            bubble = skia.Path(); bubble.moveTo(cx-65,mid+34); bubble.lineTo(cx-104,mid+72); bubble.lineTo(cx-55,mid+64); bubble.close()
+            c.drawPath(bubble,_p("#F1EDFF"))
+            E.big_text(c, "?", cx+82, mid-8, 112, "#6757C5", 160, lines=1, min_size=90)
+            E.big_text(c, "USER QUESTION", cx+82, mid+58, 25, "#6757C5", 220, lines=1, min_size=22)
+        elif stage == "search":
+            # Query travels into an indexed collection; the magnifier makes retrieval explicit.
+            c.drawRRect(_rr(cx-300,mid-56,190,112,24),_p("#EAF3FF"))
+            E.big_text(c,"QUERY",cx-205,mid,34,"#245FA8",160,lines=1,min_size=28)
+            arrow(c,cx-95,mid,cx-25,mid)
+            # A moving query packet makes the search action visible, rather than
+            # leaving a static arrow between two labels.
+            packet_x = (cx-95) + 70 * motion
+            c.drawCircle(packet_x, mid, 17 + 4*math.sin(t*7), _p("#2F6BFF", 0.22, blur=10))
+            c.drawCircle(packet_x, mid, 10, _p("#2F6BFF"))
+            for k in range(3):
+                yy=mid-90+k*64
+                c.drawOval(skia.Rect.MakeXYWH(cx+20,yy,205,48),_p("#BBD5F2" if k==0 else "#DCE7F2"))
+                c.drawRect(skia.Rect.MakeXYWH(cx+20,yy+24,205,35),_p("#DCE7F2"))
+                c.drawArc(skia.Rect.MakeXYWH(cx+20,yy+2,205,48),0,180,False,_p("#8BA7C8",1,4))
+            # Pulse one indexed layer as the query reaches the collection.
+            active_layer = int(min(2, motion * 3))
+            c.drawRRect(_rr(cx+14, mid-96+active_layer*64, 217, 54, 18), _p("#77B7FF", 0.28 + 0.22*math.sin(t*6)))
+            c.drawCircle(cx+220,mid-25,42,_p("#FFFFFF",1,8))
+            c.drawLine(cx+250,mid+8,cx+292,mid+50,_p("#3273C7",1,14))
+            E.big_text(c,"INDEX",cx+120,mid+130,28,"#3273C7",200,lines=1,min_size=24)
+        elif stage == "evidence":
+            # One passage is selected out of several; the highlight is the key action.
+            paper(c,cx-175,mid-128,350,260,False)
+            # Sweep the selection across the source passage as retrieval resolves.
+            sweep_w = max(8, 320 * motion)
+            c.drawRRect(_rr(cx-160,mid-18,sweep_w,30,8),_p("#FFE58A",0.62))
+            c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#E5F7EF"))
+            c.drawRRect(_rr(cx+75,mid-10,190,88,18),_p("#21836B",1,4))
+            E.big_text(c,"MATCH",cx+170,mid+34,31,"#176B56",165,lines=1,min_size=25)
+            arrow(c,cx+8,mid,cx+68,mid)
+        elif stage == "context":
+            # Show the actual question and retrieved passage, not just their labels.
+            question, passage = _case_study_context_parts(sc.get("text", ""))
+            c.drawRRect(_rr(cx-330,mid-132,260,112,18),_p("#F1EDFF"))
+            E.big_text(c,"QUESTION",cx-200,mid-112,22,"#6757C5",230,lines=1,min_size=20)
+            E.big_text(c,question or "User question",cx-200,mid-62,22,"#26364D",230,lines=3,min_size=18)
+            c.drawRRect(_rr(cx-330,mid+12,260,132,18),_p("#E5F7EF"))
+            E.big_text(c,"RETRIEVED PASSAGE",cx-200,mid+36,20,"#21836B",230,lines=1,min_size=18)
+            E.big_text(c,passage or "Selected source evidence",cx-200,mid+92,21,"#26364D",230,lines=3,min_size=17)
+            arrow(c,cx-68,mid-75,cx+8,mid-18,"#6757C5",7)
+            arrow(c,cx-68,mid+78,cx+8,mid+18,"#21836B",7)
+            # Separate moving packets converge while retaining their source colours.
+            c.drawCircle(cx-68+78*motion,mid-75+57*motion,10,_p("#6757C5"))
+            c.drawCircle(cx-68+78*motion,mid+78-60*motion,10,_p("#21836B"))
+            c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#EAF3FF"))
+            c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#3273C7",1,5))
+            model_pulse = 1.0 + 0.10 * math.sin(t*6)
+            for ox,oy in [(cx+88,mid-48),(cx+202,mid-48),(cx+145,mid+30)]:
+                c.drawCircle(ox,oy,20*model_pulse,_p("#3273C7"))
+            c.drawLine(cx+108,mid-48,cx+182,mid-48,_p("#7FA9D8",1,5))
+            c.drawLine(cx+100,mid-30,cx+133,mid+12,_p("#7FA9D8",1,5))
+            c.drawLine(cx+190,mid-30,cx+157,mid+12,_p("#7FA9D8",1,5))
+            E.big_text(c,"LLM",cx+145,mid+75,29,"#245FA8",190,lines=1,min_size=24)
+        elif stage == "answer":
+            c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#E5F7EF"))
+            c.drawRRect(_rr(cx-285,mid-100,570,160,30),_p("#21836B",1,4))
+            E.big_text(c,"30 DAYS",cx,mid-25,72,"#176B56",500,lines=1,min_size=58)
+            citation_alpha = int(255 * _smooth((t-cue-0.25)/0.45))
+            c.saveLayerAlpha(None, citation_alpha)
+            c.drawRRect(_rr(cx-170,mid+82,340,62,16),_p("#F1F5F9"))
+            _icon(E,c,"📄",cx-125,mid+112,0.55,1)
+            E.big_text(c,"TRAVEL POLICY · §4",cx+28,mid+112,25,"#475569",265,lines=1,min_size=21)
+            c.restore()
+        elif stage == "caveat":
+            paper(c,cx-245,mid-112,180,224,False)
+            # Broken connector communicates a retrieval miss; warning is not a claim of certainty.
+            c.drawLine(cx-48,mid,cx+36,mid,_p("#C26A2B",1,8))
+            c.drawLine(cx-8,mid-22,cx+8,mid+22,_p("#C26A2B",1,9))
+            tri=skia.Path(); tri.moveTo(cx+130,mid-112); tri.lineTo(cx+35,mid+70); tri.lineTo(cx+225,mid+70); tri.close()
+            c.drawPath(tri,_p("#FFF0D9"))
+            c.drawPath(tri,_p("#C26A2B",1,7))
+            E.big_text(c,"!",cx+130,mid+12,94,"#C26A2B",100,lines=1,min_size=76)
+            E.big_text(c,"NO MATCH",cx+130,mid+116,25,"#9A4F1F",180,lines=1,min_size=22)
+            # A restrained warning pulse marks the missing retrieval path.
+            c.drawCircle(cx+130, mid-12, 108 + 8*math.sin(t*5), _p("#C26A2B",0.16,stroke=5))
+        c.restore()  # end enlarged illustration area; footer stays within its safe layout
+
+        # Keep the exact authored claim visible as a concise footer under the illustration.
+        detail = _case_study_footer(stage, sc.get("text", ""))
+        if detail:
+            E.big_text(c, detail, cx, bottom+22, 30, "#334155", w-80, lines=2, min_size=25)
+        if sc.get("source"):
+            E.big_text(c, sc["source"], cx, y+h-28, 20, "#64748B", w-80, lines=1, min_size=18)
+        c.restore()
+
+    E.el(t0, t1, _safe(draw), None, (cx, y+h/2))
+
+
+BUILDERS.update({"case_study": build_case_study})

@@ -12,12 +12,12 @@
   "handleAvailabilityChecked": true,
   "trademarkChecked": false,
   "positioningStatus": "confirmed",
-  "positioning": "Broad AI and technology channel covering AI tools, AI agents, automation, practical demonstrations, real-world use cases, productivity workflows, experiments, and emerging technology explained clearly for a global English-speaking audience.",
+  "positioning": "Professional AI and technology engineering: explain how AI systems are designed, built, integrated, secured, deployed and operated, with practical engineering depth for a global technical audience.",
   "positioningClarificationRequired": false,
   "possibleNameInterpretation": "The channel is not limited to AI-generated animation. Animation may be used as a visual style, while the subject matter remains broad AI and technology.",
   "language": "en",
-  "audience": "global",
-  "format": "youtube_shorts",
+  "audience": "global technology professionals",
+  "format": "hybrid_youtube_shorts_and_detailed_technical_videos",
   "targetDurationSeconds": {
     "typical_min": 45,
     "typical_max": 90,
@@ -36,9 +36,16 @@
   "editorial": {
     "oneCoreIdeaPerVideo": true,
     "requireSourceForFactualClaims": true,
+    "mapImportantClaimsToSources": true,
     "distinguishFactFromOpinion": true,
     "prohibitFabricatedDemonstrations": true,
-    "requireAssetRightsRecord": true
+    "requireAssetRightsRecord": true,
+    "explainMechanismAndComponentPurpose": true,
+    "explainDataOrControlFlow": true,
+    "includeAtLeastOneEngineeringTradeoff": true,
+    "explainRelevantFailureModesAndLimitations": true,
+    "endWithPracticalTakeaway": true,
+    "verifyTechnicalTerminologyAndArchitecture": true
   },
   "metadata": {
     "generateTitle": true,
@@ -51,13 +58,39 @@
     "additionalMonthlyRecurringBudgetINR": 0,
     "paidServicesRequireExplicitApproval": true
   },
-  "lastUpdated": "2026-11-10T13:11:14+05:30 (2026-11-10T07:41:14Z)",
+  "lastUpdated": "2026-12-09 (Asia/Kolkata)",
   "contentPillars": [
-    "AI tools and practical demonstrations",
-    "AI agents and autonomous workflows",
-    "Automation and productivity",
-    "Real-world AI use cases and experiments",
-    "Emerging AI and technology explained"
+    "AI architecture and system design",
+    "AI engineering internals",
+    "Building AI applications",
+    "Enterprise AI and security",
+    "Production AI engineering"
   ],
-  "_note": "Reference only: the pipeline does not read this file. Live settings are repo variables + pipeline/*.py (see docs/CHANNELS_REFERENCE.md)."
+  "_note": "Reference only: the pipeline does not read this file. Live settings are repo variables + pipeline/*.py (see docs/CHANNELS_REFERENCE.md).",
+  "primaryAudience": [
+    "software engineers",
+    "AI/ML engineers",
+    "solution and software architects",
+    "technical leads",
+    "engineering managers"
+  ],
+  "secondaryAudience": "serious technical learners",
+  "formatDetails": {
+    "shorts": "One meaningful engineering concept per episode; use a problem or question, explain the mechanism visually, include an engineering trade-off or limitation, and end with a practical takeaway.",
+    "detailedVideos": "Deeper walkthroughs for topics that need architecture, request/data flow, implementation decisions, failure modes, security and operational trade-offs. Duration is selected by topic rather than fixed here."
+  },
+  "tone": [
+    "professional",
+    "clear",
+    "technically precise",
+    "curious",
+    "evidence-led",
+    "accessible without diluting engineering depth"
+  ],
+  "seriesPrinciples": [
+    "Build connected learning paths with prerequisites made explicit.",
+    "Use Shorts to teach one coherent mechanism; use detailed videos when the mechanism needs more depth.",
+    "Do not publish a definition-only episode when the topic requires architecture, data flow or engineering trade-offs.",
+    "Do not invent benchmark results, tokenizer IDs, demonstrations, source references or implementation details."
+  ]
 }
