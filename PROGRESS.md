@@ -1,3 +1,17 @@
+## Latest artifact review — run #50144398895 / artifact 94 (2026-12-19)
+
+- Exact source: `feature/visual-storytelling-engine` at `1ed4f65df941df639bb424234de1d7bb7ade0ada`; script `scripts/what-is-rag-evidence.txt`; Kokoro TTS; 1080×1920, 24 fps, 75.958 sec, audio present.
+- Render-only safety was rechecked from workflow YAML and job logs: `contents: read`, `actions: read`; no publishing credentials, no YouTube/social upload or scheduling step, no persistent state commit; only a seven-day review artifact is uploaded. `daily.py --dry-run` writes only to the ephemeral runner checkout. Render log confirms “not uploaded”.
+- Reviewed 76 timeline samples at 1-second intervals plus full-resolution board crops at 7, 19, 29, 38, 46, 55 and 67 seconds.
+- Positive: Dad–Teen, room and AInation identity are preserved. Stage illustrations are present (document, user question, vector index/search, selected passage, context-to-LLM, cited answer, retrieval miss); moving query/selection/converging packets are visible. The prior claim that this artifact was entirely text-only would be inaccurate.
+- **Confirmed layout defect:** the generic supporting footer repeats the full question+passage beneath the context cards, visibly colliding with the cards at 38s. The search-stage footer also crowds the INDEX label at 19s because the enlarged illustration group is vertically centred too low. This makes the board feel cluttered and the visual hierarchy weaker.
+- **Correction committed, awaiting CI/render:** `48a451c` adds a pure footer-selection helper that suppresses duplicate context copy; `a91daa5` shifts the illustration group upward to preserve footer clearance; `68af0db` adds unit tests for context-footer suppression and ordinary-stage footer retention.
+- Current correction status: implemented, not yet CI- or MP4-validated. Next: inspect the new CI and isolated preview for this code head, then compare the context/search crops against artifact 94.
+- Broader visual acceptance remains OPEN: illustrations still read as small board diagrams rather than a sustained, full-screen technical explanation. Offline document ingestion/embedding is not yet separately visualized; the shared vector index is only implied by the online search stage. The next visual iteration should make offline indexing and online retrieval distinct, connected phases with a clearly persistent vector-store bridge, and show application context assembly as a visible operation. Do not call the current pilot accepted.
+- TTS logs show weighted word-timing fallback on the search and caveat lines. Captions are visible in the rendered MP4; verify their timing and line-level alignment again only if TTS/cue code or the script changes.
+
+---
+
 ## Validation correction — 2026-12-15
 
 - Preview #49377501617 failed before render because held screens retained old cue metadata, which the line-level validator rejected on subsequent dialogue. Fixed in `02df08a54760e9f8e101eb5d08d306009721fa2c` by omitting the cue from held copies.
