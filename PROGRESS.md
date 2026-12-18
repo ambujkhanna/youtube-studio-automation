@@ -1,3 +1,13 @@
+## Branch drift and state reconciliation — 2026-12-19
+
+Live compare for PR #35: feature head `1dce09df70769e19d79cb7deb5ead2e6587f4ca9`; PR base snapshot `ef1b32424bbbda066ed9a570f92ed7debf34785c`; current `main` `362a332e503c31c2a62e0193d68a581f74b37990`. The feature branch is **457 commits ahead and 8 commits behind** current main. The eight main-only commits are daily/weekly state updates (2026-12-13 through 2026-12-18), not renderer code.
+
+Compared `custom/state.json` on both refs: feature-only key is `s-what-is-rag`; main-only key is `s-trend-2026-12-18-which-ai-is-the-smartes`; no shared episode records differ. Any future integration must preserve both keys and revalidate the state JSON. Do not blindly rebase or change PR base while visual acceptance is open.
+
+PR dependency refresh: #36 and #37 are merged into the feature workstream; #38 is also merged into `feature/visual-storytelling-engine`. PR #35 remains open/draft against main. There is no active #36/#37 dependency chain to merge separately.
+
+---
+
 ## Direction correction — restore the authored RAG architecture storyboard (2026-12-19)
 
 The evidence-case-study render (#50144398895 / artifact 94) confirms that stage illustrations exist, but they remain small board diagrams and do not explain the complete RAG lifecycle. The repository already contains a more appropriate narration-synced architecture storyboard at `storyboards/rag-architecture.json`, authored for `scripts/what-is-rag.txt`. That storyboard explicitly separates offline document extraction/chunking/embedding/indexing, online query embedding/retrieval, the shared vector-index bridge, application context assembly, LLM generation and answer output. Its cue actions align to the 14-line architecture script, and existing tests validate its geometry, connector topology, cue phrases, persistent horizontal pan and staged reveals.
