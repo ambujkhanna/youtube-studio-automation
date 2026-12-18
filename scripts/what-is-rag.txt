@@ -1,7 +1,7 @@
 TITLE: What Is RAG? How AI Uses Your Data 🤖
 COVER: HOW RAG WORKS
 HASHTAGS: #RAG #GenerativeAI #AIArchitecture #LLM #AInationstudio
-DESCRIPTION: A professional, visual explanation of Retrieval-Augmented Generation: document ingestion, embeddings, vector search, retrieval and grounded LLM answers.
+DESCRIPTION: An animated RAG architecture walkthrough: offline document indexing, persistent vectors, online retrieval, application context assembly and grounded LLM answers.
 TAGS: RAG, Retrieval Augmented Generation, AI Architecture, Embeddings, Vector Database, Semantic Search, LLM, Generative AI
 TITLE_BOARD: 📚 Your data -> 🤖 Grounded AI
 ---
