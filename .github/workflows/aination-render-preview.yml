@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/aination-render-preview.yml"
       - "scripts/what-is-rag-evidence.txt"
+      - "scripts/what-is-rag.txt"
       - "pipeline/daily.py"
       - "pipeline/script2episode.py"
       - "pipeline/scenes.py"
@@ -34,7 +35,7 @@ on:
       script:
         description: "Repository script path (scripts/*.txt only)"
         required: true
-        default: "scripts/what-is-rag-evidence.txt"
+        default: "scripts/what-is-rag.txt"
         type: string
 
 permissions:
@@ -56,7 +57,7 @@ jobs:
       - name: Validate preview script path
         id: script
         env:
-          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag-evidence.txt' }}
+          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag.txt' }}
         run: |
           set -euo pipefail
           case "$SCRIPT_INPUT" in
