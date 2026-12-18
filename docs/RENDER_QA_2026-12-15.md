@@ -1,3 +1,18 @@
+## Direction correction — restore the authored RAG architecture storyboard (2026-12-19)
+
+The evidence-case-study render (#50144398895 / artifact 94) confirms that stage illustrations exist, but they remain small board diagrams and do not explain the complete RAG lifecycle. The repository already contains a more appropriate narration-synced architecture storyboard at `storyboards/rag-architecture.json`, authored for `scripts/what-is-rag.txt`. That storyboard explicitly separates offline document extraction/chunking/embedding/indexing, online query embedding/retrieval, the shared vector-index bridge, application context assembly, LLM generation and answer output. Its cue actions align to the 14-line architecture script, and existing tests validate its geometry, connector topology, cue phrases, persistent horizontal pan and staged reveals.
+
+The case-study path intentionally bypasses this sidecar (`load_for_episode` skips sidecars when any case-study board is present); this explains why the complete offline/online architecture was absent from artifact 94. To restore the previously intended graphic explanation, the isolated preview workflow now defaults to `scripts/what-is-rag.txt` and includes that script in its push path filter (commit `95296ba`). The evidence-led case-study script remains available as a separate alternate, but it is no longer the default RAG architecture acceptance target.
+
+- Visual-engine, planner and growth checks passed on the context-footer fix (run set #50369335074 / #50369335077 / #50369335089).
+- Render of the earlier evidence script was still running at run #50369318813; it does not validate the architecture storyboard.
+- Fresh render of the restored architecture script is queued at [run #50369502012](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369502012). No artifact exists yet. Inspect that artifact before acceptance.
+- The render workflow remains read-only/artifact-only; no publishing credentials or production mutation steps were added.
+
+Acceptance target for the next artifact: show offline indexing and online retrieval as distinct phases; preserve the vector index across the pan; visibly connect query embedding to the retriever and the indexed vectors to retrieval; show the application joining the question and selected context before the LLM; animate connectors/data packets in sync with the dialogue; keep all cards readable and non-overlapping at phone size; preserve Dad–Teen and studio identity. Do not merge or resume tokenization until this is demonstrated in the MP4.
+
+---
+
 ## Latest artifact review — run #50144398895 / artifact 94 (2026-12-19)
 
 - Exact source: `feature/visual-storytelling-engine` at `1ed4f65df941df639bb424234de1d7bb7ade0ada`; script `scripts/what-is-rag-evidence.txt`; Kokoro TTS; 1080×1920, 24 fps, 75.958 sec, audio present.
