@@ -1,3 +1,11 @@
+## RAG architecture script clarification — 2026-12-19
+
+- Updated `scripts/what-is-rag.txt` in commit `2c8d72e` to explicitly name the **offline indexing phase**, persistent vector database, and **online phase** while preserving the exact storyboard cue words (`documents`, `chunks`, `embedding`, `vector`, `metadata`, `indexed`, `query`, `embedded`, `retriever`, `similarity`, `rerank`, `context`, `assemble`, `language model`, `generates`). The sidecar remains the existing narration-synced `storyboards/rag-architecture.json`.
+- Preview for this script is queued as [run #50369779098](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369779098); it is waiting behind the earlier evidence-script render #50369318813. No new architecture MP4 is available yet.
+- CI checks remain green for the latest docs/code head; visual acceptance still requires the architecture artifact and full timeline review.
+
+---
+
 ## Direction correction — restore the authored RAG architecture storyboard (2026-12-19)
 
 The evidence-case-study render (#50144398895 / artifact 94) confirms that stage illustrations exist, but they remain small board diagrams and do not explain the complete RAG lifecycle. The repository already contains a more appropriate narration-synced architecture storyboard at `storyboards/rag-architecture.json`, authored for `scripts/what-is-rag.txt`. That storyboard explicitly separates offline document extraction/chunking/embedding/indexing, online query embedding/retrieval, the shared vector-index bridge, application context assembly, LLM generation and answer output. Its cue actions align to the 14-line architecture script, and existing tests validate its geometry, connector topology, cue phrases, persistent horizontal pan and staged reveals.
