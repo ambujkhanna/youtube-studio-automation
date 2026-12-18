@@ -1,3 +1,11 @@
+## Preview queue correction — 2026-12-19
+
+- Several preview attempts were cancelled before starting because the same concurrency group was shared by both `push` and `pull_request` events. The isolated preview workflow now runs only on pushes to the feature branch (manual dispatch remains available); the redundant PR trigger was removed in commit `cc1f923`. CI workflows still run on PR events.
+- The next architecture preview is [run #50369914870](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369914870), currently pending behind the earlier render #50369318813. Its intended script is `scripts/what-is-rag.txt`, using the persistent architecture sidecar. No artifact is available yet.
+- Script narration now explicitly names offline indexing, persistent vector storage and online retrieval; metadata description was aligned in commit `5e2062b`. Existing sidecar cue words were preserved.
+
+---
+
 ## RAG architecture script clarification — 2026-12-19
 
 - Updated `scripts/what-is-rag.txt` in commit `2c8d72e` to explicitly name the **offline indexing phase**, persistent vector database, and **online phase** while preserving the exact storyboard cue words (`documents`, `chunks`, `embedding`, `vector`, `metadata`, `indexed`, `query`, `embedded`, `retriever`, `similarity`, `rerank`, `context`, `assemble`, `language model`, `generates`). The sidecar remains the existing narration-synced `storyboards/rag-architecture.json`.
