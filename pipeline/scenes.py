@@ -13,9 +13,9 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 import math, random
 import skia
 try:
-    from .case_study import context_parts as _case_study_context_parts
+    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
 except ImportError:  # direct execution with pipeline/ on sys.path
-    from case_study import context_parts as _case_study_context_parts
+    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
 
 NAVY = "#1F2D44"
 
@@ -752,7 +752,7 @@ def build_case_study(E, i, t0, t1, sc):
         # selected passage, model input, cited answer, and a retrieval miss.
         # Enlarge the explanatory graphic so it uses the board instead of a tiny centre tile.
         c.save()
-        c.translate(cx, mid); c.scale(1.28, 1.28); c.translate(-cx, -mid)
+        c.translate(cx, mid); c.scale(1.28, 1.28); c.translate(0, -24); c.translate(-cx, -mid)
         if stage == "document":
             pw, ph = 170, 230
             paper(c, cx-250, mid-110, pw, ph)
@@ -849,7 +849,7 @@ def build_case_study(E, i, t0, t1, sc):
         c.restore()  # end enlarged illustration area; footer stays within its safe layout
 
         # Keep the exact authored claim visible as a concise footer under the illustration.
-        detail = sc.get("text", "")
+        detail = _case_study_footer(stage, sc.get("text", ""))
         if detail:
             E.big_text(c, detail, cx, bottom+22, 30, "#334155", w-80, lines=2, min_size=25)
         if sc.get("source"):
