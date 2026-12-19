@@ -1310,3 +1310,5 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - Shortened RAG architecture script from 241 to 161 words (`df6fed1`) to target 60–90 sec while preserving the storyboard cue vocabulary. Actual TTS duration and cue validation remain pending in the next render.
 
 - Added a generation viewport test (`f4c8f1d`) so question, selected context, application, LLM and answer are all visible together; CI pending.
+
+- CI found a missing `indexed` cue after narration compression; restored the phrase in `6143c45`, with exact-head validation pending.
