@@ -666,3 +666,5 @@ Acceptance checks for the next exact-head render:
 - Artifact #107 is the first completed render of the restored architecture script. It confirms offline/online/generation lanes and studio continuity, but fails the shared-index visibility requirement: the online camera pan hides the vector store and leaves an unexplained incoming connector.
 - Fix the storyboard viewport so the vector index, query embedding and retriever are simultaneously visible during online retrieval; preserve the index-to-retriever connector. Then ensure the generation view shows context assembly without unexplained off-screen sources.
 - Re-render exact updated head and inspect 1 fps timeline samples plus full-resolution crops. Reduce the 117.44-sec output to the 60–90-sec target without removing core architecture stages. Keep RAG acceptance open and tokenization deferred.
+
+- CI follow-up: correct the stale pan-position assertion (done in `db046fc`) and confirm all visual/growth checks on the latest PR head before accepting the geometry change.
