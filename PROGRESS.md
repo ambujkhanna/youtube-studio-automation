@@ -1178,3 +1178,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Added a second viewport regression test in `f4c8f1d`: the generation pan must keep user question, selected context, application, LLM and answer inside the same view. Await CI on this test revision.
 
 - CI then exposed one missing narration cue token: the shortened L06 said `persistent index` but the storyboard cue is `indexed`. Restored the explicit phrase `persistent vector database, indexed for retrieval` in `6143c45`; rerun is required.
+
+- The next cue-contract failure was the exact word `embedded` (the shortened line used `embeds`). Updated L08 to `the query is embedded with the same model` in `9c92c3b`; another exact-head CI/render check is pending.
