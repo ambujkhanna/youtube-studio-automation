@@ -674,3 +674,5 @@ Acceptance checks for the next exact-head render:
 - Extend geometry regression coverage to the generation viewport (question + selected context + application + LLM + answer); added in `f4c8f1d`, pending CI.
 
 - Cue validation caught a missing `indexed` token in shortened L06; restored it in `6143c45`. Confirm the exact script revision passes the storyboard cue contract.
+
+- Cue test also requires exact `embedded`; L08 now uses that exact word in `9c92c3b`. Confirm all cue words resolve before visual review.
