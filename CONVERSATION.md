@@ -1314,3 +1314,5 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - CI found a missing `indexed` cue after narration compression; restored the phrase in `6143c45`, with exact-head validation pending.
 
 - Corrected L08 from `embeds` to the exact storyboard cue `embedded` in `9c92c3b`; exact-head validation is pending.
+
+- Audited all RAG storyboard cue phrases after shortening; restored the only missing word, `grounding`, in `08e6771`. Exact-head checks pending.
