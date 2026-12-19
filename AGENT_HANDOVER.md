@@ -947,3 +947,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - `f4c8f1d` adds generation viewport regression coverage: question, selected context, application, LLM and answer must all fit in the x=1.8 viewport. Await CI and the new render.
 
 - Latest script shortening exposed missing exact cue `indexed` on L06; restored the phrase in `6143c45`. Next run must verify cue validation and TTS duration; no claim of green CI for that script revision yet.
+
+- L08 cue validation required exact `embedded`, not `embeds`; corrected in `9c92c3b`. Check CI and the queued render for exact script SHA.
