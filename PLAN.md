@@ -678,3 +678,5 @@ Acceptance checks for the next exact-head render:
 - Cue test also requires exact `embedded`; L08 now uses that exact word in `9c92c3b`. Confirm all cue words resolve before visual review.
 
 - Full cue audit found one last missing token (`grounding` in L14); restored in `08e6771`. Validate exact-head tests and render duration.
+
+- Code/test gate is green on `08e6771` (visual engine, Growth, planner). Await preview artifact #50528465273 and inspect shared-index visibility, context assembly and 60–90 sec duration.
