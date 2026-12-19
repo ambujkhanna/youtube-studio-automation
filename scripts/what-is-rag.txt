@@ -18,5 +18,5 @@ TEEN: No. It selects top-K passages, may rerank them, and the application assemb
 DAD: Who writes the answer?
 TEEN: The language model generates an answer using that context. The application can return source references for verification.
 DAD: So RAG gives the model a technical library?
-TEEN: Exactly. It improves freshness without retraining, but poor retrieval or sources can still mislead.
+TEEN: Exactly. It improves freshness and grounding without retraining, but poor retrieval or sources can still mislead.
 DAD: That's clearer. Follow AInation Studio for more!
