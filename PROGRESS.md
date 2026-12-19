@@ -1182,3 +1182,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - The next cue-contract failure was the exact word `embedded` (the shortened line used `embeds`). Updated L08 to `the query is embedded with the same model` in `9c92c3b`; another exact-head CI/render check is pending.
 
 - A full script-to-storyboard cue audit found only one remaining mismatch: L14 omitted `grounding`. Restored `freshness and grounding` in `08e6771`; no other cue phrases are missing in the current script. Await exact-head CI and preview.
+
+- Exact script/cue revision `08e6771` now has green Visual explanation engine checks (#50528470292), Growth engine tests (#50528470358), and Automatic visual planner checks (#50528470296). The fresh isolated preview for that revision is run #50528465273 (queued at last check); the earlier geometry-only render #50528052193 remains in progress. No new artifact yet.
