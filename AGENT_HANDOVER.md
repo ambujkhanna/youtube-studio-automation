@@ -945,3 +945,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Script `scripts/what-is-rag.txt` was compressed from 241 to 161 words in `df6fed1` to target 60–90 sec; it preserves all storyboard cue tokens (documents/chunks, embedding/vector/metadata/indexed, query/embedded/retriever/similarity, rerank/context/assemble, language model/generates). Next artifact must verify cue validation, TTS duration, and diagram continuity.
 
 - `f4c8f1d` adds generation viewport regression coverage: question, selected context, application, LLM and answer must all fit in the x=1.8 viewport. Await CI and the new render.
+
+- Latest script shortening exposed missing exact cue `indexed` on L06; restored the phrase in `6143c45`. Next run must verify cue validation and TTS duration; no claim of green CI for that script revision yet.
