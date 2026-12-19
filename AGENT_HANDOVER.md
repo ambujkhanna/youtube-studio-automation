@@ -943,3 +943,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - CI initially caught one stale assertion expecting old pan positions `[1.8, 3.6]`; the new viewport co-visibility assertion itself passed. Corrected the old assertion to `[0.0, 1.8]` in `db046fc`. Check rerun results on latest head before further edits.
 
 - Script `scripts/what-is-rag.txt` was compressed from 241 to 161 words in `df6fed1` to target 60–90 sec; it preserves all storyboard cue tokens (documents/chunks, embedding/vector/metadata/indexed, query/embedded/retriever/similarity, rerank/context/assemble, language model/generates). Next artifact must verify cue validation, TTS duration, and diagram continuity.
+
+- `f4c8f1d` adds generation viewport regression coverage: question, selected context, application, LLM and answer must all fit in the x=1.8 viewport. Await CI and the new render.
