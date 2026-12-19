@@ -12,7 +12,7 @@ TEEN: Offline, ingestion loads documents, extracts text, and splits them into me
 DAD: How do we search those chunks?
 TEEN: An embedding model turns each chunk into a vector. Vectors and metadata are stored in a persistent vector database, indexed for retrieval.
 DAD: What happens when a user asks?
-TEEN: Online, the same model embeds the query. A retriever runs similarity search against the shared index for relevant chunks.
+TEEN: Online, the query is embedded with the same model. A retriever runs similarity search against the shared index for relevant chunks.
 DAD: Does every match go to the model?
 TEEN: No. It selects top-K passages, may rerank them, and the application assembles question plus evidence as context.
 DAD: Who writes the answer?
