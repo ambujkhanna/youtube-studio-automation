@@ -676,3 +676,5 @@ Acceptance checks for the next exact-head render:
 - Cue validation caught a missing `indexed` token in shortened L06; restored it in `6143c45`. Confirm the exact script revision passes the storyboard cue contract.
 
 - Cue test also requires exact `embedded`; L08 now uses that exact word in `9c92c3b`. Confirm all cue words resolve before visual review.
+
+- Full cue audit found one last missing token (`grounding` in L14); restored in `08e6771`. Validate exact-head tests and render duration.
