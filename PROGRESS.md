@@ -1174,3 +1174,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Follow-up CI initially failed because an older pan-position assertion still expected `[1.8, 3.6]`; the new viewport test passed. Updated the legacy expectation to `[0.0, 1.8]` in `db046fc`. Await rerun on this corrected test head.
 
 - Shortened the architecture narration in `df6fed1` from 241 to 161 words while preserving cue terms for offline ingestion/chunking, embedding/vector metadata, online query/similarity retrieval, top-K/reranking, application context assembly, LLM generation and source references. This targets the 60–90 sec channel format; actual TTS duration must be measured in the next artifact.
+
+- Added a second viewport regression test in `f4c8f1d`: the generation pan must keep user question, selected context, application, LLM and answer inside the same view. Await CI on this test revision.
