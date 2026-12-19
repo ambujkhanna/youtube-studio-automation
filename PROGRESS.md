@@ -1172,3 +1172,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - This geometry correction is implemented but not yet CI- or MP4-validated. The push-triggered isolated render is expected from the updated feature branch; review its exact SHA and artifact before further changes.
 
 - Follow-up CI initially failed because an older pan-position assertion still expected `[1.8, 3.6]`; the new viewport test passed. Updated the legacy expectation to `[0.0, 1.8]` in `db046fc`. Await rerun on this corrected test head.
+
+- Shortened the architecture narration in `df6fed1` from 241 to 161 words while preserving cue terms for offline ingestion/chunking, embedding/vector metadata, online query/similarity retrieval, top-K/reranking, application context assembly, LLM generation and source references. This targets the 60–90 sec channel format; actual TTS duration must be measured in the next artifact.
