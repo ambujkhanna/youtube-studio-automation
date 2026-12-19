@@ -1308,3 +1308,5 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - CI found one stale expected-pan assertion after viewport widening; the new shared-index co-visibility test passed. Corrected the old expected values in `db046fc`; await rerun.
 
 - Shortened RAG architecture script from 241 to 161 words (`df6fed1`) to target 60–90 sec while preserving the storyboard cue vocabulary. Actual TTS duration and cue validation remain pending in the next render.
+
+- Added a generation viewport test (`f4c8f1d`) so question, selected context, application, LLM and answer are all visible together; CI pending.
