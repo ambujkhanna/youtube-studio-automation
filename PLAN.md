@@ -670,3 +670,5 @@ Acceptance checks for the next exact-head render:
 - CI follow-up: correct the stale pan-position assertion (done in `db046fc`) and confirm all visual/growth checks on the latest PR head before accepting the geometry change.
 
 - Narration was 241 words / about 113.9 sec before the outro. Compressed the RAG script to 161 words in `df6fed1`; confirm the next MP4 is 60–90 sec and all storyboard cue phrases still resolve.
+
+- Extend geometry regression coverage to the generation viewport (question + selected context + application + LLM + answer); added in `f4c8f1d`, pending CI.
