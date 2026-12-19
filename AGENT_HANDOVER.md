@@ -931,3 +931,11 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Old Growth CI #50144232683 failed because test imported Skia-dependent renderer. The test was refactored to import dependency-free `pipeline/case_study.py`; this latest correction has not yet been confirmed by a new Growth CI run.
 - Renderer checks passed on preceding code commit (#50144232959), but no fresh MP4 exists for the new context-card layout. Preview attempts #50144131583 and #50144232810 were cancelled due workflow concurrency.
 - Next: obtain green Growth tests on exact latest head, then a fresh isolated artifact; inspect context-card line fit, stage scale and transition continuity. Keep tokenization deferred; no merge or publish.
+
+
+## Latest continuation point — 2026-12-20
+
+- Architecture artifact #107 from run #50369976933 was downloaded and reviewed (117 one-second samples; full-resolution crops). Exact source SHA: `5e2062b736a33a976d105f156fc7c0b62ed3ddea`; artifact ID `17261135063`; 1080×1920, 24 fps, 117.44 sec.
+- The sidecar is active and shows offline indexing, online retrieval and generation, but the 1.8-unit viewport pan hides the persistent vector index during retrieval. Generation connectors also enter from off-screen. Not accepted; duration exceeds 60–90 sec target.
+- Fix on `feature/visual-storytelling-engine`: commit `2a07ccf` changes viewport width to 3.6, online pan to x=0, generation pan to x=1.8; commit `a493c26` adds a regression test for index/query/retriever co-visibility.
+- Next: inspect CI and push-triggered render for the new exact head. Verify shared index is visible during online retrieval, app receives question + selected context, no off-screen connector origins, labels remain phone-readable, and Dad–Teen continuity remains. Then compress to 60–90 sec. Keep PR #35 draft/unmerged, do not touch main, and do not resume tokenization before RAG acceptance.
