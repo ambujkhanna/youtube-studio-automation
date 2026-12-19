@@ -672,3 +672,5 @@ Acceptance checks for the next exact-head render:
 - Narration was 241 words / about 113.9 sec before the outro. Compressed the RAG script to 161 words in `df6fed1`; confirm the next MP4 is 60–90 sec and all storyboard cue phrases still resolve.
 
 - Extend geometry regression coverage to the generation viewport (question + selected context + application + LLM + answer); added in `f4c8f1d`, pending CI.
+
+- Cue validation caught a missing `indexed` token in shortened L06; restored it in `6143c45`. Confirm the exact script revision passes the storyboard cue contract.
