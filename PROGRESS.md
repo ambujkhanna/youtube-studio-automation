@@ -1161,3 +1161,12 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Growth test run #50144232683 failed because the new context test imported `scenes.py` and therefore required Skia, absent from that lightweight test environment.
 - Corrected by moving context parsing into dependency-free `pipeline/case_study.py`, using package/direct-script import fallback in `scenes.py`, and importing the pure helper directly in the unit test.
 - Visual-engine checks passed on the preceding renderer commit (#50144232959). Latest corrected test head `4c13da69bb8ae5edc719a72a994582a3133984da` still needs a fresh growth CI run and isolated render; prior preview attempts were cancelled, not failed renders.
+
+
+## Architecture preview #107 review and viewport correction — 2026-12-20
+
+- Downloaded artifact #107 from run [#50369976933](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50369976933), exact head `5e2062b736a33a976d105f156fc7c0b62ed3ddea`, script `scripts/what-is-rag.txt`. MP4 is 1080×1920, 24 fps, 117.44 sec, audio present. Reviewed 117 one-second samples plus full-resolution crops at 8, 18, 28, 38, 48, 58, 68, 78, 88, 98 and 108 sec.
+- The architecture sidecar is active: offline source/extract/chunk/embed/index stages, online query embedding/retriever/context, and generation/application/LLM/answer appear. Dad–Teen and room/brand continuity are intact.
+- Defect confirmed: the 1.8-unit viewport pan to x=1.8 hides the offline vector-index node during online retrieval. The retriever receives an unexplained connector from off-screen, so the shared persistent index bridge is not visible. Generation also receives inputs from off-screen. The current storyboard is still a small node/label diagram, not yet a compelling animation; acceptance remains open. Render duration 117.44 sec also exceeds the channel's 60–90 sec target and needs editorial compression.
+- Fix committed: `2a07ccf` widens the storyboard viewport to 3.6 virtual units, keeps the offline index and online retrieval nodes together in the first view, and pans to x=1.8 for generation. `a493c26` adds a regression test that checks the shared index, query embedding and retriever are simultaneously within the online viewport.
+- This geometry correction is implemented but not yet CI- or MP4-validated. The push-triggered isolated render is expected from the updated feature branch; review its exact SHA and artifact before further changes.
