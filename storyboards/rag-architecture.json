@@ -20,7 +20,7 @@
       "height": 0.68
     },
     "virtual_width": 5.4,
-    "viewport_width": 1.8,
+    "viewport_width": 3.6,
     "continuity": "persistent-horizontal-pan",
     "panel_width": 1.8,
     "layout": "two-column-staged"
@@ -430,7 +430,7 @@
       "cue": "query",
       "type": "pan_view",
       "payload": {
-        "x": 1.8
+        "x": 0
       },
       "order": 1
     },
@@ -576,7 +576,7 @@
       "cue": "language model",
       "type": "pan_view",
       "payload": {
-        "x": 3.6
+        "x": 1.8
       },
       "order": 1
     },
