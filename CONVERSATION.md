@@ -1306,3 +1306,5 @@ Artifact `aination-preview-71` from run `49840023636` was reviewed. It contains 
 Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 seconds with targeted full-resolution crops. Confirmed the restored storyboard path is active and Dad–Teen/studio identity remain stable. Found the persistent vector index disappears from the online viewport, leaving a connector entering from off-screen; generation also has off-screen connector origins. The video is 117.44 seconds, over the 60–90 second target. Implemented viewport correction in `2a07ccf` and regression test in `a493c26`; exact-head CI and a new MP4 are still required. RAG acceptance remains open; tokenization stays deferred.
 
 - CI found one stale expected-pan assertion after viewport widening; the new shared-index co-visibility test passed. Corrected the old expected values in `db046fc`; await rerun.
+
+- Shortened RAG architecture script from 241 to 161 words (`df6fed1`) to target 60–90 sec while preserving the storyboard cue vocabulary. Actual TTS duration and cue validation remain pending in the next render.
