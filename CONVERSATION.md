@@ -1316,3 +1316,5 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - Corrected L08 from `embeds` to the exact storyboard cue `embedded` in `9c92c3b`; exact-head validation is pending.
 
 - Audited all RAG storyboard cue phrases after shortening; restored the only missing word, `grounding`, in `08e6771`. Exact-head checks pending.
+
+- Code gate is green on `08e6771` (visual, Growth and planner checks); preview #50528465273 remains queued, with no updated MP4 yet.
