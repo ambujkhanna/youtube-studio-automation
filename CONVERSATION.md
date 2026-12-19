@@ -1299,3 +1299,8 @@ The owner rejected the text-card-like RAG output: earlier visual explanations ha
 
 Artifact `aination-preview-71` from run `49840023636` was reviewed. It contains seven stage illustrations, but they are mostly static/small and the artifact predates the current CTA-removal commit. Renderer commit `9167291dcc8a363f08c7955cb684ae23ef2e71aa` adds stage-specific motion. Exact-head render and CI are pending; acceptance remains open.
 
+
+
+## 2026-12-20 — RAG architecture render #107 review
+
+Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 seconds with targeted full-resolution crops. Confirmed the restored storyboard path is active and Dad–Teen/studio identity remain stable. Found the persistent vector index disappears from the online viewport, leaving a connector entering from off-screen; generation also has off-screen connector origins. The video is 117.44 seconds, over the 60–90 second target. Implemented viewport correction in `2a07ccf` and regression test in `a493c26`; exact-head CI and a new MP4 are still required. RAG acceptance remains open; tokenization stays deferred.
