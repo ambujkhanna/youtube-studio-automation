@@ -1312,3 +1312,5 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - Added a generation viewport test (`f4c8f1d`) so question, selected context, application, LLM and answer are all visible together; CI pending.
 
 - CI found a missing `indexed` cue after narration compression; restored the phrase in `6143c45`, with exact-head validation pending.
+
+- Corrected L08 from `embeds` to the exact storyboard cue `embedded` in `9c92c3b`; exact-head validation is pending.
