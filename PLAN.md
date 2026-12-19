@@ -668,3 +668,5 @@ Acceptance checks for the next exact-head render:
 - Re-render exact updated head and inspect 1 fps timeline samples plus full-resolution crops. Reduce the 117.44-sec output to the 60–90-sec target without removing core architecture stages. Keep RAG acceptance open and tokenization deferred.
 
 - CI follow-up: correct the stale pan-position assertion (done in `db046fc`) and confirm all visual/growth checks on the latest PR head before accepting the geometry change.
+
+- Narration was 241 words / about 113.9 sec before the outro. Compressed the RAG script to 161 words in `df6fed1`; confirm the next MP4 is 60–90 sec and all storyboard cue phrases still resolve.
