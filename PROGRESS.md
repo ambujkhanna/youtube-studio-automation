@@ -1176,3 +1176,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Shortened the architecture narration in `df6fed1` from 241 to 161 words while preserving cue terms for offline ingestion/chunking, embedding/vector metadata, online query/similarity retrieval, top-K/reranking, application context assembly, LLM generation and source references. This targets the 60–90 sec channel format; actual TTS duration must be measured in the next artifact.
 
 - Added a second viewport regression test in `f4c8f1d`: the generation pan must keep user question, selected context, application, LLM and answer inside the same view. Await CI on this test revision.
+
+- CI then exposed one missing narration cue token: the shortened L06 said `persistent index` but the storyboard cue is `indexed`. Restored the explicit phrase `persistent vector database, indexed for retrieval` in `6143c45`; rerun is required.
