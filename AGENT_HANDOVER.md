@@ -951,3 +951,5 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - L08 cue validation required exact `embedded`, not `embeds`; corrected in `9c92c3b`. Check CI and the queued render for exact script SHA.
 
 - Audited every storyboard cue against the compressed script; only L14 `grounding` was missing. Restored in `08e6771`. Exact-head CI and preview are pending.
+
+- Exact RAG script/cue revision `08e6771`: Visual engine #50528470292, Growth #50528470358 and planner #50528470296 all passed. Preview #50528465273 is queued; geometry-only run #50528052193 remains in progress. No updated MP4 yet.
