@@ -154,4 +154,14 @@ class StoryboardRuntimeTests(unittest.TestCase):
    self.assertGreaterEqual(p["x"],pan)
    self.assertLessEqual(p["x"]+p["width"],pan+viewport)
 
+ def test_generation_view_keeps_question_context_and_answer_path_visible(self):
+  viewport=self.data["canvas"]["viewport_width"]
+  pan=next(a["payload"]["x"] for a in self.data["actions"] if a["id"]=="pan_to_generation")
+  objects={o["id"]:o for o in self.data["objects"]}
+  self.assertEqual(pan,1.8)
+  for oid in ("user_query","context","app_boundary","llm","answer"):
+   p=objects[oid]["position"]
+   self.assertGreaterEqual(p["x"],pan)
+   self.assertLessEqual(p["x"]+p["width"],pan+viewport)
+
 if __name__=="__main__": unittest.main()
