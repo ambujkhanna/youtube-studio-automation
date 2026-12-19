@@ -659,3 +659,10 @@ Acceptance checks for the next exact-head render:
 - Latest inspected artifact #82 confirms illustrations are present but too small to carry the explanation; context text is undersized and a transition briefly leaves the board nearly empty.
 - Implemented explicit question/passage input cards feeding the LLM in `bd88c6b`, with unit coverage in `6033b5d`. Do not mark this fix validated until CI and a fresh MP4 from the updated head pass.
 - Next: inspect the render at phone-size; then enlarge/rebalance stage illustrations and remove blank transition holds if still present. Keep PR #35 draft; no integration/publishing.
+
+
+## RAG architecture follow-up — 2026-12-20
+
+- Artifact #107 is the first completed render of the restored architecture script. It confirms offline/online/generation lanes and studio continuity, but fails the shared-index visibility requirement: the online camera pan hides the vector store and leaves an unexplained incoming connector.
+- Fix the storyboard viewport so the vector index, query embedding and retriever are simultaneously visible during online retrieval; preserve the index-to-retriever connector. Then ensure the generation view shows context assembly without unexplained off-screen sources.
+- Re-render exact updated head and inspect 1 fps timeline samples plus full-resolution crops. Reduce the 117.44-sec output to the 60–90-sec target without removing core architecture stages. Keep RAG acceptance open and tokenization deferred.
