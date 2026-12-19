@@ -143,4 +143,15 @@ class StoryboardRuntimeTests(unittest.TestCase):
     with chdir(other_dir):
      self.assertEqual(storyboard_runtime.load_for_episode(episode)["storyboard_id"],"aination-rag-architecture-v1")
 
+ def test_online_view_keeps_shared_vector_index_and_retriever_in_same_viewport(self):
+  viewport=self.data["canvas"]["viewport_width"]
+  pan=next(a["payload"]["x"] for a in self.data["actions"] if a["id"]=="pan_to_retrieval")
+  objects={o["id"]:o for o in self.data["objects"]}
+  self.assertEqual(viewport,3.6)
+  self.assertEqual(pan,0.0)
+  for oid in ("vector_index","user_query","query_embed","retriever"):
+   p=objects[oid]["position"]
+   self.assertGreaterEqual(p["x"],pan)
+   self.assertLessEqual(p["x"]+p["width"],pan+viewport)
+
 if __name__=="__main__": unittest.main()
