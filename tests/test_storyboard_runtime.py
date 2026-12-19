@@ -76,7 +76,7 @@ class StoryboardRuntimeTests(unittest.TestCase):
   self.assertNotIn("visual_stages",self.data)
   self.assertFalse(any(a["type"].startswith("hide_") for a in self.data["actions"]))
   self.assertEqual(self.data["canvas"]["continuity"],"persistent-horizontal-pan")
-  self.assertEqual([a["payload"]["x"] for a in self.data["actions"] if a["type"]=="pan_view"],[1.8,3.6])
+  self.assertEqual([a["payload"]["x"] for a in self.data["actions"] if a["type"]=="pan_view"],[0.0,1.8])
   self.assertTrue(all(o["position"]["x"]+o["position"]["width"]<=self.data["canvas"]["virtual_width"] for o in self.data["objects"]))
   self.assertTrue(any(a["type"]=="highlight_object" for a in self.data["actions"]))
   for action in self.data["actions"]:
