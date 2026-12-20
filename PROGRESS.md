@@ -1184,3 +1184,17 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - A full script-to-storyboard cue audit found only one remaining mismatch: L14 omitted `grounding`. Restored `freshness and grounding` in `08e6771`; no other cue phrases are missing in the current script. Await exact-head CI and preview.
 
 - Exact script/cue revision `08e6771` now has green Visual explanation engine checks (#50528470292), Growth engine tests (#50528470358), and Automatic visual planner checks (#50528470296). The fresh isolated preview for that revision is run #50528465273 (queued at last check); the earlier geometry-only render #50528052193 remains in progress. No new artifact yet.
+
+## 2026-12-21 — RAG architecture preview #115
+
+Reviewed artifact #115 from run #50528465273 (source SHA `08e6771`): 1080×1920, 24 fps, 92.417 sec. Extracted 92 one-second timeline samples and inspected full-resolution crops at 13 key timestamps. The persistent vector index is now visible during online retrieval, and generation inputs remain in view; the prior off-screen connector defect is resolved in this render.
+
+Remaining defects: architecture objects do not appear until ~20 sec (opening board is mostly label/note); labels/details and packet motion are too small/subtle for phone viewing; duration exceeds the 90-sec target by 2.4 sec; Like/Subscribe/Share overlays appear during the final spoken CTA rather than only on the end card.
+
+Implemented on this feature branch:
+- `38c1eef`: concise dialogue, same 16-line cue mapping.
+- `d9388ad`: L02 overview reveal for source documents, persistent index, retriever and shared connector.
+- `59f4dee`: larger nodes, labels/details, lane headings and moving packets.
+- `fe90db0`: regression test for the early overview.
+
+Latest exact-head CI: Visual explanation #50667566615, Growth #50667566609, planner #50667566647 — all passed. Render #50667564158 is pending; MP4 acceptance remains open.
