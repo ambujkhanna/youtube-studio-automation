@@ -973,3 +973,9 @@ Fresh compare: feature branch is 532 commits ahead and 9 behind main (merge base
 - `episodes/state.json`: main has EP043–EP048 absent from feature; EP041 and EP042 records differ.
 - `long/state.json`: main has L07 and L08 absent from feature.
 PRs #36/#37/#38 are merged into the feature branch. PR #35 remains draft/open. No rebase or merge was attempted.
+
+## CTA overlay isolation — 2026-12-21
+
+Artifact #115 showed the animated Like/Subscribe/Share card appearing over the board during the final spoken CTA. The board renderer now explicitly owns its teaching area: `board_owns_teaching_area()` returns true for a persistent storyboard or a case-study board, and `episode_engine.py` suppresses the animated CTA in those modes. The existing bumper outro remains enabled for the final Find-us-online card. Added unit coverage for storyboard, case-study and normal-board cases.
+
+Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression test. Exact-head Visual engine, Growth and planner CI are queued (runs `50667842760`, `50667842709`, `50667842703`); isolated render `50667837797` is pending. Previous superseded preview `50667564158` was cancelled by the newer push. Do not count it as visual validation.
