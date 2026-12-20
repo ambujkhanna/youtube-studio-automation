@@ -164,4 +164,11 @@ class StoryboardRuntimeTests(unittest.TestCase):
    self.assertGreaterEqual(p["x"],pan)
    self.assertLessEqual(p["x"]+p["width"],pan+viewport)
 
+ def test_rag_overview_reveals_shared_index_before_detail_steps(self):
+  opening=[a for a in self.data["actions"] if a["line_id"]=="L02"]
+  revealed={a.get("target") for a in opening if a["type"]=="reveal_object"}
+  self.assertTrue({"source_docs","vector_index","retriever"}.issubset(revealed))
+  self.assertTrue(any(a["type"]=="reveal_connector" and a.get("target")=="c4" for a in opening))
+  self.assertTrue(all(a["cue"]=="retrieves" for a in opening))
+
 if __name__=="__main__": unittest.main()
