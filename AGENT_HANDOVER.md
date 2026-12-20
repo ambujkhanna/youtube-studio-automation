@@ -953,3 +953,15 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Audited every storyboard cue against the compressed script; only L14 `grounding` was missing. Restored in `08e6771`. Exact-head CI and preview are pending.
 
 - Exact RAG script/cue revision `08e6771`: Visual engine #50528470292, Growth #50528470358 and planner #50528470296 all passed. Preview #50528465273 is queued; geometry-only run #50528052193 remains in progress. No updated MP4 yet.
+
+## Latest handoff — 2026-12-21
+
+- Current branch: `feature/visual-storytelling-engine`; PR #35 remains open/draft/unmerged. Latest code/test head: `fe90db04761c2e788dfabe61eb0d5628fd0bc7b7`.
+- Artifact #115 from run #50528465273, artifact ID `17326671898`, source SHA `08e6771707a82195a6f3904c66ffb739fe00541f`. Downloaded and reviewed: 92.417 sec, 1080×1920, 24 fps. 92 one-second samples plus full-resolution crops at 13 key timestamps.
+- Positive: shared vector index stays visible during online retrieval; query embedding/retriever and generation question/context/application/LLM/answer geometry are on-screen. The previous #107 off-screen index/connector defect is resolved.
+- Not accepted: board mostly label/note until ~20 sec; small node labels/details and subtle packet movement; 92.42 sec slightly exceeds target; Like/Subscribe/Share graphics overlap the final spoken CTA.
+- New commits: `38c1eef` shorten dialogue; `d9388ad` add L02 overview objects + index bridge; `59f4dee` enlarge node, label, lane and packet drawing; `fe90db0` test early overview.
+- Exact-head CI for `fe90db0`: visual engine #50667566615, Growth #50667566609, planner #50667566647 all passed.
+- Render #50667564158 is pending. Inspect its exact SHA and artifact. Verify L02 overview starts promptly, index-to-retriever bridge remains clear, labels/details survive phone-scale reduction, packet motion is visible, runtime <=90 sec, and CTA graphics do not cover technical content.
+- Preview workflow is isolated: contents/actions read-only, free Kokoro, `daily.py --dry-run`, artifact-only upload. No publishing or persistent production-state mutation. Do not use daily publishing workflow.
+- Keep PR #35 draft/unmerged, do not rebase/merge main, and do not resume tokenization until RAG passes visual acceptance.
