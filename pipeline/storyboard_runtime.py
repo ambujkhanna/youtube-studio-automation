@@ -115,6 +115,23 @@ def load_for_episode(episode):
     return None
 
 
+
+def board_owns_teaching_area(storyboard, lines):
+    """Whether a persistent/storyboard or case-study explanation owns the board.
+
+    The animated engagement CTA must not cover technical teaching visuals. The
+    normal bumper outro remains responsible for the final channel links card.
+    """
+    if storyboard:
+        return True
+    return any(
+        isinstance(line, dict)
+        and isinstance(line.get("board"), dict)
+        and line["board"].get("type") == "case_study"
+        for line in lines
+    )
+
+
 def connector_anchors(source, target):
     """Return rectangle-edge endpoints for a directed connector (centres plus full sizes)."""
     x0,y0,w0,h0=source; x1,y1,w1,h1=target
