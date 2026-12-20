@@ -171,4 +171,12 @@ class StoryboardRuntimeTests(unittest.TestCase):
   self.assertTrue(any(a["type"]=="reveal_connector" and a.get("target")=="c4" for a in opening))
   self.assertTrue(all(a["cue"]=="retrieves" for a in opening))
 
+ def test_board_explanation_suppresses_animated_cta(self):
+  case_study=[{"board":{"type":"case_study"}}]
+  regular=[{"board":{"type":"steps"}}]
+  self.assertTrue(storyboard_runtime.board_owns_teaching_area(self.data, []))
+  self.assertTrue(storyboard_runtime.board_owns_teaching_area(None, case_study))
+  self.assertFalse(storyboard_runtime.board_owns_teaching_area(None, regular))
+  self.assertFalse(storyboard_runtime.board_owns_teaching_area(None, []))
+
 if __name__=="__main__": unittest.main()
