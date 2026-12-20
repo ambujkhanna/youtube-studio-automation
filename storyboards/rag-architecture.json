@@ -629,6 +629,38 @@
       "order": 7
     },
     {
+      "id": "opening_docs",
+      "line_id": "L02",
+      "cue": "retrieves",
+      "type": "reveal_object",
+      "target": "source_docs",
+      "order": 1
+    },
+    {
+      "id": "opening_index",
+      "line_id": "L02",
+      "cue": "retrieves",
+      "type": "reveal_object",
+      "target": "vector_index",
+      "order": 2
+    },
+    {
+      "id": "opening_retriever",
+      "line_id": "L02",
+      "cue": "retrieves",
+      "type": "reveal_object",
+      "target": "retriever",
+      "order": 3
+    },
+    {
+      "id": "opening_index_bridge",
+      "line_id": "L02",
+      "cue": "retrieves",
+      "type": "reveal_connector",
+      "target": "c4",
+      "order": 4
+    },
+    {
       "id": "note_definition",
       "line_id": "L02",
       "cue": "retrieves",
