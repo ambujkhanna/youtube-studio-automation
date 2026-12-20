@@ -464,6 +464,7 @@ except Exception as _storyboard_error:
     raise RuntimeError("storyboard sidecar could not be loaded/validated: " + str(_storyboard_error))
 
 _STORYBOARD_RENDERED = False
+_BOARD_EXPLANATION_ACTIVE = storyboard_runtime.board_owns_teaching_area(_STORYBOARD, ELINES)
 for k in range(len(scene_starts)):
     i, t0, t1 = scene_window(k)
     sc = ELINES[i]["board"]
@@ -629,7 +630,7 @@ PUNCH = [wt(i, l["punch"]) for i, l in enumerate(ELINES) if l.get("punch")]
 # AInation CTA is reserved for the final spoken CTA/outro. Do not place a
 # mid-roll Subscribe pill over the technical explanation or its board.
 _top1 = K.draw_top
-K.draw_top = lambda c, t: (_top1(c, t), cta.end_card(c, t, T_FOLLOW, K, KIDS_CTA, cy=BY + BH - 110) if T_FOLLOW else None)
+K.draw_top = lambda c, t: (_top1(c, t), cta.end_card(c, t, T_FOLLOW, K, KIDS_CTA, cy=BY + BH - 110) if T_FOLLOW and not _BOARD_EXPLANATION_ACTIVE else None)
 def _speaker_x(t):
     cur = LN[0]
     for ln in LN:
