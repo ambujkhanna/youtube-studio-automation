@@ -217,7 +217,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             elif typ=="send_packet": packets.append((at,target,a.get("payload",{}).get("label","DATA")))
         geom={}
         for oid in visible_o:
-            p=objects[oid]["position"]; optional=objects[oid].get("style")=="optional"; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh-(12 if optional else 22),64 if optional else 88,56 if optional else 88)
+            p=objects[oid]["position"]; optional=objects[oid].get("style")=="optional"; geom[oid]=(bx+((p["x"]+p["width"]/2-camera_x)/viewport_width)*bw,by+(p["y"]+p["height"]/2)*bh-(12 if optional else 22),76 if optional else 104,68 if optional else 104)
         for lane in data["lanes"]:
             p=lane["position"]; x,y,w,h=bx+((p["x"]-camera_x)/viewport_width)*bw,by+p["y"]*bh,p["width"]*bw/viewport_width,p["height"]*bh
             lane_starts=[first_seen_o[oid] for oid,obj in objects.items() if obj.get("lane")==lane["id"] and oid in first_seen_o]
@@ -225,7 +225,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             lane_age=max(0.0,t-min(lane_starts)); lane_progress=reveal_progress(lane_age,.62)
             if lane_progress <= 0: continue
             lane_label=typewriter_text(lane["label"].upper(),lane_age-.12,.5)
-            if lane_label: E.big_text(c,lane_label,x+w/2,y+26,34,"#38516F",w-32,lines=1,min_size=26)
+            if lane_label: E.big_text(c,lane_label,x+w/2,y+30,40,"#38516F",w-32,lines=1,min_size=26)
         if not visible_o:
             E.big_text(c,data.get("opening_label","ONE CONNECTED PIPELINE"),bx+bw/2,by+bh*0.49,36,"#1769C2",bw*.86,lines=1,min_size=28)
         for cid in visible_c:
@@ -254,7 +254,7 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             age=max(0.0,t-first_seen_o.get(oid,t)); alpha=min(1.0,age/.24); scale=(.66 if optional else .84)+(.34 if optional else .16)*alpha
             icon_y=y-(12 if optional else 22); icon_color="#D97706" if optional else ("#1769C2" if oid in active_o else "#238A83")
             # Text-only nodes keep labels readable without clipping them to decorative cards.
-            c.drawCircle(x,icon_y,(29 if optional else 43)*scale,paint("#EAF3F7",alpha))
+            c.drawCircle(x,icon_y,(34 if optional else 52)*scale,paint("#EAF3F7",alpha))
             if obj["kind"]=="document":
                 for off in (-9,0,9):
                     rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-15*scale+off*scale,icon_y-19*scale,25*scale,34*scale),3,3)
@@ -285,13 +285,13 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
                 rr=skia_module.RRect.MakeRectXY(skia_module.Rect.MakeXYWH(x-25*scale,icon_y-18*scale,50*scale,36*scale),7,7)
                 c.drawRRect(rr,paint("#FFFFFF",alpha)); c.drawRRect(rr,paint(icon_color,alpha,3)); c.drawCircle(x,icon_y,7*scale,paint(icon_color,alpha))
             label_text=typewriter_text(labels[oid].upper(),age-.10,.58)
-            if label_text: E.big_text(c,label_text,x,y+(24 if optional else 42),30 if optional else 40,"#D97706" if optional else "#1E2D44",w-14,lines=2,min_size=23 if optional else 29)
+            if label_text: E.big_text(c,label_text,x,y+(28 if optional else 48),34 if optional else 48,"#D97706" if optional else "#1E2D44",w-14,lines=2,min_size=25 if optional else 34)
             if obj.get("detail"):
                 detail_text=typewriter_text(obj["detail"],age-.48,.52)
-                if detail_text: E.big_text(c,detail_text,x,y+(54 if optional else 82),20 if optional else 27,"#5A6B80",w-14,lines=2,min_size=16 if optional else 21)
+                if detail_text: E.big_text(c,detail_text,x,y+(62 if optional else 92),22 if optional else 31,"#5A6B80",w-14,lines=2,min_size=18 if optional else 24)
         if note:
             # Plain-language takeaway, without a surrounding text card.
-            E.big_text(c,note,bx+bw*.5,by+bh*.09,34,"#173B63",bw*.90,lines=2,min_size=26)
+            E.big_text(c,note,bx+bw*.5,by+bh*.09,38,"#173B63",bw*.90,lines=2,min_size=26)
         for at,cid,label in packets:
             if t-at > .9: continue
             con=connectors[cid]
@@ -301,6 +301,6 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             if pos is None: continue
             x,y=pos
             pulse=1.0+0.35*max(0.0,1.0-(t-at)/.9)
-            c.drawCircle(x,y,15*pulse,paint("#F59E0B",.22)); c.drawCircle(x,y,7*pulse,paint("#F59E0B"))
+            c.drawCircle(x,y,25*pulse,paint("#F59E0B",.28)); c.drawCircle(x,y,12*pulse,paint("#F59E0B"))
         c.restore()
     add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
