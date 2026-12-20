@@ -1318,3 +1318,9 @@ Reviewed architecture artifact #107 (run #50369976933) at 1 fps across 117.44 se
 - Audited all RAG storyboard cue phrases after shortening; restored the only missing word, `grounding`, in `08e6771`. Exact-head checks pending.
 
 - Code gate is green on `08e6771` (visual, Growth and planner checks); preview #50528465273 remains queued, with no updated MP4 yet.
+
+## 2026-12-21 — Artifact #115 review and RAG visual iteration
+
+Reviewed completed architecture render #50528465273 / artifact #115 (ID 17326671898), exact source SHA 08e6771. The 92.417-sec portrait MP4 was sampled at 1 fps across its complete duration (92 samples) with full-resolution checks at 13 key timestamps. The shared vector index is visible during online retrieval and the generation view contains the question/context/application/LLM/answer path, fixing the earlier viewport geometry defect. It remains unaccepted because the opening board is mostly empty until ~20 sec, labels/details and packet motion are too subtle at phone size, duration is 2.4 sec above target, and Like/Subscribe/Share overlays overlap the closing spoken CTA.
+
+Follow-up feature-branch commits: 38c1eef concise script; d9388ad early L02 document/index/retriever overview; 59f4dee enlarged node/label/packet visuals; fe90db0 regression test. Visual engine, Growth and planner CI all passed at exact head fe90db0. Fresh artifact run 50667564158 is pending. No merge/publish/production changes; PR #35 remains draft.
