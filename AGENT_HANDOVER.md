@@ -965,3 +965,11 @@ See [docs/AINATION_CURRENT_STATE_AND_REMAINING_PLAN_2026-12-14.md](docs/AINATION
 - Render #50667564158 is pending. Inspect its exact SHA and artifact. Verify L02 overview starts promptly, index-to-retriever bridge remains clear, labels/details survive phone-scale reduction, packet motion is visible, runtime <=90 sec, and CTA graphics do not cover technical content.
 - Preview workflow is isolated: contents/actions read-only, free Kokoro, `daily.py --dry-run`, artifact-only upload. No publishing or persistent production-state mutation. Do not use daily publishing workflow.
 - Keep PR #35 draft/unmerged, do not rebase/merge main, and do not resume tokenization until RAG passes visual acceptance.
+
+## Branch drift refresh — 2026-12-21
+
+Fresh compare: feature branch is 532 commits ahead and 9 behind main (merge base `ef1b32424bbbda066ed9a570f92ed7debf34785c`). All 9 main-only commits are daily/weekly state updates, not renderer changes. State-file reconciliation required before any future integration:
+- `custom/state.json`: preserve feature `s-what-is-rag` and main `s-trend-2026-12-18-which-ai-is-the-smartes`.
+- `episodes/state.json`: main has EP043–EP048 absent from feature; EP041 and EP042 records differ.
+- `long/state.json`: main has L07 and L08 absent from feature.
+PRs #36/#37/#38 are merged into the feature branch. PR #35 remains draft/open. No rebase or merge was attempted.
