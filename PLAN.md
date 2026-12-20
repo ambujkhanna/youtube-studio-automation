@@ -688,3 +688,11 @@ Artifact #115 (run #50528465273, source SHA `08e6771`) confirms the 3.6-unit vie
 Acceptance is still open: the first ~15 seconds of the board are mostly an opening label/note, object labels/details and packet motion are too subtle at phone size, and runtime is 92.42 sec (target 60–90). The final Like/Subscribe/Share graphics overlap the spoken CTA region rather than waiting for the final card.
 
 Follow-up commits: `38c1eef` shortens dialogue; `d9388ad` reveals a compact document/index/retriever overview at L02; `59f4dee` enlarges node/label/packet visuals; `fe90db0` adds an opening-overview regression test. Exact-head Visual engine, Growth and planner CI all passed. Await run `50667564158` and review its artifact before accepting.
+
+## Branch drift refresh — 2026-12-21
+
+Fresh compare: feature branch is 532 commits ahead and 9 behind main (merge base `ef1b32424bbbda066ed9a570f92ed7debf34785c`). All 9 main-only commits are daily/weekly state updates, not renderer changes. State-file reconciliation required before any future integration:
+- `custom/state.json`: preserve feature `s-what-is-rag` and main `s-trend-2026-12-18-which-ai-is-the-smartes`.
+- `episodes/state.json`: main has EP043–EP048 absent from feature; EP041 and EP042 records differ.
+- `long/state.json`: main has L07 and L08 absent from feature.
+PRs #36/#37/#38 are merged into the feature branch. PR #35 remains draft/open. No rebase or merge was attempted.
