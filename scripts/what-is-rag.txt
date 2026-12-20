@@ -6,17 +6,17 @@ TAGS: RAG, Retrieval Augmented Generation, AI Architecture, Embeddings, Vector D
 TITLE_BOARD: 📚 Your data -> 🤖 Grounded AI
 ---
 DAD: What is RAG, and how does it use your data?
-TEEN: RAG retrieves relevant external knowledge and gives it to a language model when answering.
+TEEN: RAG retrieves external knowledge and gives it to a language model.
 DAD: Show me the architecture. Where does data start?
-TEEN: Offline, ingestion loads documents, extracts text, and splits them into meaningful chunks.
+TEEN: Offline, ingestion extracts documents into meaningful chunks.
 DAD: How do we search those chunks?
-TEEN: An embedding model turns each chunk into a vector. Vectors and metadata are stored in a persistent vector database, indexed for retrieval.
+TEEN: An embedding model turns each chunk into a vector. Vectors and metadata enter a persistent vector database, indexed for retrieval.
 DAD: What happens when a user asks?
-TEEN: Online, the query is embedded with the same model. A retriever runs similarity search against the shared index for relevant chunks.
+TEEN: Online, the query is embedded with the same model. A retriever runs similarity search against the shared index.
 DAD: Does every match go to the model?
-TEEN: No. It selects top-K passages, may rerank them, and the application assembles question plus evidence as context.
+TEEN: It selects top-K passages, may rerank, then the application assembles question and evidence as context.
 DAD: Who writes the answer?
-TEEN: The language model generates an answer using that context. The application can return source references for verification.
+TEEN: The language model generates an answer from that context, with source references for verification.
 DAD: So RAG gives the model a technical library?
-TEEN: Exactly. It improves freshness and grounding without retraining, but poor retrieval or sources can still mislead.
+TEEN: It improves freshness and grounding without retraining, but poor sources can still mislead.
 DAD: That's clearer. Follow AInation Studio for more!
