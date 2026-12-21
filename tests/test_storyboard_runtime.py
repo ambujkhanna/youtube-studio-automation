@@ -121,8 +121,9 @@ class StoryboardRuntimeTests(unittest.TestCase):
   self.assertEqual(storyboard_runtime.typewriter_text("RETRIEVER",.3,.6),"RETR")
   self.assertEqual(storyboard_runtime.typewriter_text("RETRIEVER",.6,.6),"RETRIEVER")
  def test_packet_position_expires_after_flight(self):
-  self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.425),(50.0,25.0))
-  self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),0.86))
+  self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),0.6),(50.0,25.0))
+  self.assertEqual(storyboard_runtime.packet_position((0,0),(100,50),1.2),(100.0,50.0))
+  self.assertIsNone(storyboard_runtime.packet_position((0,0),(100,50),1.21))
  def test_episode_number_prefix_is_removed_before_matching_sidecar(self):
   from unittest.mock import patch
   episode={"id":"ep014-s-what-is-rag","slug":"ep014-s-what-is-rag"}
