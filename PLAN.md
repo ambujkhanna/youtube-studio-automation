@@ -719,3 +719,10 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 
 - Artifact #122 showed the correct architecture, but its data-transfer animation was too fleeting/subtle to read in a phone feed. Updated `pipeline/storyboard_runtime.py` in `49ee7c6`: packet flight duration increased from 0.85s to 1.2s, with a larger/brighter packet core and glow. This changes only the authored storyboard packet animation; node/connector topology and narration cues are unchanged.
 - Updated `tests/test_storyboard_runtime.py` in `3e44943` to cover the 1.2s midpoint/end and expiration boundary. **This new code has not yet run CI or produced a new MP4.** Triggered validation is expected from the feature-branch push; inspect exact-head visual-engine checks before requesting another render. If green, render using the isolated artifact-only workflow and verify packet motion at sub-second intervals, not only one-second stills.
+
+
+## Packet-motion validation update — 2026-12-22
+
+- The packet-duration change and its boundary regression test were validated by exact-code PR checks on code commit `3e449436fd7ed326f469c965ee80fefe00924519`: visual-engine run [#50883357675](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883357675) passed; planner run [#50883357767](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883357767) passed; Growth run [#50883358070](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883358070) passed. The visual-engine job includes storyboard runtime tests and architecture contract checks.
+- Isolated preview run [#50883338160](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883338160) (run 123) is still in progress; preview #50883349668 (run 124) is pending behind it. No artifact from the packet-motion change is available yet. Do not claim the longer packet is visually proven until run 123's artifact is inspected.
+- Latest documentation-only head is `de0d426206802cb2b3c574c6bc075e5a3c068ad9`; no new publishing or production-state operations were performed.
