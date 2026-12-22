@@ -163,6 +163,15 @@ def packet_position(source, target, elapsed, duration=1.2):
     return (source[0]+(target[0]-source[0])*u,source[1]+(target[1]-source[1])*u)
 
 
+def packet_trail(source, target, elapsed, duration=1.6, trail=.24):
+    """Return a visible moving packet head and its short trailing segment."""
+    head = packet_position(source, target, elapsed, duration)
+    if head is None:
+        return None
+    tail = packet_position(source, target, max(0.0, elapsed - trail), duration)
+    return tail, head
+
+
 def stage_connector_anchors(source,target,width,height):
     """Arrow endpoints on the card edges for the staged 2-column storyboard layout."""
     x0,y0=source; x1,y1=target; dx=x1-x0; dy=y1-y0
@@ -310,14 +319,19 @@ def build(E,data,lines,t0,t1,word_time,add_element,bx,by,bw,bh,skia_module):
             # Plain-language takeaway, without a surrounding text card.
             E.big_text(c,note,bx+bw*.5,by+bh*.09,38,"#173B63",bw*.90,lines=2,min_size=26)
         for at,cid,label in packets:
-            if t-at > 1.25: continue
+            if t-at > 1.65: continue
             con=connectors[cid]
             if cid not in visible_c or con["from"] not in geom or con["to"] not in geom: continue
             a,b=connector_anchors(geom[con["from"]],geom[con["to"]])
-            pos=packet_position(a,b,t-at,1.2)
-            if pos is None: continue
-            x,y=pos
-            pulse=1.0+0.28*max(0.0,1.0-(t-at)/1.2)
-            c.drawCircle(x,y,34*pulse,paint("#F59E0B",.32)); c.drawCircle(x,y,16*pulse,paint("#F59E0B"))
+            trail=packet_trail(a,b,t-at,1.6,.24)
+            if trail is None: continue
+            (tx,ty),(x,y)=trail
+            pulse=1.0+0.22*max(0.0,1.0-(t-at)/1.6)
+            # A short luminous tail makes direction and movement legible on a phone.
+            c.drawLine(tx,ty,x,y,paint("#F59E0B",.38,24))
+            c.drawLine(tx,ty,x,y,paint("#FFF0BD",.92,8))
+            c.drawCircle(x,y,42*pulse,paint("#F59E0B",.28))
+            c.drawCircle(x,y,22*pulse,paint("#F59E0B"))
+            c.drawCircle(x,y,8*pulse,paint("#FFF8E8"))
         c.restore()
     add_element(t0,t1,draw,None,(bx+bw/2,by+bh/2))
