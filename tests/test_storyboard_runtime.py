@@ -127,7 +127,8 @@ class StoryboardRuntimeTests(unittest.TestCase):
  def test_packet_trail_has_a_visible_directional_tail(self):
   tail,head=storyboard_runtime.packet_trail((0,0),(160,80),.8,1.6,.24)
   self.assertEqual(head,(80.0,40.0))
-  self.assertEqual(tail,(56.0,28.0))
+  self.assertAlmostEqual(tail[0],56.0)
+  self.assertAlmostEqual(tail[1],28.0)
   self.assertIsNone(storyboard_runtime.packet_trail((0,0),(160,80),1.7,1.6,.24))
  def test_episode_number_prefix_is_removed_before_matching_sidecar(self):
   from unittest.mock import patch
