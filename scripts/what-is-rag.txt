@@ -1,0 +1,22 @@
+TITLE: What Is RAG? How AI Uses Your Data 🤖
+COVER: HOW RAG WORKS
+HASHTAGS: #RAG #GenerativeAI #AIArchitecture #LLM #AInationstudio
+DESCRIPTION: An animated RAG architecture walkthrough: offline document indexing, persistent vectors, online retrieval, application context assembly and grounded LLM answers.
+TAGS: RAG, Retrieval Augmented Generation, AI Architecture, Embeddings, Vector Database, Semantic Search, LLM, Generative AI
+TITLE_BOARD: 📚 Your data -> 🤖 Grounded AI
+---
+DAD: What is RAG, and how does it use your data?
+TEEN: RAG retrieves external knowledge and gives it to a language model.
+DAD: Show me the architecture. Where does data start?
+TEEN: Offline, ingestion extracts documents into meaningful chunks.
+DAD: How do we search those chunks?
+TEEN: An embedding model turns each chunk into a vector. Vectors and metadata enter a persistent vector database, indexed for retrieval.
+DAD: What happens when a user asks?
+TEEN: Online, the query is embedded with the same model. A retriever runs similarity search against the shared index.
+DAD: Does every match go to the model?
+TEEN: It selects top-K passages, may rerank, then the application assembles question and evidence as context.
+DAD: Who writes the answer?
+TEEN: The language model generates an answer from that context, with source references for verification.
+DAD: So RAG gives the model a technical library?
+TEEN: It improves freshness and grounding without retraining, but poor sources can still mislead.
+DAD: That's clearer. Follow AInation Studio for more!

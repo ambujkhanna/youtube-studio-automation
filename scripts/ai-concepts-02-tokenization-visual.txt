@@ -1,0 +1,18 @@
+TITLE: How AI Turns a Word Into Tokens
+COVER: ONE WORD → TWO TOKENS
+HASHTAGS: #AI #Tokenization #LLM #AIEducation
+DESCRIPTION: See how a language model can split a word into smaller text tokens and represent them as numerical IDs.
+TAGS: AI tokens, tokenization, subword tokens, language models, LLM
+TITLE_BOARD: playing → play + ing
+---
+DAD: Does an AI model always process a whole word as one piece?
+TEEN: No. A tokenizer can split text into smaller pieces called tokens.
+DAD: Can you show me a simple example?
+TEEN: The word "playing" can be split into "play" and "ing".
+DAD: So the model receives those two pieces?
+TEEN: Yes. Each token is represented by a numerical ID that the model processes.
+DAD: Are those IDs the same for every tokenizer?
+TEEN: No. The IDs depend on the tokenizer vocabulary and are not universal.
+DAD: And the model reads them as a sequence?
+TEEN: Exactly. The order of the token sequence matters.
+TEEN: Subscribe to AI Nation Studio, and share this with a friend!

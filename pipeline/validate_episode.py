@@ -2,14 +2,24 @@
 
     python pipeline/validate_episode.py episodes/*/episode.json
 """
-import json, os, sys
+import json, os, sys, unicodedata
 
 TYPES = {"chat", "permission", "title", "big", "steps", "compare", "checklist", "summary", "poem", "gallery", "body", "cycle", "journey", "orbit",
-         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
+         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "architecture", "case_study", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
 CAST = {"DAD", "TEEN"}
 LEGACY_ICONS = {"chat", "robot", "check", "sun", "train", "doc", "lock", "target", "search", "calendar", "mail", "suitcase",
                 "warn", "x", "user", "bulb", "shield", "coin", "eye", "book", "globe", "brain", "phone"}
-LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4, "tokens": 6}
+LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "gallery": 6, "cycle": 6, "journey": 5, "orbit": 4, "tokens": 6, "architecture": 5}
+
+
+def cue_word(value):
+    """Normalize punctuation edges so cue matching accepts smart quotes."""
+    word = str(value).casefold()
+    while word and unicodedata.category(word[0]).startswith("P"):
+        word = word[1:]
+    while word and unicodedata.category(word[-1]).startswith("P"):
+        word = word[:-1]
+    return word
 
 
 def cues(sc):
@@ -85,7 +95,7 @@ def check(path):
         if _re.search(r"\[(?!laugh\]|chuckle\]|gasp\]|sigh\]|cough\])[^\]]*\]", l.get("text", "")):
             errs.append(f"line {i}: unknown [tag] (use [laugh], [chuckle], [gasp], [sigh] or [cough])")
         l = dict(l, text=_re.sub(r"\s{2,}", " ", _re.sub(r"\[[a-z_ ]+\]", "", l.get("text", ""))).strip())
-        words = [w.lower().strip(".,!?'\"…;:") for w in l["text"].split()]
+        words = [cue_word(w) for w in l["text"].split()]
         sc = l.get("board")
         if sc:
             if sc.get("type") not in TYPES: errs.append(f"line {i}: unknown board type {sc.get('type')}")
@@ -94,6 +104,11 @@ def check(path):
                 if sc.get("type") == key:
                     for fld in ("items", "rows", "lines"):
                         if len(sc.get(fld, [])) > n: errs.append(f"line {i}: {key} has more than {n} {fld}")
+            if sc.get("type") == "architecture":
+                items = sc.get("items", [])
+                if not 2 <= len(items) <= 5: errs.append(f"line {i}: architecture needs 2-5 nodes")
+                for node in items:
+                    if not node.get("label"): errs.append(f"line {i}: architecture node is missing label")
             if sc.get("type") == "body":
                 for part in sc.get("show", []) + [lb.get("at") for lb in sc.get("labels", [])]:
                     if part not in BODY_PARTS: errs.append(f"line {i}: body part '{part}' unknown (use {sorted(BODY_PARTS)})")
@@ -101,7 +116,7 @@ def check(path):
             for ic in icons(sc):
                 if bad_icon(ic): errs.append(f"line {i}: icon '{ic}' is not an emoji or known icon")
         for c in (cues(sc) if sc else []) + ([l["punch"]] if l.get("punch") else []):
-            if not any(w.startswith(c.lower()) for w in words): errs.append(f"line {i}: cue '{c}' not in text")
+            if not any(w.startswith(cue_word(c)) for w in words): errs.append("line {}: cue '{}' not in text".format(i, c))
     last = ep["lines"][-1]["text"].lower()
     if "follow" not in last and "subscribe" not in last: errs.append("last line has no Subscribe/Follow call-to-action")
     lc = ep.get("loop_card")
