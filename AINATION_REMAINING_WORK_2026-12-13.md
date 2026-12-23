@@ -1,3 +1,13 @@
+## Evidence-led RAG pilot — execution update (2026-12-23)
+
+- Reconfirmed the owner direction recorded below: use the evidence-led case study, not the architecture diagram. The seven stages are source document, viewer question, search, selected evidence, question+passage context, cited answer, and retrieval-miss caveat.
+- Corrected `.github/workflows/aination-render-preview.yml` so manual dispatch and fallback both default to `scripts/what-is-rag-evidence.txt`. The workflow's read-only permissions, free Kokoro, `daily.py --dry-run`, and private artifact-only upload were retained.
+- Architecture render #127 is superseded and is not acceptance evidence. The first render under the corrected default is [#128](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227), currently running; its artifact must be reviewed before acceptance.
+- PR-head CI after the workflow/docs correction passed: Growth #51253132591, Visual engine #51253132458, planner #51253132473.
+- PR #35 remains draft/open/unmerged. No production-state change, public post, merge, or rebase. Tokenization remains deferred.
+
+---
+
 ## Latest implementation status — 2026-12-15
 
 **Implementation:** [bb44486](https://github.com/ambujkhanna/youtube-studio-automation/commit/bb44486cbb45f6bb5d3c6c4b55fb79145ec2621b).
