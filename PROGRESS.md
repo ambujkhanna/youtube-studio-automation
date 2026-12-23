@@ -1,3 +1,15 @@
+## Direction correction and next RAG validation — 2026-12-23
+
+- The repository's owner-direction record in `AINATION_REMAINING_WORK_2026-12-13.md` is authoritative for this pilot: **use an evidence-led case study, not an architecture diagram**. The required sequence is source document → viewer question → search query → selected passage → model context → cited answer → retrieval-failure caveat. This supersedes the architecture-first follow-ups below for the RAG pilot.
+- Run [#51147717981](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51147717981) completed successfully and produced artifact `aination-preview-127` (artifact ID `17587340566`), but it rendered `scripts/what-is-rag.txt` with the architecture sidecar. It is therefore **not the current pilot acceptance artifact**. It has not been visually reviewed in this session.
+- Exact PR-head checks for `f1df08159dfae3e503bab4af388560654f34fc4b` passed: Visual explanation engine #51147807605, automatic visual planner #51147807529, Growth engine #51147807403.
+- The evidence-led script `scripts/what-is-rag-evidence.txt` already defines seven illustrative, cue-driven screens. Existing case-study renderer draws concrete visuals (policy document, person/question bubble, moving query into index, highlighted retrieved passage, question+passage converging into LLM, cited answer, retrieval-miss warning). The context footer suppression and illustration-upshift fixes are present in the renderer.
+- Corrected the isolated preview workflow default to `scripts/what-is-rag-evidence.txt` (including the manual-dispatch default and fallback). The workflow remains read-only, uses free Kokoro, runs `daily.py --dry-run`, and uploads only a short-lived private review artifact; no public publishing or production-state commit.
+- **Acceptance remains OPEN.** The downloaded architecture artifact #127 is superseded and not acceptance evidence. The new evidence-case-study render must be inspected at phone size before any visual pass is claimed. If visual inspection is unavailable, document that limitation and do not claim acceptance.
+- PR #35 remains open/draft/unmerged. Feature branch remains `feature/visual-storytelling-engine`; do not rebase, merge, publish, or touch production state. Keep tokenization deferred until this evidence-led RAG pilot is reviewed and owner-approved.
+
+---
+
 ## RAG architecture preview #124 review and packet-motion follow-up — 2026-12-23
 
 - Downloaded and reviewed artifact `aination-preview-124` from [run #50883349668](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883349668), source `3e449436fd7ed326f469c965ee80fefe00924519`. MP4 is 1080x1920, 24 fps, 82.837 seconds with audio. Inspected 83 one-second samples across the full timeline and full-resolution board crops at 20, 42, 55 and 64 seconds.
