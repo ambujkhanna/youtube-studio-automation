@@ -22,7 +22,7 @@ on:
       script:
         description: "Repository script path (scripts/*.txt only)"
         required: true
-        default: "scripts/what-is-rag.txt"
+        default: "scripts/what-is-rag-evidence.txt"
         type: string
 
 permissions:
@@ -44,7 +44,7 @@ jobs:
       - name: Validate preview script path
         id: script
         env:
-          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag.txt' }}
+          SCRIPT_INPUT: ${{ inputs.script || 'scripts/what-is-rag-evidence.txt' }}
         run: |
           set -euo pipefail
           case "$SCRIPT_INPUT" in
