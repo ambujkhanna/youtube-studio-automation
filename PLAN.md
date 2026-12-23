@@ -752,3 +752,10 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - The packet-duration change and its boundary regression test were validated by exact-code PR checks on code commit `3e449436fd7ed326f469c965ee80fefe00924519`: visual-engine run [#50883357675](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883357675) passed; planner run [#50883357767](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883357767) passed; Growth run [#50883358070](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883358070) passed. The visual-engine job includes storyboard runtime tests and architecture contract checks.
 - Isolated preview run [#50883338160](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/50883338160) (run 123) is still in progress; preview #50883349668 (run 124) is pending behind it. No artifact from the packet-motion change is available yet. Do not claim the longer packet is visually proven until run 123's artifact is inspected.
 - Latest documentation-only head is `de0d426206802cb2b3c574c6bc075e5a3c068ad9`; no new publishing or production-state operations were performed.
+
+
+## Current gate — evidence-led RAG preview (2026-12-24)
+
+- Evidence-led preview run #51253123227 completed and artifact `aination-preview-128` (ID `17629776072`) is available; the artifact was downloaded. The next gate is systematic MP4 visual QA, not another speculative renderer rewrite.
+- Acceptance review must verify all seven case-study stages, dialogue cue alignment, phone readability, captions/footers, Dad–Teen continuity and pacing. Do not treat render/QC success as visual acceptance.
+- Keep PR #35 draft/unmerged and tokenization deferred. Branch drift is 579 ahead / 11 behind main; preserve state files and do not rebase automatically.
