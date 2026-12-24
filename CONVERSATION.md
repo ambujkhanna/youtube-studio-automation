@@ -1382,3 +1382,11 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 ## 2026-12-24 — evidence-led preview completed
 
 The isolated preview workflow produced artifact `aination-preview-128` from the evidence-led RAG case-study default (run [#51253123227](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227)). Artifact ID `17629776072` was downloaded; it expires 2026-12-30. Systematic MP4 inspection remains the acceptance gate. The PR stays draft and no production publishing or main-branch integration was performed.
+
+
+## 2026-12-25 — repository and dependency refresh
+
+- Rechecked current PR metadata: #35 remains open and draft, but GitHub reports it is not mergeable; head SHA is `fb3157290369a4efc18eccdf6161e1212f0f1f10`. No merge or base retarget was attempted.
+- PRs #36, #37 and #38 are already merged into `feature/visual-storytelling-engine`; the storyboard runtime from #38 is integrated in that branch.
+- Live branch comparison is now 584 commits ahead / 232 behind `main` (diverged), replacing the earlier 579/11 snapshot. This is a significant integration blocker; preserve and reconcile state history only with explicit owner review.
+- Evidence-led preview #128 is downloaded (artifact ID `17629776072`, expires 2026-12-30). Render job and private artifact upload succeeded. Full MP4 visual review remains outstanding, so no visual acceptance is claimed.
