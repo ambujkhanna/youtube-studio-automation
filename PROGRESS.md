@@ -1271,3 +1271,13 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Corrected preview run [#51253123227](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227) completed successfully on 2026-12-23 from workflow/script commit `4f609e340ad663e6a92a59647d570b28ab74081b`. Render and QC completed; private artifact `aination-preview-128` (artifact ID `17629776072`, 33.36 MB) was created and downloaded. Artifact expires 2026-12-30.
 - This is the first available render of the evidence-led default (`scripts/what-is-rag-evidence.txt`), not the superseded architecture render. MP4 frame/phone-size inspection is still outstanding; successful render/QC is not visual acceptance.
 - Latest feature head before this documentation update: `6cb0056e3c2526f373812f5eb4c0ad7b8c317c50`; PR #35 remains open/draft. Current compare is 579 commits ahead / 11 behind `main`; drift is not reconciled because `main` continues receiving daily state commits. No rebase/merge/publish was performed.
+
+
+## Repository refresh — 2026-12-25
+
+- Verified evidence-led preview #128 is successful; artifact `aination-preview-128` (ID `17629776072`, 33.36 MB) is downloaded and expires 2026-12-30. No MP4 visual acceptance was completed in this run.
+- PR #35 is open/draft/unmerged, head `fb3157290369a4efc18eccdf6161e1212f0f1f10`, and GitHub reports `mergeable=false`.
+- PRs #36, #37 and #38 are already merged into the feature branch. #38 is not an outstanding draft.
+- Live compare: `feature/visual-storytelling-engine` is 584 ahead / 232 behind `main`, diverged. This replaces the stale 579/11 count. No rebase, merge, force-push, or state-file reconciliation was attempted.
+- Preview workflow #128 job steps all completed successfully: script-path validation, Python/dependencies, free Kokoro setup, `daily.py --dry-run`, private artifact upload. Workflow YAML has read-only contents/actions permissions and no publishing or persistent-state commit step.
+- Blocker: the artifact still needs systematic frame/timeline and phone-size inspection. Do not call the render accepted or expand tokenization.
