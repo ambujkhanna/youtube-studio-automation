@@ -67,12 +67,12 @@ ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {
        "Style: Hook,M PLUS U Bold,72,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,90,90,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, centred under the board on the left
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,M PLUS U SemiBold,70,").replace(",1,5,2,2,60,60,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
+    ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,M PLUS U SemiBold,64,").replace(",1,5,2,2,90,90,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
 HL = {"DAD": "&H00FFC04F&", "TEEN": "&H0000D6FF&"}  # BGR: yellow-ish / orange
 import theme as _TH
 if _TH.HL:  # studio looks: blue highlights; hook text white with a blue outline
     HL = _TH.HL
-    ass = [l.replace("Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
+    ass = [l.replace("Style: Hook,M PLUS U Bold,72,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
 for ln in T["lines"]:
     words = []
     for w in ln["words"]:
@@ -119,7 +119,7 @@ if _hk:
     _fs = 72 if len(_hk) <= 34 else 62
     ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
 if os.environ.get("DOODLE") == "1":
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,Patrick Hand,96,") for l in ass]
+    ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,Patrick Hand,88,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
 
 # ---------------------------------------------------------------- encode
