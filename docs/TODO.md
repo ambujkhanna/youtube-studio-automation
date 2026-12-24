@@ -183,3 +183,12 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## 2026-12-24T17:57:04+05:30 — AInation native preview renderer-ref correction
+
+- Investigated failed isolated preview run 51556666715. Its renderer/content SHA was `a9edce819e8ef6a350349ac317d91eea6b14b1fd`; `pipeline/finish.py` at that stale revision had the `caption_layout` import escaped into the preceding comment, causing `NameError: caption_chunks is not defined`. No MP4 artifacts were produced.
+- Compared renderer refs: `content/aination-40-technical-episodes` is 14 commits behind current `main`. The current `main` version already has the import on its own executable line; no production-code fix is required on `main`.
+- Created `test/aination-caption-import-regression` to add an AST regression test proving that `finish.py` imports both `ass_safe_word` and `caption_chunks` as executable code. The visual-engine test workflow is configured to run on this test-file change.
+- For future isolated previews, use `content_ref=main` and `renderer_ref=main` unless a deliberate historical renderer comparison is required. This avoids the stale renderer revision.
+- No publishing, upload, production settings, main-branch source changes or merge. A fresh isolated preview still needs owner dispatch; the connected GitHub integration does not expose workflow dispatch.
