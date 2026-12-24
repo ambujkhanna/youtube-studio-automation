@@ -428,3 +428,12 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Preview run `51556399128` is pending; no job or MP4 artifact has been returned yet. The preview should render the corrected branch's renderer and EP089 content from the same ref.
 - PR #42 is open/draft and GitHub reports mergeable. Its description has been updated with current CI results.
 - Merge remains blocked only by the required actual MP4 review. If the preview remains pending, inspect its queue state in Actions and manually dispatch the isolated preview with episode `ep089`, content_ref and renderer_ref both `content/aination-40-technical-episodes`. No publish/upload step is part of that workflow.
+
+
+## Preview queue addendum — 2026-12-24T15:04:32+05:30
+
+- Native preview runs were being cancelled while queued because every PR `synchronize` event entered the same concurrency group. Changed the workflow trigger types to `opened`, `reopened`, and `labeled` so routine commits no longer cancel the requested render.
+- Added the existing `enhancement` label to PR #42 to request a single controlled preview.
+- Current run: [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715), renderer/content revision `a9edce819e8ef6a350349ac317d91eea6b14b1fd`; status is pending, no jobs or artifact yet.
+- Older queued previews were cancelled by concurrency and are not acceptance evidence.
+- Keep PR #42 draft and do not merge until run #51556666715 starts, completes, and the EP089 MP4 is visually reviewed.
