@@ -25,6 +25,20 @@ class CaptionLayoutTests(unittest.TestCase):
         self.assertEqual([w[0] for group in groups for w in group], [w[0] for w in words])
         self.assertTrue(all(sum(min(text_units(w[0]), 18.0) for w in group) + max(0, len(group)-1)*0.65 <= 19.3 for group in groups))
 
+    def test_finish_imports_caption_helpers_as_executable_code(self):
+        import ast
+        finish_path = os.path.join(os.path.dirname(__file__), "..", "pipeline", "finish.py")
+        with open(finish_path, encoding="utf-8") as source_file:
+            tree = ast.parse(source_file.read(), filename=finish_path)
+        imported = {
+            alias.name
+            for node in ast.walk(tree)
+            if isinstance(node, ast.ImportFrom) and node.module == "caption_layout"
+            for alias in node.names
+        }
+        self.assertIn("ass_safe_word", imported)
+        self.assertIn("caption_chunks", imported)
+
 
 if __name__ == "__main__":
     unittest.main()
