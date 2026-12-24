@@ -1,6 +1,6 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-12-24T14:34:00+05:30
+**Last updated:** 2026-12-24T14:36:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
 **Default branch:** main
 **Visibility:** Private
@@ -370,7 +370,7 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 **Verified run:** [#51545843584](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51545843584), artifact `daily-short-147` / ID `17752928063`. Logs explicitly confirm dry-run action, EP089 selection, render/QC passed, and no YouTube/social upload. MP4: 1080x1920, 24fps, 88.405s. Actual renderer: Python `episode_engine.py` + `finish.py`, not Remotion. Run source commit: `9647451a494e89eb9e0efd43e548ef52ec517953`; state-save commit moved branch head to `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`.
 
 **Visual QA blockers (do not approve):**
-1. Burned-in caption overflow around 50–53s: long hyphenated compiler term extends beyond the horizontal safe area. Root cause: `pipeline/finish.py` groups captions by three words without measuring text width or wrapping (lines 83–102; ASS WrapStyle 2). Implement pixel-width-aware grouping, safe margins, max two lines, font-size fallback, and tests with long words/hyphenated technical vocabulary.
+1. Burned-in caption overflow around 8–11s and 47–49s: long hyphenated compiler term extends beyond the horizontal safe area. Root cause: `pipeline/finish.py` groups captions by three words without measuring text width or wrapping (lines 83–102; ASS WrapStyle 2). Implement pixel-width-aware grouping, safe margins, max two lines, font-size fallback, and tests with long words/hyphenated technical vocabulary.
 2. Weak topic matching and sparse visuals: only four board scenes are authored in EP089, and the renderer holds a board until the next board scene. Compare board remains through multiple later topics. Abacus icon for precondition is not a good conceptual match; no concrete code/contracts, proof tree, source-to-MIR/backend pipeline, decompressor, ray tracer or specification-failure visual. Add separate topic-specific scenes and meaningful object/data motion for each narration beat.
 3. Phone readability/composition: technical board labels are too small relative to the hosts; compare board has excessive unused space. Enlarge and prioritize diagrams, use short labels and code snippets, and make the board occupy more visual attention during technical narration.
 4. Word timing: workflow logs report weighted-fallback word timing for three long narration lines; validate caption synchronization after caption reflow.
