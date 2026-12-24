@@ -707,3 +707,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Its EP089 job is still inside the render/QC step; it is not the corrected renderer and cannot be used for approval.
 - Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind it. Once the older run releases the group, the corrected run should start. No further branch sync should trigger a replacement preview because the workflow now uses opened/reopened/labeled events only.
 - No merge until the corrected preview completes and the EP089 artifact is inspected.
+
+
+## 2026-12-24T17:52:17+05:30 — Phase 1 Task 1.1 baseline branch synchronization
+
+- Refreshed the baseline-only contribution against the latest `main` after one main-branch commit landed.
+- Kept the change limited to the five-episode selection, evidence inventory and timestamped progress/conversation records.
+- Matching MP4 artifacts, immutable workflow references and frame captures for EP004, EP035, EP049, EP069 and EP089 remain outstanding. Task 1.1 is not complete.
+- No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
