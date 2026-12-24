@@ -713,7 +713,7 @@
       "video_id": "Ft8GSk9NANI",
       "url": "https://www.youtube.com/shorts/Ft8GSk9NANI",
       "uploaded_at": "2026-12-12T08:21:32+05:30",
-      "thumbnail_checked": "2026-12-13T07:04+05:30 set"
+      "thumbnail_checked": "2026-12-14T07:00+05:30 set"
     },
     "ep043": {
       "voices": "chatterbox",
@@ -732,19 +732,108 @@
       "status": "uploaded",
       "video_id": "nq91Zuhe0So",
       "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
-      "uploaded_at": "2026-12-13T07:03:54+05:30"
+      "uploaded_at": "2026-12-13T07:03:54+05:30",
+      "thumbnail_checked": "2026-12-15T12:39+05:30 set"
     },
-    "ep089": {
+    "ep044": {
       "voices": "chatterbox",
       "selfcheck": {
-        "heard": 0.971,
+        "heard": 1.0,
         "ok": true
       },
-      "title": "Rattle by Anthropic: Can a Programming Language Prove Its Own Code?",
-      "rendered_at": "2026-12-24T14:21:15+05:30",
-      "duration_s": 88.41,
-      "status": "rendered",
-      "note": "dry run"
+      "title": "Using AI for Your Job Search (the Right Way)",
+      "rendered_at": "2026-12-14T06:57:28+05:30",
+      "duration_s": 62.21,
+      "publish_at_ist": "2026-12-14T17:05+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2948584428843560), cover set",
+      "instagram": "posted (reel 18124061501060311) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "6yrG7NSW10A",
+      "url": "https://www.youtube.com/shorts/6yrG7NSW10A",
+      "uploaded_at": "2026-12-14T06:59:29+05:30",
+      "thumbnail_checked": "2026-12-16T10:16+05:30 set"
+    },
+    "ep045": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "How Face Unlock Works",
+      "rendered_at": "2026-12-15T12:37:17+05:30",
+      "duration_s": 60.91,
+      "publish_at_ist": "2026-12-15T19:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 995038003363486), cover set",
+      "instagram": "posted (reel 17935054653429990) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "eJzUxFjoTC0",
+      "url": "https://www.youtube.com/shorts/eJzUxFjoTC0",
+      "uploaded_at": "2026-12-15T12:39:04+05:30",
+      "thumbnail_checked": "2026-12-17T01:20+05:30 set"
+    },
+    "ep046": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Plan a Trip With AI (and Avoid Mistakes)",
+      "rendered_at": "2026-12-16T10:13:17+05:30",
+      "duration_s": 60.07,
+      "publish_at_ist": "2026-12-16T17:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1148868944433128), cover set",
+      "instagram": "posted (reel 18126335416985999) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "nxSIHUBOdi4",
+      "url": "https://www.youtube.com/shorts/nxSIHUBOdi4",
+      "uploaded_at": "2026-12-16T10:15:06+05:30",
+      "thumbnail_checked": "2026-12-17T21:37+05:30 set"
+    },
+    "ep047": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.987,
+        "ok": true
+      },
+      "title": "5 AI Words Everyone Should Know",
+      "rendered_at": "2026-12-17T01:18:05+05:30",
+      "duration_s": 62.87,
+      "publish_at_ist": "2026-12-17T19:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2220000902201648), cover set",
+      "instagram": "posted (reel 17879492739593887) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "n48pEa3Aiew",
+      "url": "https://www.youtube.com/shorts/n48pEa3Aiew",
+      "uploaded_at": "2026-12-17T01:20:05+05:30",
+      "thumbnail_checked": "2026-12-18T19:01+05:30 set"
+    },
+    "ep048": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Helps People With Disabilities",
+      "rendered_at": "2026-12-17T21:34:35+05:30",
+      "duration_s": 54.93,
+      "publish_at_ist": "2026-12-18T19:50+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1907701453994233), cover set",
+      "instagram": "posted (reel 18176899063483044) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "M0kruwBbWrE",
+      "url": "https://www.youtube.com/shorts/M0kruwBbWrE",
+      "uploaded_at": "2026-12-17T21:36:19+05:30",
+      "thumbnail_checked": "2026-12-18T19:00+05:30 set"
     }
   }
 }
