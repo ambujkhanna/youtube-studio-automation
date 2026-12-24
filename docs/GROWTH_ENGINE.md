@@ -41,6 +41,11 @@ python pipeline/growth.py --csv out/analytics/<report>.csv --channel-key CHANNEL
 - Dated validation notes are kept in `docs/GROWTH_ENGINE_LOG.md`; status changes go to the channel handoff's change log.
 
 
+## Shared channel growth roadmap and audit (2026-11-25)
+
+See [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) for channel-specific priorities and [`docs/GROWTH_AUDIT_2026-11-25.md`](GROWTH_AUDIT_2026-11-25.md) for the latest shared analytics baseline, playlist inventory preview and API metric-gap audit.
+
+The growth brief remains advisory. Topic-fit filtering and review-only playlist planning do not modify episode queues, live playlists, metadata or publishing. The shared feature branch now includes the analytics collectors, refined planner taxonomy and regression coverage. The 2026-12-13 conflict-resolution follow-up fixed a planner override and a malformed workflow step. The repaired code passed GitHub Actions run 49070833047; its review-only playlist artifact was inspected and the Microsoft Rewards false positive is no longer assigned to an AI topic. Owner render-only workflow validation remains pending.
 ## Editorial topic gate and playlist model (2026-11-25)
 
 Search/radar output is a discovery input only. Before a topic enters a recommendation or episode backlog, it must clearly fit one of AInation's six AI pillars and suit the practical Dad–Teen explainer format. Reject unrelated finance/market stories (such as gold-price movements), general news, gossip and off-pillar trends; do not force an AI angle onto an unrelated topic. Search volume never overrides channel fit.
