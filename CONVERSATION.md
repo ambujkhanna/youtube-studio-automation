@@ -968,3 +968,11 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
 - If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
 - PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.
+
+
+## 2026-12-24T17:52:17+05:30 — Phase 1 Task 1.1 baseline branch synchronization
+
+- Refreshed the baseline-only contribution against the latest `main` after one main-branch commit landed.
+- Kept the change limited to the five-episode selection, evidence inventory and timestamped progress/conversation records.
+- Matching MP4 artifacts, immutable workflow references and frame captures for EP004, EP035, EP049, EP069 and EP089 remain outstanding. Task 1.1 is not complete.
+- No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
