@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: 2026-12-24 15:03 IST (09:33 UTC); authoritative current state is in PROGRESS.md and this dated log
+## ▶ CURRENT STATE: 2026-12-24 15:04 IST (09:34 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -949,3 +949,13 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - PR #42 is open/draft and GitHub reports it mergeable. The PR body now documents exact-head CI and the pending visual gate.
 - Updated `PROGRESS.md` and `AGENT_HANDOVER.md` with timestamp `2026-12-24T15:03:12+05:30`.
 - No merge, upload or public publishing yet. Do not merge until the actual EP089 MP4 has been reviewed for text overflow, scene relevance, overlap, phone-size readability and narration synchronization.
+
+
+## 2026-12-24T15:04:32+05:30 — preview queue cancellation mitigated
+
+- Observed that native preview runs were repeatedly cancelled while pending because every PR synchronize event used the same concurrency group.
+- Changed preview workflow PR trigger types from `opened, synchronize, reopened` to `opened, reopened, labeled`, so ordinary follow-up commits no longer queue another render and cancel the pending one.
+- Added existing `enhancement` label to PR #42 to request one controlled run.
+- Latest preview run [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending, no jobs or artifact yet. Older cancelled preview attempts are not acceptance evidence.
+- Code CI remains green on exact renderer head `7cf98e7d`; latest workflow-only commit is `a9edce81`. Queue-state file remains identical to current main.
+- PR #42 is still draft and not merged. Wait for run #51556666715, inspect the resulting MP4, and only then merge. No upload/publishing has occurred.
