@@ -846,3 +846,14 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+
+## 2026-12-24 — EP089 Anthropic Rattle added to native episode queue
+- User asked for the Rattle episode to be pushed into the correct repository/folder and emphasized that the content must be well explained and high quality.
+- Verified the production repository is `ambujkhanna/youtube-studio-automation`; native queue format is `episodes/<id>-<slug>/episode.json`. Existing PR #42 content branch contains EP049–EP088, so assigned the next sequential ID EP089 without changing `episodes/state.json`.
+- Added `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json` (12 Dad–Teen lines; 202 spoken words; 4 supported boards). Explanation covers `requires` and `ensures`, AnTT proof checking, MIR, verified backends, trusted front end, model-assisted proofs, examples, and production/security caveats.
+- Added `docs/CONTENT_EP089_ANTHROPIC_RATTLE.md` with source links and claim guardrails. Updated `episodes/README.md`, validation workflow range to EP049–EP089 / 41 episodes, and PR #42 native preview sample matrix to include EP089.
+- Technical claims are grounded in Anthropic's official Rattle README and guide. The December 17, 2026 GitHub release date is corroborated by The Next Web's December 20 report. Crucial nuance preserved: source-to-MIR front end remains trusted; proof only establishes the stated specification under the toolchain's trusted assumptions; Rattle is an unaudited research preview and not for production/untrusted code.
+- GitHub commits were returned for the episode and each supporting change. Static authoring checks passed (JSON parse, 12 lines, 202 words, 4 boards). GitHub Actions validation/render are **not confirmed**.
+- Pipeline dispatch limitation: connected GitHub tools expose workflow-run/artifact reads but no workflow-dispatch action. The isolated native preview workflow is not present on `main` (404), so a PR synchronize event cannot be assumed to trigger it. No pipeline run, render, merge or public upload was claimed or performed.
