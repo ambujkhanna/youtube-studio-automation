@@ -1,0 +1,148 @@
+{
+  "id": "ep059",
+  "slug": "workflow-vs-agent-bounded-decisions",
+  "status": "ready",
+  "title": "AI Workflow vs Agent: Who Chooses the Next Step?",
+  "cover_text": "WORKFLOW vs AGENT",
+  "description": "Learn when to use fixed automation and when an agent's adaptive decisions are worth the extra risk.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI workflow vs agent",
+    "deterministic automation",
+    "agentic systems"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does every process need an agent?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "Our invoice process follows the same steps every time. Should we replace it with an AI agent?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "⚙️",
+          "label": "⚙️"
+        },
+        "right": {
+          "icon": "🤖",
+          "label": "🤖"
+        },
+        "mid": "→",
+        "subtitle": "Fixed rules or adaptive decisions?"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A workflow follows predefined steps. It is predictable: validate fields, check a rule, then route the invoice for approval.",
+      "board": {
+        "type": "flow",
+        "title": "FIXED WORKFLOW",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Invoice",
+            "cue": "invoice"
+          },
+          {
+            "icon": "🔍",
+            "label": "Validate",
+            "cue": "validate"
+          },
+          {
+            "icon": "📏",
+            "label": "Rule check",
+            "cue": "rule"
+          },
+          {
+            "icon": "👤",
+            "label": "Approval",
+            "cue": "approval"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "When would an agent make more sense?"
+    },
+    {
+      "who": "TEEN",
+      "text": "When the path is uncertain. A research agent can inspect results, rewrite a query and choose another source when evidence is missing."
+    },
+    {
+      "who": "DAD",
+      "text": "So an agent is always more flexible?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. Flexibility adds failure paths. An agent may choose a poor action, repeat work or spend too much time and money."
+    },
+    {
+      "who": "DAD",
+      "text": "Can we combine the two approaches?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Often. Keep approvals, budgets and final writes in a fixed workflow, while allowing an agent to research or classify inside a bounded step.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "WORKFLOW",
+          "items": [
+            {
+              "text": "Predictable steps",
+              "icon": "⚙️",
+              "cue": "workflow"
+            }
+          ]
+        },
+        "right": {
+          "label": "AGENT",
+          "items": [
+            {
+              "text": "Adaptive choices",
+              "icon": "🤖",
+              "cue": "agent"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What's the design rule?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use deterministic code when the steps are known. Use an agent only where judgement is useful, then measure whether it improves the outcome."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time someone says automate it with AI, ask whether the task really needs adaptive decisions."
+    }
+  ]
+}

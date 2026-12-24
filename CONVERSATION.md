@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: start here (2026-11-23 09:15 IST (03:45 UTC); replaces every older "open items / pending" note below)
+## ▶ CURRENT STATE: 2026-12-24 15:05 IST (09:35 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -819,3 +819,152 @@ User rejected generic green ticks/red crosses in the AInation self-driving-car S
 ## 2026-12-04 — Automatic visual planner
 User approved moving beyond episode-specific scene additions to automatic visual planning for both AInation and CurioKids. Created `feature/automatic-visual-planner` in each repository. The converter calls an in-repo deterministic planner when no manual board hint is supplied. Each channel keeps its own renderer and asset style. This is an initial rules-based implementation, not yet a general LLM semantic planner; validation and tests are required before merge.
 
+
+
+## 2026-12-13 — User correction and native episode implementation
+- User clarified that the deliverable must be full native episodes picked up automatically by the existing daily scheduler, not `scripts/*.txt` custom scripts.
+- Confirmed the scheduler's episode source is `episodes/<folder>/episode.json`; existing EP044–EP048 remain queued, so the next new IDs are EP049–EP088.
+- Re-audited the proposed topics against the existing AInation library. Removed/reframed overlapping standalone agent loop, agent memory and long-context-vs-RAG topics; focused episodes on production execution, context assembly and advanced RAG internals.
+- Created native ready episodes EP049–EP088 with Dad–Teen dialogue, metadata, 12 lines, specific board scenes and word-synced visual cues.
+- Static audit is being run in four batches. Actual Python validator, render-only runs and frame inspection remain gates.
+- No `episodes/state.json` edits, upload, schedule or public publishing changes.
+
+
+## 2026-12-13 — Native episode CI result
+- Confirmed EP044–EP048 are `ready` and have no entries in `episodes/state.json`; they remain ahead of new EP049–EP088 in lexicographic scheduler order.
+- Removed all 40 custom `scripts/tech-*.txt` drafts from PR #42 and retained 40 native `episode.json` files.
+- Added PR CI validation workflow. Run 49075195398 passed the actual Python validator and content gates for all 40 new episodes.
+- Render-only sample generation and frame-by-frame visual review remain pending. PR #42 stays draft; no merge, upload or publishing changes.
+
+## 2026-12-13 — Dialogue-first visual alignment (from prior /brutal review)
+- Applied the prior MP4 review findings to EP049–EP058: captions/dialogue are the primary learning surface; board callouts and diagrams are supporting context, not the main content. Preserve whitespace, short labels and phone-safe layout; do not keep a dense/static diagram visible after narration moves on.
+- Reduced each MCP/A2A episode to exactly 4 board scenes. Most scenes are large single-concept callouts or a two-way comparison; flow diagrams are limited to one per episode and 2–4 short nodes. The scripts retain 12 lines and 160–198 spoken words.
+- Fixed a duplicated answer in EP053. Corrected a multiword cue in EP051 after CI exposed that cues must match a single spoken token.
+- Initial CI failures were useful: the existing gate enforces 3–4 boards. After correction, exact-head run #49130735128 passed 40/40 episodes; visual-engine checks #49130735134 and planner checks #49130735138 passed.
+- Renderer/content boundary: PR #35 (feature/visual-storytelling-engine) remains separate. Its current head is 13a68977d4e0f7a3b178a33d869a493d4206b311, with three CI checks passing. Run #49123511146 produced artifact daily-short-113 from older commit fe340362ed0b22159a24497023d8b4bdc9571825, not the current PR head. Do not use that artifact as proof of current-head visual acceptance.
+- The current renderer already builds word-timed captions with active-word highlighting and selected technical-term emphasis. Per-line text_style / highlight metadata remains described as planned in docs/TRANSCRIPT_STYLING_PLAN.md; do not add those fields to episode JSON until the renderer actually consumes them.
+- Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
+- Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
+- PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+
+## 2026-12-24 — EP089 Anthropic Rattle added to native episode queue
+- User asked for the Rattle episode to be pushed into the correct repository/folder and emphasized that the content must be well explained and high quality.
+- Verified the production repository is `ambujkhanna/youtube-studio-automation`; native queue format is `episodes/<id>-<slug>/episode.json`. Existing PR #42 content branch contains EP049–EP088, so assigned the next sequential ID EP089 without changing `episodes/state.json`.
+- Added `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json` (12 Dad–Teen lines; 202 spoken words; 4 supported boards). Explanation covers `requires` and `ensures`, AnTT proof checking, MIR, verified backends, trusted front end, model-assisted proofs, examples, and production/security caveats.
+- Added `docs/CONTENT_EP089_ANTHROPIC_RATTLE.md` with source links and claim guardrails. Updated `episodes/README.md`, validation workflow range to EP049–EP089 / 41 episodes, and PR #42 native preview sample matrix to include EP089.
+- Technical claims are grounded in Anthropic's official Rattle README and guide. The December 17, 2026 GitHub release date is corroborated by The Next Web's December 20 report. Crucial nuance preserved: source-to-MIR front end remains trusted; proof only establishes the stated specification under the toolchain's trusted assumptions; Rattle is an unaudited research preview and not for production/untrusted code.
+- GitHub commits were returned for the episode and each supporting change. Static authoring checks passed (JSON parse, 12 lines, 202 words, 4 boards). GitHub Actions validation/render are **not confirmed**.
+- Pipeline dispatch limitation: connected GitHub tools expose workflow-run/artifact reads but no workflow-dispatch action. The isolated native preview workflow is not present on `main` (404), so a PR synchronize event cannot be assumed to trigger it. No pipeline run, render, merge or public upload was claimed or performed.
+
+
+
+## 2026-12-24 — EP089 validation feedback and loop cue fix
+- First PR-head workflows ran against `bc9b7794270b7644d79daf0d2adc5c5226f2051e`. Episode validation failed only on EP089: `loop cue not in last line` because loop-card cue `prove` was not present in the final line. The visual-engine and planner library checks also failed at their full-library validation step for the same error; their syntax/planner-specific steps passed.
+- Updated EP089 `loop_card.cue` to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. The final narration already says Subscribe, so this satisfies the validator and preserves the spoken CTA.
+- The initial isolated preview run #51510019160 was cancelled after the branch advanced and produced no artifact. No fresh run was visible for the corrected head at the time of checking. Therefore CI-green, render completion and visual acceptance remain unverified.
+- Clarification to the prior pipeline note: the PR event workflow did in fact execute, even though the workflow file is not on main. The connected GitHub tools have no explicit dispatch action; continue monitoring for an automatic run on the corrected head, and do not claim a successful rerun until observed.
+
+
+
+## 2026-12-24 — Run #51545843584 handoff and documentation timestamp rule
+- User asked to update documentation, progress and handoff with today's date, and to make timestamped documentation updates a permanent practice.
+- Added the standing rule: every doc update must carry an ISO-8601 timestamp with timezone; fetch latest GitHub content/SHA before editing; use the returned SHA for sequential updates; never overwrite from stale copies.
+- EP089 approved title: “Rattle by Anthropic: Can a Programming Language Prove Its Own Code?” PR #42 remains draft/unmerged.
+- Run #51545843584 was triggered on `content/aination-40-technical-episodes` at commit `9647451a`. Last observed job step was Chatterbox setup/cached voices; render/QC/upload had not started.
+- Actual manual workflow inputs cannot be read from GitHub run metadata. In particular, `action = Dry run (render only, nothing uploaded)` and `episode = ep089` remain unverified. The connected GitHub tools in this session do not expose a workflow-cancel action. Operator must confirm the inputs; if wrong or uncertain, cancel in GitHub Actions UI before publishing. Do not infer a safe dry run.
+- The earlier EP089 loop-cue validator failure was fixed to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`; verify the actual checked-out commit/content in #51545843584 before attributing validation to that fix.
+- Next: confirm inputs, inspect final job steps/logs/artifacts, visually review any resulting MP4, and update this log with exact evidence. No merge or publish approval has been given.
+
+
+## 2026-12-24T14:34:00+05:30 — EP089 render retrieved and frame-timeline QA
+- Inspected run #51545843584 job logs rather than inferring inputs: `ACTION=Dry run (render only, nothing uploaded)`, `EPISODE_IN=ep089`; logs explicitly state “Rendered + QC passed (not uploaded)”. No public upload took place.
+- Downloaded artifact `daily-short-147` (ID 17752928063). Actual file is `AInation_ep089.mp4`, 1080x1920, 24fps, 88.405 seconds. Renderer is Python `episode_engine.py` + `finish.py`, not Remotion.
+- Reviewed the complete timeline with 1-second frame samples and enlarged frames, plus a 2-fps close inspection around the compiler-boundary caption. This is a dense timeline review, not a manual inspection of all 2,121 encoded frames.
+- Found a clear caption defect around 8–11s and 47–49s: “SOURCE-TO-INTERMEDIATE-REPRESENTATION” overflows the horizontal frame. Root cause in `pipeline/finish.py`: captions are split into fixed three-word groups without measuring rendered width/wrapping (ASS `WrapStyle: 2`). Full-resolution spot checks at 10s and 48s show the captions cut off at both left and right screen edges. Need width-aware phrase grouping, safe margins, two-line wrapping and font-size fallback, with regression tests for long/hyphenated terms.
+- Found weak topic-specific visuals: only four authored boards (title, flow, big, compare); boards persist until replaced, so the compare diagram is reused through later narration. The abacus used for “PROVE THE PRECONDITION” is not a strong match. The video lacks concrete code/contracts, proof tree, source-to-MIR/backend compiler flow, decompressor/ray-tracer demonstrations and a clear wrong-specification visual. Board labels are small at phone size and the compare panel leaves substantial blank space.
+- Workflow logs also report weighted-fallback word timing for three long narration lines; retest synchronization after caption layout changes.
+- Dry-run state side effect: despite no publishing, the workflow's unconditional state-save step committed `episodes/state.json` in `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`, recording EP089 as rendered with note “dry run”. Review whether that should consume/advance the queue.
+- Recommendation: do not approve this MP4. Fix captions first, then add topic-specific visual scenes and animation for each major narration beat, enforce phone-size safe areas, rerender, and inspect again. PR #42 remains open/unmerged; no merge or publish was authorized.
+
+
+## 2026-12-24T15:01:46+05:30 — EP089 visual defects addressed in code; render gate pending
+
+### User request
+The user asked to fix the analysed EP089 issues (caption text leaving the frame, generic/mismatched graphics, poor visual storytelling) and merge the completed work into `main`, referring to the earlier Claude News episode thread.
+
+### Repository investigation
+- Confirmed PR #42 is the native episode batch and PR #35 is a separate shared visual storytelling/RAG workstream. Kept the scopes separate.
+- Read the actual `pipeline/finish.py`, `pipeline/episode_engine.py`, `pipeline/validate_episode.py`, EP089 JSON and preview workflow.
+- The caption bug came from fixed three-word groups, ASS `WrapStyle: 2`, hard spaces between words and no width-aware layout. The preview workflow previously selected a different renderer ref from the content ref.
+
+### Implemented on `content/aination-40-technical-episodes`
+- Added `pipeline/caption_layout.py` for width-bounded caption phrase grouping and line breaks inside long technical terms.
+- Updated `pipeline/finish.py` to use ordinary spaces, smart ASS wrapping, 90px side margins, a smaller caption style, and corrected long-form/doodle overrides.
+- Added `tests/test_caption_layout.py` and wired it into `.github/workflows/visual-engine-tests.yml`.
+- Added `pipeline/rattle_scene.py` with five relevant teaching beats: requires/ensures code contract; array bounds proof; Rattle source→MIR→verified backend→machine code with trusted front end called out; decompressor/ray-tracer project demos; and the bad-specification limitation.
+- Registered the new `rattle` scene in `pipeline/episode_engine.py`; updated `pipeline/validate_episode.py` for the scene and secondary `spec_cue`.
+- EP089 remains 12 dialogue lines and 202 words. It now has five boards including title; the combined demos scene transitions to the specification warning on the spoken `specification` cue.
+- Updated `docs/ANIMATED_SCENES.md` and native preview workflow so renderer_ref matches the content revision.
+- Restored feature-side `episodes/state.json` to the exact current `main` blob (`671659a8...`) to remove the dry-run queue record; no queue advancement is intended.
+
+### Validation state
+- Repository read-back and static EP089 audit pass: 12 lines, 202 words, five board beats, all cues present.
+- Caption helper logic was separately exercised in Python. This ChatGPT execution environment does not have Skia installed, so no local MP4 was rendered.
+- The latest green Actions checks predate these commits; exact-head CI and a fresh MP4 artifact remain unverified.
+- PR #42 remains open/draft. GitHub reports it mergeable, but it must not be merged until the exact-head checks pass and the actual MP4 is inspected at phone size.
+- Workflow dispatch is not available through the connected GitHub actions. Manual preview inputs: workflow **AInation Native Episode Preview (isolated)**; episode `ep089`; content_ref and renderer_ref both `content/aination-40-technical-episodes`. This is render/QC-only.
+- PR #35 remains a separate draft and is not part of this merge.
+
+### Commits made in this work session
+- `68df66be` caption helper
+- `8dfd7fee` caption safe area / wrap integration
+- `c5e3f542` caption regression tests
+- `5a5480ba` Rattle storyboard module
+- `8f7bba67` scene registration
+- `5f865aca`, `cbc2b994` validator updates
+- `8444bf5e` EP089 storyboard data
+- `91f02cde`, `fba2ccb7`, `cf4c781b` CI / preview workflow updates
+- `08a381da` demos→specification transition
+- `bab67628` restore current main queue state
+- `25f5cb4b`, `9df04004` scene documentation
+- `20a233d7` progress update
+- `6a3afc6f` handoff update
+
+### Next action
+Run the isolated EP089 preview with the exact refs above; inspect the generated MP4 frame-by-frame / at phone size; fix any actual render defects; then merge PR #42 to `main` only after all checks pass. Never upload/publish the preview.
+
+
+## 2026-12-24T15:03:12+05:30 — corrected-head CI passes; waiting for EP089 MP4
+
+- CI caught a syntax error caused by a literal backslash-n inserted in `pipeline/finish.py` between the caption chunk builder and loop. Fixed in `7cf98e7d145b92329046fc72e79668951aee269c`.
+- Exact-head checks on that corrected commit all passed:
+  - Visual explanation engine: syntax compile, caption layout regression tests, and full episode validation.
+  - Episode batch validator: all 41 native episodes passed.
+  - Visual planner checks passed.
+  - Growth tests passed (34 tests).
+- The earlier failures were on earlier commits and are retained as history; the corrected exact head is green.
+- Isolated native preview run `51556399128` remains pending and has not produced an MP4 artifact. The workflow uses matching content and renderer refs. Need inspect run queue and wait for the artifact.
+- PR #42 is open/draft and GitHub reports it mergeable. The PR body now documents exact-head CI and the pending visual gate.
+- Updated `PROGRESS.md` and `AGENT_HANDOVER.md` with timestamp `2026-12-24T15:03:12+05:30`.
+- No merge, upload or public publishing yet. Do not merge until the actual EP089 MP4 has been reviewed for text overflow, scene relevance, overlap, phone-size readability and narration synchronization.
+
+
+## 2026-12-24T15:04:32+05:30 — preview queue cancellation mitigated
+
+- Observed that native preview runs were repeatedly cancelled while pending because every PR synchronize event used the same concurrency group.
+- Changed preview workflow PR trigger types from `opened, synchronize, reopened` to `opened, reopened, labeled`, so ordinary follow-up commits no longer queue another render and cancel the pending one.
+- Added existing `enhancement` label to PR #42 to request one controlled run.
+- Latest preview run [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending, no jobs or artifact yet. Older cancelled preview attempts are not acceptance evidence.
+- Code CI remains green on exact renderer head `7cf98e7d`; latest workflow-only commit is `a9edce81`. Queue-state file remains identical to current main.
+- PR #42 is still draft and not merged. Wait for run #51556666715, inspect the resulting MP4, and only then merge. No upload/publishing has occurred.
+
+
+## 2026-12-24T15:05:26+05:30 — corrected preview queued behind stale render
+
+- Found active native preview run [#51556100157](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556100157) on pre-fix head `bab67628`. It is still rendering four matrix jobs; EP089 remains in render/QC. This run must not be used as visual approval.
+- Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind the old run because both use the same PR concurrency group.
+- Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
+- If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
+- PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.

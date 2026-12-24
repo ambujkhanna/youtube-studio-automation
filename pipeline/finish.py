@@ -58,21 +58,21 @@ def ts(x):
 
 LONG = os.environ.get("FORMAT") == "long"
 OUTW, OUTH = (1920, 1080) if LONG else (1080, 1920)
-WORD_SEP = " \\h"  # a normal + a hard space: keeps a clear gap between outlined words
-ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 2", "",
+WORD_SEP = " "  # ordinary spaces let libass wrap phrases inside the safe caption area\nfrom caption_layout import ass_safe_word, caption_chunks
+ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 0", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-       "Style: Cap,M PLUS U SemiBold,82,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,60,60,330,1",
+       "Style: Cap,M PLUS U SemiBold,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,90,90,330,1",
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
-       "Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,70,70,215,1",
+       "Style: Hook,M PLUS U Bold,72,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,90,90,215,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, centred under the board on the left
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,M PLUS U SemiBold,70,").replace(",1,5,2,2,60,60,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
+    ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,M PLUS U SemiBold,64,").replace(",1,5,2,2,90,90,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
 HL = {"DAD": "&H00FFC04F&", "TEEN": "&H0000D6FF&"}  # BGR: yellow-ish / orange
 import theme as _TH
 if _TH.HL:  # studio looks: blue highlights; hook text white with a blue outline
     HL = _TH.HL
-    ass = [l.replace("Style: Hook,M PLUS U Bold,84,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
+    ass = [l.replace("Style: Hook,M PLUS U Bold,72,&H0037D6FF,&H0037D6FF,&H00402D1F,", "Style: Hook,M PLUS U Bold,84,&H00FFFFFF,&H00FFFFFF,&H00FF6B2F,") for l in ass]
 for ln in T["lines"]:
     words = []
     for w in ln["words"]:
@@ -80,12 +80,7 @@ for ln in T["lines"]:
             words[-1] = ["AInation", words[-1][1], w[2]]
         else:
             words.append(list(w))
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 3 or w[0][-1] in ".,!?" :
-            chunks.append(cur); cur = []
-    if cur: chunks.append(cur)
+    chunks = caption_chunks(words, max_words=3, max_units=18.0)
     for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
         for wi, w in enumerate(ch):
@@ -93,7 +88,7 @@ for ln in T["lines"]:
             b = ch[wi + 1][1] if wi + 1 < len(ch) else c_end
             parts = []
             for wj, w2 in enumerate(ch):
-                txt = w2[0] if w2[0] == "AInation" else w2[0].upper()
+                txt = w2[0] if w2[0] == "AInation" else ass_safe_word(w2[0].upper())
                 if wj == wi:
                     parts.append(f"{{\\c{HL[ln['speaker']]}\\fscx108\\fscy108}}{txt}{{\\c&H00FFFFFF&\\fscx100\\fscy100}}")
                 else:
@@ -122,10 +117,10 @@ if _hk:
     if len(_hu) > 20:  # two balanced lines, so long questions never run off the screen
         _w = _hu.split(); _best = min(range(1, len(_w)), key=lambda k: abs(len(" ".join(_w[:k])) - len(" ".join(_w[k:]))))
         _hu = " ".join(_w[:_best]) + "\\N" + " ".join(_w[_best:])
-    _fs = 84 if len(_hk) <= 34 else 70
+    _fs = 72 if len(_hk) <= 34 else 62
     ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
 if os.environ.get("DOODLE") == "1":
-    ass = [l.replace("Style: Cap,M PLUS U SemiBold,82,", "Style: Cap,Patrick Hand,96,") for l in ass]
+    ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,Patrick Hand,88,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
 
 # ---------------------------------------------------------------- encode

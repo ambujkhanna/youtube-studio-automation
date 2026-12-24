@@ -73,3 +73,113 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - PR #41 (`feature/aination-narration-driven-visuals`) is still open/draft; latest head is `70d6fe5ec0cf9816ffb16d1e25ead8b3105548e6`, including the 2026-12-12 main sync and updates to episode state / transcript-styling TODO. It remains 36 commits ahead and 1 behind PR #38's branch; no CI run is associated with that head SHA yet.
 - Current dependency chain: PR #35 is 63 ahead / 0 behind `main`; PR #38 is 121 ahead / 30 behind PR #35; PR #41 is 36 ahead / 1 behind PR #38. PR #11 is 107 ahead / 40 behind `main` and has no fresh CI. PR #23 remains 16 ahead / 0 behind `main` with its previously passing test run.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
+
+
+## 2026-12-13 11:30 IST — 40-episode AInation technical batch
+- [x] Draft 40 new custom scripts in `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt` on `content/aination-40-technical-episodes`.
+- [x] Add trend rationale, per-episode visual direction and source register: `docs/CONTENT_BATCH_2026-12-13.md`.
+- [x] Static format audit of all 40 scripts (line count, spoken-word range, title length, cue count and line length).\n- [ ] Run the repository's actual `pipeline/script2episode.py --check` parser against all 40 scripts and fix every reported issue.
+- [ ] Fact-check all technical explanations and refresh time-sensitive WebMCP/model support claims before render.
+- [ ] Render-only samples for MCP, agent, RAG and inference episodes; inspect actual MP4 frames for real diagrams/process visuals.
+- [ ] Owner reviews the 40-day sequence and representative videos; no merge or publishing until approval.
+
+
+## 2026-12-13 — Additional script-format check
+- [x] Confirmed all 40 opening boards use the custom converter's supported ASCII `->` delimiter.
+- [ ] Run `python pipeline/script2episode.py scripts/tech-*.txt --check` one file at a time in a local checkout or CI; the CLI accepts one script path per invocation.
+
+
+## 2026-12-13 — PR #42 handoff
+- [ ] Review draft PR #42: https://github.com/ambujkhanna/youtube-studio-automation/pull/42
+- [ ] Run the actual custom-script parser on all 40 files (one invocation per file).
+- [ ] Fact-check technical details, especially evolving WebMCP support/status and model/inference claims.
+- [ ] Render samples in dry-run mode and inspect actual video visuals before approval.
+- [ ] Keep PR #42 draft; owner review required before merge.
+
+
+## 2026-12-13 — Native technical episodes EP049–EP088
+- [x] Create 40 native `episode.json` files with `status: ready`.
+- [x] Keep EP044–EP048 untouched and leave production state unchanged.
+- [x] Perform static content/scene/cue audit.
+- [ ] Delete 40 obsolete custom-script draft files from PR branch.
+- [x] Run actual `pipeline/validate_episode.py` for EP049–EP088 (fresh pass: run #49128860812, all 40 OK).
+- [ ] Render-only: EP049 MCP, EP061 coding-agent harness, EP070 hybrid RAG, EP083 inference serving.
+- [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
+- [ ] Verify scheduler selection and workflow parameters; no publishing during tests.
+- [ ] Owner approves PR #42 before manual merge.
+
+
+## 2026-12-13 — CI validation passed
+- [x] Delete obsolete custom-script drafts from the PR branch.
+- [x] Run actual Python validator for EP049–EP088: CI run 49075195398 passed, all 40 files OK.
+- [ ] Render-only: EP049 MCP, EP061 coding-agent harness, EP070 hybrid RAG, EP083 inference serving.
+- [ ] Inspect MP4 frames, narration sync, caption layout and phone readability.
+- [ ] Verify scheduler selection in a safe dry run; do not upload or publish.
+- [ ] Owner approves PR #42 before manual merge.
+
+
+## 2026-12-13 — Render and TTS safety audit
+- [x] Confirm run 49121323760 used `Dry run (render only, nothing uploaded)`.
+- [x] Render EP050 and confirm automated QC passed; artifact `daily-short-111` available.
+- [x] Confirm no YouTube upload; workflow recorded EP050 as rendered/dry-run only.
+- [x] Fix duplicate nested `board.board` object in EP053.
+- [x] Remove em dashes from spoken dialogue in EP061 and EP079.
+- [x] Add validator guards for non-ASCII spoken text and nested board objects.
+- [x] Confirm fresh PR CI passes with the new guards (run #49128860812).
+- [ ] Render updated EP049–EP052 plus EP061, EP070 and EP083; inspect MP4s at phone size. The old EP050 render predates the rewrite.
+- [ ] Keep PR #42 draft until owner reviews representative outputs.
+
+## Editorial review follow-up — 2026-12-13
+- Corrected EP059's overgeneralised "Yes" about agents always being more flexible.
+- Corrected EP077 to explain that dot-product similarity is affected by vector magnitude.
+- Corrected EP083 to distinguish the KV cache from PagedAttention's block-based memory management.
+- Replaced a repeated explanation in EP084 with a concrete 16-bit versus packed 4-bit storage comparison, including scales/metadata overhead.
+- Clarified EP087: speech recognition may stream partial text, while other voice systems process audio tokens/features directly.
+
+## Validator feedback — EP084 cue correction
+- Fresh strengthened CI correctly caught stale visual cue words in EP084 after its dialogue rewrite.
+- Replaced the stale FP16/INT8/4-bit/memory cue set with narration-matched FP16, 4-bit and storage cues; changed spoken values to "sixteen-bit" and "four-bit" so the cue matcher and TTS receive explicit words.
+- Re-run the full 40-episode validator after this correction; do not treat the failed run as a pass.
+
+## State preservation after render-only run — 2026-12-13
+- The daily workflow automatically wrote a temporary `ep050: rendered / dry run` record to `episodes/state.json`.
+- To keep PR #42 content-only and preserve the production episode queue, restored `episodes/state.json` byte-for-byte to the current `main` version in commit `dd1ca8e8302f68f15b1d26869fd43fced680332f`.
+- No EP050 render record or queue/state mutation is intended to merge with this content PR.
+
+## Kaggle asset-generation investigation — 2026-12-13
+- [ ] **Claude:** investigate why the Kaggle GPU workflow did not receive/select the newly created AInation episodes and therefore generated no new graphics/assets. Trace episode discovery, branch/ref checkout, input manifest/queue, eligibility filters, and handoff to the asset-generation step; compare expected episodes with actual workflow logs and outputs.
+- [ ] **Claude:** validate the fix with a fresh safe Kaggle run and confirm the intended episode IDs reach the generator and produce inspectable asset artifacts; do not assume a successful workflow means graphics were generated.
+- Reference run: [Weekly art run (Kaggle GPU) #49123290120](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49123290120) — completed successfully on `content/aination-40-technical-episodes` (`a54cf727223828549c3d7125f23ac925142cbf15`), but owner reports no new graphics were generated.
+
+
+## 2026-12-13 — Professional content and board-first rewrite
+- Rewrote EP049–EP058 from terminology-led explanations into professional engineering walkthroughs: host/client/server boundaries; tool/resource/prompt operations; MCP initialization and JSON-RPC request correlation; STDIO versus Streamable HTTP operational details; token validation and per-call authorization; model function calling versus MCP versus service APIs; WebMCP action contracts and trust boundaries; A2A task lifecycle; idempotency, retries and stop budgets; supervisor, handoff and parallel orchestration trade-offs.
+- Rewrites preserve the native episode JSON schema, Dad–Teen format, exactly 12 dialogue lines and 160–205 spoken words. Board scenes use existing renderer-supported types only.
+- Board-first constraint applied: flow diagrams have 2–4 nodes, short labels (maximum 18 characters in the local audit), one clear direction and separate learning points across boards. Narration carries the detail; boards show compact terms and relationships. No unsupported sequence-diagram scene was introduced.
+- Corrected EP059's overgeneralised claim that agents are usually more flexible: it now states that flexibility is not automatically better and adds failure paths.
+- Audited EP059–EP088: all 30 files retain 12 lines, 3 boards (EP076 has 4), 160–193 words, and flow scenes with 2–4 nodes and short labels. Their existing technical mechanisms/trade-offs were retained; this was a structural/board-fit audit, not a fresh external fact-check of every claim.
+- The earlier EP050 render predates this rewrite and is not validation of the new EP050 content. Re-render representative updated episodes before approval.
+- Current content branch head at this update: d31fad05a4dc6010155f540179c365158617ea28. PR #42 remains open/draft and unmerged.
+- Pending: run fresh PR CI on the new head; render updated EP049/050/051/052 plus representative EP061/070/083; inspect actual MP4s at phone size for clipping, overlap, narration/cue sync and board legibility. Do not infer visual success from JSON or CI.
+- No production state, scheduler, publishing workflow, credentials or YouTube visibility was changed.
+
+## 2026-12-13 — Board-first professional episode rewrite: validated
+- EP049–EP058 rewritten for experienced AI/software practitioners. The new scripts explain protocol and runtime mechanics, execution boundaries, request lifecycle, operational failure modes, security controls, and architecture trade-offs rather than repeating beginner definitions.
+- All ten retain 12 dialogue lines and 160–205 spoken words. They use only renderer-supported scene types; flow boards use 2–4 compact nodes with labels no longer than 18 characters. Complex explanations are split across boards instead of shrinking a full architecture to fit.
+- EP059's claim that agents are usually more flexible was corrected to state that flexibility is not automatically better and adds failure paths.
+- EP059–EP088 audited: all 30 retain 12 lines, 160–193 words and 3 boards (EP076 has 4); flow boards contain 2–4 nodes and short labels. This is a structural and board-fit audit, not a fresh external fact-check of every technical claim.
+- First CI attempt exposed real defects in the rewrite (line count, loop-card cue alignment and one unsupported joined emoji). These were corrected; the failed run is not being counted as a pass.
+- Fresh exact-head validation: [run #49128860812](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49128860812) passed all 40 native episode files (40 OK, 0 FAIL). Visual engine checks [#49128860986](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49128860986) and planner checks [#49128860754](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/49128860754) also passed on code head 133522b6c1671f6fd8787dc5158756f5f099d653.
+- Actual MP4 review remains outstanding. The previous EP050 dry-run artifact predates this rewrite and is not acceptance evidence for the new script. Render updated EP049–EP052 plus representative EP061, EP070 and EP083, then inspect at phone size for legibility, clipping, overlap, animation and narration/cue sync.
+- PR #42 remains open and draft. No merge, upload, publishing, scheduler/state, credential or production configuration changes were made.
+
+## 2026-12-13 — Dialogue-first visual alignment (from prior /brutal review)
+- Applied the prior MP4 review findings to EP049–EP058: captions/dialogue are the primary learning surface; board callouts and diagrams are supporting context, not the main content. Preserve whitespace, short labels and phone-safe layout; do not keep a dense/static diagram visible after narration moves on.
+- Reduced each MCP/A2A episode to exactly 4 board scenes. Most scenes are large single-concept callouts or a two-way comparison; flow diagrams are limited to one per episode and 2–4 short nodes. The scripts retain 12 lines and 160–198 spoken words.
+- Fixed a duplicated answer in EP053. Corrected a multiword cue in EP051 after CI exposed that cues must match a single spoken token.
+- Initial CI failures were useful: the existing gate enforces 3–4 boards. After correction, exact-head run #49130735128 passed 40/40 episodes; visual-engine checks #49130735134 and planner checks #49130735138 passed.
+- Renderer/content boundary: PR #35 (feature/visual-storytelling-engine) remains separate. Its current head is 13a68977d4e0f7a3b178a33d869a493d4206b311, with three CI checks passing. Run #49123511146 produced artifact daily-short-113 from older commit fe340362ed0b22159a24497023d8b4bdc9571825, not the current PR head. Do not use that artifact as proof of current-head visual acceptance.
+- The current renderer already builds word-timed captions with active-word highlighting and selected technical-term emphasis. Per-line text_style / highlight metadata remains described as planned in docs/TRANSCRIPT_STYLING_PLAN.md; do not add those fields to episode JSON until the renderer actually consumes them.
+- Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
+- Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
+- PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.

@@ -1,0 +1,148 @@
+{
+  "id": "ep051",
+  "slug": "mcp-jsonrpc-lifecycle",
+  "status": "ready",
+  "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
+  "cover_text": "MCP LIFECYCLE",
+  "description": "Understand MCP initialization, capability discovery, JSON-RPC correlation and failure handling.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP lifecycle",
+    "JSON-RPC",
+    "tools/list",
+    "tools/call"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How does an MCP tool call really travel?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A client has connected to an MCP server. What must happen before the first tool call?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔌",
+          "label": "CLIENT"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "SERVER"
+        },
+        "mid": "→",
+        "subtitle": "Before the first tool call"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "It sends initialize with its protocol version, client identity and capabilities. The server replies with its supported version and capabilities.",
+      "board": {
+        "type": "flow",
+        "title": "INITIALIZATION",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📨",
+            "label": "Initialize",
+            "cue": "initialize"
+          },
+          {
+            "icon": "🤝",
+            "label": "Negotiate",
+            "cue": "version"
+          },
+          {
+            "icon": "✅",
+            "label": "Ready",
+            "cue": "capabilities"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Is it ready as soon as that response arrives?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The client then sends the initialized notification. That completes initialization; it is not another request expecting a result."
+    },
+    {
+      "who": "DAD",
+      "text": "How does it discover available tools?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It sends tools/list. The server returns names, descriptions and JSON input schemas. A host can cache that catalogue, but must handle list-changed notifications when supported."
+    },
+    {
+      "who": "DAD",
+      "text": "What is inside the actual call message?"
+    },
+    {
+      "who": "TEEN",
+      "text": "JSON-RPC carries a method, parameters and request ID. tools/call names the tool and supplies arguments; the response uses the same ID.",
+      "board": {
+        "type": "big",
+        "icon": "🔗",
+        "text": "Request ID ↔ response ID",
+        "cue": "request"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What if the server returns an error or never responds?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Match the response ID, distinguish protocol errors from tool failures, and enforce a timeout. Retry only when the operation is safe to repeat.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SUCCESS",
+          "items": [
+            {
+              "text": "Result",
+              "icon": "✅"
+            }
+          ]
+        },
+        "right": {
+          "label": "FAILURE",
+          "items": [
+            {
+              "text": "Error / timeout",
+              "icon": "⚠️"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the debugging checklist?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Check initialize, initialized, discovery, call, response ID and timeout handling in order. Subscribe to AInation Studio for more."
+    }
+  ]
+}

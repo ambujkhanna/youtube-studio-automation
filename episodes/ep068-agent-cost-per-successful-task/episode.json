@@ -1,0 +1,131 @@
+{
+  "id": "ep068",
+  "slug": "agent-cost-per-successful-task",
+  "status": "ready",
+  "title": "AI Agents: Measure Cost Per Successful Task",
+  "cover_text": "COST PER TASK",
+  "description": "Learn why token prices alone hide agent costs, and how retries, tools, latency and human review affect the real cost per success.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "AI agent cost per task",
+    "agent economics",
+    "LLM tool cost"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Is a cheap model always the cheapest agent?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "One AI model costs less per token than another. Does that mean its agent is cheaper to run?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "💰",
+          "label": "💰"
+        },
+        "right": {
+          "icon": "🎯",
+          "label": "🎯"
+        },
+        "mid": "→",
+        "subtitle": "Measure the whole task"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. An agent may make many model calls, search several services, retry failures and require a person to fix its result."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we add up?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Count model tokens, tool or API fees, compute time, retries and human review. Include failed runs, not only successful examples.",
+      "board": {
+        "type": "flow",
+        "title": "TOTAL TASK COST",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Model calls",
+            "cue": "model"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Tool fees",
+            "cue": "tool"
+          },
+          {
+            "icon": "🔁",
+            "label": "Retries",
+            "cue": "retries"
+          },
+          {
+            "icon": "👤",
+            "label": "Human time",
+            "cue": "human"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How do we compare two agents fairly?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Divide the total cost by the number of tasks completed correctly and safely. That gives cost per successful task, not just cost per request.",
+      "board": {
+        "type": "big",
+        "icon": "📊",
+        "text": "Cost per successful task",
+        "cue": "successful"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What if one agent is faster but makes more mistakes?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Include quality and failure rates. A cheap run that needs manual repair may cost more than a slower, reliable run."
+    },
+    {
+      "who": "DAD",
+      "text": "What else should teams monitor?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Track latency, intervention rate and unsafe actions alongside cost. Set budgets and stop conditions before deploying the agent widely."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time you compare AI agents, measure the cost of a correct result."
+    }
+  ]
+}

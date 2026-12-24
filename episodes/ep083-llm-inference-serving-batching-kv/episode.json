@@ -1,0 +1,147 @@
+{
+  "id": "ep083",
+  "slug": "llm-inference-serving-batching-kv",
+  "status": "ready",
+  "title": "LLM Inference Serving: Batching, KV Cache and PagedAttention",
+  "cover_text": "SERVE AT SCALE",
+  "description": "Learn how inference servers schedule concurrent requests, use continuous batching and manage KV-cache memory for better GPU utilisation.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "LLM inference serving",
+    "continuous batching",
+    "PagedAttention KV cache"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Why does serving a model need a separate engine?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A language model is trained and ready. Why does serving thousands of users need another engineering system?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "⚡",
+          "label": "⚡"
+        },
+        "right": {
+          "icon": "🖥️",
+          "label": "🖥️"
+        },
+        "mid": "→",
+        "subtitle": "Inference is a scheduling problem"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "The inference server schedules requests, manages GPU memory and coordinates token generation while many users are active at once."
+    },
+    {
+      "who": "DAD",
+      "text": "What is batching?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Batching groups work from several requests so the GPU processes them together instead of handling one user at a time.",
+      "board": {
+        "type": "flow",
+        "title": "CONTINUOUS BATCHING",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "👤",
+            "label": "Request A",
+            "cue": "requests"
+          },
+          {
+            "icon": "👥",
+            "label": "Join batch",
+            "cue": "batching"
+          },
+          {
+            "icon": "⚙️",
+            "label": "GPU step",
+            "cue": "GPU"
+          },
+          {
+            "icon": "➕",
+            "label": "New request",
+            "cue": "together"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why call it continuous batching?"
+    },
+    {
+      "who": "TEEN",
+      "text": "New requests can join as others finish. The server does not have to wait for one fixed batch to complete before scheduling more work."
+    },
+    {
+      "who": "DAD",
+      "text": "What does the KV cache store?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The KV cache stores keys and values from earlier tokens. PagedAttention manages that cache in blocks, helping the server allocate GPU memory more efficiently across requests.",
+      "board": {
+        "type": "flow",
+        "title": "MEMORY MANAGEMENT",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "KV cache",
+            "cue": "cache"
+          },
+          {
+            "icon": "🧱",
+            "label": "Memory blocks",
+            "cue": "blocks"
+          },
+          {
+            "icon": "📦",
+            "label": "Paged layout",
+            "cue": "PagedAttention"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does batching always make each person faster?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. It can improve overall throughput, but queueing, memory pressure and workload shape affect each user's latency. Measure both."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an AI service handles many users, remember the scheduler behind each token."
+    }
+  ]
+}

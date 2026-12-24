@@ -1,0 +1,127 @@
+{
+  "id": "ep089",
+  "slug": "anthropic-rattle-verified-programming-language",
+  "status": "ready",
+  "title": "Rattle by Anthropic: Can a Programming Language Prove Its Own Code?",
+  "cover_text": "PROVE THE CODE",
+  "description": "Learn how Anthropic's experimental Rattle language uses formal contracts, proof obligations and verified compiler backends—and why a proof still has important limits.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#Programming",
+    "#FormalVerification",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "Anthropic Rattle",
+    "formal verification",
+    "verified compiler",
+    "AnTT proof assistant",
+    "Rust-like programming language",
+    "AI coding"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What if AI-generated code had to prove something?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "check"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "If AI writes code, how can we check it really works? What if it had to prove something?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🤖",
+          "label": "AI CODE"
+        },
+        "right": {
+          "icon": "🧾",
+          "label": "PROOF"
+        },
+        "mid": "→",
+        "subtitle": "From plausible output to checked claims"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Rattle is Anthropic's experimental Rust-like language. Its ambition: verify program properties down to executable machine code."
+    },
+    {
+      "who": "DAD",
+      "text": "More than ordinary tests?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Functions can declare requires, a precondition, and ensures, a postcondition: what must be true before a call and after it?",
+      "board": {
+        "type": "rattle",
+        "stage": "contract",
+        "title": "CODE CONTRACTS: REQUIRES + ENSURES",
+        "cue": "requires"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Who checks those promises?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Rattle creates proof obligations. AnTT, its proof assistant, checks them. Array access may require proof an index is in bounds; arithmetic, that it cannot overflow.",
+      "board": {
+        "type": "rattle",
+        "stage": "proof",
+        "title": "PROOF OBLIGATIONS: CHECK THE INDEX",
+        "cue": "proof"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does proof cover the executable?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Rattle gives formal semantics to its intermediate representation, then uses verified backends. Their theorems preserve meaning down to machine code. But the source-to-intermediate-representation front end remains trusted.",
+      "board": {
+        "type": "rattle",
+        "stage": "compiler",
+        "title": "FROM SOURCE TO EXECUTABLE CODE",
+        "cue": "verified"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why does this matter for AI?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Anthropic wants models to help write code and proofs. Demos include a verified decompressor and ray tracer. But a proof only shows code meets its specification; a bad specification can still encode the wrong goal.",
+      "board": {
+        "type": "rattle",
+        "stage": "demos_spec",
+        "title": "VERIFIED DEMOS — AND THE LIMIT OF PROOF",
+        "cue": "decompressor",
+        "spec_cue": "specification"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Ready for production? What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Rattle is an unaudited research preview, supports x86-64 Linux only, and has limitations. Do not use it for production or untrusted code. Subscribe to AI Nation Studio."
+    }
+  ]
+}

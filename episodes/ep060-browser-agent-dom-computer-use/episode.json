@@ -1,0 +1,142 @@
+{
+  "id": "ep060",
+  "slug": "browser-agent-dom-computer-use",
+  "status": "ready",
+  "title": "Browser Agents: DOM Access vs Screenshot Clicking",
+  "cover_text": "DOM or VISION?",
+  "description": "Understand two ways browser agents identify controls and why every action must be verified against the updated page.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "browser agents DOM",
+    "computer use agents",
+    "browser automation AI"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How does an agent know where to click?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A browser agent needs to press the checkout button. How does it find the right control?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🌐",
+          "label": "🌐"
+        },
+        "right": {
+          "icon": "👀",
+          "label": "👀"
+        },
+        "mid": "→",
+        "subtitle": "Two ways to observe a page"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "One method reads the page structure, such as the DOM and accessible labels. Another uses a screenshot and visual recognition."
+    },
+    {
+      "who": "DAD",
+      "text": "Why is page structure useful?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The DOM can expose a button's name, role and location in the document. The agent can target a labelled control instead of guessing pixels.",
+      "board": {
+        "type": "flow",
+        "title": "STRUCTURED PAGE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "DOM tree",
+            "cue": "DOM"
+          },
+          {
+            "icon": "🏷️",
+            "label": "Button label",
+            "cue": "label"
+          },
+          {
+            "icon": "🖱️",
+            "label": "Target control",
+            "cue": "target"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "When would screenshots help?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Vision helps when controls are canvas-based or the page structure is poor. But coordinates can break when the layout moves or resizes."
+    },
+    {
+      "who": "DAD",
+      "text": "What should happen after the click?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Observe the page again. Check the confirmation, URL or changed state. Never assume a click worked just because the command returned.",
+      "board": {
+        "type": "flow",
+        "title": "OBSERVE → ACT → VERIFY",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "👀",
+            "label": "Observe",
+            "cue": "observe"
+          },
+          {
+            "icon": "🖱️",
+            "label": "Act",
+            "cue": "click"
+          },
+          {
+            "icon": "🔎",
+            "label": "Verify",
+            "cue": "check"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "And if it is about to purchase?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Pause before payment or submission. Show the exact item and amount, then ask the user to approve the consequential action."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a browser agent clicks, remember: observe again and verify the page state."
+    }
+  ]
+}

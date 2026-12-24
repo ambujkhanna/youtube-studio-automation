@@ -1,0 +1,133 @@
+{
+  "id": "ep049",
+  "slug": "mcp-host-client-server",
+  "status": "ready",
+  "title": "MCP Internals: What Host, Client and Server Actually Do",
+  "cover_text": "MCP COMPONENTS",
+  "description": "Trace how an MCP host, client and server divide orchestration, protocol handling and tool execution.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP architecture",
+    "MCP host client server",
+    "AI engineering",
+    "AI agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Who actually talks to the server?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An agent calls a calendar tool. Is the model talking straight to the calendar, or is another component in the middle?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧠",
+          "label": "MODEL"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "SERVER"
+        },
+        "mid": "→",
+        "subtitle": "Trace the real boundary"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle.",
+      "board": {
+        "type": "big",
+        "icon": "🧭",
+        "text": "Host owns orchestration",
+        "cue": "host"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Then is the MCP client just another name for the host?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. The host creates a client for each server connection. The client speaks MCP, tracks protocol state and sends requests to that server.",
+      "board": {
+        "type": "flow",
+        "title": "MCP BOUNDARIES",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Host app",
+            "cue": "host"
+          },
+          {
+            "icon": "🔌",
+            "label": "Client",
+            "cue": "client"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Server",
+            "cue": "server"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does the server actually provide?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It advertises tools, resources or prompts. A calendar server might expose create-event with a typed input schema, not the model itself."
+    },
+    {
+      "who": "DAD",
+      "text": "Who decides whether that tool call is allowed?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The model may propose the call, but the host checks policy and user approval. Then the client sends the request and the server validates it.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Host checks. Server validates.",
+        "cue": "host"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So the server does not control the assistant's whole conversation?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Correct. The host decides what context reaches the model and how results are used. MCP standardises the connection; it does not guarantee a safe tool or correct result."
+    },
+    {
+      "who": "DAD",
+      "text": "What should engineers inspect when debugging a failed integration?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Trace the host decision, client request and server result separately. Subscribe to AInation Studio for more."
+    }
+  ]
+}
