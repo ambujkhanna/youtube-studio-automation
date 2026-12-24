@@ -857,3 +857,11 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Technical claims are grounded in Anthropic's official Rattle README and guide. The December 17, 2026 GitHub release date is corroborated by The Next Web's December 20 report. Crucial nuance preserved: source-to-MIR front end remains trusted; proof only establishes the stated specification under the toolchain's trusted assumptions; Rattle is an unaudited research preview and not for production/untrusted code.
 - GitHub commits were returned for the episode and each supporting change. Static authoring checks passed (JSON parse, 12 lines, 202 words, 4 boards). GitHub Actions validation/render are **not confirmed**.
 - Pipeline dispatch limitation: connected GitHub tools expose workflow-run/artifact reads but no workflow-dispatch action. The isolated native preview workflow is not present on `main` (404), so a PR synchronize event cannot be assumed to trigger it. No pipeline run, render, merge or public upload was claimed or performed.
+
+
+
+## 2026-12-24 — EP089 validation feedback and loop cue fix
+- First PR-head workflows ran against `bc9b7794270b7644d79daf0d2adc5c5226f2051e`. Episode validation failed only on EP089: `loop cue not in last line` because loop-card cue `prove` was not present in the final line. The visual-engine and planner library checks also failed at their full-library validation step for the same error; their syntax/planner-specific steps passed.
+- Updated EP089 `loop_card.cue` to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. The final narration already says Subscribe, so this satisfies the validator and preserves the spoken CTA.
+- The initial isolated preview run #51510019160 was cancelled after the branch advanced and produced no artifact. No fresh run was visible for the corrected head at the time of checking. Therefore CI-green, render completion and visual acceptance remain unverified.
+- Clarification to the prior pipeline note: the PR event workflow did in fact execute, even though the workflow file is not on main. The connected GitHub tools have no explicit dispatch action; continue monitoring for an automatic run on the corrected head, and do not claim a successful rerun until observed.
