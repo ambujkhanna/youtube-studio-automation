@@ -437,3 +437,12 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Current run: [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715), renderer/content revision `a9edce819e8ef6a350349ac317d91eea6b14b1fd`; status is pending, no jobs or artifact yet.
 - Older queued previews were cancelled by concurrency and are not acceptance evidence.
 - Keep PR #42 draft and do not merge until run #51556666715 starts, completes, and the EP089 MP4 is visually reviewed.
+
+
+## Handoff — stale preview concurrency lock (2026-12-24T15:05:26+05:30)
+
+- Old native preview [#51556100157](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556100157) is still running on pre-caption-fix head `bab67628`; its EP089 job remains in the render/QC step. This is not the corrected output.
+- Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind the older run because both share the PR #42 concurrency group.
+- Workflow PR event types have been changed to `opened, reopened, labeled`, so normal docs commits no longer enqueue another preview and cancel the active/pending one.
+- Wait for old run #51556100157 to finish/release the group, then monitor #51556666715. If the old run remains stuck for an extended period, owner can cancel that obsolete run in the Actions UI to release the corrected preview.
+- Keep PR #42 draft/unmerged until the corrected EP089 artifact has been reviewed.
