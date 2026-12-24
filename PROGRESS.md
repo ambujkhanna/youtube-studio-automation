@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T14:36:00+05:30
+**Last updated:** 2026-12-24T15:01:46+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -664,3 +664,16 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [ ] Narration timing: logs report weighted fallback word timing for three lines. Recheck phrase synchronization after changing caption grouping; prefer robust alignment or explicit timing validation for long lines.
 - [x] No YouTube/social publishing occurred. However, the unconditional `always()` state-save step ran after dry-run and committed `episodes/state.json` as `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`, recording EP089 as `status: rendered`, `note: dry run`. Review whether dry-run should mutate queue state; gate or explicitly document this side effect before future dry runs.
 - [ ] Do not approve this MP4 for publishing. Next work should fix caption width first, then replace sparse/repeated generic board visuals with topic-specific storyboard scenes, add visual-QC checks, rerender, and inspect the new artifact. PR #42 remains open and unmerged.
+
+
+## EP089 visual-quality correction — 2026-12-24T15:01:46+05:30
+
+- Added a width-aware ASS caption layout helper (`pipeline/caption_layout.py`). Captions now use ordinary spaces for libass wrapping, conservative phrase grouping, semantic breaks in long hyphenated technical terms, 72px vertical caption styling, and 90px side margins. Long-form and doodle overrides were aligned with the new base style.
+- Added regression tests in `tests/test_caption_layout.py` for long hyphenated terms, long unhyphenated identifiers, and width-bounded caption groups. These tests are wired into the visual-engine workflow; **they have not yet run on the current head**.
+- Added dedicated `rattle` board renderer `pipeline/rattle_scene.py`: code contracts, array-bounds proof obligations, source→MIR→verified backend→machine-code trust boundary, decompressor/ray-tracer demonstrations, and a cue-driven transition to the bad-specification caveat.
+- EP089 remains 12 lines / 202 spoken words; its storyboard now has five board beats including the title. Static cue audit passes for `requires`, `proof`, `verified`, `decompressor`, and secondary `specification` cues.
+- Updated `pipeline/validate_episode.py`, `docs/ANIMATED_SCENES.md`, and the CI workflows. The native preview workflow now checks out the same renderer revision as the episode content, preventing renderer/content mismatch.
+- Restored `episodes/state.json` on the content branch to the exact current `main` blob (`671659a8...`) so the earlier dry-run EP089 record does not consume/advance the production queue.
+- PR #42 remains open/draft and is currently reported mergeable by GitHub. PR body updated with exact preview inputs and merge gates. The latest successful Actions runs are from an earlier commit; exact-head CI and MP4 preview are **not yet verified**.
+- Required next action: manually dispatch **AInation Native Episode Preview (isolated)** with episode `ep089`, content ref `content/aination-40-technical-episodes`, renderer ref `content/aination-40-technical-episodes`. Inspect the resulting MP4 at phone size before merging PR #42 to `main`.
+- PR #35 (shared visual-storytelling/RAG work) remains a separate draft and is not included in this EP089 merge.
