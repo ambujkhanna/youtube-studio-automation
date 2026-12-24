@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: 2026-12-24 15:04 IST (09:34 UTC); authoritative current state is in PROGRESS.md and this dated log
+## ▶ CURRENT STATE: 2026-12-24 15:05 IST (09:35 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -959,3 +959,12 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Latest preview run [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending, no jobs or artifact yet. Older cancelled preview attempts are not acceptance evidence.
 - Code CI remains green on exact renderer head `7cf98e7d`; latest workflow-only commit is `a9edce81`. Queue-state file remains identical to current main.
 - PR #42 is still draft and not merged. Wait for run #51556666715, inspect the resulting MP4, and only then merge. No upload/publishing has occurred.
+
+
+## 2026-12-24T15:05:26+05:30 — corrected preview queued behind stale render
+
+- Found active native preview run [#51556100157](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556100157) on pre-fix head `bab67628`. It is still rendering four matrix jobs; EP089 remains in render/QC. This run must not be used as visual approval.
+- Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind the old run because both use the same PR concurrency group.
+- Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
+- If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
+- PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.
