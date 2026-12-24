@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T15:04:32+05:30
+**Last updated:** 2026-12-24T15:05:26+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -699,3 +699,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added the existing `enhancement` label to PR #42 to request one controlled preview for the latest renderer/content revision.
 - Latest preview run: [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715), head `a9edce819e8ef6a350349ac317d91eea6b14b1fd`. It is still **pending** with no job/artifact returned. Earlier queued previews were cancelled by concurrency and are not review evidence.
 - Exact-head code/test workflows remain green on the renderer commit immediately before the preview-trigger-only workflow change. Do not merge until the pending run starts, completes and its EP089 MP4 is inspected.
+
+
+## Preview concurrency diagnosis — 2026-12-24T15:05:26+05:30
+
+- Found the reason the latest preview remains pending: older run [#51556100157](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556100157), on pre-fix head `bab67628`, is still rendering four matrix episodes and holds the PR preview concurrency group.
+- Its EP089 job is still inside the render/QC step; it is not the corrected renderer and cannot be used for approval.
+- Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind it. Once the older run releases the group, the corrected run should start. No further branch sync should trigger a replacement preview because the workflow now uses opened/reopened/labeled events only.
+- No merge until the corrected preview completes and the EP089 artifact is inspected.
