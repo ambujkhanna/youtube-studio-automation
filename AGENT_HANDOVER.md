@@ -1,6 +1,6 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-12-24T14:14:00+05:30
+**Last updated:** 2026-12-24T14:34:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
 **Default branch:** main
 **Visibility:** Private
@@ -363,3 +363,18 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - EP089 earlier validator failure (`loop_card.cue=prove`) was corrected to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. The run above is associated with commit `9647451a`; inspect the checked-out episode content and final run result before asserting it validates the corrected cue.
 - Next actions: verify operator-selected inputs; monitor job steps and logs; if safe dry-run confirmed, inspect artifact MP4 for audio, captions, board timing, phone-size legibility and clipping; then record exact run/artifact IDs and findings. Do not merge PR #42 or publish without explicit approval.
 - **Standing documentation rule:** on every documentation edit, update `Last updated` fields with an ISO-8601 timestamp including timezone, and append a dated progress/handoff/conversation entry as appropriate. Always fetch the latest GitHub file and SHA before editing; sequentially use the new SHA after each write to prevent stale-write conflicts.
+
+
+## Latest handoff — EP089 render review (2026-12-24T14:34:00+05:30)
+
+**Verified run:** [#51545843584](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51545843584), artifact `daily-short-147` / ID `17752928063`. Logs explicitly confirm dry-run action, EP089 selection, render/QC passed, and no YouTube/social upload. MP4: 1080x1920, 24fps, 88.405s. Actual renderer: Python `episode_engine.py` + `finish.py`, not Remotion. Run source commit: `9647451a494e89eb9e0efd43e548ef52ec517953`; state-save commit moved branch head to `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`.
+
+**Visual QA blockers (do not approve):**
+1. Burned-in caption overflow around 50–53s: long hyphenated compiler term extends beyond the horizontal safe area. Root cause: `pipeline/finish.py` groups captions by three words without measuring text width or wrapping (lines 83–102; ASS WrapStyle 2). Implement pixel-width-aware grouping, safe margins, max two lines, font-size fallback, and tests with long words/hyphenated technical vocabulary.
+2. Weak topic matching and sparse visuals: only four board scenes are authored in EP089, and the renderer holds a board until the next board scene. Compare board remains through multiple later topics. Abacus icon for precondition is not a good conceptual match; no concrete code/contracts, proof tree, source-to-MIR/backend pipeline, decompressor, ray tracer or specification-failure visual. Add separate topic-specific scenes and meaningful object/data motion for each narration beat.
+3. Phone readability/composition: technical board labels are too small relative to the hosts; compare board has excessive unused space. Enlarge and prioritize diagrams, use short labels and code snippets, and make the board occupy more visual attention during technical narration.
+4. Word timing: workflow logs report weighted-fallback word timing for three long narration lines; validate caption synchronization after caption reflow.
+
+**State side effect:** workflow step `Commit run state` runs with `if: always()`; dry-run nevertheless saved `episodes/state.json` and commit `fa2a0de`, marking EP089 `rendered` with note `dry run`. Decide whether to gate this state save for dry runs or preserve/document it intentionally.
+
+**Next sequence:** fix caption layout and regression tests; add topic-specific scene coverage and scene transitions; add automated safe-area/overlap/legibility checks; run a fresh render-only job; inspect the complete MP4 at phone size and compare against this artifact. Do not merge PR #42 or publish without explicit owner approval.
