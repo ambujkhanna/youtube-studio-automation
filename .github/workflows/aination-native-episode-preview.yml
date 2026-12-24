@@ -19,7 +19,7 @@ on:
       renderer_ref:
         description: "Renderer branch or commit SHA"
         required: true
-        default: "feature/visual-storytelling-engine"
+        default: "content/aination-40-technical-episodes"
         type: string
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
           set -euo pipefail
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             echo "content_ref=$PR_HEAD" >> "$GITHUB_OUTPUT"
-            echo "renderer_ref=feature/visual-storytelling-engine" >> "$GITHUB_OUTPUT"
+            echo "renderer_ref=$PR_HEAD" >> "$GITHUB_OUTPUT"
             echo 'episodes=["ep049","ep059","ep061","ep083","ep089"]' >> "$GITHUB_OUTPUT"
           else
             [[ "$INPUT_EPISODE" =~ ^ep[0-9]{3}$ ]] || { echo "::error::Episode must match epNNN."; exit 1; }
