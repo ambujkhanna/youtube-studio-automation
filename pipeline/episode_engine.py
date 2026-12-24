@@ -438,7 +438,7 @@ for _name, _fn in diagrams.BUILDERS.items():
 import scenes  # animated explanation scenes (lifecycle, flow, transform, water_cycle, plant_growth)
 for _name, _fn in scenes.BUILDERS.items():
     BUILD[_name] = (lambda f: (lambda i, t0, t1, sc: f(_E, i, t0, t1, sc)))(_fn)
-scenes.use_for_lists(BUILD, _E)  # lighter list boards: tiles (LIST_STYLE=classic = old rows)
+scenes.use_for_lists(BUILD, _E)  # lighter list boards: tiles (LIST_STYLE=classic = old rows)\nimport rattle_scene\nBUILD["rattle"] = lambda i, t0, t1, sc: rattle_scene.build(_E, i, t0, t1, sc)
 import stock  # real photos / NASA clips (roadmap R1); falls back to a big icon board
 _E.BUILD_BIG = build_big
 for _n, _fn in stock.BUILDERS.items():
