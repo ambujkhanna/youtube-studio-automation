@@ -36,3 +36,12 @@ Use AInation Native Episode Preview, one episode per dispatch, with content_ref=
 - Adopted the single-source documentation policy requested by the project owner.
 - Established this canonical status file on `main`; implementation and test work remains in feature branches/PRs.
 - Baseline evidence remains incomplete; no merge or publishing action performed.
+
+
+## 2026-12-24T18:18:47+05:30 — PR consolidation and merge-readiness review
+
+- Published the baseline dataset to `main` at `docs/visual-qc/BASELINE_DATASET.md`; this canonical status file remains the only ongoing progress log on `main`.
+- Closed the documentation-only baseline PR (#55) as superseded by the direct main-branch documentation update. No implementation changes were discarded.
+- AInation PR #56 is test-only and all observed required checks passed: Visual explanation engine checks (51588151945) and Growth engine tests (51588151951). The PR is mergeable, but its branch is now 2 commits behind main after canonical docs were added. It needs a refresh/revalidation before it is merge-ready.
+- Baseline MP4s and frame-level review remain outstanding for all ten selected episodes. Phase 1 Task 1.1 is not complete, so Phase 1 implementation is not ready for final merge/acceptance.
+- No PR was merged and no publishing workflow was run.
