@@ -52,7 +52,7 @@ jobs:
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             echo "content_ref=$PR_HEAD" >> "$GITHUB_OUTPUT"
             echo "renderer_ref=feature/visual-storytelling-engine" >> "$GITHUB_OUTPUT"
-            echo 'episodes=["ep049","ep059","ep061","ep083"]' >> "$GITHUB_OUTPUT"
+            echo 'episodes=["ep049","ep059","ep061","ep083","ep089"]' >> "$GITHUB_OUTPUT"
           else
             [[ "$INPUT_EPISODE" =~ ^ep[0-9]{3}$ ]] || { echo "::error::Episode must match epNNN."; exit 1; }
             [[ -n "$INPUT_CONTENT_REF" && -n "$INPUT_RENDERER_REF" ]] || { echo "::error::Both refs are required."; exit 1; }
