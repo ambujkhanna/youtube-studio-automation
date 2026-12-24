@@ -2,7 +2,7 @@
   "id": "ep089",
   "slug": "anthropic-rattle-verified-programming-language",
   "status": "ready",
-  "title": "Anthropic Rattle: Can Code Prove It Is Correct?",
+  "title": "Rattle by Anthropic: Can a Programming Language Prove Its Own Code?",
   "cover_text": "PROVE THE CODE",
   "description": "Learn how Anthropic's experimental Rattle language uses formal contracts, proof obligations and verified compiler backends—and why a proof still has important limits.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
