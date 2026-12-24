@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T15:01:46+05:30
+**Last updated:** 2026-12-24T15:03:12+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -677,3 +677,17 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - PR #42 remains open/draft and is currently reported mergeable by GitHub. PR body updated with exact preview inputs and merge gates. The latest successful Actions runs are from an earlier commit; exact-head CI and MP4 preview are **not yet verified**.
 - Required next action: manually dispatch **AInation Native Episode Preview (isolated)** with episode `ep089`, content ref `content/aination-40-technical-episodes`, renderer ref `content/aination-40-technical-episodes`. Inspect the resulting MP4 at phone size before merging PR #42 to `main`.
 - PR #35 (shared visual-storytelling/RAG work) remains a separate draft and is not included in this EP089 merge.
+
+
+## Exact-head validation update — 2026-12-24T15:03:12+05:30
+
+- Corrected the literal newline syntax defect in `pipeline/finish.py` in commit `7cf98e7d145b92329046fc72e79668951aee269c`.
+- Exact-head CI now passes on that commit:
+  - Visual explanation engine checks: **success** (Python syntax, caption regression tests, full episode validation).
+  - Validate AInation Episodes: **success** (41 native episodes).
+  - Automatic visual planner checks: **success**.
+  - Growth engine tests: **success** (34 tests).
+- The preceding failed attempts were on earlier commits and are documented; do not count them as current failures.
+- Isolated native MP4 preview run `51556399128` is still **pending** and has no job/artifact available yet. The renderer/content refs match at the corrected head.
+- PR #42 is open/draft and GitHub reports mergeable. PR description now records exact-head CI results and the outstanding visual gate.
+- **Do not merge yet:** actual EP089 MP4 still needs inspection for caption edges, five scene transitions, phone readability, narration sync and CTA. No upload or public publishing has occurred.
