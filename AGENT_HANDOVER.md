@@ -414,3 +414,17 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - The dry-run EP089 record was removed from the feature-side queue state. `episodes/state.json` now has the same blob SHA as current `main` (`671659a8...`); no production queue advancement is proposed.
 - PR #42 description was updated with scope, exact validation gaps and manual preview inputs. Merge only after exact-head CI and MP4 review are successful.
 - Do not publish/upload the preview. A green render/QC result is not visual acceptance.
+
+
+## Handoff addendum — exact-head CI results (2026-12-24T15:03:12+05:30)
+
+- Corrected the literal `\\n` accidentally embedded in `pipeline/finish.py` line 83. Fix commit: `7cf98e7d145b92329046fc72e79668951aee269c`.
+- Exact-head checks on that commit are green:
+  - Visual explanation engine checks: passed; includes `py_compile`, `tests/test_caption_layout.py`, and all episode validation.
+  - Validate AInation Episodes: passed; quality gate for all 41 episodes.
+  - Automatic visual planner checks: passed.
+  - Growth engine tests: passed; 34 tests.
+- Earlier failed visual-engine attempts were on older heads with the literal newline typo. Do not misreport them as failures of the corrected head.
+- Preview run `51556399128` is pending; no job or MP4 artifact has been returned yet. The preview should render the corrected branch's renderer and EP089 content from the same ref.
+- PR #42 is open/draft and GitHub reports mergeable. Its description has been updated with current CI results.
+- Merge remains blocked only by the required actual MP4 review. If the preview remains pending, inspect its queue state in Actions and manually dispatch the isolated preview with episode `ep089`, content_ref and renderer_ref both `content/aination-40-technical-episodes`. No publish/upload step is part of that workflow.
