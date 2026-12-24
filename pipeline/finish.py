@@ -58,7 +58,8 @@ def ts(x):
 
 LONG = os.environ.get("FORMAT") == "long"
 OUTW, OUTH = (1920, 1080) if LONG else (1080, 1920)
-WORD_SEP = " "  # ordinary spaces let libass wrap phrases inside the safe caption area\nfrom caption_layout import ass_safe_word, caption_chunks
+WORD_SEP = " "  # ordinary spaces let libass wrap phrases inside the safe caption area
+from caption_layout import ass_safe_word, caption_chunks
 ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {OUTH}", "WrapStyle: 0", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
