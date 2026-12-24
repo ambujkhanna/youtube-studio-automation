@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T11:20:00+05:30
+**Last updated:** 2026-12-24T14:14:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -643,3 +643,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - The preview run [#51510019160](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51510019160) was cancelled after the branch advanced; no MP4 artifact was produced.
 - A fresh run for corrected head `605c160efdf99fc927779f0b7d233013c412dce9` has not appeared in workflow-run lookup yet. Connected GitHub tools still expose no workflow-dispatch action. Do not claim the corrected head is CI-green or rendered.
 - Static re-check: 12 lines, 202 words, 4 boards; `loop_card.cue=subscribe` is present in the final line. Next: obtain a fresh validation and preview run for the corrected head, then inspect the MP4.
+
+
+
+## Documentation maintenance rule — 2026-12-24
+- **Standing requirement:** whenever project documentation is changed, update the document's `Last updated` field (where present) using an explicit ISO-8601 timestamp with timezone, and add a dated entry to the relevant progress/handoff/conversation log. Use the same timestamp convention (`YYYY-MM-DDTHH:mm:ss+05:30`) so concurrent branches or sessions can identify the newest authoritative update and avoid overwriting one another.
+- Before editing, fetch the latest version and blob SHA from GitHub; do not edit from a stale local copy. After each write, use the returned new SHA for any subsequent update to that same file. Never parallel-write the same path.
+- Current verified focus: EP089 Rattle title is “Rattle by Anthropic: Can a Programming Language Prove Its Own Code?”; PR #42 remains draft/unmerged. Run #51545843584 was triggered on 2026-12-24 against commit `9647451a494e89eb9e0efd43e548ef52ec517953`. At last inspection it was still in Chatterbox setup/cached-voice step; render/QC/upload had not started. GitHub's run metadata does not expose the manually selected `workflow_dispatch` inputs, so dry-run selection and episode ID are **not verified**. Do not assume it is safe or claim it is a dry run until the operator confirms the selected inputs or other direct evidence establishes them.
+- If the run's action was not explicitly `Dry run (render only, nothing uploaded)`, cancel it from GitHub Actions before any publishing step. The connected GitHub tools available in this session expose read access but no workflow-cancel action.
+- EP089's earlier CI failure was corrected by changing the loop cue to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`; the later run #51545843584 was triggered at commit `9647451a`, so confirm its exact source state and outcome before treating it as validation of the corrected episode.
