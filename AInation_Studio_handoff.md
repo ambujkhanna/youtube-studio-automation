@@ -25,14 +25,3 @@
 | 2026-11-23 09:15 IST (03:45 UTC) | AInation | Owner asked whether the MD files are up to date: added a ▶ CURRENT STATE snapshot at the top of CONVERSATION.md (old 'Open items' section marked superseded) and refreshed docs/HOW_IT_WORKS.md (art run, country data, topic ranking, spotlight) + the presentation page. |
 
 | 2026-11-25 | AInation Studio | Owner approved a channel-specific YouTube growth roadmap. Added `docs/GROWTH_ROADMAP.md`; linked it from `docs/GROWTH_ENGINE.md`; added shared analytics/content-intelligence tasks and AInation-specific actions to `docs/TODO.md`; recorded status in `PROGRESS.md` and `CONVERSATION.md`. Documentation only on `docs/channel-growth-roadmap-2026-11`; analytics implementation and baseline validation remain pending. No workflow, publishing, schedule, credential or episode-state changes. |
-
-
-| 2026-12-24T17:57:04+05:30 | AInation | Isolated preview run 51556666715 failed on stale renderer/content SHA a9edce8: caption helper import was commented out. Current main already has the import correctly separated; old renderer branch is 14 commits behind. Added AST regression test on `test/aination-caption-import-regression`; future previews should use content_ref=main and renderer_ref=main. No publish or merge. |
-
-
-## 2026-12-24T18:16:48+05:30 — Caption import regression PR readiness (PR #56)
-
-- PR is open, GitHub reports mergeable=true, and branch is 0 commits behind main.
-- CI passed: Visual explanation engine checks run 51584890389 and Growth engine tests run 51584890418.
-- The test-only regression guard is ready for review/merge independently of baseline-video completion. It does not repair the stale historical renderer branch; current main already has the executable import.
-- A fresh AInation preview still needs to be rendered using content_ref=main and renderer_ref=main to complete baseline evidence. No merge or publish has been performed; owner approval remains required.
