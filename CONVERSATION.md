@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: start here (2026-11-23 09:15 IST (03:45 UTC); replaces every older "open items / pending" note below)
+## ▶ CURRENT STATE: 2026-12-24 14:14 IST (08:44 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -865,3 +865,14 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Updated EP089 `loop_card.cue` to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. The final narration already says Subscribe, so this satisfies the validator and preserves the spoken CTA.
 - The initial isolated preview run #51510019160 was cancelled after the branch advanced and produced no artifact. No fresh run was visible for the corrected head at the time of checking. Therefore CI-green, render completion and visual acceptance remain unverified.
 - Clarification to the prior pipeline note: the PR event workflow did in fact execute, even though the workflow file is not on main. The connected GitHub tools have no explicit dispatch action; continue monitoring for an automatic run on the corrected head, and do not claim a successful rerun until observed.
+
+
+
+## 2026-12-24 — Run #51545843584 handoff and documentation timestamp rule
+- User asked to update documentation, progress and handoff with today's date, and to make timestamped documentation updates a permanent practice.
+- Added the standing rule: every doc update must carry an ISO-8601 timestamp with timezone; fetch latest GitHub content/SHA before editing; use the returned SHA for sequential updates; never overwrite from stale copies.
+- EP089 approved title: “Rattle by Anthropic: Can a Programming Language Prove Its Own Code?” PR #42 remains draft/unmerged.
+- Run #51545843584 was triggered on `content/aination-40-technical-episodes` at commit `9647451a`. Last observed job step was Chatterbox setup/cached voices; render/QC/upload had not started.
+- Actual manual workflow inputs cannot be read from GitHub run metadata. In particular, `action = Dry run (render only, nothing uploaded)` and `episode = ep089` remain unverified. The connected GitHub tools in this session do not expose a workflow-cancel action. Operator must confirm the inputs; if wrong or uncertain, cancel in GitHub Actions UI before publishing. Do not infer a safe dry run.
+- The earlier EP089 loop-cue validator failure was fixed to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`; verify the actual checked-out commit/content in #51545843584 before attributing validation to that fix.
+- Next: confirm inputs, inspect final job steps/logs/artifacts, visually review any resulting MP4, and update this log with exact evidence. No merge or publish approval has been given.
