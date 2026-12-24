@@ -106,22 +106,13 @@
     },
     {
       "who": "TEEN",
-      "text": "Anthropic wants models to help write code and proofs. Demos include a verified decompressor and ray tracer.",
+      "text": "Anthropic wants models to help write code and proofs. Demos include a verified decompressor and ray tracer. But a proof only shows code meets its specification; a bad specification can still encode the wrong goal.",
       "board": {
         "type": "rattle",
-        "stage": "demos",
-        "title": "TWO VERIFIED PROJECT DEMOS",
-        "cue": "decompressor"
-      }
-    },
-    {
-      "who": "TEEN",
-      "text": "But a proof only shows code meets its specification; a bad specification can still encode the wrong goal.",
-      "board": {
-        "type": "rattle",
-        "stage": "spec",
-        "title": "A PROOF CAN STILL PROVE THE WRONG THING",
-        "cue": "specification"
+        "stage": "demos_spec",
+        "title": "VERIFIED DEMOS — AND THE LIMIT OF PROOF",
+        "cue": "decompressor",
+        "spec_cue": "specification"
       }
     },
     {
