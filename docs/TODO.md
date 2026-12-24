@@ -183,3 +183,11 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## Phase 1 Task 1.1 — render acquisition (2026-12-24T17:54:21+05:30)
+
+- [ ] Owner-trigger isolated render previews using the exact workflow inputs documented in `docs/visual-qc/BASELINE_DATASET.md`.
+- [ ] Verify each artifact belongs to the selected episode and content/renderer refs; record duration, resolution and language.
+- [ ] Extract consistent frames/contact sheets and record baseline visual observations.
+- No publishing or merge; keep the task open until evidence is reviewed.
