@@ -707,3 +707,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Its EP089 job is still inside the render/QC step; it is not the corrected renderer and cannot be used for approval.
 - Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind it. Once the older run releases the group, the corrected run should start. No further branch sync should trigger a replacement preview because the workflow now uses opened/reopened/labeled events only.
 - No merge until the corrected preview completes and the EP089 artifact is inspected.
+
+
+## 2026-12-24T17:57:04+05:30 — AInation native preview renderer-ref correction
+
+- Investigated failed isolated preview run 51556666715. Its renderer/content SHA was `a9edce819e8ef6a350349ac317d91eea6b14b1fd`; `pipeline/finish.py` at that stale revision had the `caption_layout` import escaped into the preceding comment, causing `NameError: caption_chunks is not defined`. No MP4 artifacts were produced.
+- Compared renderer refs: `content/aination-40-technical-episodes` is 14 commits behind current `main`. The current `main` version already has the import on its own executable line; no production-code fix is required on `main`.
+- Created `test/aination-caption-import-regression` to add an AST regression test proving that `finish.py` imports both `ass_safe_word` and `caption_chunks` as executable code. The visual-engine test workflow is configured to run on this test-file change.
+- For future isolated previews, use `content_ref=main` and `renderer_ref=main` unless a deliberate historical renderer comparison is required. This avoids the stale renderer revision.
+- No publishing, upload, production settings, main-branch source changes or merge. A fresh isolated preview still needs owner dispatch; the connected GitHub integration does not expose workflow dispatch.
