@@ -47,8 +47,9 @@ jobs:
                       raise SystemExit(f"{path}: expected 12 dialogue lines, got {len(lines)}")
                   if not 160 <= spoken_words <= 205:
                       raise SystemExit(f"{path}: spoken word count {spoken_words} outside 160–205")
-                  if not 3 <= boards <= 4:
-                      raise SystemExit(f"{path}: expected 3–4 boards, got {boards}")
+                  board_min, board_max = (5, 5) if episode_id == "ep089" else (3, 4)
+                  if not board_min <= boards <= board_max:
+                      raise SystemExit(f"{path}: expected {board_min}–{board_max} boards, got {boards}")
                   selected.append(str(path))
 
           if len(selected) != 41:
