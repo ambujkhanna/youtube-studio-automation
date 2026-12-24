@@ -32,7 +32,7 @@
   },
   "loop_card": {
     "text": "What if AI-generated code had to prove something?",
-    "cue": "prove",
+    "cue": "subscribe",
     "left": "brain",
     "right": "check"
   },
