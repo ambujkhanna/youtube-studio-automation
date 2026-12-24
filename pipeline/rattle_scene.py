@@ -148,6 +148,7 @@ def _stage_spec(E,c,t,start):
 def build(E,i,t0,t1,sc):
     stage=sc.get("stage","contract")
     start=E.cue_t(i,sc,t0+0.35)
+    spec_start=E.cue_t(i,{"cue":sc.get("spec_cue")},start+2.5) if stage=="demos_spec" else None
     title=sc.get("title","RATTLE: VERIFIED PROGRAMMING")
     def draw(c,t,e):
         E.pill(c,E.BCX,E.BY+62,title,"#1769AA",40,E.BW-100)
@@ -156,4 +157,7 @@ def build(E,i,t0,t1,sc):
         elif stage=="compiler": _stage_compiler(E,c,t,start)
         elif stage=="demos": _stage_demos(E,c,t,start)
         elif stage=="spec": _stage_spec(E,c,t,start)
+        elif stage=="demos_spec":
+            if t < spec_start: _stage_demos(E,c,t,start)
+            else: _stage_spec(E,c,t,spec_start)
     E.el(t0,t1,draw,None,(E.BCX,E.BCY))
