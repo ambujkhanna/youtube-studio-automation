@@ -991,3 +991,13 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - The connected GitHub actions integration does not expose workflow dispatch, so these five manual dispatches must be started by the repository owner. No render was dispatched from this session.
 - PR #55 is synced to current `main`: 3 commits ahead / 0 behind, three documentation files. No Actions run or commit status was returned for current head `4d17dc2e0a95953cda47dfebe0163c642caad5bc`; this is documentation-only and no production workflow was triggered.
 - Task 1.1 remains open until matching MP4s, artifact-to-manifest identity and frame captures are verified.
+
+
+## 2026-12-24T18:15:28+05:30 — Current merge-readiness checkpoint (PR #55)
+
+- PR state: open; GitHub currently reports `mergeable=true`; branch is 0 commits behind `main`.
+- CI: Documentation-only branch; no PR workflow run was returned for its current head.
+- Overall initiative status: **not complete / not yet approved for merge as a completed baseline**. The five selected episode MP4s per channel, artifact-to-manifest verification, frame/contact-sheet extraction and documented visual observations are still outstanding.
+- Remaining merge gates: (1) obtain the ten isolated preview renders using the documented safe workflow inputs; (2) verify all ten artifacts match the intended episode and current source revisions; (3) extract and review representative frames for relevance, scene variety, text legibility, character/person presence, transitions and narration alignment; (4) record findings and any required fixes in this repository's docs with a fresh timestamp; (5) run required CI and review the final PR diff.
+- Estimate: after the ten renders are available, allow approximately 1–2 working days for artifact inspection, frame review, fixes and regression checks. If a substantive renderer defect is found, add time based on its scope. No fixed calendar merge date is promised before render evidence exists.
+- No merge, production publish, live-channel change or credential change has been performed. Owner approval remains required.
