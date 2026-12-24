@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: 2026-12-24 14:36 IST (09:06 UTC); authoritative current state is in PROGRESS.md and this dated log
+## ▶ CURRENT STATE: 2026-12-24 15:01 IST (09:31 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -887,3 +887,50 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Workflow logs also report weighted-fallback word timing for three long narration lines; retest synchronization after caption layout changes.
 - Dry-run state side effect: despite no publishing, the workflow's unconditional state-save step committed `episodes/state.json` in `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`, recording EP089 as rendered with note “dry run”. Review whether that should consume/advance the queue.
 - Recommendation: do not approve this MP4. Fix captions first, then add topic-specific visual scenes and animation for each major narration beat, enforce phone-size safe areas, rerender, and inspect again. PR #42 remains open/unmerged; no merge or publish was authorized.
+
+
+## 2026-12-24T15:01:46+05:30 — EP089 visual defects addressed in code; render gate pending
+
+### User request
+The user asked to fix the analysed EP089 issues (caption text leaving the frame, generic/mismatched graphics, poor visual storytelling) and merge the completed work into `main`, referring to the earlier Claude News episode thread.
+
+### Repository investigation
+- Confirmed PR #42 is the native episode batch and PR #35 is a separate shared visual storytelling/RAG workstream. Kept the scopes separate.
+- Read the actual `pipeline/finish.py`, `pipeline/episode_engine.py`, `pipeline/validate_episode.py`, EP089 JSON and preview workflow.
+- The caption bug came from fixed three-word groups, ASS `WrapStyle: 2`, hard spaces between words and no width-aware layout. The preview workflow previously selected a different renderer ref from the content ref.
+
+### Implemented on `content/aination-40-technical-episodes`
+- Added `pipeline/caption_layout.py` for width-bounded caption phrase grouping and line breaks inside long technical terms.
+- Updated `pipeline/finish.py` to use ordinary spaces, smart ASS wrapping, 90px side margins, a smaller caption style, and corrected long-form/doodle overrides.
+- Added `tests/test_caption_layout.py` and wired it into `.github/workflows/visual-engine-tests.yml`.
+- Added `pipeline/rattle_scene.py` with five relevant teaching beats: requires/ensures code contract; array bounds proof; Rattle source→MIR→verified backend→machine code with trusted front end called out; decompressor/ray-tracer project demos; and the bad-specification limitation.
+- Registered the new `rattle` scene in `pipeline/episode_engine.py`; updated `pipeline/validate_episode.py` for the scene and secondary `spec_cue`.
+- EP089 remains 12 dialogue lines and 202 words. It now has five boards including title; the combined demos scene transitions to the specification warning on the spoken `specification` cue.
+- Updated `docs/ANIMATED_SCENES.md` and native preview workflow so renderer_ref matches the content revision.
+- Restored feature-side `episodes/state.json` to the exact current `main` blob (`671659a8...`) to remove the dry-run queue record; no queue advancement is intended.
+
+### Validation state
+- Repository read-back and static EP089 audit pass: 12 lines, 202 words, five board beats, all cues present.
+- Caption helper logic was separately exercised in Python. This ChatGPT execution environment does not have Skia installed, so no local MP4 was rendered.
+- The latest green Actions checks predate these commits; exact-head CI and a fresh MP4 artifact remain unverified.
+- PR #42 remains open/draft. GitHub reports it mergeable, but it must not be merged until the exact-head checks pass and the actual MP4 is inspected at phone size.
+- Workflow dispatch is not available through the connected GitHub actions. Manual preview inputs: workflow **AInation Native Episode Preview (isolated)**; episode `ep089`; content_ref and renderer_ref both `content/aination-40-technical-episodes`. This is render/QC-only.
+- PR #35 remains a separate draft and is not part of this merge.
+
+### Commits made in this work session
+- `68df66be` caption helper
+- `8dfd7fee` caption safe area / wrap integration
+- `c5e3f542` caption regression tests
+- `5a5480ba` Rattle storyboard module
+- `8f7bba67` scene registration
+- `5f865aca`, `cbc2b994` validator updates
+- `8444bf5e` EP089 storyboard data
+- `91f02cde`, `fba2ccb7`, `cf4c781b` CI / preview workflow updates
+- `08a381da` demos→specification transition
+- `bab67628` restore current main queue state
+- `25f5cb4b`, `9df04004` scene documentation
+- `20a233d7` progress update
+- `6a3afc6f` handoff update
+
+### Next action
+Run the isolated EP089 preview with the exact refs above; inspect the generated MP4 frame-by-frame / at phone size; fix any actual render defects; then merge PR #42 to `main` only after all checks pass. Never upload/publish the preview.
