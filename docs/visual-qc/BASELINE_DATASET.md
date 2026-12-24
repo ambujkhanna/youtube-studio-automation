@@ -1,6 +1,6 @@
 # Phase 1 — Visual QC baseline dataset: AInation Studio
 
-**Last updated:** 2026-12-24T17:52:17+05:30
+**Last updated:** 2026-12-24T17:54:21+05:30
 **Task:** Phase 1 / Task 1.1 — representative episode sample  
 **Status:** Candidate set selected from committed episode manifests; rendered-media acquisition and frame-level baseline inspection are not yet verified.
 
@@ -55,3 +55,14 @@ Use isolated, render-only previews for the selected episodes. Prioritize the exa
 ## Branch synchronization note — 2026-12-24T17:52:17+05:30
 
 The baseline-only branch was refreshed against the latest `main` after one new main commit landed. The five-episode selection and evidence requirements are retained. Matching rendered MP4 artifacts and frame-level evidence remain outstanding; this is not visual acceptance.
+
+
+## Render artifact audit — 2026-12-24T17:54:21+05:30
+
+- Rechecked all five selected episode manifests on `main`: EP004, EP035, EP049, EP069 and EP089 are present and `status=ready`.
+- No inspected existing artifact has yet been verified as a render of these five selected episode/revision pairs. Do not use similarly named or unrelated episode artifacts as baseline evidence.
+- The repository already has an isolated workflow: `.github/workflows/aination-native-episode-preview.yml`. It accepts one episode per manual dispatch, checks out explicit content and renderer refs, uses free Kokoro, provides no publishing credentials, keeps state runner-local and uploads a private review artifact for seven days.
+- Owner dispatch inputs: episode `ep004`, `ep035`, `ep049`, `ep069`, or `ep089`; `content_ref=main`; `renderer_ref=main`. Run once per episode. Workflow page: https://github.com/ambujkhanna/youtube-studio-automation/actions/workflows/aination-native-episode-preview.yml
+- The connected GitHub actions integration does not expose workflow dispatch, so these five manual dispatches must be started by the repository owner. No render was dispatched from this session.
+- PR #55 is synced to current `main`: 3 commits ahead / 0 behind, three documentation files. No Actions run or commit status was returned for current head `4d17dc2e0a95953cda47dfebe0163c642caad5bc`; this is documentation-only and no production workflow was triggered.
+- Task 1.1 remains open until matching MP4s, artifact-to-manifest identity and frame captures are verified.
