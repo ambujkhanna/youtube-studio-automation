@@ -2,7 +2,7 @@ name: AInation Native Episode Preview (isolated)
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, reopened, labeled]
     paths:
       - ".github/workflows/aination-native-episode-preview.yml"
       - "episodes/**/episode.json"
