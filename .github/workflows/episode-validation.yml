@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Validate EP049–EP088
+      - name: Validate EP049–EP089
         shell: bash
         run: |
           python - <<'PY'
@@ -39,7 +39,7 @@ jobs:
           for path in sorted(Path("episodes").glob("*/episode.json")):
               episode = json.loads(path.read_text(encoding="utf-8"))
               episode_id = episode.get("id", "")
-              if "ep049" <= episode_id <= "ep088":
+              if "ep049" <= episode_id <= "ep089":
                   lines = episode.get("lines", [])
                   spoken_words = sum(len(line.get("text", "").split()) for line in lines)
                   boards = sum(bool(line.get("board")) for line in lines)
@@ -51,8 +51,8 @@ jobs:
                       raise SystemExit(f"{path}: expected 3–4 boards, got {boards}")
                   selected.append(str(path))
 
-          if len(selected) != 40:
-              raise SystemExit(f"Expected 40 native episodes EP049–EP088, found {len(selected)}")
+          if len(selected) != 41:
+              raise SystemExit(f"Expected 41 native episodes EP049–EP089, found {len(selected)}")
 
           subprocess.run(
               [sys.executable, "pipeline/validate_episode.py", *selected],
