@@ -968,3 +968,12 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
 - If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
 - PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.
+
+
+## 2026-12-24T17:57:04+05:30 — AInation native preview renderer-ref correction
+
+- Investigated failed isolated preview run 51556666715. Its renderer/content SHA was `a9edce819e8ef6a350349ac317d91eea6b14b1fd`; `pipeline/finish.py` at that stale revision had the `caption_layout` import escaped into the preceding comment, causing `NameError: caption_chunks is not defined`. No MP4 artifacts were produced.
+- Compared renderer refs: `content/aination-40-technical-episodes` is 14 commits behind current `main`. The current `main` version already has the import on its own executable line; no production-code fix is required on `main`.
+- Created `test/aination-caption-import-regression` to add an AST regression test proving that `finish.py` imports both `ass_safe_word` and `caption_chunks` as executable code. The visual-engine test workflow is configured to run on this test-file change.
+- For future isolated previews, use `content_ref=main` and `renderer_ref=main` unless a deliberate historical renderer comparison is required. This avoids the stale renderer revision.
+- No publishing, upload, production settings, main-branch source changes or merge. A fresh isolated preview still needs owner dispatch; the connected GitHub integration does not expose workflow dispatch.
