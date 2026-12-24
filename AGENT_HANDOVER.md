@@ -378,3 +378,39 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 **State side effect:** workflow step `Commit run state` runs with `if: always()`; dry-run nevertheless saved `episodes/state.json` and commit `fa2a0de`, marking EP089 `rendered` with note `dry run`. Decide whether to gate this state save for dry runs or preserve/document it intentionally.
 
 **Next sequence:** fix caption layout and regression tests; add topic-specific scene coverage and scene transitions; add automated safe-area/overlap/legibility checks; run a fresh render-only job; inspect the complete MP4 at phone size and compare against this artifact. Do not merge PR #42 or publish without explicit owner approval.
+
+
+## Handoff update — EP089 visual corrections (2026-12-24T15:01:46+05:30)
+
+### Active branch / PR
+- Repo: `ambujkhanna/youtube-studio-automation`
+- Content/renderer branch: `content/aination-40-technical-episodes`
+- PR #42: open, draft; GitHub currently reports mergeable. Do not merge until exact-head checks and a fresh MP4 review pass.
+- PR #35: separate shared visual storytelling/RAG initiative; still draft and unmerged. Do not include it in the EP089 merge.
+
+### Code now committed to the PR #42 branch
+- `pipeline/caption_layout.py`: conservative width estimation, phrase grouping, semantic line breaks for long technical tokens.
+- `pipeline/finish.py`: uses normal spaces so libass can wrap, WrapStyle 0, reduced caption font, 90px horizontal safe margins; long-form and doodle overrides updated.
+- `tests/test_caption_layout.py`: regression tests for long technical compounds and caption grouping.
+- `pipeline/rattle_scene.py`: purpose-built Rattle scenes (contracts, proof obligations, compiler boundary, decompressor/ray-tracer demos, specification caveat).
+- `pipeline/episode_engine.py`: registers the new scene.
+- `pipeline/validate_episode.py`: accepts the new scene and checks its secondary `spec_cue`.
+- EP089 JSON: 12 dialogue lines / 202 words / 5 board beats. The demos scene transitions to the specification warning at `spec_cue` without adding another dialogue line.
+- `docs/ANIMATED_SCENES.md`: describes the new board type.
+- CI workflows now compile the changed renderer and run the caption regression test. Native preview uses the same code ref as content ref.
+
+### Verified vs pending
+- Verified by repository read-back: all listed files/commits are present; EP089 JSON parses; static audit finds 12 lines, 202 words, 5 boards and no missing cue words.
+- Python-level logic check for the caption helper was exercised separately. The current environment does not have Skia installed, so the actual renderer has not been executed here.
+- Latest successful GitHub Actions checks are associated with an earlier head, not the new visual fixes. No current-head CI result or MP4 artifact has been verified.
+- The connected GitHub actions do not expose workflow_dispatch. Owner must manually run **AInation Native Episode Preview (isolated)**:
+  - episode: `ep089`
+  - content_ref: `content/aination-40-technical-episodes`
+  - renderer_ref: `content/aination-40-technical-episodes`
+  - workflow is render/QC-only and has no publishing credentials.
+- Review the actual MP4 at 1080×1920 phone size, including caption edges, every board transition, code legibility, trust-boundary labels, the demos→specification cue switch, narration synchronization and the final CTA.
+
+### State / merge safety
+- The dry-run EP089 record was removed from the feature-side queue state. `episodes/state.json` now has the same blob SHA as current `main` (`671659a8...`); no production queue advancement is proposed.
+- PR #42 description was updated with scope, exact validation gaps and manual preview inputs. Merge only after exact-head CI and MP4 review are successful.
+- Do not publish/upload the preview. A green render/QC result is not visual acceptance.
