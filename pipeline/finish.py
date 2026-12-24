@@ -80,7 +80,8 @@ for ln in T["lines"]:
             words[-1] = ["AInation", words[-1][1], w[2]]
         else:
             words.append(list(w))
-    chunks = caption_chunks(words, max_words=3, max_units=18.0)\n    for ci, ch in enumerate(chunks):
+    chunks = caption_chunks(words, max_words=3, max_units=18.0)
+    for ci, ch in enumerate(chunks):
         c_end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else ln["end"] + 0.25
         for wi, w in enumerate(ch):
             a = w[1] if wi else (ch[0][1] if ci else ch[0][1] - 0.05)
