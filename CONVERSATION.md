@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: 2026-12-24 14:14 IST (08:44 UTC); authoritative current state is in PROGRESS.md and this dated log
+## ▶ CURRENT STATE: 2026-12-24 14:34 IST (09:04 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -876,3 +876,14 @@ User approved moving beyond episode-specific scene additions to automatic visual
 - Actual manual workflow inputs cannot be read from GitHub run metadata. In particular, `action = Dry run (render only, nothing uploaded)` and `episode = ep089` remain unverified. The connected GitHub tools in this session do not expose a workflow-cancel action. Operator must confirm the inputs; if wrong or uncertain, cancel in GitHub Actions UI before publishing. Do not infer a safe dry run.
 - The earlier EP089 loop-cue validator failure was fixed to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`; verify the actual checked-out commit/content in #51545843584 before attributing validation to that fix.
 - Next: confirm inputs, inspect final job steps/logs/artifacts, visually review any resulting MP4, and update this log with exact evidence. No merge or publish approval has been given.
+
+
+## 2026-12-24T14:34:00+05:30 — EP089 render retrieved and frame-timeline QA
+- Inspected run #51545843584 job logs rather than inferring inputs: `ACTION=Dry run (render only, nothing uploaded)`, `EPISODE_IN=ep089`; logs explicitly state “Rendered + QC passed (not uploaded)”. No public upload took place.
+- Downloaded artifact `daily-short-147` (ID 17752928063). Actual file is `AInation_ep089.mp4`, 1080x1920, 24fps, 88.405 seconds. Renderer is Python `episode_engine.py` + `finish.py`, not Remotion.
+- Reviewed the complete timeline with 1-second frame samples and enlarged frames, plus a 2-fps close inspection around the compiler-boundary caption. This is a dense timeline review, not a manual inspection of all 2,121 encoded frames.
+- Found a clear caption defect around 50–53s: “SOURCE-TO-INTERMEDIATE-REPRESENTATION” overflows the horizontal frame. Root cause in `pipeline/finish.py`: captions are split into fixed three-word groups without measuring rendered width/wrapping (ASS `WrapStyle: 2`). Need width-aware phrase grouping, safe margins, two-line wrapping and font-size fallback, with regression tests for long/hyphenated terms.
+- Found weak topic-specific visuals: only four authored boards (title, flow, big, compare); boards persist until replaced, so the compare diagram is reused through later narration. The abacus used for “PROVE THE PRECONDITION” is not a strong match. The video lacks concrete code/contracts, proof tree, source-to-MIR/backend compiler flow, decompressor/ray-tracer demonstrations and a clear wrong-specification visual. Board labels are small at phone size and the compare panel leaves substantial blank space.
+- Workflow logs also report weighted-fallback word timing for three long narration lines; retest synchronization after caption layout changes.
+- Dry-run state side effect: despite no publishing, the workflow's unconditional state-save step committed `episodes/state.json` in `fa2a0de97e130e8bdebc1daf581a62b40b8eccbd`, recording EP089 as rendered with note “dry run”. Review whether that should consume/advance the queue.
+- Recommendation: do not approve this MP4. Fix captions first, then add topic-specific visual scenes and animation for each major narration beat, enforce phone-size safe areas, rerender, and inspect again. PR #42 remains open/unmerged; no merge or publish was authorized.
