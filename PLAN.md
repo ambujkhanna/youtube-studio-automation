@@ -759,3 +759,12 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Evidence-led preview run #51253123227 completed and artifact `aination-preview-128` (ID `17629776072`) is available; the artifact was downloaded. The next gate is systematic MP4 visual QA, not another speculative renderer rewrite.
 - Acceptance review must verify all seven case-study stages, dialogue cue alignment, phone readability, captions/footers, Dad–Teen continuity and pacing. Do not treat render/QC success as visual acceptance.
 - Keep PR #35 draft/unmerged and tokenization deferred. Branch drift is 579 ahead / 11 behind main; preserve state files and do not rebase automatically.
+
+
+## Repository state refresh — 2026-12-25
+
+- Rechecked PRs #35–#38 and the live branch comparison. PR #35 remains open/draft/unmerged but GitHub currently reports it **not mergeable**. Its head is `fb3157290369a4efc18eccdf6161e1212f0f1f10`.
+- PRs #36, #37 and #38 are closed as merged into `feature/visual-storytelling-engine`; the storyboard runtime work from #38 is already part of the feature branch. No separate PR #38 workstream remains.
+- Live compare now reports feature branch **584 commits ahead / 232 behind** `main` (diverged). This supersedes the stale 579/11 figure above. Do not rebase, merge, or retarget automatically: inspect and reconcile the accumulated state/history differences with owner approval.
+- Preview #128 artifact is still available and downloaded (ID `17629776072`; expires 2026-12-30). Its visual acceptance review is not complete. The current runtime still has a hard blocker: systematic MP4 inspection could not be performed in this run, so no visual pass is claimed.
+- Next: preserve artifact before expiry, complete full timeline/phone-size review when media inspection is available, then make only evidence-backed fixes. Keep tokenization deferred.
