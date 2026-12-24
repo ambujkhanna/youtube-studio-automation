@@ -1,6 +1,6 @@
 # Agent Handover — YouTube Studio Automation
 
-**Last updated:** 2026-12-13T18:50:00+05:30
+**Last updated:** 2026-12-24T14:14:00+05:30
 **Repository:** https://github.com/ambujkhanna/youtube-studio-automation
 **Default branch:** main
 **Visibility:** Private
@@ -353,3 +353,13 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Native preview run #51510019160 was cancelled after branch head advanced; no MP4 artifact exists from it. Workflow lookup for corrected head did not yet show a new run. Do not mark CI or visual QA passed.
 - The PR event workflow did execute, correcting the earlier assumption that PR-event execution could not occur just because the workflow is absent on main. The connected tools still expose no explicit workflow-dispatch action. A fresh run for the corrected head is still required.
 - Static re-check after fix: 12 lines, 202 words, four boards; final line contains `Subscribe`, matching the loop cue. Continue with a fresh validation + render, then phone-size MP4 inspection.
+
+
+
+## 2026-12-24 — Documentation and operational handoff update
+- EP089 approved title: **Rattle by Anthropic: Can a Programming Language Prove Its Own Code?** The episode content commit recorded in the project history is `9647451a494e89eb9e0efd43e548ef52ec517953`; PR #42 remains draft and unmerged.
+- Run [#51545843584](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51545843584) was triggered on branch `content/aination-40-technical-episodes`, head `9647451a`. At the last observed state, the job was still at Chatterbox setup/cached voices; render, QC and upload had not started.
+- Important limitation: the GitHub Actions run API does not expose manually selected `workflow_dispatch` inputs. The connected GitHub tools available here do not provide a cancellation action. Therefore the actual `action` and `episode` inputs for #51545843584 are unknown. Ask the operator to confirm that `action = Dry run (render only, nothing uploaded)` and `episode = ep089`. If not, or if uncertain, cancel the run through GitHub Actions UI before it reaches publishing. Do not claim a dry run, render, QC, artifact or publish outcome without direct evidence.
+- EP089 earlier validator failure (`loop_card.cue=prove`) was corrected to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. The run above is associated with commit `9647451a`; inspect the checked-out episode content and final run result before asserting it validates the corrected cue.
+- Next actions: verify operator-selected inputs; monitor job steps and logs; if safe dry-run confirmed, inspect artifact MP4 for audio, captions, board timing, phone-size legibility and clipping; then record exact run/artifact IDs and findings. Do not merge PR #42 or publish without explicit approval.
+- **Standing documentation rule:** on every documentation edit, update `Last updated` fields with an ISO-8601 timestamp including timezone, and append a dated progress/handoff/conversation entry as appropriate. Always fetch the latest GitHub file and SHA before editing; sequentially use the new SHA after each write to prevent stale-write conflicts.
