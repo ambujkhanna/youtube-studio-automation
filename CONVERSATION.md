@@ -976,3 +976,18 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Kept the change limited to the five-episode selection, evidence inventory and timestamped progress/conversation records.
 - Matching MP4 artifacts, immutable workflow references and frame captures for EP004, EP035, EP049, EP069 and EP089 remain outstanding. Task 1.1 is not complete.
 - No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
+
+
+## 2026-12-24T17:54:21+05:30 — Phase 1 Task 1.1 render acquisition
+
+
+
+## Render artifact audit — 2026-12-24T17:54:21+05:30
+
+- Rechecked all five selected episode manifests on `main`: EP004, EP035, EP049, EP069 and EP089 are present and `status=ready`.
+- No inspected existing artifact has yet been verified as a render of these five selected episode/revision pairs. Do not use similarly named or unrelated episode artifacts as baseline evidence.
+- The repository already has an isolated workflow: `.github/workflows/aination-native-episode-preview.yml`. It accepts one episode per manual dispatch, checks out explicit content and renderer refs, uses free Kokoro, provides no publishing credentials, keeps state runner-local and uploads a private review artifact for seven days.
+- Owner dispatch inputs: episode `ep004`, `ep035`, `ep049`, `ep069`, or `ep089`; `content_ref=main`; `renderer_ref=main`. Run once per episode. Workflow page: https://github.com/ambujkhanna/youtube-studio-automation/actions/workflows/aination-native-episode-preview.yml
+- The connected GitHub actions integration does not expose workflow dispatch, so these five manual dispatches must be started by the repository owner. No render was dispatched from this session.
+- PR #55 is synced to current `main`: 3 commits ahead / 0 behind, three documentation files. No Actions run or commit status was returned for current head `4d17dc2e0a95953cda47dfebe0163c642caad5bc`; this is documentation-only and no production workflow was triggered.
+- Task 1.1 remains open until matching MP4s, artifact-to-manifest identity and frame captures are verified.
