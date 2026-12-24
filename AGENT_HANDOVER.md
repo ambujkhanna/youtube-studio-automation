@@ -1038,3 +1038,13 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Current workstream is the owner-directed evidence-led RAG case study. The isolated preview workflow completed successfully: [run #51253123227](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227), source `4f609e340ad663e6a92a59647d570b28ab74081b`, artifact `aination-preview-128` / ID `17629776072` (33.36 MB; expires 2026-12-30). Artifact has been downloaded.
 - Next critical step: inspect the complete MP4 systematically at phone size, including dialogue/cue synchronization, all seven stage transitions, illustration visibility, caption/footer overlap, pacing and Dad–Teen continuity. Render success is not acceptance.
 - PR #35 is still open/draft/unmerged. Feature branch compares 579 ahead / 11 behind `main`; do not rebase/merge while daily state files diverge. No production publishing or state mutation. Keep tokenization deferred.
+
+
+## Handover refresh — 2026-12-25
+
+1. Continue from `feature/visual-storytelling-engine`; PR #35 head currently `fb3157290369a4efc18eccdf6161e1212f0f1f10`. PR #35 is open/draft/unmerged and GitHub says not mergeable.
+2. PRs #36, #37 and #38 are already merged into the feature branch. Do not treat #38 as an open review item.
+3. Current live compare is 584 ahead / 232 behind `main`. The branch is diverged substantially; no automatic rebase/merge/force push. First inspect changed state/history and preserve both feature and main state records with owner approval.
+4. Preview #128 artifact ID `17629776072` is downloaded; expiry 2026-12-30. It is the evidence-led case-study render. Full visual inspection is still outstanding; render success is not acceptance.
+5. The isolated preview workflow was verified from YAML and completed steps: read-only permissions, free Kokoro, `daily.py --dry-run`, private short-lived artifact only; no publish or persistent-state commit.
+6. Next gate is systematic MP4 QA at phone size and across the full timeline. If media inspection remains unavailable, record that limitation and do not make speculative visual changes. Keep tokenization deferred.
