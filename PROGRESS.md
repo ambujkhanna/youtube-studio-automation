@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-13T18:50:00+05:30
+**Last updated:** 2026-12-24T11:20:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -634,3 +634,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] JSON parsed locally in the authoring check; static count verified at 12 lines / 202 words / 4 boards. GitHub contents API confirmed commits for the episode and supporting changes.
 - [ ] GitHub Actions validation and preview are not confirmed. The GitHub connection available here has read-only workflow-run access and no workflow-dispatch action. Additionally, `.github/workflows/aination-native-episode-preview.yml` is not present on `main`, so the PR-event workflow cannot be assumed to trigger from a push to PR #42. Do not claim a pipeline run or render artifact.
 - [ ] After workflow activation, inspect the actual EP089 MP4 at phone size before considering it visually approved. No publishing or merge was performed.
+
+
+
+### EP089 CI feedback and correction — 2026-12-24
+- PR #42 event workflows did execute for head `bc9b7794270b7644d79daf0d2adc5c5226f2051e`: validation run [#51510019162](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51510019162), visual-engine run [#51510019219](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51510019219), and planner run [#51510019250](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51510019250) all failed because EP089's loop-card cue `prove` was absent from the final spoken line. The validator and both library checks reported that exact error; the other EP049–EP088 entries shown in logs passed.
+- Corrected EP089 loop-card cue to `subscribe` in commit `605c160efdf99fc927779f0b7d233013c412dce9`. This matches the final line's CTA and the validator's exact loop-cue rule.
+- The preview run [#51510019160](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51510019160) was cancelled after the branch advanced; no MP4 artifact was produced.
+- A fresh run for corrected head `605c160efdf99fc927779f0b7d233013c412dce9` has not appeared in workflow-run lookup yet. Connected GitHub tools still expose no workflow-dispatch action. Do not claim the corrected head is CI-green or rendered.
+- Static re-check: 12 lines, 202 words, 4 boards; `loop_card.cue=subscribe` is present in the final line. Next: obtain a fresh validation and preview run for the corrected head, then inspect the MP4.
