@@ -88,3 +88,10 @@ Many emoji now draw as our own realistic 3D icon automatically (curated: weather
 - CI run 49075195398 passed `pipeline/validate_episode.py` for all 40 new episodes EP049–EP088.
 - Static content gates also passed: 12 dialogue lines, 160–205 words and 3–4 boards per episode.
 - Rendered MP4 review is still required before merge.
+
+
+## 2026-12-24 — EP089 Anthropic Rattle
+- Added `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json` as the next native ready episode after EP088.
+- The 12-line Dad–Teen script explains function contracts (`requires` / `ensures`), AnTT proof obligations, MIR and verified backends, the trusted front-end boundary, the AI-assisted-proof motivation, and research-preview safety limits.
+- Research and claim guardrails: `docs/CONTENT_EP089_ANTHROPIC_RATTLE.md`.
+- Validation workflow now covers EP049–EP089 (41 episodes); the isolated PR #42 preview matrix includes EP089.
