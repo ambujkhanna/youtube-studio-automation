@@ -623,3 +623,14 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - The dry-run renderer itself writes a rendered record to `episodes/state.json`; the workflow deliberately isolates this file on the ephemeral runner and never commits or uploads it.
 - Workflow run lookup for the workflow commit returned no associated PR run at the time of this update. Therefore the workflow is implemented but not yet execution-validated; no MP4 previews have been produced by it yet.
 - Before accepting this workflow: verify GitHub recognizes the workflow on PR #42, validate YAML/action syntax in the run, confirm matrix resolves to four episodes, check exact renderer/content SHAs in logs, and inspect artifacts. If PR-event execution does not occur because the workflow file is not on the default branch, do not push directly to main; ask for owner approval to use a review PR/base-branch workflow strategy.
+
+
+
+## EP089 — Anthropic Rattle (2026-12-24)
+- [x] Added native ready episode EP089 at `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json` on the existing PR #42 content branch.
+- [x] Script is 12 Dad–Teen lines, 202 spoken words, and four renderer-supported boards (title, flow, big, compare). It explains `requires`/`ensures`, AnTT proof obligations, MIR, verified backends, the trusted front-end boundary, AI-assisted proof motivation, and research-preview limitations.
+- [x] Added `docs/CONTENT_EP089_ANTHROPIC_RATTLE.md` with primary-source links and explicit editorial claim guardrails.
+- [x] Updated native episode documentation, the validation workflow to cover EP049–EP089 (41 episodes), and the isolated preview matrix to include EP089.
+- [x] JSON parsed locally in the authoring check; static count verified at 12 lines / 202 words / 4 boards. GitHub contents API confirmed commits for the episode and supporting changes.
+- [ ] GitHub Actions validation and preview are not confirmed. The GitHub connection available here has read-only workflow-run access and no workflow-dispatch action. Additionally, `.github/workflows/aination-native-episode-preview.yml` is not present on `main`, so the PR-event workflow cannot be assumed to trigger from a push to PR #42. Do not claim a pipeline run or render artifact.
+- [ ] After workflow activation, inspect the actual EP089 MP4 at phone size before considering it visually approved. No publishing or merge was performed.
