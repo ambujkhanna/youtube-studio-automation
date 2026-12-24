@@ -977,3 +977,11 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Created `test/aination-caption-import-regression` to add an AST regression test proving that `finish.py` imports both `ass_safe_word` and `caption_chunks` as executable code. The visual-engine test workflow is configured to run on this test-file change.
 - For future isolated previews, use `content_ref=main` and `renderer_ref=main` unless a deliberate historical renderer comparison is required. This avoids the stale renderer revision.
 - No publishing, upload, production settings, main-branch source changes or merge. A fresh isolated preview still needs owner dispatch; the connected GitHub integration does not expose workflow dispatch.
+
+
+## 2026-12-24T18:16:48+05:30 — Caption import regression PR readiness (PR #56)
+
+- PR is open, GitHub reports mergeable=true, and branch is 0 commits behind main.
+- CI passed: Visual explanation engine checks run 51584890389 and Growth engine tests run 51584890418.
+- The test-only regression guard is ready for review/merge independently of baseline-video completion. It does not repair the stale historical renderer branch; current main already has the executable import.
+- A fresh AInation preview still needs to be rendered using content_ref=main and renderer_ref=main to complete baseline evidence. No merge or publish has been performed; owner approval remains required.
