@@ -1,6 +1,6 @@
 # Conversation Log — YouTube Studio Automation
 
-## ▶ CURRENT STATE: 2026-12-24 15:01 IST (09:31 UTC); authoritative current state is in PROGRESS.md and this dated log
+## ▶ CURRENT STATE: 2026-12-24 15:03 IST (09:33 UTC); authoritative current state is in PROGRESS.md and this dated log
 
 The entries further down are **history**. Older "pending"/"open" notes there may already be resolved: trust this snapshot and **`docs/TODO.md`**.
 
@@ -934,3 +934,18 @@ The user asked to fix the analysed EP089 issues (caption text leaving the frame,
 
 ### Next action
 Run the isolated EP089 preview with the exact refs above; inspect the generated MP4 frame-by-frame / at phone size; fix any actual render defects; then merge PR #42 to `main` only after all checks pass. Never upload/publish the preview.
+
+
+## 2026-12-24T15:03:12+05:30 — corrected-head CI passes; waiting for EP089 MP4
+
+- CI caught a syntax error caused by a literal backslash-n inserted in `pipeline/finish.py` between the caption chunk builder and loop. Fixed in `7cf98e7d145b92329046fc72e79668951aee269c`.
+- Exact-head checks on that corrected commit all passed:
+  - Visual explanation engine: syntax compile, caption layout regression tests, and full episode validation.
+  - Episode batch validator: all 41 native episodes passed.
+  - Visual planner checks passed.
+  - Growth tests passed (34 tests).
+- The earlier failures were on earlier commits and are retained as history; the corrected exact head is green.
+- Isolated native preview run `51556399128` remains pending and has not produced an MP4 artifact. The workflow uses matching content and renderer refs. Need inspect run queue and wait for the artifact.
+- PR #42 is open/draft and GitHub reports it mergeable. The PR body now documents exact-head CI and the pending visual gate.
+- Updated `PROGRESS.md` and `AGENT_HANDOVER.md` with timestamp `2026-12-24T15:03:12+05:30`.
+- No merge, upload or public publishing yet. Do not merge until the actual EP089 MP4 has been reviewed for text overflow, scene relevance, overlap, phone-size readability and narration synchronization.
