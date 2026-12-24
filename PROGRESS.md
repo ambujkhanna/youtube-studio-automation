@@ -715,3 +715,10 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Kept the change limited to the five-episode selection, evidence inventory and timestamped progress/conversation records.
 - Matching MP4 artifacts, immutable workflow references and frame captures for EP004, EP035, EP049, EP069 and EP089 remain outstanding. Task 1.1 is not complete.
 - No production renderer, publishing workflow, queue, credentials or live channel state changed. No merge performed.
+
+
+## 2026-12-24T17:54:21+05:30 — Phase 1 Task 1.1 render acquisition status
+
+- Candidate AInation manifests remain ready; matching MP4s and frame captures have not yet been acquired.
+- Documented the verified preview workflow and the exact owner-only manual dispatch inputs because the connected GitHub integration cannot dispatch Actions workflows.
+- No publishing workflow, live channel state, credentials or main-branch episode state changed. No merge performed.
