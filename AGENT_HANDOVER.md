@@ -344,3 +344,12 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Validation workflow was expanded to 41 episodes (EP049–EP089); PR #42 isolated preview matrix was expanded to include EP089.
 - **Pipeline blocker:** no workflow-dispatch action is exposed by the connected GitHub tools. The isolated preview workflow file is absent from `main` (confirmed 404), so do not assume PR synchronize will run it. No validation run, preview MP4, merge, or publish is confirmed. The owner must activate/dispatch an approved workflow path before visual QA.
 - Next: run the episode validator for EP089 and the expanded 41-episode gate; activate the isolated preview workflow safely; render EP089 with the pinned renderer/content refs; inspect audio, captions, cue timing and board legibility at phone size; update this handoff with exact run/artifact IDs and findings.
+
+
+
+### EP089 CI correction — 2026-12-24
+- Initial PR-head checks at `bc9b7794270b7644d79daf0d2adc5c5226f2051e` failed for one exact validator error: `loop cue not in last line` (loop cue was `prove`; final line did not contain that token). Validation run #51510019162 and visual/planner checks #51510019219/#51510019250 all surfaced this same episode-library validation failure.
+- Fixed `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json` by changing `loop_card.cue` to `subscribe`, matching the final CTA. Fix commit: `605c160efdf99fc927779f0b7d233013c412dce9`.
+- Native preview run #51510019160 was cancelled after branch head advanced; no MP4 artifact exists from it. Workflow lookup for corrected head did not yet show a new run. Do not mark CI or visual QA passed.
+- The PR event workflow did execute, correcting the earlier assumption that PR-event execution could not occur just because the workflow is absent on main. The connected tools still expose no explicit workflow-dispatch action. A fresh run for the corrected head is still required.
+- Static re-check after fix: 12 lines, 202 words, four boards; final line contains `Subscribe`, matching the loop cue. Continue with a fresh validation + render, then phone-size MP4 inspection.
