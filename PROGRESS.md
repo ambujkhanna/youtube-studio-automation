@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T15:03:12+05:30
+**Last updated:** 2026-12-24T15:04:32+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -691,3 +691,11 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Isolated native MP4 preview run `51556399128` is still **pending** and has no job/artifact available yet. The renderer/content refs match at the corrected head.
 - PR #42 is open/draft and GitHub reports mergeable. PR description now records exact-head CI results and the outstanding visual gate.
 - **Do not merge yet:** actual EP089 MP4 still needs inspection for caption edges, five scene transitions, phone readability, narration sync and CTA. No upload or public publishing has occurred.
+
+
+## Preview queue handling — 2026-12-24T15:04:32+05:30
+
+- Repeated PR synchronize events were cancelling the pending native preview before it could start. Updated `.github/workflows/aination-native-episode-preview.yml` to run on PR open/reopen or an explicit label event, rather than every synchronize.
+- Added the existing `enhancement` label to PR #42 to request one controlled preview for the latest renderer/content revision.
+- Latest preview run: [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715), head `a9edce819e8ef6a350349ac317d91eea6b14b1fd`. It is still **pending** with no job/artifact returned. Earlier queued previews were cancelled by concurrency and are not review evidence.
+- Exact-head code/test workflows remain green on the renderer commit immediately before the preview-trigger-only workflow change. Do not merge until the pending run starts, completes and its EP089 MP4 is inspected.
