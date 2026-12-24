@@ -8,7 +8,7 @@ Episode JSON (see episodes/README.md):
   "cast": ["LEO", "MIA"] (left asks, right explains) or ["MIA"] (solo, centre)
   lines[i] = {"who": <cast code>, "text": "...", "board": {scene}?, "punch": "word"?}
   A line's "board" starts a new board scene that stays until the next line with a "board".
-Scene types: title, big, gallery, poem, steps, compare, checklist, summary (+ legacy chat, permission).
+Scene types: title, big, gallery, poem, steps, compare, checklist, summary, rattle (+ legacy chat, permission).
 Icons: one emoji ("🐙") or a legacy icon name.
 Items inside scenes may carry "cue": a word of that line; the item pops in when the word is spoken.
 """
