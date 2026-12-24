@@ -334,3 +334,13 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Read-only `contents: read`; no secrets, no publish step, no state-save/commit. The dry-run renderer writes only to ephemeral runner state. Captions are enabled.
 - Workflow is not yet execution-validated: workflow-run lookup for the workflow commit returned no associated PR run. First confirm PR #42 event actually triggers it and inspect YAML parsing/matrix/checkout SHAs in logs. If no PR run appears, do not push directly to main; pause and get approval for an alternate workflow activation route.
 - No sample MP4s have been generated or visually accepted by this workflow yet. Continue to call previews pending until actual artifacts exist.
+
+
+
+### EP089 — Anthropic Rattle (2026-12-24)
+- Native episode added on PR #42 branch: `episodes/ep089-anthropic-rattle-verified-programming-language/episode.json`.
+- Research notes / primary-source references / editorial guardrails: `docs/CONTENT_EP089_ANTHROPIC_RATTLE.md`.
+- Static authoring check: valid JSON, 12 Dad–Teen lines, 202 spoken words, 4 boards (title, flow, big, compare). Episode explains function contracts, AnTT proof obligations, MIR/backend verification, the trusted front end, AI-assisted proof motivation, demos, and limitations. Do not describe Rattle as production-ready or claim the whole compiler front end is verified.
+- Validation workflow was expanded to 41 episodes (EP049–EP089); PR #42 isolated preview matrix was expanded to include EP089.
+- **Pipeline blocker:** no workflow-dispatch action is exposed by the connected GitHub tools. The isolated preview workflow file is absent from `main` (confirmed 404), so do not assume PR synchronize will run it. No validation run, preview MP4, merge, or publish is confirmed. The owner must activate/dispatch an approved workflow path before visual QA.
+- Next: run the episode validator for EP089 and the expanded 41-episode gate; activate the isolated preview workflow safely; render EP089 with the pinned renderer/content refs; inspect audio, captions, cue timing and board legibility at phone size; update this handoff with exact run/artifact IDs and findings.
