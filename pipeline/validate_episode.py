@@ -13,7 +13,7 @@ LIMITS = {"steps": 5, "compare": 4, "checklist": 4, "summary": 4, "poem": 4, "ga
 
 
 def cues(sc):
-    out = [sc.get("cue"), sc.get("sub_cue")]
+    out = [sc.get("cue"), sc.get("sub_cue"), sc.get("spec_cue")]
     for key in ("items", "rows", "lines", "labels"):
         out += [it.get("cue") for it in sc.get(key, []) if isinstance(it, dict)]
     for side in ("left", "right"):
