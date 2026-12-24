@@ -853,7 +853,26 @@
       "video_id": "uV-oaU45OgI",
       "url": "https://www.youtube.com/shorts/uV-oaU45OgI",
       "uploaded_at": "2026-12-24T17:02:29+05:30",
-      "thumbnail_checked": "2026-12-24T20:09+05:30 set"
+      "thumbnail_checked": "2026-12-24T22:28+05:30 set"
+    },
+    "ep049": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.985,
+        "ok": true
+      },
+      "title": "MCP Internals: What Host, Client and Server Actually Do",
+      "rendered_at": "2026-12-24T22:25:32+05:30",
+      "duration_s": 80.28,
+      "publish_at_ist": "2026-12-25T17:35+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1850055382713168), cover set",
+      "instagram": "posted (reel 18003220131098813) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "olzTmEf-Y7o",
+      "url": "https://www.youtube.com/shorts/olzTmEf-Y7o",
+      "uploaded_at": "2026-12-24T22:27:28+05:30"
     }
   }
 }
