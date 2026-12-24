@@ -733,6 +733,18 @@
       "video_id": "nq91Zuhe0So",
       "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
       "uploaded_at": "2026-12-13T07:03:54+05:30"
+    },
+    "ep089": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.971,
+        "ok": true
+      },
+      "title": "Rattle by Anthropic: Can a Programming Language Prove Its Own Code?",
+      "rendered_at": "2026-12-24T14:21:15+05:30",
+      "duration_s": 88.41,
+      "status": "rendered",
+      "note": "dry run"
     }
   }
 }
