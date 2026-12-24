@@ -66,21 +66,10 @@
       "who": "TEEN",
       "text": "Functions can declare requires, a precondition, and ensures, a postcondition: what must be true before a call and after it?",
       "board": {
-        "type": "flow",
-        "title": "FUNCTION CONTRACT",
-        "packet": "🔹",
-        "items": [
-          {
-            "icon": "📥",
-            "label": "Requires",
-            "cue": "requires"
-          },
-          {
-            "icon": "📤",
-            "label": "Ensures",
-            "cue": "ensures"
-          }
-        ]
+        "type": "rattle",
+        "stage": "contract",
+        "title": "CODE CONTRACTS: REQUIRES + ENSURES",
+        "cue": "requires"
       }
     },
     {
@@ -91,10 +80,10 @@
       "who": "TEEN",
       "text": "Rattle creates proof obligations. AnTT, its proof assistant, checks them. Array access may require proof an index is in bounds; arithmetic, that it cannot overflow.",
       "board": {
-        "type": "big",
-        "icon": "🧮",
-        "text": "PROVE THE PRECONDITION",
-        "cue": "index"
+        "type": "rattle",
+        "stage": "proof",
+        "title": "PROOF OBLIGATIONS: CHECK THE INDEX",
+        "cue": "proof"
       }
     },
     {
@@ -105,25 +94,10 @@
       "who": "TEEN",
       "text": "Rattle gives formal semantics to its intermediate representation, then uses verified backends. Their theorems preserve meaning down to machine code. But the source-to-intermediate-representation front end remains trusted.",
       "board": {
-        "type": "compare",
-        "left": {
-          "label": "VERIFIED BACKEND",
-          "items": [
-            {
-              "text": "Proof-preserving lowering",
-              "icon": "✅"
-            }
-          ]
-        },
-        "right": {
-          "label": "TRUSTED FRONT END",
-          "items": [
-            {
-              "text": "Source → MIR",
-              "icon": "⚙️"
-            }
-          ]
-        }
+        "type": "rattle",
+        "stage": "compiler",
+        "title": "FROM SOURCE TO EXECUTABLE CODE",
+        "cue": "verified"
       }
     },
     {
@@ -132,7 +106,23 @@
     },
     {
       "who": "TEEN",
-      "text": "Anthropic wants models to help write code and proofs. Demos include a verified decompressor and ray tracer. But a proof only shows code meets its specification; a bad specification can still encode the wrong goal."
+      "text": "Anthropic wants models to help write code and proofs. Demos include a verified decompressor and ray tracer.",
+      "board": {
+        "type": "rattle",
+        "stage": "demos",
+        "title": "TWO VERIFIED PROJECT DEMOS",
+        "cue": "decompressor"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "But a proof only shows code meets its specification; a bad specification can still encode the wrong goal.",
+      "board": {
+        "type": "rattle",
+        "stage": "spec",
+        "title": "A PROOF CAN STILL PROVE THE WRONG THING",
+        "cue": "specification"
+      }
     },
     {
       "who": "DAD",
