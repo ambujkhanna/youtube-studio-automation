@@ -36,3 +36,12 @@
 - Preliminary visual review: EP049's later shield board is held for an extended narration section; EP089 uses a generic lightbulb visual through much of its proof explanation. These are candidate visual-storytelling improvements, not final acceptance.
 - Task 1.1: 2/5 episode renders verified. EP004, EP035 and EP069 remain outstanding. Task 1.2/1.3/1.5 remain open pending remaining evidence and fixes.
 - No PR merged, no publishing, and no production workflow behavior changed.
+
+
+## 2026-12-25T15:15:00+05:30 — preview workflow integration and PR safety review
+
+- PR #57 latest head 4aca748595a63ca5c4fa1b8b5fec28af09554437: unit-tests and validate-visual-engine passed. The isolated native preview now defaults renderer_ref to main and runs sampled-frame QC on each preview MP4, saving a JSON report in the artifact. Scheduled publishing remains untouched.
+- PR #58 latest head 1395b2a2436522fff94e7f7e4bed527581675d6a: planner-checks and unit-tests passed. After reducing false positives (cue-driven steps boards and relevant image-backed hero boards are accepted), remaining selected-manifest warnings are EP049 line 8 (generic shield board for host/client/server validation) and EP069 line 2 (process explanation has no explicit board). EP004, EP035 and EP089 report zero findings.
+- Existing PR #35 is not merge-safe: 588 commits ahead / 238 behind main, GitHub reports mergeable=false / dirty, 58 files changed, and no current check runs. It includes unrelated state/config/docs/workflow changes alongside storyboard runtime and Motion Canvas POC. Do not merge it as-is; isolate and revalidate useful implementation into a clean branch before considering it.
+- Baseline media remains 2/5 verified (EP049, EP089). Contact sheets and sample observations are recorded in docs/visual-qc/BASELINE_DATASET.md.
+- No merge or publishing action performed.
