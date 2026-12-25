@@ -731,3 +731,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] MiniMax preference recorded as **local-first**; no cloud account, API key, paid endpoint or billable test is planned.
 - [x] Reprioritized execution: Phase 0 → Phase 1 → Phase 2; Phase 3 is gated; Phase 4 is optional/local-survey-only unless the owner explicitly changes preference.
 - No production code, dependencies, model downloads, credentials, API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Owner implementation inputs recorded
+- [x] Channel monetization recorded as **No** (owner-confirmed current status); tool licences still require individual verification and re-check if channel status changes.
+- [x] Workstation recorded: Dell Pro Max 16 MC16250, Windows 11 Enterprise build 26100, x64 Intel processor (~2.2 GHz), BIOS 1.11.0 (2025-12-24).
+- [ ] Exact CPU SKU, RAM, GPU model/VRAM and free model-drive space still required before local model selection or installation.
+- [x] Preference recorded as **local-first**; MiniMax cloud account/API key/endpoints and billable tests deferred unless explicitly re-authorized.
+- [x] Execution order clarified: Phase 0 inventory → Phase 1 local harness → Phase 2 diagram/visual work → Phase 3 gated local voice feasibility → Phase 4 local/open-weight survey only → render-only pilots.
+- No production code, dependencies, model downloads, credentials, cloud API calls, publishing settings or channel defaults changed.
