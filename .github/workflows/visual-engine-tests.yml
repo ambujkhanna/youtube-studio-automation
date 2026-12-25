@@ -15,6 +15,7 @@ on:
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-engine-tests.yml"
+      - ".github/workflows/aination-native-episode-preview.yml"
 
 permissions:
   contents: read
