@@ -1,6 +1,19 @@
 name: Growth engine tests
 
 on:
+  push:
+    branches:
+      - feature/visual-storytelling-engine
+    paths:
+      - "pipeline/growth.py"
+      - "pipeline/caption_layout.py"
+      - "pipeline/finish.py"
+      - "pipeline/storyboard_runtime.py"
+      - "storyboards/**"
+      - "pipeline/radar.py"
+      - "pipeline/playlist_plan.py"
+      - "tests/**"
+      - ".github/workflows/growth-tests.yml"
   pull_request:
     paths:
       - "pipeline/growth.py"
