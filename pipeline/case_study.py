@@ -1,5 +1,13 @@
 """Pure helpers for the AInation case-study renderer."""
 
+# Minimums are enforced so the question and evidence remain readable on a phone.
+CONTEXT_FONT_SIZES = {
+    "question_label": (24, 22),
+    "question": (26, 23),
+    "passage_label": (24, 22),
+    "passage": (25, 22),
+}
+
 
 def context_parts(text):
     """Split the authored RAG context into its question and retrieved passage."""
