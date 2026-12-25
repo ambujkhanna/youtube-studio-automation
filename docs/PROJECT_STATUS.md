@@ -45,3 +45,10 @@
 - Existing PR #35 is not merge-safe: 588 commits ahead / 238 behind main, GitHub reports mergeable=false / dirty, 58 files changed, and no current check runs. It includes unrelated state/config/docs/workflow changes alongside storyboard runtime and Motion Canvas POC. Do not merge it as-is; isolate and revalidate useful implementation into a clean branch before considering it.
 - Baseline media remains 2/5 verified (EP049, EP089). Contact sheets and sample observations are recorded in docs/visual-qc/BASELINE_DATASET.md.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T15:20:00+05:30 — QC preview wiring and final validation
+
+- PR #57 latest head 23fbe080d783276892a5223ef2156d7a0378555b: both CI checks passed. QC now treats missing/invalid frame-rate metadata as a failure and tests valid/invalid frame-rate parsing. The AInation render-only preview defaults renderer_ref=main and runs QC, saving JSON reports beside MP4s; it has no publishing credentials and does not affect scheduled jobs.
+- PR #58 latest head 1395b2a2436522fff94e7f7e4bed527581675d6a: planner-checks and unit-tests passed. Final audit warnings remain EP049 line 8 and EP069 line 2 only.
+- Manual workflow dispatch remains unavailable through the connected GitHub integration. After PR #57 is approved/merged, run the isolated preview once per remaining episode (EP004, EP035, EP069) with content_ref=main and renderer_ref=main. No merge performed.
