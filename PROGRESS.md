@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T15:05:26+05:30
+**Last updated:** 2026-12-25T16:30:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -714,3 +714,56 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Added a clear next implementation task: audit the script-generation path and build an advisory checklist, then pilot one unpublished episode before rollout.
 - Planning/documentation only. No code, scripts, episodes, workflow, upload, schedule, credentials, metadata or live channel state changed. No implementation or performance outcome is claimed.
 - Timestamp: 2026-12-25T15:49:00+05:30.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement plan
+- [x] Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on branch `docs/ai-production-enhancement-plan-2026-12-25`.
+- [x] Added six implementation phases: baseline/licensing, ECC-inspired harness, Diagram Design, Mimvox voice benchmark, optional MiniMax API benchmark, channel pilots and measured rollout.
+- [x] Recorded personal-use vs commercial-use licensing check, consent/privacy rules, cost gates, feature flags, no-publish guardrails and owner approval requirements.
+- [ ] Review and approve the plan PR before implementation begins.
+- **No production code, dependencies, API keys, paid services, voice models, schedules or publishing settings were changed.**
+
+
+## 2026-12-25T17:05:00+05:30 — Owner inputs and local-first implementation constraints
+- [x] Monetization recorded as **not sure**; Mimvox production use remains blocked pending channel revenue/sponsorship/affiliate clarification and current licence review.
+- [x] Hardware recorded: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64 Intel CPU reported around 2.2 GHz; BIOS 1.11.0 (2025-12-24).
+- [ ] Hardware inventory still needed: exact CPU SKU, installed RAM, GPU model and VRAM, and free disk space. No local model install/benchmark until these are known.
+- [x] MiniMax preference recorded as **local-first**; no cloud account, API key, paid endpoint or billable test is planned.
+- [x] Reprioritized execution: Phase 0 → Phase 1 → Phase 2; Phase 3 is gated; Phase 4 is optional/local-survey-only unless the owner explicitly changes preference.
+- No production code, dependencies, model downloads, credentials, API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Owner implementation inputs recorded
+- [x] Channel monetization recorded as **No** (owner-confirmed current status); tool licences still require individual verification and re-check if channel status changes.
+- [x] Workstation recorded: Dell Pro Max 16 MC16250, Windows 11 Enterprise build 26100, x64 Intel processor (~2.2 GHz), BIOS 1.11.0 (2025-12-24).
+- [ ] Exact CPU SKU, RAM, GPU model/VRAM and free model-drive space still required before local model selection or installation.
+- [x] Preference recorded as **local-first**; MiniMax cloud account/API key/endpoints and billable tests deferred unless explicitly re-authorized.
+- [x] Execution order clarified: Phase 0 inventory → Phase 1 local harness → Phase 2 diagram/visual work → Phase 3 gated local voice feasibility → Phase 4 local/open-weight survey only → render-only pilots.
+- No production code, dependencies, model downloads, credentials, cloud API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Hardware details received
+- [x] CPU confirmed: Intel Core Ultra 7 265H, 16 cores / 16 logical processors.
+- [x] System RAM confirmed: 32.0 GB.
+- [x] GPU identified: Intel Arc 140T; reported 16 GB is pending dedicated/shared-memory verification. MirrorOp Virtual Graphics Adaptor is not the target compute GPU.
+- [ ] Confirm free disk space on the intended model drive and verify GPU memory details before model selection.
+- [x] Local-model planning can now focus on small/quantized models, CPU fallback and Windows/Intel-supported runtimes; do not assume CUDA support.
+- No model downloads, driver changes, code changes, API calls or production settings changed.
+
+
+## 2026-12-25 — MiniMax decision and disk inventory
+- [x] Owner explicitly chose to avoid MiniMax because API access is not available on the free tier. Removed the MiniMax API benchmark from the implementation roadmap; no account, key, cloud call, or paid endpoint will be used unless the owner reopens the decision.
+- [x] Intended model drive identified: C: has 618.8 GB free.
+- [x] Secondary volume reports 8.8 GB free with no drive letter; it is not the selected model-storage volume.
+- [ ] Verify whether Intel Arc 140T's reported 16 GB is dedicated or shared graphics memory before GPU model sizing.
+- [ ] Proceed with a cautious local model/runtime shortlist; check model size, license, Windows/Intel support, and CPU fallback before any download or installation.
+- No downloads, installs, API calls, code changes, driver changes, or production settings changed.
+
+
+## 2026-12-25T17:00:00+05:30 — Execution handoff prepared
+- [x] Added `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` with selectable work packages, dependencies, deliverables, process, validation, rollback, approval gates and resume prompt.
+- [x] Initiative is ready for task selection; no implementation package has been assigned or started.
+- [x] MiniMax remains excluded by owner decision; local-first/free tooling and no paid/cloud dependency remain the constraints.
+- [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
+- [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
+- No downloads, installations, production changes, publishing actions or merges.
