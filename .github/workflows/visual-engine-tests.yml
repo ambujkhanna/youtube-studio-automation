@@ -9,10 +9,13 @@ on:
       - "pipeline/finish.py"
       - "pipeline/caption_layout.py"
       - "pipeline/validate_episode.py"
+      - "pipeline/visual_qc.py"
+      - "tests/test_visual_qc.py"
       - "tests/test_caption_layout.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-engine-tests.yml"
+      - ".github/workflows/aination-native-episode-preview.yml"
 
 permissions:
   contents: read
@@ -27,8 +30,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check Python syntax
-        run: python -m py_compile pipeline/scenes.py pipeline/rattle_scene.py pipeline/episode_engine.py pipeline/finish.py pipeline/caption_layout.py pipeline/validate_episode.py
+        run: python -m py_compile pipeline/scenes.py pipeline/rattle_scene.py pipeline/episode_engine.py pipeline/finish.py pipeline/caption_layout.py pipeline/validate_episode.py pipeline/visual_qc.py
       - name: Test caption layout
         run: python -m unittest discover -s tests -p "test_caption_layout.py" -v
+      - name: Test video QC screening
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p "test_visual_qc.py" -v
       - name: Validate every episode
         run: python pipeline/validate_episode.py episodes/*/episode.json
