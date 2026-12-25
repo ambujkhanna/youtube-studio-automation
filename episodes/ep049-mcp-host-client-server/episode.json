@@ -107,10 +107,26 @@
       "who": "TEEN",
       "text": "The model may propose the call, but the host checks policy and user approval. Then the client sends the request and the server validates it.",
       "board": {
-        "type": "big",
-        "icon": "🛡️",
-        "text": "Host checks. Server validates.",
-        "cue": "host"
+        "type": "flow",
+        "title": "WHO DOES WHAT",
+        "packet": "📨",
+        "items": [
+          {
+            "icon": "🛡️",
+            "label": "Host checks",
+            "cue": "host"
+          },
+          {
+            "icon": "📨",
+            "label": "Client sends",
+            "cue": "client"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Server validates",
+            "cue": "server"
+          }
+        ]
       }
     },
     {
