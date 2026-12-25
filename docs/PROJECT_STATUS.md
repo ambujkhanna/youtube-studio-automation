@@ -68,3 +68,14 @@
 - All four PR checks passed: validate-visual-engine, unit-tests, Validate native episode batch and planner-checks. The selected manifest validator accepted both episode updates.
 - The changes are not visually accepted until render-only previews are produced. EP049's current baseline artifact is pre-fix; EP069 still has no matching baseline render.
 - No merge or publishing action performed.
+
+## 2026-12-25T15:28:22+05:30 — Phase 1 implementation and review checkpoint
+
+- Candidate visual fixes PR #60 is based on current main (6 commits ahead / 0 behind); all four checks passed. It adds cue-driven Host → Client → Server visuals to EP049 and an extraction/OCR/parsing flow to EP069. New render/frame review is still required before visual acceptance.
+- Sampled-frame QC PR #61 is based on current main (16 ahead / 0 behind). Added ffprobe/ffmpeg media checks, black/freeze screening, expected-dimension checks and optional Tesseract near-edge text screening. Latest unit-tests and visual-engine checks passed after OCR tests were added.
+- Storyboard audit PR #65: unit-tests and planner-checks passed on a clean current-main branch.
+- Rattle registration PR #63: unit-tests and visual-engine checks passed on a clean current-main branch. Fresh EP089 render is still required to confirm the intended proof scenes appear.
+- Caption import regression PR #64: unit-tests and visual-engine checks passed; one test-only change on current main.
+- Superseded branches/PRs #56, #57, #58 and #59 were closed after their changes were carried into clean current-main PRs. No implementation was merged to main.
+- Older PR #35 remains a separate blocked draft: 58 files, 588 commits ahead / 245 behind main, diverged and not mergeable. Do not merge as-is; extract only explicitly accepted pieces into focused current-main branches.
+- Baseline evidence remains 2/5 selected episodes (EP049 and EP089). Task 1.1 is not complete. No manual workflow dispatch, merge or publishing action was performed.
