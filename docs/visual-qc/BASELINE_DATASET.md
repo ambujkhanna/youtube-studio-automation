@@ -153,3 +153,8 @@ The EP089 sampled frames showed a generic lightbulb instead of the authored Ratt
 ## Candidate baseline visual fixes — 2026-12-25T15:30:00+05:30
 
 Draft [PR #60](https://github.com/ambujkhanna/youtube-studio-automation/pull/60) adds cue-timed flow boards to EP049 line 8 (Host checks → Client sends → Server validates) and EP069 line 2 (Read file → Extract text → OCR scans → Parse tables). Unit and manifest validation checks passed. These are candidate changes only; new render artifacts and frame reviews are required before marking them visually accepted.
+
+
+## OCR safe-area pilot — 2026-12-25T15:55:00+05:30
+
+A local Tesseract pilot was run on the EP049 and EP089 artifacts using the same conservative settings planned for the preview QC: English OCR, page-segmentation mode 6, 8-second cadence after the opening transition, 1% edge margin, and filtering for low-confidence/small/icon-like detections. No remaining OCR text boxes entered the edge margin in the inspected samples. This is a sampled warning signal, not proof that all captions or labels are unclipped.
