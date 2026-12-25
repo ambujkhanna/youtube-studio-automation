@@ -968,3 +968,13 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
 - If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
 - PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement initiative
+
+- Owner requested a detailed task-by-task, phased implementation plan using Mimvox, MiniMax AI, Diagram Design, ECC/ECC Tools and selected AI agent harness patterns.
+- Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on `docs/ai-production-enhancement-plan-2026-12-25`.
+- Plan sequence: baseline and safeguards → ECC-inspired agent/quality harness → Diagram Design and geometry validation → local Mimvox voice benchmark → optional MiniMax API benchmark → render-only channel pilots → controlled rollout and analytics measurement.
+- Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
+- Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
+- Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
