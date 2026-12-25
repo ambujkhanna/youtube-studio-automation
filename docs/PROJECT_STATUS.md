@@ -52,3 +52,11 @@
 - PR #57 latest head 23fbe080d783276892a5223ef2156d7a0378555b: both CI checks passed. QC now treats missing/invalid frame-rate metadata as a failure and tests valid/invalid frame-rate parsing. The AInation render-only preview defaults renderer_ref=main and runs QC, saving JSON reports beside MP4s; it has no publishing credentials and does not affect scheduled jobs.
 - PR #58 latest head 1395b2a2436522fff94e7f7e4bed527581675d6a: planner-checks and unit-tests passed. Final audit warnings remain EP049 line 8 and EP069 line 2 only.
 - Manual workflow dispatch remains unavailable through the connected GitHub integration. After PR #57 is approved/merged, run the isolated preview once per remaining episode (EP004, EP035, EP069) with content_ref=main and renderer_ref=main. No merge performed.
+
+
+## 2026-12-25T15:25:00+05:30 — Rattle renderer defect isolated
+
+- Actual EP089 frame review showed the intended Rattle proof visuals were absent; a generic lightbulb remained on the board through most of the explanation.
+- Root cause confirmed in main: literal \\n sequences placed the rattle_scene import and BUILD registration inside a comment. The Rattle builder therefore was not registered. The camera focus allowlist also omitted rattle.
+- Draft PR #59: https://github.com/ambujkhanna/youtube-studio-automation/pull/59 fixes the executable registration and camera focus allowlist, with AST regression tests. CI is running; latest compare is 3 commits ahead / 0 behind main and GitHub reports mergeable=true.
+- A new render-only EP089 preview is required after approval to verify the proof, compiler and demo scenes appear as intended. No merge or publish performed.
