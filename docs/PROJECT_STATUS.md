@@ -26,3 +26,13 @@
 - It is deliberately opt-in and is not wired into scheduled publishing. It does not claim OCR/clipping, topic relevance, character continuity, narration synchronization or editorial approval.
 - Task 1.4 has an initial automated technical screening component, not full completion. Task 1.1 still awaits matching baseline MP4s and frame review. Task 1.2/1.3/1.5 remain open.
 - No merge, publish, or production workflow behavior changed.
+
+
+## 2026-12-25T15:06:00+05:30 — Phase 1 visual audit and baseline evidence
+
+- PR #57 (sampled-frame MP4 QC): https://github.com/ambujkhanna/youtube-studio-automation/pull/57 — 2 CI checks passed. Adds opt-in ffprobe/ffmpeg technical screening, sampled black/freeze indicators, unit tests and docs. It is not wired into scheduled publishing.
+- PR #58 (narration-to-visual plan audit): https://github.com/ambujkhanna/youtube-studio-automation/pull/58 — planner-checks and unit-tests passed. Selected baseline manifest audit findings: EP004 lines 6 and 8 use generic step boards for process narration; EP049 line 8 uses a generic big/shield board for host/client/server validation; EP069 line 2 has process narration without an explicit board. EP035 and EP089 had no findings from these conservative rules. Findings are warnings, not automatic edits.
+- Verified baseline media now available: EP049 (run 51626650681, artifact 17786416496) and EP089 (run 51571810315, artifact 17764446252). Both run commits are on main and their episode manifests match current main byte-for-byte. Media metadata and sampled frames are recorded in docs/visual-qc/BASELINE_DATASET.md.
+- Preliminary visual review: EP049's later shield board is held for an extended narration section; EP089 uses a generic lightbulb visual through much of its proof explanation. These are candidate visual-storytelling improvements, not final acceptance.
+- Task 1.1: 2/5 episode renders verified. EP004, EP035 and EP069 remain outstanding. Task 1.2/1.3/1.5 remain open pending remaining evidence and fixes.
+- No PR merged, no publishing, and no production workflow behavior changed.
