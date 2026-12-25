@@ -102,3 +102,11 @@
 - The first five-episode AInation matrix produced MP4s for all five episodes; EP069's post-render QC failed because its last sampled timestamp landed beyond the final decodable frame. The MP4 itself rendered and the pipeline's own render QC passed. Four other jobs completed successfully.
 - The consolidated preview now samples with a conservative final-frame margin. The first rerun exposed two expected-value assertions in the QC tests; those tests have been updated to assert the new safety margin. CI and the five-render matrix are rerunning on PR #68.
 - EP069 is not yet counted as accepted until the new automated QC passes and its artifact is inspected. No merge or publishing action performed.
+
+
+## 2026-12-25T17:33:40+05:30 — AInation baseline render and visual review checkpoint
+
+- Latest exact-head CI on consolidated PR #68 passed: visual engine, planner, Growth engine and native episode validation. The latest five-episode render matrix run 51779032043 completed successfully for EP004, EP035, EP049, EP069 and EP089; all five jobs ran sampled-frame/OCR QC and uploaded MP4 + JSON artifacts.
+- Downloaded and inspected the actual MP4s and nine-point contact sheets for all five episodes. Technical QC reports pass; all are 1080x1920, 24 fps, with audio. This is sampled visual inspection, not frame-by-frame playback.
+- Preliminary editorial findings: opening boards are often blank while the spoken title sits above them; the persistent host/room composition competes with the teaching board; technical boards are too small for phone reading in EP049/EP069, and EP089's code/proof content is especially dense. These are visual acceptance issues, not render failures.
+- Baseline Task 1.1 remains open pending targeted full-resolution checks, narration-sync/audio review and documented scene-level observations. No merge or publishing action performed.
