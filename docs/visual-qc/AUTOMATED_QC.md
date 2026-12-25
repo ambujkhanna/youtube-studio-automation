@@ -20,3 +20,9 @@ This first pass does not detect text clipping, caption safe-area violations, vis
 ## Acceptance usage
 
 Run against every available, correctly identified MP4. Save the JSON report beside the artifact review record. Never mark a baseline episode complete from metadata alone; verify artifact-to-manifest identity and inspect representative frames.
+
+## Exit-code behavior
+
+- Default mode exits non-zero only when required media streams, duration, dimensions, frame-rate metadata, or frame sampling fail.
+- `--strict` also exits non-zero when warnings are present (including dimension mismatches, near-black samples, or possible repeated-frame holds).
+- A warning is not proof of a defect: review the timestamps and the actual frame before changing an episode. The 120-frame sampling cap spreads samples across long videos, so it is a screening signal rather than exhaustive frame inspection.
