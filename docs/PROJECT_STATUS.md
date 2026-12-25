@@ -110,3 +110,11 @@
 - Downloaded and inspected the actual MP4s and nine-point contact sheets for all five episodes. Technical QC reports pass; all are 1080x1920, 24 fps, with audio. This is sampled visual inspection, not frame-by-frame playback.
 - Preliminary editorial findings: opening boards are often blank while the spoken title sits above them; the persistent host/room composition competes with the teaching board; technical boards are too small for phone reading in EP049/EP069, and EP089's code/proof content is especially dense. These are visual acceptance issues, not render failures.
 - Baseline Task 1.1 remains open pending targeted full-resolution checks, narration-sync/audio review and documented scene-level observations. No merge or publishing action performed.
+
+
+## 2026-12-25T17:35:29+05:30 — five-episode baseline renders and contact-sheet review
+
+- Consolidated PR #68 exact-head CI passed: visual explanation engine, automatic visual planner, Growth engine and native episode validation. Render-only matrix run 51779032043 completed all five selected episodes (EP004/035/049/069/089); all five MP4 + QC JSON artifacts were downloaded and inspected.
+- All five files are 1080x1920, 24 fps, include audio, and report sampled-frame QC pass. Contact-sheet review found recurring editorial issues: the first frame often leaves the teaching board blank while the title is small/above it; the host/room layout takes attention away from the technical content; EP049/EP069 architecture diagrams are too small at phone size; EP089's code/proof cards are too dense to read on a phone.
+- Baseline Task 1.1 remains open for detailed full playback, narration/audio synchronization and targeted full-resolution inspection. Task 1.2–1.5 remain open; no visual acceptance or production rollout is claimed.
+- No merge or publishing action performed.
