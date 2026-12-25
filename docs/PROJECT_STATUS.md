@@ -6,3 +6,8 @@
 - Recent scheduled/main-branch workflows are healthy: Weekly topic radar run 51752916517, YouTube Analytics report run 51642080228, and Daily AInation Short runs 51626650681 and 51601621646 all completed successfully. These do not validate the isolated ten-episode baseline dataset.
 - Baseline render evidence remains unverified. No new matching MP4/frame-review evidence was established in this status check.
 - The canonical status file had not been refreshed since 2026-12-24; this timestamped entry records the current verification. No merge or publishing action was performed.
+
+
+## 2026-12-25T14:41:00+05:30 — open PR inventory
+
+- Current open PRs on this repository: #56 (test-only caption import regression; two checks successful, mergeability not confirmed), #35 (draft visual storytelling/technical architecture engine; no check runs reported for its current head), and #11 (draft shared growth engine; unit-tests successful on its current head). None is approved for merge by this status review.
