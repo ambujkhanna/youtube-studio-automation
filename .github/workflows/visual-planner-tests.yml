@@ -28,5 +28,7 @@ jobs:
         run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_*visual*.py' -v
       - name: Test narration-to-visual audit
         run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_plan_audit.py' -v
+      - name: Audit selected baseline visual plans (warnings only)
+        run: PYTHONPATH=pipeline python pipeline/visual_plan_audit.py episodes/ep004-how-chatgpt-works/episode.json episodes/ep035-how-self-driving-cars-see/episode.json episodes/ep049-mcp-host-client-server/episode.json episodes/ep069-rag-ingestion-indexing-pipeline/episode.json episodes/ep089-anthropic-rattle-verified-programming-language/episode.json
       - name: Validate episode library
         run: python pipeline/validate_episode.py episodes/*/episode.json
