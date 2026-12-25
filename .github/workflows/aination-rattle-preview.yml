@@ -1,0 +1,119 @@
+name: AInation Rattle Preview (render-only)
+
+on:
+  pull_request:
+    paths:
+      - "pipeline/episode_engine.py"
+      - "pipeline/rattle_scene.py"
+      - "tests/test_rattle_scene_registration.py"
+      - ".github/workflows/aination-rattle-preview.yml"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Native episode ID (default: ep089)"
+        required: true
+        default: "ep089"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aination-rattle-preview-${{ github.event.pull_request.number || github.event.inputs.episode || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install system render dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1
+
+      - name: Install Python dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Prepare free Kokoro voice models
+        env:
+          TTS_ENGINE: kokoro
+        run: python pipeline/setup_models.py
+
+      - name: Isolate runner-local episode state
+        env:
+          EPISODE_ID: ${{ github.event.inputs.episode || 'ep089' }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, json, os
+          eid = os.environ["EPISODE_ID"]
+          matches = []
+          for path in glob.glob("episodes/*/episode.json"):
+              with open(path, encoding="utf-8") as f:
+                  episode = json.load(f)
+              if str(episode.get("id", "")).casefold() == eid.casefold():
+                  matches.append((path, episode))
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one {eid} manifest; found {len(matches)}")
+          path, episode = matches[0]
+          if episode.get("status") != "ready":
+              raise SystemExit(f"{eid} is not ready")
+          with open("episodes/state.json", "w", encoding="utf-8") as f:
+              json.dump({"episodes": {}}, f)
+          print(f"Previewing {eid}: {episode.get('title')} ({path})")
+          PY
+
+      - name: Render only — no publishing credentials
+        env:
+          EPISODE_ID: ${{ github.event.inputs.episode || 'ep089' }}
+          TTS_ENGINE: kokoro
+          SELFCHECK: "off"
+          SUBS: "on"
+          SUBS_TRACKS: "2"
+          INTRO: "off"
+          OUTRO: "on"
+          CHAR_STYLE: doodle
+          BOARD_STYLE: hanging
+          THEME: classic
+          PYTHONUNBUFFERED: "1"
+        run: python pipeline/daily.py --dry-run --episode "$EPISODE_ID"
+
+      - name: Verify MP4 metadata
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if [ ${#videos[@]} -eq 0 ]; then
+            echo "::error::No MP4 preview was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            ffprobe -v error -show_streams -show_format -of json "$video" > "$video.ffprobe.json"
+          done
+
+      - name: Upload render-only review artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aination-rattle-preview-${{ github.event.inputs.episode || 'ep089' }}-${{ github.run_number }}
+          path: |
+            out/*.mp4
+            out/*_thumbnail.jpg
+            out/*.jpg
+            out/*.txt
+            out/*.ffprobe.json
+          retention-days: 7
+          if-no-files-found: ignore
