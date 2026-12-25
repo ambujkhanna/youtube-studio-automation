@@ -133,3 +133,13 @@ Two of the five selected AInation episodes now have matching, verified MP4 artif
 - [ ] Complete the full five-episode comparison and regression review.
 
 Task 1.1 is now **2/5 rendered episodes**, not complete.
+
+
+## Storyboard-plan audit — 2026-12-25T15:21:00+05:30
+
+The latest CI audit of the five selected manifests reports two review warnings:
+
+- EP049, line 8: process narration describes host policy checks, client request and server validation, but the current board is a single shield/summary card. Recommended follow-up: a cue-timed Host → Client → Server sequence.
+- EP069, line 2: the ingestion/extraction narration has no explicit board. Recommended follow-up: a short extraction/OCR/parsing flow.
+
+EP004's cue-driven steps boards are accepted by the refined audit; EP035 and EP089 have no warnings under the current conservative rules. These are planning findings only; the rendered EP049/EP089 visual reviews above remain the source for actual media observations.
