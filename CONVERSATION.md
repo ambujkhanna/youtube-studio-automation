@@ -1007,3 +1007,10 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
 - [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
 - No downloads, installations, production changes, publishing actions or merges.
+
+
+## 2026-12-25T23:12:00+05:30 — Video editing work integrated into phased sequence
+- Updated `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` on `main`.
+- Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
+- Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
+- No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
