@@ -87,3 +87,11 @@
 - PR #67: https://github.com/ambujkhanna/youtube-studio-automation/pull/67 fixes Rattle registration and adds a PR-triggered render-only EP089 preview. Unit-tests and validate-visual-engine passed; render-preview run 51767404063 is still in progress.
 - PR #58 (storyboard audit) and PR #60 (EP049/EP069 flow-board improvements) remain open; both had passing CI at their recorded heads. PR #59 is the earlier Rattle fix without render preview and will be superseded if PR #67 completes successfully.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T16:05:00+05:30 — consolidated AInation Phase 1 PR and baseline render matrix
+
+- Created consolidated draft PR #68: https://github.com/ambujkhanna/youtube-studio-automation/pull/68. It combines sampled-frame/OCR QC, storyboard audit, Rattle registration fix, EP049/EP069 cue-driven flow boards, regression tests and a render-only matrix for all five selected episodes (EP004/035/049/069/089).
+- CI: validate-visual-engine, planner-checks, unit-tests and Validate native episode batch passed. Five render-preview matrix jobs are running; each uses Kokoro, --dry-run, runner-local state, no publishing credentials and uploads MP4 + QC JSON for seven days.
+- This consolidated PR supersedes the smaller AInation Phase 1 PRs #58/#59/#60/#66/#67 once its render matrix and review complete. They remain open until then.
+- No merge or publishing action performed.
