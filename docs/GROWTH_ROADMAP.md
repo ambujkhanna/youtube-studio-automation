@@ -98,3 +98,50 @@ Practical, understandable AI explained through the established Dad–Teen format
 - No unsupported AI claims or unverified tool/pricing statements.
 - No automatic changes to published videos, episode queues, publishing schedules or channel settings.
 - First deliverable is a data-quality-aware growth report; later implementation can add metrics and checks incrementally.
+
+
+## 2026-12-25T15:49:00+05:30 — Watch-time, search discovery and channel-growth expansion
+
+**Objective:** make AInation easier to discover, more compelling to click, clearer to learn from, and more satisfying to watch through the end. This is a planning addition; implementation and publishing behaviour remain unchanged.
+
+### A. Search-intent coverage (new priority)
+- [ ] Build a topic-specific search-intent brief before scripting: primary query, beginner questions, problem/solution queries, comparison queries, practical use cases, misconceptions and follow-up questions. Use YouTube autocomplete/search suggestions, relevant trend/radar data, viewer questions and channel analytics where available.
+- [ ] Include natural spoken and on-screen explanations for likely queries, not just metadata keywords. Example MCP cluster: “What is MCP?”, “Why do we use MCP?”, “Is MCP useful?”, “MCP for beginners”, “What is an MCP server?”, “How MCP servers work with AI”, “MCP vs APIs/function calling”, and practical setup/security questions. Adapt the cluster to each episode; do not paste every phrase into every script.
+- [ ] Add a concise beginner definition before advanced detail, then explain why it matters, when it helps, trade-offs, risks and a concrete example. Keep the Dad–Teen technical identity and avoid keyword stuffing or repetitive FAQ padding.
+- [ ] Generate title/description/chapters/thumbnail concepts from the actual script promise and target query. Ensure the opening and video deliver exactly what the packaging promises.
+
+### B. Retention-first scripting framework
+- [ ] Apply **B.O.R.E.**: Build Curiosity in the first spoken line and first frame; Open a Loop with a specific, truthful payoff; Reveal Slowly through escalating, logically connected beats; End Strong by closing the opening loop and stopping soon after the payoff.
+- [ ] Apply **H.V.C.**: strong hook, useful value throughout, one low-friction relevant CTA. Do not let CTA interrupt the payoff.
+- [ ] Use **P.A.S.** where the topic naturally starts with a pain point: state the problem, explain why it matters/common approaches fail, then demonstrate the solution. Do not force a problem where the subject is primarily explanatory.
+- [ ] Use a **seamless loop** for Shorts only when the ending connects naturally and accurately to the opening; avoid artificial or misleading loops.
+- [ ] Add a beat-by-beat script audit: first 1–3 seconds, curiosity gap, promised payoff, value density, examples/demos, transitions, unanswered questions, final payoff and CTA. Remove greetings, throat-clearing, repeated definitions and dead air.
+- [ ] For long-form, design title and thumbnail promise before final scripting; establish the promise early, use chapters/sections that each add value, and create meaningful transitions rather than padding runtime.
+
+### C. Visual and audio retention
+- [ ] Add a narration-led visual beat/pattern-interrupt plan: purposeful change of framing, code/demo, diagram, real example, highlighted term, camera/host reaction or B-roll roughly every 3–5 seconds where the explanation supports it. This is a review heuristic, not a rigid cut quota.
+- [ ] Make the visual explain the current sentence: animate data/request flow, show actual UI/code only when accurate, progressively reveal compact diagrams, and remove stale visuals when narration moves on.
+- [ ] Improve mobile-first captions: readable phrase groups, active keyword emphasis, safe margins, accurate timing, technical-term wrapping and no clipped text. Keep audio clean, paced and intelligible; use sound accents sparingly and purposefully.
+- [ ] Run a silent 3-second test: a viewer should understand the topic/promise from the first frame and on-screen text without audio.
+
+### D. Packaging, distribution and session growth
+- [ ] Test title/thumbnail concepts against the video's actual promise; log impressions, CTR and retention together. Do not optimize CTR by creating a misleading promise.
+- [ ] Create topic clusters and series; connect Shorts to the closest useful long-form video and connect videos through relevant playlists/end screens/cards where supported. Keep recommendations review-only until owner approval.
+- [ ] Prepare clean, watermark-free master exports and platform-native versions for YouTube Shorts/long-form, Instagram Reels and Facebook Reels. Respect each platform's aspect ratio, caption safe areas, title/copy conventions and native audio rules; never reuse another platform's watermark.
+- [ ] Prepare a pinned-comment question or useful follow-up/resource link where comments are enabled and appropriate. For platforms/features where comments are unavailable, use an appropriate description/profile/link CTA instead.
+- [ ] Build a post-publish checklist: native upload, accurate description/hashtags, relevant playlist/related video, pinned follow-up, profile link, and a scheduled 24h/7d/28d review. No auto-publishing or metadata writes are authorized by this plan.
+
+### E. Measurement and controlled experiments
+- [ ] Establish separate baselines for Shorts and long-form, segmented by topic, format, language and publication-age cohort. Capture impressions/CTR, viewed vs swiped/stayed-to-watch where Studio exposes it, average view duration, average percentage viewed, retention curve/key dips, engaged views, subscribers gained and returning viewers where available.
+- [ ] Distinguish YouTube Analytics API, Reporting API and Studio-only metrics. Never infer Viewed vs Swiped Away from engaged views or invent unavailable metrics.
+- [ ] Run one controlled change at a time (hook, first frame, title/thumbnail, pacing or CTA); compare matched cohorts and document hypothesis, sample size, observation window and outcome.
+- [ ] Generate advisory reports for historical videos with high impressions/low CTR, strong retention/low impressions, early retention drops, search opportunities and relevant sequel/refresh ideas. Owner reviews all changes.
+- [ ] Treat “70% viewed” or any generic benchmark as a hypothesis only; set channel- and format-specific targets from actual baselines, not a universal algorithm guarantee.
+
+### F. Safety and editorial guardrails
+- [ ] Keep technical claims accurate, sourced where appropriate, balanced about benefits/limitations/security, and useful to both beginners and experienced viewers.
+- [ ] Avoid keyword stuffing, exaggerated claims, fake urgency, bait-and-switch hooks, artificial loops and engagement manipulation.
+- [ ] Preserve AInation's professional Dad–Teen identity, technical depth and distinct visual brand. Do not copy CurioKids' characters or child-oriented style.
+- [ ] No upload, schedule, visibility, OAuth/secret, queue/state, live playlist or metadata changes without explicit owner approval.
+
+**Exit gate:** each pilot video has a search-intent brief, retention-structured script, title/thumbnail promise, beat-level visual plan, safe render-only review, post-publish measurement plan and a documented matched-cohort result.
