@@ -95,3 +95,10 @@
 - CI: validate-visual-engine, planner-checks, unit-tests and Validate native episode batch passed. Five render-preview matrix jobs are running; each uses Kokoro, --dry-run, runner-local state, no publishing credentials and uploads MP4 + QC JSON for seven days.
 - This consolidated PR supersedes the smaller AInation Phase 1 PRs #58/#59/#60/#66/#67 once its render matrix and review complete. They remain open until then.
 - No merge or publishing action performed.
+
+
+## 2026-12-25T17:10:00+05:30 — render matrix QC correction and rerun
+
+- The first five-episode AInation matrix produced MP4s for all five episodes; EP069's post-render QC failed because its last sampled timestamp landed beyond the final decodable frame. The MP4 itself rendered and the pipeline's own render QC passed. Four other jobs completed successfully.
+- The consolidated preview now samples with a conservative final-frame margin. The first rerun exposed two expected-value assertions in the QC tests; those tests have been updated to assert the new safety margin. CI and the five-render matrix are rerunning on PR #68.
+- EP069 is not yet counted as accepted until the new automated QC passes and its artifact is inspected. No merge or publishing action performed.
