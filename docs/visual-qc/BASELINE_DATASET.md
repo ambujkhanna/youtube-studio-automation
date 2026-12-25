@@ -106,3 +106,30 @@ The baseline-only branch was refreshed against the latest `main` after one new m
 - Remaining gates: obtain the five isolated preview renders with content_ref=main and renderer_ref=main; verify episode and source revision; extract/review frames for relevance, variety, legibility, character/person presence, transitions and narration alignment; document findings and fixes; run final CI and review the diff.
 - Estimate after renders are available: approximately 1–2 working days for inspection, fixes and regression checks. A substantive renderer defect may extend this. No fixed merge date before evidence exists.
 - No merge, publish, live-channel change or credential change. Owner approval remains required.
+
+
+## Media capture and preliminary review — 2026-12-25T15:05:00+05:30
+
+Two of the five selected AInation episodes now have matching, verified MP4 artifacts from successful main-branch runs:
+
+| Episode | Workflow run / artifact | Source commit / manifest | MP4 evidence |
+|---|---|---|---|
+| EP049 | [Run #51626650681](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51626650681), artifact 17786416496 (daily-short-151) | main @ ff5906e8f24c46dd24eadf5992e5a5b13e3a4eeb; episode manifest blob 21e6b77ddf7eaabcc30f1da9f668d65f9b718d7e; same content as current main | AInation_ep049.mp4; 80.277 s; 1080×1920; 24 fps; AAC |
+| EP089 | [Run #51571810315](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51571810315), artifact 17764446252 (daily-short-149) | main @ e64f8c8b13b3f2a358ac6919eef84f41d39a60ed; episode manifest blob 2c1b9dcd191edb34434a0c2442511920da9a9581; same content as current main | AInation_ep089.mp4; 88.405 s; 1080×1920; 24 fps; AAC |
+
+### Preliminary visual review
+
+- Both videos were sampled every two seconds and reviewed as contact sheets, with full-resolution spot checks.
+- No near-black or identical adjacent samples were detected in the sampled frames.
+- EP049: Host/Client/Server board is readable and relevant. The later shield/“Host checks. Server validates.” board remains for an extended section while narration advances; a more active request/validation sequence would improve narration-to-visual progression.
+- EP089: Opening AI-code/proof comparison is relevant, but a lightbulb visual persists through much of the proof explanation. This is too generic for the technical details and should be replaced with proof/check/result-specific visual beats.
+- These are preliminary sample observations, not final visual acceptance.
+
+### Remaining baseline work
+
+- [x] Verify matching EP049 and EP089 MP4s, run IDs, source commits, manifest identity and media metadata.
+- [ ] Obtain matching EP004, EP035 and EP069 MP4s.
+- [ ] Commit/reconcile the reviewed frame captures and timestamped defect notes into the evidence record.
+- [ ] Complete the full five-episode comparison and regression review.
+
+Task 1.1 is now **2/5 rendered episodes**, not complete.
