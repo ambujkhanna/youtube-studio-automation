@@ -19,7 +19,7 @@ on:
       renderer_ref:
         description: "Renderer branch or commit SHA"
         required: true
-        default: "content/aination-40-technical-episodes"
+        default: "main"
         type: string
 
 permissions:
@@ -128,7 +128,7 @@ jobs:
       - name: Install system render dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-color-emoji libegl1 libgl1 libfontconfig1 tesseract-ocr
 
       - name: Install Python dependencies
         working-directory: renderer-src
@@ -158,6 +158,20 @@ jobs:
           set -euo pipefail
           python pipeline/daily.py --dry-run --episode "$EPISODE_ID"
 
+      - name: Run sampled-frame QC on preview MP4s
+        working-directory: renderer-src
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          videos=(out/*.mp4)
+          if [ ${#videos[@]} -eq 0 ]; then
+            echo "::error::No MP4 preview was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            python pipeline/visual_qc.py "$video" --sample-interval 2 --expect-width 1080 --expect-height 1920 --ocr --ocr-interval 8 --safe-margin 0.01 --json-out "$video.visual-qc.json"
+          done
+
       - name: Verify runner-local state only
         working-directory: renderer-src
         run: |
@@ -171,7 +185,7 @@ jobs:
           PY
           test -n "$(find out -maxdepth 1 -type f -name '*.mp4' -print -quit)"
 
-      - name: Upload private review artifact
+      - name: Upload render-only review artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -181,5 +195,6 @@ jobs:
             renderer-src/out/*_thumbnail.jpg
             renderer-src/out/*.jpg
             renderer-src/out/*.txt
+            renderer-src/out/*.visual-qc.json
           retention-days: 7
           if-no-files-found: ignore
