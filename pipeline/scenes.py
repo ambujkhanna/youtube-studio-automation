@@ -13,9 +13,9 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 import math, random
 import skia
 try:
-    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
+    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES
 except ImportError:  # direct execution with pipeline/ on sys.path
-    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer
+    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES
 
 NAVY = "#1F2D44"
 
@@ -805,11 +805,15 @@ def build_case_study(E, i, t0, t1, sc):
             # Show the actual question and retrieved passage, not just their labels.
             question, passage = _case_study_context_parts(sc.get("text", ""))
             c.drawRRect(_rr(cx-330,mid-132,260,112,18),_p("#F1EDFF"))
-            E.big_text(c,"QUESTION",cx-200,mid-112,22,"#6757C5",230,lines=1,min_size=20)
-            E.big_text(c,question or "User question",cx-200,mid-62,22,"#26364D",230,lines=3,min_size=18)
+            ql_size, ql_min = _CASE_STUDY_CONTEXT_FONT_SIZES["question_label"]
+            q_size, q_min = _CASE_STUDY_CONTEXT_FONT_SIZES["question"]
+            pl_size, pl_min = _CASE_STUDY_CONTEXT_FONT_SIZES["passage_label"]
+            p_size, p_min = _CASE_STUDY_CONTEXT_FONT_SIZES["passage"]
+            E.big_text(c,"QUESTION",cx-200,mid-112,ql_size,"#6757C5",230,lines=1,min_size=ql_min)
+            E.big_text(c,question or "User question",cx-200,mid-62,q_size,"#26364D",230,lines=3,min_size=q_min)
             c.drawRRect(_rr(cx-330,mid+12,260,132,18),_p("#E5F7EF"))
-            E.big_text(c,"RETRIEVED PASSAGE",cx-200,mid+36,20,"#21836B",230,lines=1,min_size=18)
-            E.big_text(c,passage or "Selected source evidence",cx-200,mid+92,21,"#26364D",230,lines=3,min_size=17)
+            E.big_text(c,"RETRIEVED PASSAGE",cx-200,mid+36,pl_size,"#21836B",230,lines=1,min_size=pl_min)
+            E.big_text(c,passage or "Selected source evidence",cx-200,mid+92,p_size,"#26364D",230,lines=3,min_size=p_min)
             arrow(c,cx-68,mid-75,cx+8,mid-18,"#6757C5",7)
             arrow(c,cx-68,mid+78,cx+8,mid+18,"#21836B",7)
             # Separate moving packets converge while retaining their source colours.
