@@ -722,3 +722,12 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - [x] Recorded personal-use vs commercial-use licensing check, consent/privacy rules, cost gates, feature flags, no-publish guardrails and owner approval requirements.
 - [ ] Review and approve the plan PR before implementation begins.
 - **No production code, dependencies, API keys, paid services, voice models, schedules or publishing settings were changed.**
+
+
+## 2026-12-25T17:05:00+05:30 — Owner inputs and local-first implementation constraints
+- [x] Monetization recorded as **not sure**; Mimvox production use remains blocked pending channel revenue/sponsorship/affiliate clarification and current licence review.
+- [x] Hardware recorded: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64 Intel CPU reported around 2.2 GHz; BIOS 1.11.0 (2025-12-24).
+- [ ] Hardware inventory still needed: exact CPU SKU, installed RAM, GPU model and VRAM, and free disk space. No local model install/benchmark until these are known.
+- [x] MiniMax preference recorded as **local-first**; no cloud account, API key, paid endpoint or billable test is planned.
+- [x] Reprioritized execution: Phase 0 → Phase 1 → Phase 2; Phase 3 is gated; Phase 4 is optional/local-survey-only unless the owner explicitly changes preference.
+- No production code, dependencies, model downloads, credentials, API calls, publishing settings or channel defaults changed.
