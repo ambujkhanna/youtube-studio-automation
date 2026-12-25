@@ -978,3 +978,11 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
 - Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
 - Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
+
+
+## 2026-12-25 — Owner implementation inputs
+- Owner confirmed neither channel is currently monetized.
+- Owner supplied workstation details: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64; Intel processor reported at ~2.2 GHz; BIOS 1.11.0 dated 2025-12-24. Exact CPU SKU, RAM, GPU/VRAM and available disk space remain outstanding.
+- Owner selected local-first execution. MiniMax hosted API/account/key/costs are deferred; no cloud calls or paid usage without explicit new approval.
+- Adjusted sequence to prioritize local inventory, harness and diagram/visual tasks. Voice-model feasibility remains gated on hardware inventory and licence verification.
+- No code, dependencies, model downloads, credentials, external uploads, API calls or publishing settings changed.
