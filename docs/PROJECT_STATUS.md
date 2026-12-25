@@ -79,3 +79,11 @@
 - Superseded branches/PRs #56, #57, #58 and #59 were closed after their changes were carried into clean current-main PRs. No implementation was merged to main.
 - Older PR #35 remains a separate blocked draft: 58 files, 588 commits ahead / 245 behind main, diverged and not mergeable. Do not merge as-is; extract only explicitly accepted pieces into focused current-main branches.
 - Baseline evidence remains 2/5 selected episodes (EP049 and EP089). Task 1.1 is not complete. No manual workflow dispatch, merge or publishing action was performed.
+
+
+## 2026-12-25T15:45:00+05:30 — clean QC PRs and render-preview validation
+
+- Replaced stale QC PR #57 with clean PR #66 (based on current main): https://github.com/ambujkhanna/youtube-studio-automation/pull/66. Both checks passed. It includes the final ffprobe/ffmpeg checker, optional Tesseract safe-area OCR, tests/docs and QC in the isolated native preview workflow. PR #57 was closed as superseded; no code merged.
+- PR #67: https://github.com/ambujkhanna/youtube-studio-automation/pull/67 fixes Rattle registration and adds a PR-triggered render-only EP089 preview. Unit-tests and validate-visual-engine passed; render-preview run 51767404063 is still in progress.
+- PR #58 (storyboard audit) and PR #60 (EP049/EP069 flow-board improvements) remain open; both had passing CI at their recorded heads. PR #59 is the earlier Rattle fix without render preview and will be superseded if PR #67 completes successfully.
+- No merge or publishing action performed.
