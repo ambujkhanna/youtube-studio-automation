@@ -74,7 +74,7 @@
             "cue": "OCR"
           },
           {
-            "icon": "▦",
+            "icon": "📊",
             "label": "Parse tables",
             "cue": "parsing"
           }
