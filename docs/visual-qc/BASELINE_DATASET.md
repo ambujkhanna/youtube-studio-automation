@@ -143,3 +143,8 @@ The latest CI audit of the five selected manifests reports two review warnings:
 - EP069, line 2: the ingestion/extraction narration has no explicit board. Recommended follow-up: a short extraction/OCR/parsing flow.
 
 EP004's cue-driven steps boards are accepted by the refined audit; EP035 and EP089 have no warnings under the current conservative rules. These are planning findings only; the rendered EP049/EP089 visual reviews above remain the source for actual media observations.
+
+
+## EP089 renderer defect follow-up — 2026-12-25T15:26:00+05:30
+
+The EP089 sampled frames showed a generic lightbulb instead of the authored Rattle proof visuals. Source inspection found the Rattle scene import/registration had been escaped into a comment by literal newline characters; the camera focus allowlist also omitted the Rattle scene type. Draft fix: [PR #59](https://github.com/ambujkhanna/youtube-studio-automation/pull/59). A fresh render-only preview is still required after approval; the current EP089 artifact remains the pre-fix baseline and must not be treated as post-fix evidence.
