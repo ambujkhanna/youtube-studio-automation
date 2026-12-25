@@ -183,3 +183,16 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## 2026-12-25T15:49:00+05:30 — Next growth task: watch time + search discovery (AInation)
+Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, search discovery and channel-growth expansion”.
+- [ ] **Next task:** audit current script generation/template and choose one unpublished AInation pilot (MCP is a suitable example); do not rewrite or publish existing episodes without review.
+- [ ] Build a search-intent cluster with beginner, why/use, benefits/trade-offs, how-to, comparison and practical queries. For MCP include natural answers to “What is MCP?”, “Why use MCP?”, “Is MCP beneficial?”, “MCP for beginners”, “MCP server with AI” and “MCP vs API/function calling”.
+- [ ] Implement an advisory script checklist for B.O.R.E., H.V.C., P.A.S. (when suitable), natural seamless loops, first-frame promise, payoff, value density and one CTA.
+- [ ] Add title/thumbnail-first packaging review and narration-to-visual beat plan; validate the 3-second silent test and purposeful visual/pattern changes.
+- [ ] Add mobile caption/audio/pacing review and remove dead air, repeated definitions and stale visuals.
+- [ ] Add a review-only distribution checklist for YouTube, Instagram and Facebook; clean watermark-free exports and native platform adaptation.
+- [ ] Extend analytics/growth brief with format- and age-matched retention/CTR/search/subscriber insights only where the source metrics are available; keep Studio-only metrics explicitly labelled.
+- [ ] Run a controlled pilot and record baseline, hypothesis, sample size, observation window and outcome before generalizing.
+- [ ] Update progress and handoff at each milestone. No publishing, schedule, metadata, credentials or live channel changes without approval.
