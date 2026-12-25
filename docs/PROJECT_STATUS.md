@@ -60,3 +60,11 @@
 - Root cause confirmed in main: literal \\n sequences placed the rattle_scene import and BUILD registration inside a comment. The Rattle builder therefore was not registered. The camera focus allowlist also omitted rattle.
 - Draft PR #59: https://github.com/ambujkhanna/youtube-studio-automation/pull/59 fixes the executable registration and camera focus allowlist, with AST regression tests. CI is running; latest compare is 3 commits ahead / 0 behind main and GitHub reports mergeable=true.
 - A new render-only EP089 preview is required after approval to verify the proof, compiler and demo scenes appear as intended. No merge or publish performed.
+
+
+## 2026-12-25T15:30:00+05:30 — baseline narration-to-visual fixes
+
+- Draft PR #60: https://github.com/ambujkhanna/youtube-studio-automation/pull/60 adds a cue-timed Host → Client → Server flow to EP049 line 8 and a File → Extract → OCR → Parse flow to EP069 line 2. Adds regression tests that each visible stage has a matching spoken cue.
+- All four PR checks passed: validate-visual-engine, unit-tests, Validate native episode batch and planner-checks. The selected manifest validator accepted both episode updates.
+- The changes are not visually accepted until render-only previews are produced. EP049's current baseline artifact is pre-fix; EP069 still has no matching baseline render.
+- No merge or publishing action performed.
