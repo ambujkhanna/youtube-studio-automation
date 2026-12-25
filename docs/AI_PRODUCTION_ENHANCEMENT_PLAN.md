@@ -189,3 +189,11 @@ Phase 2 can proceed independently of API accounts. Phase 3 is local and should n
 ## 9. Status log
 
 - 2026-12-25T16:30:00+05:30 — Initial detailed plan created for both channel repositories. Candidate tools reviewed at a high level. No production code, credentials, model installations, paid calls or publishing settings changed.
+
+
+## 10. Owner inputs received — 2026-12-25T17:05:00+05:30
+
+- **Channel monetization:** Owner selected `not_sure`. Treat Mimvox production eligibility as **unresolved**. Do not use Mimvox-generated voice in published/monetized channel content until the actual channel revenue/sponsorship/affiliate status and current Mimvox commercial-use terms have been checked. Local evaluation remains subject to the current licence terms and must not be represented as cleared for production.
+- **Hardware:** Windows 11 Enterprise, build 26100; Dell Pro Max 16 MC16250; x64; Intel processor reported as approximately 2.2 GHz; BIOS 1.11.0 dated 2025-12-24. RAM, exact CPU model/SKU, GPU model/VRAM and free disk space were not supplied. Do not install or select a large local model until these are inventoried.
+- **MiniMax preference:** Owner prefers local execution. MiniMax cloud/API account, credentials and billable endpoints are therefore deferred and are not part of the active implementation path. Revisit only if the owner changes this preference explicitly.
+- **Implementation adjustment:** Prioritize Phase 0 inventory, Phase 1 harness work and Phase 2 diagram/visual work, all without external API dependencies. Phase 3 remains gated on full hardware inventory and licence clarification. Phase 4 is re-scoped as an optional local-capability survey first; any cloud/API test requires a new explicit owner decision.
