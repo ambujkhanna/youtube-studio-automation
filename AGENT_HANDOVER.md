@@ -1,3 +1,15 @@
+## RAG evidence preview #128 visual QA and phone-readability correction — 2026-12-26
+
+- Reviewed the complete 75.989-second, 1080×1920, 24 fps MP4 from [preview run #51253123227](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227), artifact `aination-preview-128` (ID `17629776072`; expires 2026-12-30). Sampled the full timeline at 1 fps (76 frames) and inspected full-resolution board crops at representative document, evidence, context, answer and caveat stages.
+- All seven authored stages are present in the intended order. Dad, Teen, AInation branding and the room remain visually consistent. The query-to-index, passage highlight, paired question/evidence inputs converging on the LLM, cited 30-day answer and retrieval-miss warning are all visible. No board/footer collision was found in the inspected crops. Runtime is within the 60–90 second target.
+- Captions are high-contrast and readable, although they overlay the characters' torso/leg area during dialogue; they do not obscure the teaching board. Stage transitions and character gestures provide some motion, with query packet movement, evidence sweep, context convergence and citation reveal.
+- **Visual gate remains open:** the context-stage question and passage copy uses 17–22 px minimum sizes, which becomes too small on a typical phone viewport. The board is otherwise legible, but this stage needs a larger type floor before acceptance. The context graphic represents the app pairing the question and retrieved passage before sending them to the LLM; it does not show a separate app icon.
+- Implemented a small typography correction on the feature branch: shared context font-size contract in `pipeline/case_study.py`, larger context-stage label/copy in `pipeline/scenes.py`, and a regression test enforcing a 22 px minimum in `tests/test_case_study_context.py`. Commits: `f9ead83`, `9d5a59d`, `d8d787e`. A fresh render and exact-head CI are required to validate the change; do not accept #128 as the final render.
+- The isolated workflow remains artifact-only: read-only repository permissions, free Kokoro, `daily.py --dry-run`, private artifact upload, and no production-state commit or public publishing. PR #35 stays open/draft/unmerged; PRs #36/#37/#38 are merged into the feature branch. Current main/feature divergence is substantial; no rebase, merge or force-push.
+- Keep tokenization deferred until the updated render passes phone-size review and the owner explicitly accepts it.
+
+---
+
 ## Direction correction and next RAG validation — 2026-12-23
 
 - The repository's owner-direction record in `AINATION_REMAINING_WORK_2026-12-13.md` is authoritative for this pilot: **use an evidence-led case study, not an architecture diagram**. The required sequence is source document → viewer question → search query → selected passage → model context → cited answer → retrieval-failure caveat. This supersedes the architecture-first follow-ups below for the RAG pilot.
