@@ -1,3 +1,13 @@
+## Exact-head CI and follow-up render — 2026-12-26
+
+- Added feature-branch push triggers to the visual-engine and growth-test workflows so GitHub API commits receive CI coverage. The visual workflow now compiles `pipeline/case_study.py` and runs `tests/test_case_study_context.py` in addition to its existing renderer/storyboard checks.
+- Visual-engine run [#51839625038](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51839625038) passed on the latest workflow commit; syntax checks, case-study context contract, architecture/storyboard/caption checks and episode validation all completed successfully.
+- Growth run [#51839602998](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51839602998) passed; all 80 unit tests succeeded.
+- The typography follow-up preview [#129](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51839463116) is still running at the render/QC step. No artifact is available yet; inspect it before closing the phone-readability gate.
+- Current feature head after workflow/doc updates: `52bea597b6f8e2ac342e770dec3536e85a2387ba`. Current compare against `main`: 599 ahead / 284 behind (diverged). PR #35 remains open/draft/not mergeable; PRs #36/#37/#38 are merged into the feature branch. No integration or state reconciliation attempted.
+
+---
+
 ## RAG evidence preview #128 visual QA and phone-readability correction — 2026-12-26
 
 - Reviewed the complete 75.989-second, 1080×1920, 24 fps MP4 from [preview run #51253123227](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51253123227), artifact `aination-preview-128` (ID `17629776072`; expires 2026-12-30). Sampled the full timeline at 1 fps (76 frames) and inspected full-resolution board crops at representative document, evidence, context, answer and caveat stages.
