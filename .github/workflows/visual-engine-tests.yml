@@ -10,9 +10,11 @@ on:
       - "pipeline/caption_layout.py"
       - "pipeline/validate_episode.py"
       - "tests/test_caption_layout.py"
+      - "tests/test_rattle_scene_registration.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-engine-tests.yml"
+      - ".github/workflows/aination-rattle-preview.yml"
 
 permissions:
   contents: read
@@ -30,5 +32,7 @@ jobs:
         run: python -m py_compile pipeline/scenes.py pipeline/rattle_scene.py pipeline/episode_engine.py pipeline/finish.py pipeline/caption_layout.py pipeline/validate_episode.py
       - name: Test caption layout
         run: python -m unittest discover -s tests -p "test_caption_layout.py" -v
+      - name: Test Rattle scene registration
+        run: python -m unittest discover -s tests -p "test_rattle_scene_registration.py" -v
       - name: Validate every episode
         run: python pipeline/validate_episode.py episodes/*/episode.json
