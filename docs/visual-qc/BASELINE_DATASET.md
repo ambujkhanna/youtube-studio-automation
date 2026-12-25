@@ -148,3 +148,8 @@ EP004's cue-driven steps boards are accepted by the refined audit; EP035 and EP0
 ## EP089 renderer defect follow-up — 2026-12-25T15:26:00+05:30
 
 The EP089 sampled frames showed a generic lightbulb instead of the authored Rattle proof visuals. Source inspection found the Rattle scene import/registration had been escaped into a comment by literal newline characters; the camera focus allowlist also omitted the Rattle scene type. Draft fix: [PR #59](https://github.com/ambujkhanna/youtube-studio-automation/pull/59). A fresh render-only preview is still required after approval; the current EP089 artifact remains the pre-fix baseline and must not be treated as post-fix evidence.
+
+
+## Candidate baseline visual fixes — 2026-12-25T15:30:00+05:30
+
+Draft [PR #60](https://github.com/ambujkhanna/youtube-studio-automation/pull/60) adds cue-timed flow boards to EP049 line 8 (Host checks → Client sends → Server validates) and EP069 line 2 (Read file → Extract text → OCR scans → Parse tables). Unit and manifest validation checks passed. These are candidate changes only; new render artifacts and frame reviews are required before marking them visually accepted.
