@@ -707,3 +707,10 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Its EP089 job is still inside the render/QC step; it is not the corrected renderer and cannot be used for approval.
 - Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind it. Once the older run releases the group, the corrected run should start. No further branch sync should trigger a replacement preview because the workflow now uses opened/reopened/labeled events only.
 - No merge until the corrected preview completes and the EP089 artifact is inspected.
+
+
+## 2026-12-25T15:49:00+05:30 — Growth roadmap expanded: watch time + search discovery
+- Added a dedicated AInation growth workstream covering search-intent clusters and natural beginner explanations (including the MCP example), B.O.R.E., H.V.C., P.A.S., natural seamless loops, title/thumbnail promise, visual pattern interrupts, captions/audio, cross-platform distribution and controlled analytics experiments.
+- Added a clear next implementation task: audit the script-generation path and build an advisory checklist, then pilot one unpublished episode before rollout.
+- Planning/documentation only. No code, scripts, episodes, workflow, upload, schedule, credentials, metadata or live channel state changed. No implementation or performance outcome is claimed.
+- Timestamp: 2026-12-25T15:49:00+05:30.
