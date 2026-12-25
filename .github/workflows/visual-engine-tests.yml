@@ -1,9 +1,30 @@
 name: Visual explanation engine checks
 
 on:
+  push:
+    branches:
+      - feature/visual-storytelling-engine
+    paths:
+      - "pipeline/scenes.py"
+      - "pipeline/case_study.py"
+      - "pipeline/episode_engine.py"
+      - "pipeline/validate_episode.py"
+      - "pipeline/storyboard_runtime.py"
+      - "pipeline/caption_layout.py"
+      - "pipeline/finish.py"
+      - "storyboards/**"
+      - "tests/test_case_study_context.py"
+      - "tests/test_storyboard_runtime.py"
+      - "tests/test_caption_layout.py"
+      - "tests/test_visual_architecture.py"
+      - "tests/test_case_study_context.py"
+      - "episodes/**"
+      - "docs/ANIMATED_SCENES.md"
+      - ".github/workflows/visual-engine-tests.yml"
   pull_request:
     paths:
       - "pipeline/scenes.py"
+      - "pipeline/case_study.py"
       - "pipeline/episode_engine.py"
       - "pipeline/validate_episode.py"
       - "pipeline/storyboard_runtime.py"
@@ -32,7 +53,7 @@ jobs:
       - name: Check Python syntax
         run: python -m py_compile pipeline/scenes.py pipeline/episode_engine.py pipeline/validate_episode.py pipeline/storyboard_runtime.py pipeline/caption_layout.py pipeline/finish.py
       - name: Test technical architecture renderer contract
-        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_architecture.py' -v
+        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_architecture.py' -v && PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_case_study_context.py' -v
       - name: Test storyboard and caption layout contracts
         run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_storyboard_runtime.py' -v && PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_caption_layout.py' -v
       - name: Validate every episode
