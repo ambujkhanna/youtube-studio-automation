@@ -52,7 +52,34 @@
     },
     {
       "who": "TEEN",
-      "text": "First the ingestion job extracts text and structure from the file. It may need OCR for scanned pages and parsing for tables."
+      "text": "First the ingestion job extracts text and structure from the file. It may need OCR for scanned pages and parsing for tables.",
+      "board": {
+        "type": "flow",
+        "title": "EXTRACT THE CONTENT",
+        "packet": "📄",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Read file",
+            "cue": "file"
+          },
+          {
+            "icon": "🔎",
+            "label": "Extract text",
+            "cue": "extracts"
+          },
+          {
+            "icon": "🔠",
+            "label": "OCR scans",
+            "cue": "OCR"
+          },
+          {
+            "icon": "📊",
+            "label": "Parse tables",
+            "cue": "parsing"
+          }
+        ]
+      }
     },
     {
       "who": "DAD",
