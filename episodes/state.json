@@ -873,7 +873,7 @@
       "video_id": "olzTmEf-Y7o",
       "url": "https://www.youtube.com/shorts/olzTmEf-Y7o",
       "uploaded_at": "2026-12-24T22:27:28+05:30",
-      "thumbnail_checked": "2026-12-25T22:37+05:30 set"
+      "thumbnail_checked": "2026-12-26T21:36+05:30 set"
     },
     "ep050": {
       "voices": "chatterbox",
@@ -892,7 +892,27 @@
       "status": "uploaded",
       "video_id": "MDRV5yh_6sY",
       "url": "https://www.youtube.com/shorts/MDRV5yh_6sY",
-      "uploaded_at": "2026-12-25T22:36:33+05:30"
+      "uploaded_at": "2026-12-25T22:36:33+05:30",
+      "thumbnail_checked": "2026-12-26T21:36+05:30 set"
+    },
+    "ep051": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
+      "rendered_at": "2026-12-26T21:32:47+05:30",
+      "duration_s": 80.81,
+      "publish_at_ist": "2026-12-27T19:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1496238385189511), cover set",
+      "instagram": "posted (reel 18665225800039134) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "pKcf81azEZA",
+      "url": "https://www.youtube.com/shorts/pKcf81azEZA",
+      "uploaded_at": "2026-12-26T21:36:00+05:30"
     }
   }
 }
