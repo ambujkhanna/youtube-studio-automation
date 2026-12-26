@@ -1070,3 +1070,13 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 4. Preview #128 artifact ID `17629776072` is downloaded; expiry 2026-12-30. It is the evidence-led case-study render. Full visual inspection is still outstanding; render success is not acceptance.
 5. The isolated preview workflow was verified from YAML and completed steps: read-only permissions, free Kokoro, `daily.py --dry-run`, private short-lived artifact only; no publish or persistent-state commit.
 6. Next gate is systematic MP4 QA at phone size and across the full timeline. If media inspection remains unavailable, record that limitation and do not make speculative visual changes. Keep tokenization deferred.
+
+
+## Handover refresh — preview #129 reviewed — 2026-12-27
+
+1. Active branch is `feature/visual-storytelling-engine`, head `c8e2cfe898337a2e89d298ac2b3279226c4e69a3`. PR #35 is open/draft and GitHub reports not mergeable. PRs #36/#37/#38 are merged into this branch; PR #38 is not an active draft.
+2. Preview [#129](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51839463116) succeeded from code head `9d5a59d84327d1efa47e687df21dc24c26796445`. Artifact ID `17869737787`, `aination-preview-129`, expires 2027-01-01 19:59:41 UTC. It is downloaded and reviewed.
+3. QA: 75.989 s, 1080×1920, 24 fps, H.264/AAC stereo. All 76 whole-second timeline samples plus representative full-resolution crops were inspected. Seven evidence stages, Dad–Teen/room/brand continuity, answer/citation and retrieval caveat are present. Context-stage text is now readable; minor notes are caption placement over lower torso/upper legs and tight passage-card/connector spacing. Word-level audio sync was not independently re-transcribed.
+4. Workflow safety confirmed from YAML and completed job: read-only permissions, free Kokoro, `daily.py --dry-run`, private artifact upload only. A rendered marker is written to ephemeral `custom/state.json`; it is neither committed nor uploaded. The dry-run returns before YouTube/social upload operations.
+5. Live compare: feature branch 604 ahead / 285 behind `main`; main head `0e4bf9cd4523e0e192a694782848122391c2ae58`. Divergence is not safe to reconcile automatically. Do not rebase, merge, force-push or touch state files without owner direction.
+6. **Do not mark accepted or merge.** The render is improved and ready for owner review; PR #35 stays draft. Keep tokenization deferred until owner acceptance. No public publishing or production-state change occurred.
