@@ -790,3 +790,11 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Live compare now reports feature branch **584 commits ahead / 232 behind** `main` (diverged). This supersedes the stale 579/11 figure above. Do not rebase, merge, or retarget automatically: inspect and reconcile the accumulated state/history differences with owner approval.
 - Preview #128 artifact is still available and downloaded (ID `17629776072`; expires 2026-12-30). Its visual acceptance review is not complete. The current runtime still has a hard blocker: systematic MP4 inspection could not be performed in this run, so no visual pass is claimed.
 - Next: preserve artifact before expiry, complete full timeline/phone-size review when media inspection is available, then make only evidence-backed fixes. Keep tokenization deferred.
+
+
+## Acceptance gate refresh — preview #129 — 2026-12-27
+
+- Preview #129 (run `51839463116`, artifact `17869737787`) completed and has been visually reviewed across the full timeline at one frame per second plus full-resolution stage crops.
+- The larger context typography fixes the previously identified phone-readability weakness. Seven evidence-led stages, cited answer, retrieval caveat and Dad–Teen/AInation continuity are confirmed.
+- Remaining owner-review notes: kinetic captions cross the characters' lower torso/upper legs; the retrieved-passage line in the context panel is close to its left edge and connector. No clipping was found in sampled frames. Word-level audio synchronization has not been independently re-transcribed.
+- Keep PR #35 draft; owner acceptance remains required. Do not merge/rebase or reconcile 604-ahead / 285-behind branch divergence. Keep tokenization deferred.
