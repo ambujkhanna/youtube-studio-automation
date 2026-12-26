@@ -1412,3 +1412,13 @@ The isolated preview workflow produced artifact `aination-preview-128` from the 
 - PRs #36, #37 and #38 are already merged into `feature/visual-storytelling-engine`; the storyboard runtime from #38 is integrated in that branch.
 - Live branch comparison is now 584 commits ahead / 232 behind `main` (diverged), replacing the earlier 579/11 snapshot. This is a significant integration blocker; preserve and reconcile state history only with explicit owner review.
 - Evidence-led preview #128 is downloaded (artifact ID `17629776072`, expires 2026-12-30). Render job and private artifact upload succeeded. Full MP4 visual review remains outstanding, so no visual acceptance is claimed.
+
+
+## 2026-12-27 — preview #129 visual review
+
+- Run [#51839463116](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51839463116) completed from renderer code commit `9d5a59d84327d1efa47e687df21dc24c26796445`; private artifact `aination-preview-129` (ID `17869737787`, 33.36 MB) expires 2027-01-01 19:59:41 UTC.
+- Downloaded the MP4 and inspected 76 one-second samples across the complete 75.989-second video, plus full-resolution crops at representative stages. Format is 1080×1920, 24 fps, H.264 with AAC stereo audio.
+- The larger context typography is effective: viewer question and retrieved evidence are readable. The seven evidence-led stages, cited 30-day answer, retrieval caveat, Dad–Teen cast, room and studio branding are present. Captions remain legible but overlay the characters' lower torso/upper legs; the context passage is close to its card edge/connector. No clipping was seen in sampled crops. Audio word-sync was not independently transcribed.
+- Workflow remains isolated: read-only permissions, free Kokoro, dry-run render/QC and private artifact-only upload. The ephemeral rendered status in `custom/state.json` is not committed/uploaded; execution returns before publishing calls.
+- Current branch head `c8e2cfe898337a2e89d298ac2b3279226c4e69a3`; PR #35 open/draft/not mergeable. PRs #36/#37/#38 merged. Compare is 604 ahead / 285 behind main. No integration/rebase attempted.
+- Visual QA is improved but owner acceptance remains pending. Keep PR #35 draft and tokenization deferred.
