@@ -16,6 +16,11 @@ import skia
 NAVY = "#1F2D44"
 
 
+def flow_label_max_width(board_width, node_spacing, padding=24):
+    """Keep adjacent flow-node labels inside their own horizontal slots."""
+    return max(1.0, min(board_width * 0.28, node_spacing - padding))
+
+
 def _c(h, a=1.0):
     h = h.lstrip("#"); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(255 * max(0.0, min(1.0, a))))
 
@@ -131,6 +136,7 @@ def build_flow(E, i, t0, t1, sc):
     times = _times(E, i, t0, items, 0.9)
     cy = top + (E.BY + E.BH - top) * 0.47
     xs = [E.BX + E.BW * (0.5 + (k - (n - 1) / 2) * ((0.62 if n > 2 else 0.5) / (n - 1))) for k in range(n)]
+    label_width = flow_label_max_width(E.BW, xs[1] - xs[0])
     packet = sc.get("packet", "💬")
 
     def arc(k, u):  # point on the curved path from node k to k+1
@@ -166,7 +172,7 @@ def build_flow(E, i, t0, t1, sc):
             c.drawCircle(xs[k], cy + 8, r, _p("#000000", 0.12, blur=8))
             c.drawCircle(xs[k], cy, r, _p("#FFFFFF")); c.drawCircle(xs[k], cy, r, _p("#2F6BFF" if _studio() else ["#0A84FF", "#E91E63", "#2ECC71", "#FF9F0A"][k % 4], 1, 7))
             _icon(E, c, items[k].get("icon", "bulb"), xs[k], cy, 1.6 * a)
-            E.big_text(c, items[k].get("label", ""), xs[k], cy + 128, 36, NAVY, E.BW * 0.28, lines=2, min_size=26)
+            E.big_text(c, items[k].get("label", ""), xs[k], cy + 128, 36, NAVY, label_width, lines=2, min_size=26)
         if t > times[-1] + 0.6:  # packets keep travelling once everything is shown
             for k in range(n - 1):
                 u = ((t - times[-1] - 0.6) * 0.55 - k * 0.5) % 1.0
