@@ -166,3 +166,10 @@
 - The five-episode render-only run 52071775791 (commit `87687409ecacc794ca673e7113be5e3fe54518c6`) is still in progress; all five matrix jobs remain on “Render only — no publishing credentials” and have produced no artifacts yet. The run has not updated since start, so it may be stalled; workflow timeout is 90 minutes.
 - Latest-head render run 52071883169 (commit `103cde2eb6be3992a871ae77ca67f7e0eaf041c7`) is pending behind the same PR concurrency group. The visual code in both runs is identical; the later commit only narrows the regression test.
 - Exact-head code CI and native episode validation are green. Visual acceptance remains blocked on a fresh preview artifact; do not mark the layout fixes accepted until EP069 and EP089 are inspected.
+
+
+## 2026-12-27T13:30:00+05:30 — AInation audio continuity screening
+
+- Ran FFmpeg silence/level screening across all five baseline audio tracks. No silence interval of 1 second or longer was detected at the `-45 dB` threshold.
+- Mean levels are approximately `-20.3` to `-21.0 dB`; peaks approximately `-1.4` to `-1.7 dB`. Levels are consistent across episodes.
+- This is a technical continuity/level screen only; it cannot certify spoken-word accuracy or narration-to-caption/scene synchronization. Full listen-through remains open.
