@@ -173,3 +173,10 @@
 - Ran FFmpeg silence/level screening across all five baseline audio tracks. No silence interval of 1 second or longer was detected at the `-45 dB` threshold.
 - Mean levels are approximately `-20.3` to `-21.0 dB`; peaks approximately `-1.4` to `-1.7 dB`. Levels are consistent across episodes.
 - This is a technical continuity/level screen only; it cannot certify spoken-word accuracy or narration-to-caption/scene synchronization. Full listen-through remains open.
+
+
+## 2026-12-27T13:45:00+05:30 — partial baseline preview completion
+
+- Render-only run 52071775791 produced EP004 artifact 17961420028 successfully; its sampled-frame/OCR QC completed with zero errors/warnings and zero edge-text boxes.
+- EP035, EP049, EP069 and EP089 matrix jobs are still in the render step. Latest-head run 52071883169 remains pending behind this PR-level concurrency group.
+- EP004 was not affected by the two visual fixes. Visual acceptance still depends on fresh EP069 and EP089 artifacts and inspection.
