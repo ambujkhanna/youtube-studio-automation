@@ -69,7 +69,6 @@ def _stage_contract(E, c, t, start):
 
 def _stage_proof(E, c, t, start):
     cx, cy = E.BCX, E.BCY+25
-    E.pill(c, cx, E.BY+68, "ARRAY BOUNDS PROOF", "#1769AA", 40, E.BW-100)
     vals = ["12", "7", "24", "9"]
     xs = [cx-270, cx-90, cx+90, cx+270]
     for k, (x, val) in enumerate(zip(xs, vals)):
