@@ -153,3 +153,9 @@
 - On PR #68 head `103cde2eb6be3992a871ae77ca67f7e0eaf041c7`, the corrected regression test passed. Visual explanation engine run 52071883166, Growth engine run 52071883293, automatic visual planner run 52071883234, and native episode validation run 52071883195 all passed.
 - The render-only preview run 52071883169 is still pending with no jobs or artifacts exposed yet. The previous preview run 52071807894 was cancelled when the newer head superseded it.
 - Therefore the code-level regressions are covered by green CI, but the visual fixes are not accepted until a new five-episode render artifact is produced and EP069/EP089 are inspected. Full playback/audio-sync review of the five AInation baselines also remains open.
+
+
+## 2026-12-27T13:15:00+05:30 — AInation baseline stream-level audio check
+
+- All five baseline MP4s (EP004/035/049/069/089) contain H.264 video plus AAC stereo audio at 48 kHz. Both streams start at 0.000 s; per-file video/audio duration differences are 4–35 ms.
+- This confirms stream presence and close duration alignment only. Full narration/caption/scene synchronization still requires listening through each episode.
