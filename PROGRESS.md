@@ -1314,3 +1314,13 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Workflow safety was rechecked: read-only `contents: read` / `actions: read`, free Kokoro, `daily.py --dry-run`, and artifact upload limited to `out/` media/text. Dry-run writes its rendered status only to the ephemeral runner's `custom/state.json`; the workflow neither commits nor uploads that state file and exits before YouTube/social upload calls. No publishing or persistent production-state mutation occurred.
 - Current branch head is `c8e2cfe898337a2e89d298ac2b3279226c4e69a3`; PR #35 remains open/draft and GitHub reports `mergeable=false`. PRs #36/#37/#38 are merged. Feature branch compare is 604 ahead / 285 behind `main` (main `0e4bf9cd4523e0e192a694782848122391c2ae58`), diverged. No rebase/merge/force-push or state reconciliation attempted.
 - **Visual result: improved and reviewable, but not owner-accepted.** Keep PR #35 draft and tokenization deferred pending owner review of #129 and the remaining caption/context spacing polish. No new implementation or CI run was needed for this documentation-only QA update.
+
+
+## Repository refresh — 2026-12-28
+
+- Rechecked PR #35 and the current branch after the 2026-12-27 visual review. PR #35 is still open, draft and not mergeable; head at audit start was `1d13533e58e85f19925e0c49451ee6e970dc4c29`, base snapshot `ef1b32424bbbda066ed9a570f92ed7debf34785c`.
+- Fresh compare against `main`: **609 commits ahead / 296 behind**, status diverged; current main head is `b6cd726931f7c5d144ae82fbcc056260028b7028`. This is newer than the prior 609/285 and 604/285 snapshots. No rebase, merge, force-push, base retarget or state-file reconciliation was attempted.
+- PR #36 and #37 are merged; PR #38 is also merged. They are historical contributors to the feature branch, not active dependent drafts.
+- Preview #129 remains the latest reviewed render: all seven evidence-led stages and Dad–Teen/AInation continuity are present; context typography is readable. Caption placement over lower torso/upper legs and tight passage-card/connector clearance remain owner-review polish notes. Word-level audio synchronization has not been independently transcribed.
+- The render-only workflow was re-read and its #129 job rechecked: `contents: read`, `actions: read`, free Kokoro, `daily.py --dry-run`, private artifact upload only. The completed job contains only checkout, script validation, setup, render/QC and artifact upload steps. No publishing step or persistent production-state commit exists.
+- No renderer/script input changed, so no new render or repeated CI was started. Keep PR #35 draft, tokenization deferred, and integration blocked on owner review plus deliberate reconciliation of the large branch divergence.
