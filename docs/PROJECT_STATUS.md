@@ -137,3 +137,12 @@
 - Regression coverage checks four-node label spacing, renderer use of the constrained width, and absence of duplicate Rattle proof titles. GitHub has not yet returned a CI status for this head; rerender is still required before claiming visual success.
 - EP049's three-node MCP boundary labels were separated in the inspected full-resolution frame. EP089 proof/code text is generally legible in the sampled frame; the duplicate heading was the concrete defect found.
 - Remaining gates: exact-head CI, fresh EP069/EP089 previews, phone-size inspection, and full playback/audio-sync review of all five AInation baselines. PR #68 remains draft/unmerged; no publish or production change.
+
+
+## 2026-12-27T12:55:00+05:30 — AInation layout-fix CI correction
+
+- First exact-head CI on `18a7262a3661a0b3e4d4ecbc6b2796f6ad34d2c9` exposed one over-broad regression assertion: the Rattle proof stage legitimately retains its green “AnTT CHECKS THE PROOF” pill. Renderer changes and four-node flow-width tests passed; the test was narrowed to reject only the duplicate “ARRAY BOUNDS PROOF” heading.
+- Corrected test commit: `103cde2eb6be3992a871ae77ca67f7e0eaf041c7`.
+- Latest-head CI: Visual explanation engine run 52071883166 passed; Growth engine run 52071883293 passed; automatic visual planner run 52071883234 passed. Native episode validation run 52071883195 is queued.
+- Earlier render preview run 52071807894 was cancelled by the newer branch update; latest-head render-only preview run 52071883169 is pending. No fresh artifact exists yet, so EP069 label spacing and EP089 title correction are not visually revalidated.
+- PR #68 remains open/draft/not mergeable. Do not merge or publish; finish native validation, obtain the fresh preview, inspect EP069/EP089, then complete the remaining full-playback/audio-sync review for all five AInation baseline videos.
