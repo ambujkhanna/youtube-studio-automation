@@ -126,3 +126,14 @@
 - Rechecked CurioKids baseline PR #68: open/draft, head `5839e63b35d6ce35851c3cbf77ca41a25e3a8ba8`. Five selected baseline MP4s (EP012/027/050/066/070) rendered and passed technical QC; sampled contact-sheet review is complete. Remaining: full playback, narration/audio-sync and editorial acceptance.
 - Rechecked CurioKids growth/discovery PR #72: open/draft, head `ca395bf507733474abe3a5c69870cef6eaa7af5c`. Latest render-only run 51830636211 and its 1080x1920 artifact 17866506145 passed automated render/QC and sampled contact-sheet review; the Made-for-Kids comment prompt is absent in the sampled ending. Remaining: full playback, factual review, learning-loop/open-loop payoff review and narration/audio-sync. Search phrases remain semantic candidates, not demand-validated keywords.
 - Fastest safe sequence: (1) complete EP113 human review; (2) complete playback/audio-sync review of the ten baseline videos; (3) fix and rerender only AInation episodes that fail phone-readability review; (4) rerun exact-head regression checks and record acceptance. Keep all three PRs draft/unmerged until owner review; no upload, scheduling, publishing or production-default changes.
+
+
+## 2026-12-27T12:45:00+05:30 — AInation mobile-layout defects found and patched
+
+- Downloaded all five MP4 artifacts from baseline run 51779032043 (EP004/035/049/069/089) and generated fresh timeline contact sheets plus full-resolution spot checks.
+- Confirmed a P0 overlap in EP069's four-node extraction flow: adjacent labels (“Read file”, “Extract text”, “OCR scans”, “Parse tables”) collide at phone scale. Patched shared `pipeline/scenes.py` flow layout to cap each label width to its node spacing, allowing two-line wrapping. This applies to all four-node flow scenes.
+- Confirmed a duplicate title pill in EP089's proof stage. Removed the inner “ARRAY BOUNDS PROOF” pill because the scene-level title is already rendered by the shared builder.
+- PR #68 feature-branch commits: `68cd8aa` (flow-label width), `7bee225` (duplicate proof title), `8768740` (regression coverage), `18a7262` (test main-guard placement). Latest head: `18a7262a3661a0b3e4d4ecbc6b2796f6ad34d2c9`.
+- Regression coverage checks four-node label spacing, renderer use of the constrained width, and absence of duplicate Rattle proof titles. GitHub has not yet returned a CI status for this head; rerender is still required before claiming visual success.
+- EP049's three-node MCP boundary labels were separated in the inspected full-resolution frame. EP089 proof/code text is generally legible in the sampled frame; the duplicate heading was the concrete defect found.
+- Remaining gates: exact-head CI, fresh EP069/EP089 previews, phone-size inspection, and full playback/audio-sync review of all five AInation baselines. PR #68 remains draft/unmerged; no publish or production change.
