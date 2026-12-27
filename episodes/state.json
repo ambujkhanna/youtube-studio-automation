@@ -893,7 +893,7 @@
       "video_id": "MDRV5yh_6sY",
       "url": "https://www.youtube.com/shorts/MDRV5yh_6sY",
       "uploaded_at": "2026-12-25T22:36:33+05:30",
-      "thumbnail_checked": "2026-12-26T21:36+05:30 set"
+      "thumbnail_checked": "2026-12-27T22:15+05:30 set"
     },
     "ep051": {
       "voices": "chatterbox",
@@ -912,7 +912,27 @@
       "status": "uploaded",
       "video_id": "pKcf81azEZA",
       "url": "https://www.youtube.com/shorts/pKcf81azEZA",
-      "uploaded_at": "2026-12-26T21:36:00+05:30"
+      "uploaded_at": "2026-12-26T21:36:00+05:30",
+      "thumbnail_checked": "2026-12-27T22:15+05:30 set"
+    },
+    "ep052": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.969,
+        "ok": true
+      },
+      "title": "MCP Transports: STDIO vs Streamable HTTP",
+      "rendered_at": "2026-12-27T22:07:04+05:30",
+      "duration_s": 76.8,
+      "publish_at_ist": "2026-12-28T19:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2408653056576332), cover set",
+      "instagram": "posted (reel 18121201601045004) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "mgNkUfjxq1I",
+      "url": "https://www.youtube.com/shorts/mgNkUfjxq1I",
+      "uploaded_at": "2026-12-27T22:14:39+05:30"
     }
   }
 }
