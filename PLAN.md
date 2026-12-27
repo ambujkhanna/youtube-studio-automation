@@ -798,3 +798,13 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - The larger context typography fixes the previously identified phone-readability weakness. Seven evidence-led stages, cited answer, retrieval caveat and Dad–Teen/AInation continuity are confirmed.
 - Remaining owner-review notes: kinetic captions cross the characters' lower torso/upper legs; the retrieved-passage line in the context panel is close to its left edge and connector. No clipping was found in sampled frames. Word-level audio synchronization has not been independently re-transcribed.
 - Keep PR #35 draft; owner acceptance remains required. Do not merge/rebase or reconcile 604-ahead / 285-behind branch divergence. Keep tokenization deferred.
+
+
+## Repository refresh — 2026-12-28
+
+- Rechecked PR #35 and the current branch after the 2026-12-27 visual review. PR #35 is still open, draft and not mergeable; head at audit start was `1d13533e58e85f19925e0c49451ee6e970dc4c29`, base snapshot `ef1b32424bbbda066ed9a570f92ed7debf34785c`.
+- Fresh compare against `main`: **609 commits ahead / 296 behind**, status diverged; current main head is `b6cd726931f7c5d144ae82fbcc056260028b7028`. This is newer than the prior 609/285 and 604/285 snapshots. No rebase, merge, force-push, base retarget or state-file reconciliation was attempted.
+- PR #36 and #37 are merged; PR #38 is also merged. They are historical contributors to the feature branch, not active dependent drafts.
+- Preview #129 remains the latest reviewed render: all seven evidence-led stages and Dad–Teen/AInation continuity are present; context typography is readable. Caption placement over lower torso/upper legs and tight passage-card/connector clearance remain owner-review polish notes. Word-level audio synchronization has not been independently transcribed.
+- The render-only workflow was re-read and its #129 job rechecked: `contents: read`, `actions: read`, free Kokoro, `daily.py --dry-run`, private artifact upload only. The completed job contains only checkout, script validation, setup, render/QC and artifact upload steps. No publishing step or persistent production-state commit exists.
+- No renderer/script input changed, so no new render or repeated CI was started. Keep PR #35 draft, tokenization deferred, and integration blocked on owner review plus deliberate reconciliation of the large branch divergence.
