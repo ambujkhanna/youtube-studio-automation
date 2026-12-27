@@ -146,3 +146,10 @@
 - Latest-head CI: Visual explanation engine run 52071883166 passed; Growth engine run 52071883293 passed; automatic visual planner run 52071883234 passed. Native episode validation run 52071883195 is queued.
 - Earlier render preview run 52071807894 was cancelled by the newer branch update; latest-head render-only preview run 52071883169 is pending. No fresh artifact exists yet, so EP069 label spacing and EP089 title correction are not visually revalidated.
 - PR #68 remains open/draft/not mergeable. Do not merge or publish; finish native validation, obtain the fresh preview, inspect EP069/EP089, then complete the remaining full-playback/audio-sync review for all five AInation baseline videos.
+
+
+## 2026-12-27T13:05:00+05:30 — exact-head automated checks green
+
+- On PR #68 head `103cde2eb6be3992a871ae77ca67f7e0eaf041c7`, the corrected regression test passed. Visual explanation engine run 52071883166, Growth engine run 52071883293, automatic visual planner run 52071883234, and native episode validation run 52071883195 all passed.
+- The render-only preview run 52071883169 is still pending with no jobs or artifacts exposed yet. The previous preview run 52071807894 was cancelled when the newer head superseded it.
+- Therefore the code-level regressions are covered by green CI, but the visual fixes are not accepted until a new five-episode render artifact is produced and EP069/EP089 are inspected. Full playback/audio-sync review of the five AInation baselines also remains open.
