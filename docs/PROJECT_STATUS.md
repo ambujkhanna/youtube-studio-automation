@@ -180,3 +180,11 @@
 - Render-only run 52071775791 produced EP004 artifact 17961420028 successfully; its sampled-frame/OCR QC completed with zero errors/warnings and zero edge-text boxes.
 - EP035, EP049, EP069 and EP089 matrix jobs are still in the render step. Latest-head run 52071883169 remains pending behind this PR-level concurrency group.
 - EP004 was not affected by the two visual fixes. Visual acceptance still depends on fresh EP069 and EP089 artifacts and inspection.
+
+
+## 2026-12-27T18:42:00+05:30 — AInation five-episode baseline render completion
+
+- Exact-head PR #68 commit `103cde2eb6be3992a871ae77ca67f7e0eaf041c7` now has all five render-only matrix jobs completed successfully: EP004, EP035, EP049, EP069 and EP089 (run 52071883169).
+- All five artifacts were uploaded: EP004 `17961537439`, EP035 `17961542482`, EP049 `17960974243`, EP069 `17961900862`, EP089 `17960938556`. Each job's sampled-frame/OCR QC reported zero errors, zero warnings and zero edge-text boxes.
+- Exact-head visual explanation, growth engine, automatic visual planner and native episode validation workflows all passed.
+- Automated QC explicitly does not certify visual aesthetics, phone-size readability, factual accuracy or narration/caption/scene synchronization. Full playback/editorial acceptance remains open. PR #68 remains open/draft/unmerged; no publishing or production changes.
