@@ -159,3 +159,10 @@
 
 - All five baseline MP4s (EP004/035/049/069/089) contain H.264 video plus AAC stereo audio at 48 kHz. Both streams start at 0.000 s; per-file video/audio duration differences are 4–35 ms.
 - This confirms stream presence and close duration alignment only. Full narration/caption/scene synchronization still requires listening through each episode.
+
+
+## 2026-12-27T13:20:00+05:30 — render queue blocker
+
+- The five-episode render-only run 52071775791 (commit `87687409ecacc794ca673e7113be5e3fe54518c6`) is still in progress; all five matrix jobs remain on “Render only — no publishing credentials” and have produced no artifacts yet. The run has not updated since start, so it may be stalled; workflow timeout is 90 minutes.
+- Latest-head render run 52071883169 (commit `103cde2eb6be3992a871ae77ca67f7e0eaf041c7`) is pending behind the same PR concurrency group. The visual code in both runs is identical; the later commit only narrows the regression test.
+- Exact-head code CI and native episode validation are green. Visual acceptance remains blocked on a fresh preview artifact; do not mark the layout fixes accepted until EP069 and EP089 are inspected.
