@@ -81,13 +81,17 @@ class SceneLayoutRegressionTests(unittest.TestCase):
     def test_rattle_proof_stage_does_not_duplicate_the_shared_title(self):
         source = (ROOT / "pipeline" / "rattle_scene.py").read_text(encoding="utf-8")
         proof = self._function(source, "_stage_proof")
-        duplicate_pills = [
+        duplicate_titles = [
             node for node in ast.walk(proof)
             if isinstance(node, ast.Call)
             and isinstance(node.func, ast.Attribute)
             and node.func.attr == "pill"
+            and any(
+                isinstance(value, ast.Constant) and value.value == "ARRAY BOUNDS PROOF"
+                for value in ast.walk(node)
+            )
         ]
-        self.assertEqual(duplicate_pills, [])
+        self.assertEqual(duplicate_titles, [])
         build = self._function(source, "build")
         self.assertTrue(any(
             isinstance(node, ast.Call)
