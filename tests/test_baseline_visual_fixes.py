@@ -39,9 +39,6 @@ class BaselineVisualFixTests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class SceneLayoutRegressionTests(unittest.TestCase):
     @staticmethod
@@ -98,3 +95,6 @@ class SceneLayoutRegressionTests(unittest.TestCase):
             and node.func.attr == "pill"
             for node in ast.walk(build)
         ))
+
+if __name__ == "__main__":
+    unittest.main()
