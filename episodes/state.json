@@ -913,7 +913,7 @@
       "video_id": "pKcf81azEZA",
       "url": "https://www.youtube.com/shorts/pKcf81azEZA",
       "uploaded_at": "2026-12-26T21:36:00+05:30",
-      "thumbnail_checked": "2026-12-27T22:15+05:30 set"
+      "thumbnail_checked": "2026-12-29T02:02+05:30 set"
     },
     "ep052": {
       "voices": "chatterbox",
@@ -932,7 +932,27 @@
       "status": "uploaded",
       "video_id": "mgNkUfjxq1I",
       "url": "https://www.youtube.com/shorts/mgNkUfjxq1I",
-      "uploaded_at": "2026-12-27T22:14:39+05:30"
+      "uploaded_at": "2026-12-27T22:14:39+05:30",
+      "thumbnail_checked": "2026-12-29T02:01+05:30 set"
+    },
+    "ep053": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Security: OAuth, Scopes and Tool-Level Policy",
+      "rendered_at": "2026-12-29T01:57:42+05:30",
+      "duration_s": 78.44,
+      "publish_at_ist": "2026-12-29T18:45+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1176332425114570), cover set",
+      "instagram": "posted (reel 17934102657181706) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "A5-PgOFxfZw",
+      "url": "https://www.youtube.com/shorts/A5-PgOFxfZw",
+      "uploaded_at": "2026-12-29T02:01:18+05:30"
     }
   }
 }
