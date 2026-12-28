@@ -246,3 +246,10 @@
 - Latest PR #68 head `f6893f2f0a79436f089bddbe5f60f0e08273fdfe` has all source-level checks green: unit/growth tests #52238884908, visual explanation checks #52238884909, episode validation #52238884924, and planner checks #52238884911.
 - First-pass EP069 render artifact #18027046843 was inspected at 10/12/14/16 s and 50/52/54/56 s: Read file → Extract text → OCR scans → Parse tables now appears in narration order; New version → Reprocess → Remove stale also appears in order. This validates the cue correction in rendered frames.
 - First-pass EP035 artifact #18026841891 is not accepted because the bike/car tracking frames still intersected. The tighter second-pass geometry and stronger room-prop shading are on the latest head; its render-only workflow #52238884895 is queued behind older preview #52237263274. Final visual acceptance remains pending the latest-head artifacts.
+
+
+## 2026-12-28T12:45:00+05:30 — second-pass EP035 render inspection
+
+- Latest-head EP035 preview artifact #18028545274 (`aination-baseline-ep035-20`) downloaded and inspected at 14/16/18/20/22/24 s plus hazard-scene samples at 32/36/40/44/48 s. The former bike/car detector overlap is resolved: upper People/Bikes/Road signs boxes and labels are separated from the lower car tracking box. Hazard callout and car remain in distinct zones. No overlap found in these sampled frames.
+- EP035 automated visual QC: pass, 33 sampled frames, zero errors and zero warnings. This is still sampled-frame review, not exhaustive per-frame certification.
+- New preview run #52238884895 is rendering on head f6893f2f0a79436f089bddbe5f60f0e08273fdfe. EP035 artifact #18028545274 is ready; EP004 and EP069 are in QC; EP049 is rendering; EP089 is still in dependency setup/render preparation. Await remaining artifacts and inspect them before final acceptance.
