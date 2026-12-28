@@ -6,6 +6,8 @@ on:
       - "pipeline/scenes.py"
       - "pipeline/rattle_scene.py"
       - "pipeline/episode_engine.py"
+      - "pipeline/tts.py"
+      - "pipeline/bg_line.py"
       - "pipeline/finish.py"
       - "pipeline/caption_layout.py"
       - "pipeline/validate_episode.py"
