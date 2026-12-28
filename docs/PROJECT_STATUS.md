@@ -215,3 +215,11 @@
 - Reworked the road scene on the PR #68 feature branch: the moving car now has a tracking frame in its own lower lane; people/bike/sign detections use evenly spaced upper slots; roadworks cones and hazard callouts use separated positions; car shading, contact shadow and wet-road reflections are clearer.
 - Added regression coverage for spoken cue order, non-overlapping actor slots, and separate car/actor detection zones. Changes are on PR #68 branch feat/phase1-aination-baseline-preview-20261225; latest code/test commit: eb5b6e1c4dd6ee1562aa0c25c2be96f3e1b7b106.
 - Exact-head CI has not yet reported a result. A new five-episode render-only artifact is still required to confirm the visual fix at full resolution and phone size. No merge or publishing action performed.
+
+
+## 2026-12-28T11:55:00+05:30 — broader cue-order audit and exact-head validation
+
+- Extended the cue-order audit across every cue-driven `items`/`rows` board in the five AInation baseline episodes. It found a second EP069 ordering defect in “Keep index fresh”: “New version” was cued to the later word “version”, after “reprocess”. Changed that cue to “changed”. The repository-side audit now reports no out-of-order cue sequences in the five episode files.
+- Added a generalized regression test covering all cue-driven item/row boards in EP004, EP035, EP049, EP069 and EP089; retained road-scene slot and lane-separation regressions.
+- Latest PR #68 head: 3574f1cb800b678bc732c6590b77451cdfbed403. Exact-head runs: planner checks #52237263300 passed; growth tests #52237263343 passed; visual-engine checks #52237263344 and episode validation #52237263374 are still running. Five-episode render-only preview #52237263274 is pending. Prior superseded preview #52237165938 was cancelled and is not review evidence.
+- PR #68 remains open/draft and unmerged. Wait for exact-head checks and inspect the new five-video artifacts before claiming visual acceptance. No production publishing or merge performed.
