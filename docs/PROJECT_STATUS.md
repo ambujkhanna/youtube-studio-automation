@@ -338,3 +338,9 @@
 - Latest source head `dacfd9fe9e14072868f663077943061708ca8e0b` passed all four exact-head checks: growth/unit #52245846137, visual engine #52245846132, planner #52245846466 and episode validation #52245846186.
 - The speed-floor helper now runs after per-episode voice overrides, so the explicit 1.06× DAD values in episode JSON can no longer undo the requested 1.12× full / 1.14× short speed. Regression covers the 1.06× override and preserves faster overrides.
 - Final Dad-speed preview #52245846454 is queued behind preview #52243241784 (which predates the speed-floor correction and still has EP089 rendering). Do not claim the faster speech is verified until the final MP4 audio is checked.
+
+
+## 2026-12-28T15:20:00+05:30 — pre-speed preview completed; corrected-speed render started
+
+- Preview #52243241784 completed successfully with all five artifacts, but it predates the episode-level speed-floor helper; its Dad audio remains at the episode override 1.06× and is not the final audio review set.
+- Final preview #52245846454 has started on latest head `dacfd9fe9e14072868f663077943061708ca8e0b`, including the enforced 1.12× full-video Dad speed. All source checks on that head are green. Compare the final EP069 audio/video duration with the prior 90.197 s audio baseline to confirm the override actually changes rendered timing; then inspect the five final artifacts.
