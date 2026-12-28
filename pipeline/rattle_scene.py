@@ -79,9 +79,9 @@ def _stage_proof(E, c, t, start):
     if t >= start+1.4:
         ix = cx+90+68*math.sin(min(1,(t-start-1.4)/0.5)*math.pi/2)
         c.drawPath((lambda p:(p.moveTo(ix,cy+5),p.lineTo(ix-18,cy+32),p.lineTo(ix+18,cy+32),p.close(),p)[-1])(skia.Path()),_paint(E,"#F39C35"))
-        _card(E,c,cx,cy+155,E.BW-150,110,"#E4F6EC","#279568")
-        E.big_text(c,"PROVE:  0 ≤ index < length",cx,cy+145,42,"#145B42",E.BW-210,lines=1,min_size=30)
-        E.pill(c,cx,cy+235,"AnTT CHECKS THE PROOF", "#17865D",34,E.BW-180)
+        _card(E,c,cx,cy+120,E.BW-150,90,"#E4F6EC","#279568")
+        E.big_text(c,"PROVE:  0 ≤ index < length",cx,cy+110,42,"#145B42",E.BW-210,lines=1,min_size=30)
+        E.pill(c,cx,cy+190,"AnTT CHECKS THE PROOF", "#17865D",30,E.BW-180)
 
 
 def _stage_compiler(E,c,t,start):
