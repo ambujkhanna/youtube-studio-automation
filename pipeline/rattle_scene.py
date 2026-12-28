@@ -98,7 +98,7 @@ def _stage_compiler(E,c,t,start):
     if t>=start+1.3:
         _card(E,c,cx-220,cy+155,420,84,"#FDE8E7","#C84A45")
         E.big_text(c,"TRUSTED: SOURCE → MIR",cx-220,cy+150,34,"#9B302C",380,lines=1,min_size=28)
-        E.pill(c,cx+260,cy+155,"BACKEND PROOF", "#17865D",30,220)
+        E.pill(c,cx+260,cy+155,"BACKEND PROOF", "#17865D",28,260)
 
 
 def _stage_demos(E,c,t,start):
