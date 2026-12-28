@@ -100,5 +100,28 @@ class SceneLayoutRegressionTests(unittest.TestCase):
             for node in ast.walk(build)
         ))
 
+    def test_baseline_dad_voice_speed_is_increased_consistently(self):
+        for episode_path in (
+            "episodes/ep004-how-chatgpt-works/episode.json",
+            "episodes/ep035-how-self-driving-cars-see/episode.json",
+            "episodes/ep049-mcp-host-client-server/episode.json",
+            "episodes/ep069-rag-ingestion-indexing-pipeline/episode.json",
+            "episodes/ep089-anthropic-rattle-verified-programming-language/episode.json",
+        ):
+            episode = load_episode(episode_path)
+            self.assertGreaterEqual(episode["voices"]["DAD"][1], 1.05)
+
+    def test_opening_hook_has_editorial_tag_and_depth_treatment(self):
+        source = (ROOT / "pipeline" / "finish.py").read_text(encoding="utf-8")
+        self.assertIn("TODAY'S QUESTION", source)
+        self.assertIn(r"\\bord6\\shad6", source)
+        self.assertIn("Hook", source)
+
+    def test_room_props_receive_soft_contact_shadows(self):
+        source = (ROOT / "pipeline" / "bg_line.py").read_text(encoding="utf-8")
+        self.assertIn("def soft_shadow", source)
+        self.assertIn("plant pot shadow", source)
+        self.assertIn("book spines read as softly lit objects", source)
+
 if __name__ == "__main__":
     unittest.main()
