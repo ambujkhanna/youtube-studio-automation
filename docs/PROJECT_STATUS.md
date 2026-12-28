@@ -281,3 +281,10 @@
 - Latest PR #68 head `8692df93561f74e0e399a1a00ad2f18da7b0b63c` has all four exact-head source checks green: growth/unit #52241872755, planner #52241872741, visual engine #52241872738, episode validation #52241872742.
 - The previous preview #52238884895 completed successfully with all five artifacts. EP004/EP035/EP049/EP069/EP089 frames were sampled. EP035 collision fix is visually confirmed; EP069 cue order is confirmed; EP089 revealed the “BACKEND PROOF” pill clipping now fixed in latest source. EP049's four-stage flow and EP035's revised cover text still need latest-head render verification.
 - Latest-head five-episode preview #52241872841 is pending/queued. PR #68 remains open/draft/unmerged; no publishing action performed.
+
+
+## 2026-12-28T13:45:00+05:30 — EP089 proof-panel overlap correction
+
+- Further EP089 frame inspection found the “AnTT CHECKS THE PROOF” pill was partially obscured by the monitor-edge mascot in the proof scene. This is a separate overlap from the backend-proof width issue.
+- Moved the proof card/pill upward and reduced the pill type slightly; added a geometry regression that asserts the revised y-offset. Latest source head is now `2f28a470f275e2d13ff798278c574701ca35b92f`.
+- Latest source checks and render-only preview must be rerun on this exact head. The previous full preview #52238884895 passed but predates the Rattle corrections; #52241116520 is rendering the cover/MCP changes and does not contain the final Rattle fixes.
