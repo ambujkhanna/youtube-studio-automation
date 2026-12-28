@@ -220,5 +220,23 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         episode = load_episode("episodes/ep035-how-self-driving-cars-see/episode.json")
         self.assertEqual(episode["cover_text"], "SENSE THEN DECIDE")
 
+
+    def test_rattle_backend_proof_pill_has_room_for_label(self):
+        source = (ROOT / "pipeline" / "rattle_scene.py").read_text(encoding="utf-8")
+        stage = self._function(source, "_stage_compiler")
+        widths = []
+        for node in ast.walk(stage):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            if node.func.attr != "pill" or len(node.args) < 7:
+                continue
+            label = node.args[3]
+            width = node.args[-1]
+            if isinstance(label, ast.Constant) and label.value == "BACKEND PROOF":
+                if isinstance(width, ast.Constant):
+                    widths.append(width.value)
+        self.assertTrue(widths)
+        self.assertGreaterEqual(widths[0], 260)
+
 if __name__ == "__main__":
     unittest.main()
