@@ -318,3 +318,9 @@
 
 - Downscaled representative EP069 extraction-flow, EP089 verified-demo, EP035 traffic-detection and EP049 four-node responsibility-flow frames to 360×640. Key labels remain readable at phone size; the smaller technical captions are necessarily compact but not clipped in these samples.
 - EP035 and EP004 QC steps are complete in preview #52242639633; EP049 artifact #18029980582 is ready; EP069/EP089 are still rendering. The proof-pill corrections in EP089 and the Dad 1.12× audio speed still need final-run verification.
+
+
+## 2026-12-28T14:50:00+05:30 — Rattle fixes confirmed in rendered frames
+
+- Preview #52242639633 completed successfully on head `d9c34de448007ae3afded84a5f762b6f0ca3c85e`. Downloaded EP089 artifact #18028373584 and inspected 42/45/48/55/58/62 s. The AnTT proof pill is now clear of the monitor mascot; “BACKEND PROOF” fits within its pill. Phone-size spot check at 360×640 shows the key proof and compiler labels still readable, though the smallest technical labels remain compact.
+- All five artifacts from #522426 are available; the next preview #52243241784 is now rendering the latest Dad 1.12× speed change. Final manual listen-through is still required to confirm the faster delivery remains natural.
