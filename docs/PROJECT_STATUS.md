@@ -306,3 +306,9 @@
 
 - The prior full-video Dad Kokoro speed was 1.06×, which explains why the change was difficult to notice. Increased the default to 1.12× and the short variant to 1.14×; Teen remains unchanged. Added a regression to keep the default Dad speed at or above 1.12×.
 - Latest branch head is `006634dd14d8945dd22ce554f44dec91f41c69df`. The next render-only preview will include this audio change together with the visual fixes. Actual perceived naturalness still needs a listen-through; speed metadata alone is not editorial acceptance.
+
+
+## 2026-12-28T14:25:00+05:30 — Dad speed regression and exact-head CI
+
+- Latest source head `006634dd14d8945dd22ce554f44dec91f41c69df` passed growth/unit #52243241755, planner #52243241825, visual engine #52243241731 and episode validation #52243241752.
+- The 1.12× Dad full-video / 1.14× short-variant speed change is included in the next render-only preview #52243241784. Current Rattle correction preview #52242639633 is still rendering; the audio-change preview is queued behind it.
