@@ -342,13 +342,26 @@ def _kids_room(c, t):
 def _props(c, t):
     if V2:
         _living_room(c, t)
+    # Soft contact shadows and restrained highlights give the room props more depth
+    # without changing the hand-drawn character of the AInation set.
+    def soft_shadow(x, y, rx, ry, alpha=0.16):
+        p = P("#182235", a=alpha); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 18))
+        c.drawOval(ell(x, y, rx, ry), p)
+    soft_shadow(112, 1015, 118, 12, 0.18)  # shelf contact shadow
+    soft_shadow(990, 1015, 54, 10, 0.14)  # clock wall shadow
+    soft_shadow(80, FLOOR - 4, 68, 16, 0.20)  # plant pot shadow
+    soft_shadow(1010, FLOOR - 4, 58, 14, 0.18)  # lamp base shadow
     # shelf + books (left)
     for i, (w_, h_, col) in enumerate(((28, 96, "#FF6B6B"), (24, 80, "#3A86FF"), (32, 104, "#FFD23F"), (22, 72, "#7BD389"))):
         bx = 26 + sum(v for v in (32, 28, 36, 26)[:i])
         outline_rr(c, bx, 1006 - h_, w_, h_, 4, col, 4)
     outline_rr(c, 6, 1006, 210, 16, 5, "#FFFFFF", 5)
+    # narrow top-edge glints make the book spines read as softly lit objects
+    for i, (bx, top, width, col) in enumerate(((26, 918, 28, "#FFB0B2"), (58, 926, 24, "#A9C9FF"), (86, 910, 32, "#FFF0A8"), (122, 934, 22, "#BDEBC8"))):
+        c.drawLine(bx + 5, top + 8, bx + width - 5, top + 8, P(col, 3, a=0.8))
     # clock (right)
     c.drawCircle(990, 960, 50, P("#FFFFFF")); c.drawCircle(990, 960, 50, P(INK, 6))
+    c.drawArc(skia.Rect.MakeXYWH(953, 923, 74, 74), 205, 125, False, P("#FFFFFF", 5, a=0.9))
     for i in range(12):
         a = i * math.pi / 6
         c.drawLine(990 + math.cos(a) * 36, 960 + math.sin(a) * 36, 990 + math.cos(a) * 42, 960 + math.sin(a) * 42, P(INK, 3))
