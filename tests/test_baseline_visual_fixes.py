@@ -259,5 +259,23 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertIsInstance(y.right, ast.Constant)
         self.assertEqual(y.right.value, 190)
 
+
+    def test_dad_voice_speed_is_noticeably_brisker(self):
+        source = (ROOT / "pipeline" / "tts.py").read_text(encoding="utf-8")
+        module = ast.parse(source)
+        assignment = next(
+            node for node in module.body
+            if isinstance(node, ast.Assign)
+            and any(isinstance(target, ast.Name) and target.id == "VOICES" for target in node.targets)
+        )
+        voices = {
+            key.value: value
+            for key, value in zip(assignment.value.keys, assignment.value.values)
+            if isinstance(key, ast.Constant)
+        }
+        dad_speed = voices["DAD"].elts[1]
+        self.assertIsInstance(dad_speed, ast.Constant)
+        self.assertGreaterEqual(dad_speed.value, 1.12)
+
 if __name__ == "__main__":
     unittest.main()
