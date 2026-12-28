@@ -324,3 +324,10 @@
 
 - Preview #52242639633 completed successfully on head `d9c34de448007ae3afded84a5f762b6f0ca3c85e`. Downloaded EP089 artifact #18028373584 and inspected 42/45/48/55/58/62 s. The AnTT proof pill is now clear of the monitor mascot; “BACKEND PROOF” fits within its pill. Phone-size spot check at 360×640 shows the key proof and compiler labels still readable, though the smallest technical labels remain compact.
 - All five artifacts from #522426 are available; the next preview #52243241784 is now rendering the latest Dad 1.12× speed change. Final manual listen-through is still required to confirm the faster delivery remains natural.
+
+
+## 2026-12-28T14:55:00+05:30 — episode-level Dad speed override found and corrected
+
+- Compared EP069 MP4s from the previous and 1.12× global-speed preview; both retained identical 90.197 s audio duration. Investigation found that `EP_FILE` reloads per-episode `voices` and overwrote the global DAD speed with the episode JSON's explicit 1.06× setting. Therefore the earlier global speed change did not affect the rendered AInation episodes; do not treat it as applied.
+- Added `apply_dad_speed_floor()` after episode voice overrides: full videos enforce a minimum 1.12×, short variant 1.14×, while preserving any faster per-episode setting and pitch fields. Added a regression simulating an episode-level 1.06× override.
+- Latest branch head is `dacfd9fe9e14072868f663077943061708ca8e0b`. Exact-head checks and a fresh preview are required; the currently running preview #52243241784 predates this fix and is not audio-speed acceptance evidence.
