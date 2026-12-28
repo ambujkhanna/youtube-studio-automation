@@ -288,3 +288,8 @@
 - Further EP089 frame inspection found the “AnTT CHECKS THE PROOF” pill was partially obscured by the monitor-edge mascot in the proof scene. This is a separate overlap from the backend-proof width issue.
 - Moved the proof card/pill upward and reduced the pill type slightly; added a geometry regression that asserts the revised y-offset. Latest source head is now `2f28a470f275e2d13ff798278c574701ca35b92f`.
 - Latest source checks and render-only preview must be rerun on this exact head. The previous full preview #52238884895 passed but predates the Rattle corrections; #52241116520 is rendering the cover/MCP changes and does not contain the final Rattle fixes.
+
+
+## 2026-12-28T13:55:00+05:30 — proof-pill regression assertion corrected
+
+- Corrected the AST test to read the `E.pill` label and y-coordinate from the proper call argument positions. Latest branch head is `d9c34de448007ae3afded84a5f762b6f0ca3c85e`; its source checks and render-only preview will provide final verification.
