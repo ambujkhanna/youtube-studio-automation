@@ -350,3 +350,10 @@
 
 - Compared EP004 before/after the episode-level speed-floor fix. Before: 66.304 s audio / 66.292 s video. After: 65.365 s audio / 65.333 s video. The new render is ~0.94 s shorter while keeping A/V duration aligned, confirming the 1.12× Dad speed override is now reaching the actual episode render.
 - Both EP004 QC reports passed with zero errors/warnings (34 vs 33 sampled frames). The user still needs a subjective listen-through for voice naturalness; this duration comparison verifies the speed change is active, not that it sounds ideal.
+
+
+## 2026-12-28T15:45:00+05:30 — Dad speed confirmed on EP035 and phone-size visual pass
+
+- Final Dad-speed EP035 artifact #18031130460: 64.128 s audio / 64.125 s video. Previous 1.06× artifact: 64.576 s audio / 64.542 s video. This is a 0.45 s reduction with A/V alignment preserved.
+- Inspected the final EP035 traffic frame at 360×640: People/Bikes/Road signs detections remain separate from the lower car box; all labels are readable and no clipping is visible in the sample.
+- Final five-episode preview #52245846454 is still running: EP004 and EP035 artifacts are ready; EP069, EP049 and EP089 remain in render/QC. No merge/publish action.
