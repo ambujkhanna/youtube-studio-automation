@@ -187,7 +187,7 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         road = self._function(source, "build_road_scene")
         names = {node.id for node in ast.walk(road) if isinstance(node, ast.Name)}
         self.assertIn("road_scene_layout", names)
-        self.assertIn("actor_y", names)
+        self.assertIn("layout", names)
         self.assertIn("car_y", names)
 
     def test_room_props_use_gradients_highlights_and_contact_shadows(self):
