@@ -125,3 +125,29 @@ class SceneLayoutRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_rag_extraction_flow_cues_follow_spoken_order(self):
+        episode = load_episode("episodes/ep069-rag-ingestion-indexing-pipeline/episode.json")
+        line = episode["lines"][1]
+        cues = [item["cue"].casefold() for item in line["board"]["items"]]
+        positions = [line["text"].casefold().find(cue) for cue in cues]
+        self.assertTrue(all(position >= 0 for position in positions))
+        self.assertEqual(positions, sorted(positions))
+
+    def test_road_scene_actor_slots_do_not_overlap(self):
+        source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
+        helper = SceneLayoutRegressionTests._function(source, "road_scene_actor_slots")
+        namespace = {}
+        module = ast.Module(body=[helper], type_ignores=[])
+        exec(compile(module, "pipeline/scenes.py", "exec"), namespace)
+        slots = namespace["road_scene_actor_slots"](0.0, 800.0, 3)
+        self.assertEqual(len(slots), 3)
+        self.assertTrue(all((b - a) >= 116 for a, b in zip(slots, slots[1:])))
+
+    def test_road_scene_keeps_car_and_actor_detection_in_separate_zones(self):
+        source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
+        road = SceneLayoutRegressionTests._function(source, "build_road_scene")
+        names = {node.id for node in ast.walk(road) if isinstance(node, ast.Name)}
+        self.assertIn("road_scene_actor_slots", names)
+        self.assertIn("car_y", names)
+        self.assertIn("actor_y", names)
