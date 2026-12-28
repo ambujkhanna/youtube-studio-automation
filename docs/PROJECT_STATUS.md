@@ -223,3 +223,10 @@
 - Added a generalized regression test covering all cue-driven item/row boards in EP004, EP035, EP049, EP069 and EP089; retained road-scene slot and lane-separation regressions.
 - Latest PR #68 head: 3574f1cb800b678bc732c6590b77451cdfbed403. Exact-head runs: planner checks #52237263300 passed; growth tests #52237263343 passed; visual-engine checks #52237263344 and episode validation #52237263374 are still running. Five-episode render-only preview #52237263274 is pending. Prior superseded preview #52237165938 was cancelled and is not review evidence.
 - PR #68 remains open/draft and unmerged. Wait for exact-head checks and inspect the new five-video artifacts before claiming visual acceptance. No production publishing or merge performed.
+
+
+## 2026-12-28T12:05:00+05:30 — frame-level confirmation of EP035 overlap
+
+- Downloaded the actual EP035 MP4 from baseline preview run #52234846004 (source head `94dec28b65219d38c0d2b1f2ffa8bc4bd6e7c2d2`), 64.597 s, 1080×1920, 24 fps. Inspected sampled frames at 14–30 seconds. The user's concern is confirmed: by 16–20 s, car, pedestrian, bike, traffic-light detection frames and their labels visibly collide/stack within the monitor. This is a real render defect, not subjective feedback.
+- The revised road-scene renderer on PR #68 separates the moving car/tracking box into the lower road lane and places people/bike/sign detections in evenly spaced upper slots; it also moves roadwork cones away from the car lane. This revised source has passed exact-head unit, visual-engine, planner and episode validation checks.
+- Latest five-episode preview #52237263274 is queued behind the earlier preview #52234846004, whose EP069 sampled-frame/OCR QC is still running. Do not accept the source fix until the latest-head MP4 artifacts are available and inspected. No merge or publishing action performed.
