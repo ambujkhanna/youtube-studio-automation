@@ -28,7 +28,7 @@ class BaselineVisualFixTests(unittest.TestCase):
         self.assert_cue_driven_flow(
             "episodes/ep049-mcp-host-client-server/episode.json",
             7,
-            ["Host checks", "Client sends", "Server validates"],
+            ["Model proposes", "Host checks", "Client sends", "Server validates"],
         )
 
     def test_rag_extraction_visual_is_cue_driven(self):
