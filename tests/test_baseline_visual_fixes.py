@@ -248,9 +248,9 @@ class SceneLayoutRegressionTests(unittest.TestCase):
                 continue
             if node.func.attr != "pill" or len(node.args) < 4:
                 continue
-            label = node.args[2]
+            label = node.args[3]
             if isinstance(label, ast.Constant) and label.value == "AnTT CHECKS THE PROOF":
-                ys.append(node.args[1])
+                ys.append(node.args[2])
         self.assertTrue(ys)
         y = ys[0]
         self.assertIsInstance(y, ast.BinOp)
