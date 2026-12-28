@@ -154,13 +154,51 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertEqual(len(slots), 3)
         self.assertTrue(all((b - a) >= 116 for a, b in zip(slots, slots[1:])))
 
-    def test_road_scene_keeps_car_and_actor_detection_in_separate_zones(self):
+    def test_road_scene_layout_separates_actor_labels_from_car_tracking_box(self):
+        source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
+        helpers = [
+            self._function(source, "road_scene_actor_slots"),
+            self._function(source, "road_scene_layout"),
+        ]
+        namespace = {}
+        module = ast.Module(body=helpers, type_ignores=[])
+        exec(compile(module, "pipeline/scenes.py", "exec"), namespace)
+        layout = namespace["road_scene_layout"](42.0, 758.0, 450.0, 673.0, 3, "traffic", 400.0)
+        actor_label_bottom = layout["actor_y"] + 90
+        car_tracking_top = layout["car_y"] - 95
+        self.assertGreaterEqual(car_tracking_top - actor_label_bottom, 40)
+
+    def test_roadworks_obstacle_lane_is_clear_of_car_tracking_box(self):
+        source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
+        helpers = [
+            self._function(source, "road_scene_actor_slots"),
+            self._function(source, "road_scene_layout"),
+        ]
+        namespace = {}
+        module = ast.Module(body=helpers, type_ignores=[])
+        exec(compile(module, "pipeline/scenes.py", "exec"), namespace)
+        layout = namespace["road_scene_layout"](42.0, 758.0, 450.0, 673.0, 3, "hazards", 400.0)
+        car_tracking_right = layout["car_track_right"] + 118
+        obstacle_left = min(layout["cone_xs"]) - 32
+        self.assertGreaterEqual(obstacle_left - car_tracking_right, 80)
+
+    def test_road_scene_renderer_uses_the_checked_layout(self):
         source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
         road = self._function(source, "build_road_scene")
         names = {node.id for node in ast.walk(road) if isinstance(node, ast.Name)}
-        self.assertIn("road_scene_actor_slots", names)
-        self.assertIn("car_y", names)
+        self.assertIn("road_scene_layout", names)
         self.assertIn("actor_y", names)
+        self.assertIn("car_y", names)
+
+    def test_room_props_use_gradients_highlights_and_contact_shadows(self):
+        source = (ROOT / "pipeline" / "bg_line.py").read_text(encoding="utf-8")
+        props = self._function(source, "_props")
+        names = {node.id for node in ast.walk(props) if isinstance(node, ast.Name)}
+        attrs = {node.attr for node in ast.walk(props) if isinstance(node, ast.Attribute)}
+        self.assertIn("soft_shadow", names)
+        self.assertIn("_shade", names)
+        self.assertIn("setShader", attrs)
+        self.assertIn("drawLine", attrs)
 
 
 if __name__ == "__main__":
