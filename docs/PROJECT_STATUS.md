@@ -300,3 +300,9 @@
 - Preview #52241116520 completed successfully on head `a3d5722bfd5f1c8c159785ba96cf7bec5c0ab68a`. Inspected EP035 thumbnail: “SENSE THEN DECIDE” renders cleanly in two large 3D lines with the visual eye-to-target arrow. EP035 traffic-scene frame at 18 s remains collision-free.
 - Inspected EP049 at 52–64 s: Model proposes → Host checks → Client sends → Server validates now appears in the same order as narration, with progressive reveals and no node/label overlap.
 - Latest final source head `d9c34de448007ae3afded84a5f762b6f0ca3c85e` has all source checks green; final preview #52242639633 has started. It includes the two Rattle pill corrections (width and vertical clearance); inspect EP089 after this run before final sign-off.
+
+
+## 2026-12-28T14:15:00+05:30 — Dad narration speed increase
+
+- The prior full-video Dad Kokoro speed was 1.06×, which explains why the change was difficult to notice. Increased the default to 1.12× and the short variant to 1.14×; Teen remains unchanged. Added a regression to keep the default Dad speed at or above 1.12×.
+- Latest branch head is `006634dd14d8945dd22ce554f44dec91f41c69df`. The next render-only preview will include this audio change together with the visual fixes. Actual perceived naturalness still needs a listen-through; speed metadata alone is not editorial acceptance.
