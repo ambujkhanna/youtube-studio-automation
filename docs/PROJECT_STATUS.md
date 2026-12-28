@@ -260,3 +260,10 @@
 - Reviewed the latest EP035 thumbnail: its large 3D headline was visually prominent, but `SENSE → DECIDE` lost the arrow glyph in the punch-thumbnail text sanitizer and rendered as the awkward phrase “SENSE DECIDE”. Changed cover text to “SENSE THEN DECIDE” so the headline reads naturally and keeps the intended sequence.
 - Reviewed EP049's “WHO DOES WHAT” flow: narration begins with “The model may propose the call” before “the host checks policy”, but the board started with Host checks and stayed title-only during the model-proposal clause. Added a first “Model proposes” node, followed by Host checks → Client sends → Server validates. Cue-order regression covers the full four-stage sequence.
 - Added regression tests for both the EP035 thumbnail headline and EP049 flow content. Latest PR #68 code/test head is now `63c02b5b3e888d26c014735f4c2a8d0af4f49e0a`; exact-head CI and another five-episode preview are expected after the currently running preview completes. No merge or publishing action performed.
+
+
+## 2026-12-28T13:15:00+05:30 — final content regressions green
+
+- Updated the existing MCP storyboard test to include the new Model proposes stage; prior failures on intermediate commit `63c02b5b...` were stale expected-label assertions and are corrected.
+- Latest PR #68 head `a3d5722bfd5f1c8c159785ba96cf7bec5c0ab68a`: growth/unit tests #52241116513 passed; planner checks #52241116529 passed; visual engine checks #52241116562 passed; episode validation #52241116544 passed.
+- Latest preview #52241116520 is pending behind older render-only preview #52238884895, which has four artifacts ready and EP089 still rendering. Do not accept EP089 until the latest preview artifact is inspected.
