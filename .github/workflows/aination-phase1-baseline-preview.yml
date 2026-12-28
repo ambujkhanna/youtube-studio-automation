@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "pipeline/episode_engine.py"
+      - "pipeline/tts.py"
+      - "pipeline/finish.py"
+      - "pipeline/bg_line.py"
       - "pipeline/rattle_scene.py"
       - "pipeline/visual_qc.py"
       - "pipeline/visual_plan_audit.py"
