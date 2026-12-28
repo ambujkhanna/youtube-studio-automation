@@ -230,3 +230,12 @@
 - Downloaded the actual EP035 MP4 from baseline preview run #52234846004 (source head `94dec28b65219d38c0d2b1f2ffa8bc4bd6e7c2d2`), 64.597 s, 1080×1920, 24 fps. Inspected sampled frames at 14–30 seconds. The user's concern is confirmed: by 16–20 s, car, pedestrian, bike, traffic-light detection frames and their labels visibly collide/stack within the monitor. This is a real render defect, not subjective feedback.
 - The revised road-scene renderer on PR #68 separates the moving car/tracking box into the lower road lane and places people/bike/sign detections in evenly spaced upper slots; it also moves roadwork cones away from the car lane. This revised source has passed exact-head unit, visual-engine, planner and episode validation checks.
 - Latest five-episode preview #52237263274 is queued behind the earlier preview #52234846004, whose EP069 sampled-frame/OCR QC is still running. Do not accept the source fix until the latest-head MP4 artifacts are available and inspected. No merge or publishing action performed.
+
+
+## 2026-12-28T12:25:00+05:30 — second-pass road geometry and stronger room depth
+
+- Full-resolution inspection of the first corrected EP035 render (run #52237263274, artifact `aination-baseline-ep035-15`) found the bike detection box still intersected the car tracking box around 18 s. The earlier horizontal spacing change alone was insufficient; do not treat that render as accepted.
+- Added a geometry helper used by the renderer and regression tests: actor detections now sit in a smaller upper strip; the car tracking box is lower and tighter; roadworks scenes keep the car in the left lane and cones in a separate right lane. Tests assert positive vertical clearance and obstacle/car horizontal clearance at the measured board dimensions.
+- Strengthened room props with more visible contact shadows, warm/cool floor bounce, gradients and highlights on the clock, plant leaves/pot and lamp shade. This is HDR-like shading within the existing SDR render pipeline, not true HDR mastering.
+- Latest code/test head is f6893f2f0a79436f089bddbe5f60f0e08273fdfe. Intermediate test failures on earlier commits were from stale assertions and were corrected in this head; latest exact-head unit/visual/episode checks are running. Latest render-only preview #52238884895 is queued behind #52237263274. Final acceptance still requires inspecting the second-pass EP035 and EP069 MP4 frames.
+- No merge, publish or production action performed.
