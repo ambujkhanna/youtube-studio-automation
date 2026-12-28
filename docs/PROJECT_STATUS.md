@@ -357,3 +357,9 @@
 - Final Dad-speed EP035 artifact #18031130460: 64.128 s audio / 64.125 s video. Previous 1.06× artifact: 64.576 s audio / 64.542 s video. This is a 0.45 s reduction with A/V alignment preserved.
 - Inspected the final EP035 traffic frame at 360×640: People/Bikes/Road signs detections remain separate from the lower car box; all labels are readable and no clipping is visible in the sample.
 - Final five-episode preview #52245846454 is still running: EP004 and EP035 artifacts are ready; EP069, EP049 and EP089 remain in render/QC. No merge/publish action.
+
+
+## 2026-12-28T16:00:00+05:30 — final EP049 flow and Dad speed spot check
+
+- Final Dad-speed EP049 artifact #18029744468 inspected at 52–62 s. The four stages appear in order: Model proposes → Host checks → Client sends → Server validates. At 360×640, all four labels remain legible and non-overlapping.
+- Final EP049 audio/video duration is 93.632 s, versus 94.549 s in the earlier 1.06× preview (about 0.92 s shorter). This supports that the DAD speed floor is active on another episode as well.
