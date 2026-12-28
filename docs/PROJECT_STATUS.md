@@ -206,3 +206,12 @@
 - Updated preview workflow path filters so changes to TTS, finishing/caption rendering and room backgrounds trigger the render-only preview and visual-engine checks. Added regression tests for voice speed, hook treatment and background prop depth.
 - Validation is running on feature head 94dec28b65219d38c0d2b1f2ffa8bc4bd6e7c2d2. Render-only workflow run 52234846004 was queued at the time of this entry; do not treat the new visuals/audio as accepted until fresh artifacts are inspected.
 - User reported that some earlier artifact download links did not work; regenerate signed download links from the retained GitHub artifacts and provide fresh links. User reviewed only 2–3 of the six videos; remaining video review is still outstanding. No merge, publishing, or production change performed.
+
+
+## 2026-12-28T11:37:00+05:30 — AInation scene overlap and cue-order correction
+
+- Rechecked the active AInation baseline PR #68 against the rendered-scene concerns. Found two concrete causes: the EP069 “Read file” flow cue pointed to the later word “file” (after “extracts”), so the second visual stage could appear first; and the EP035 road scene placed multiple detection boxes close together while drawing a separate moving car in the same visual area.
+- Updated the EP069 “Read file” cue to the opening spoken word “First”; the cue sequence now follows the narration: First → extracts → OCR → parsing.
+- Reworked the road scene on the PR #68 feature branch: the moving car now has a tracking frame in its own lower lane; people/bike/sign detections use evenly spaced upper slots; roadworks cones and hazard callouts use separated positions; car shading, contact shadow and wet-road reflections are clearer.
+- Added regression coverage for spoken cue order, non-overlapping actor slots, and separate car/actor detection zones. Changes are on PR #68 branch feat/phase1-aination-baseline-preview-20261225; latest code/test commit: eb5b6e1c4dd6ee1562aa0c25c2be96f3e1b7b106.
+- Exact-head CI has not yet reported a result. A new five-episode render-only artifact is still required to confirm the visual fix at full resolution and phone size. No merge or publishing action performed.
