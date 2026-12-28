@@ -267,3 +267,10 @@
 - Updated the existing MCP storyboard test to include the new Model proposes stage; prior failures on intermediate commit `63c02b5b...` were stale expected-label assertions and are corrected.
 - Latest PR #68 head `a3d5722bfd5f1c8c159785ba96cf7bec5c0ab68a`: growth/unit tests #52241116513 passed; planner checks #52241116529 passed; visual engine checks #52241116562 passed; episode validation #52241116544 passed.
 - Latest preview #52241116520 is pending behind older render-only preview #52238884895, which has four artifacts ready and EP089 still rendering. Do not accept EP089 until the latest preview artifact is inspected.
+
+
+## 2026-12-28T13:25:00+05:30 — EP089 diagram clipping correction
+
+- Frame review of EP089 found the green “BACKEND PROOF” pill clipped its label at the right side of the compiler diagram. This was not caught by the automated visual-QC checks.
+- Increased the pill's available width from 220 to 260 and reduced the text size slightly; added an AST regression to prevent the width from regressing.
+- Latest PR #68 head is `8692df93561f74e0e399a1a00ad2f18da7b0b63c`; new exact-head checks and render-only preview will run after the current render queue clears. EP089 phone-size review remains pending on the latest artifact.
