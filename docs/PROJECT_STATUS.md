@@ -344,3 +344,9 @@
 
 - Preview #52243241784 completed successfully with all five artifacts, but it predates the episode-level speed-floor helper; its Dad audio remains at the episode override 1.06× and is not the final audio review set.
 - Final preview #52245846454 has started on latest head `dacfd9fe9e14072868f663077943061708ca8e0b`, including the enforced 1.12× full-video Dad speed. All source checks on that head are green. Compare the final EP069 audio/video duration with the prior 90.197 s audio baseline to confirm the override actually changes rendered timing; then inspect the five final artifacts.
+
+
+## 2026-12-28T15:35:00+05:30 — Dad speed confirmed in rendered audio duration
+
+- Compared EP004 before/after the episode-level speed-floor fix. Before: 66.304 s audio / 66.292 s video. After: 65.365 s audio / 65.333 s video. The new render is ~0.94 s shorter while keeping A/V duration aligned, confirming the 1.12× Dad speed override is now reaching the actual episode render.
+- Both EP004 QC reports passed with zero errors/warnings (34 vs 33 sampled frames). The user still needs a subjective listen-through for voice naturalness; this duration comparison verifies the speed change is active, not that it sounds ideal.
