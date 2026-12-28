@@ -14,10 +14,10 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build"); os.makedirs(OUT, exist_ok=True)
 SR, HOP = 24000, 600
 
-# Dad is intentionally a little brisker, while keeping the conversational Kokoro delivery natural.
-VOICES = {"DAD": ("am_michael", 1.06), "TEEN": ("af_heart", 1.08)}
+# Dad is intentionally brisker, while keeping the conversational Kokoro delivery natural.
+VOICES = {"DAD": ("am_michael", 1.12), "TEEN": ("af_heart", 1.08)}
 if os.environ.get("VARIANT") == "short":
-    VOICES = {"DAD": ("am_michael", 1.10), "TEEN": ("af_heart", 1.14)}
+    VOICES = {"DAD": ("am_michael", 1.14), "TEEN": ("af_heart", 1.14)}
 VARIANT = os.environ.get("VARIANT", "full")
 LOOP = "You got it! Follow AI Nation Studio for more. And next time someone asks... is an AI agent just a fancy chatbot?"
 SCRIPTS = {
