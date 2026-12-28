@@ -312,3 +312,9 @@
 
 - Latest source head `006634dd14d8945dd22ce554f44dec91f41c69df` passed growth/unit #52243241755, planner #52243241825, visual engine #52243241731 and episode validation #52243241752.
 - The 1.12× Dad full-video / 1.14× short-variant speed change is included in the next render-only preview #52243241784. Current Rattle correction preview #52242639633 is still rendering; the audio-change preview is queued behind it.
+
+
+## 2026-12-28T14:35:00+05:30 — phone-size readability spot checks
+
+- Downscaled representative EP069 extraction-flow, EP089 verified-demo, EP035 traffic-detection and EP049 four-node responsibility-flow frames to 360×640. Key labels remain readable at phone size; the smaller technical captions are necessarily compact but not clipped in these samples.
+- EP035 and EP004 QC steps are complete in preview #52242639633; EP049 artifact #18029980582 is ready; EP069/EP089 are still rendering. The proof-pill corrections in EP089 and the Dad 1.12× audio speed still need final-run verification.
