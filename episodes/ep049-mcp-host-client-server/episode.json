@@ -112,6 +112,11 @@
         "packet": "📨",
         "items": [
           {
+            "icon": "🧠",
+            "label": "Model proposes",
+            "cue": "model"
+          },
+          {
             "icon": "🛡️",
             "label": "Host checks",
             "cue": "host"
