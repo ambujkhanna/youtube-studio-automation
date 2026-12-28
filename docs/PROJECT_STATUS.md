@@ -331,3 +331,10 @@
 - Compared EP069 MP4s from the previous and 1.12× global-speed preview; both retained identical 90.197 s audio duration. Investigation found that `EP_FILE` reloads per-episode `voices` and overwrote the global DAD speed with the episode JSON's explicit 1.06× setting. Therefore the earlier global speed change did not affect the rendered AInation episodes; do not treat it as applied.
 - Added `apply_dad_speed_floor()` after episode voice overrides: full videos enforce a minimum 1.12×, short variant 1.14×, while preserving any faster per-episode setting and pitch fields. Added a regression simulating an episode-level 1.06× override.
 - Latest branch head is `dacfd9fe9e14072868f663077943061708ca8e0b`. Exact-head checks and a fresh preview are required; the currently running preview #52243241784 predates this fix and is not audio-speed acceptance evidence.
+
+
+## 2026-12-28T15:05:00+05:30 — episode-level Dad speed fix validated
+
+- Latest source head `dacfd9fe9e14072868f663077943061708ca8e0b` passed all four exact-head checks: growth/unit #52245846137, visual engine #52245846132, planner #52245846466 and episode validation #52245846186.
+- The speed-floor helper now runs after per-episode voice overrides, so the explicit 1.06× DAD values in episode JSON can no longer undo the requested 1.12× full / 1.14× short speed. Regression covers the 1.06× override and preserves faster overrides.
+- Final Dad-speed preview #52245846454 is queued behind preview #52243241784 (which predates the speed-floor correction and still has EP089 rendering). Do not claim the faster speech is verified until the final MP4 audio is checked.
