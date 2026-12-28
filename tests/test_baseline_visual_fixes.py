@@ -123,9 +123,6 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertIn("plant pot shadow", source)
         self.assertIn("book spines read as softly lit objects", source)
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_rag_extraction_flow_cues_follow_spoken_order(self):
         episode = load_episode("episodes/ep069-rag-ingestion-indexing-pipeline/episode.json")
         line = episode["lines"][1]
@@ -136,7 +133,7 @@ if __name__ == "__main__":
 
     def test_road_scene_actor_slots_do_not_overlap(self):
         source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
-        helper = SceneLayoutRegressionTests._function(source, "road_scene_actor_slots")
+        helper = self._function(source, "road_scene_actor_slots")
         namespace = {}
         module = ast.Module(body=[helper], type_ignores=[])
         exec(compile(module, "pipeline/scenes.py", "exec"), namespace)
@@ -146,8 +143,12 @@ if __name__ == "__main__":
 
     def test_road_scene_keeps_car_and_actor_detection_in_separate_zones(self):
         source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
-        road = SceneLayoutRegressionTests._function(source, "build_road_scene")
+        road = self._function(source, "build_road_scene")
         names = {node.id for node in ast.walk(road) if isinstance(node, ast.Name)}
         self.assertIn("road_scene_actor_slots", names)
         self.assertIn("car_y", names)
         self.assertIn("actor_y", names)
+
+
+if __name__ == "__main__":
+    unittest.main()
