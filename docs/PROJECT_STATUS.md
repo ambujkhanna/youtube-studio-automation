@@ -363,3 +363,14 @@
 
 - Final Dad-speed EP049 artifact #18029744468 inspected at 52–62 s. The four stages appear in order: Model proposes → Host checks → Client sends → Server validates. At 360×640, all four labels remain legible and non-overlapping.
 - Final EP049 audio/video duration is 93.632 s, versus 94.549 s in the earlier 1.06× preview (about 0.92 s shorter). This supports that the DAD speed floor is active on another episode as well.
+
+
+## 2026-12-28T16:10:00+05:30 — final five-episode preview validated
+
+- Latest Dad-speed preview #52245846454 completed successfully on head `dacfd9fe9e14072868f663077943061708ca8e0b`; all five render-only jobs passed and produced artifacts: EP004 #18029158800, EP035 #18031130460, EP049 #18029744468, EP069 #18030985675, EP089 #18030850869.
+- Automated visual QC passed on every final artifact with zero errors and zero warnings: EP004 33 sampled frames, EP035 33, EP049 47, EP069 45, EP089 52.
+- Final media formats: all 1080×1920, 24 fps. Audio/video durations are aligned within 32 ms: EP004 65.333/65.365 s, EP035 64.125/64.128 s, EP049 93.625/93.632 s, EP069 89.292/89.322 s, EP089 102.917/102.933 s.
+- Frame-level checks confirm: EP035 car/actor/road-sign separation; EP069 Read file → Extract text → OCR → Parse and New version → Reprocess → Remove stale order; EP049 Model proposes → Host checks → Client sends → Server validates order; EP089 proof pills fit and clear the monitor mascot. Representative phone-size frames checked at 360×640.
+- Dad 1.12× full-video speed is confirmed active by shorter rendered durations versus 1.06× previews while A/V sync remains aligned. The user still needs a listen-through to judge naturalness; no external transcription or audio service was used.
+- Visual treatment now includes more visible prop gradients, highlights, contact shadows and warm/cool floor bounce. This is HDR-like SDR shading; output remains SDR H.264, not a true HDR master.
+- PR #68 remains open/draft/unmerged. No videos were uploaded, scheduled or published. Final user editorial review is the remaining approval step.
