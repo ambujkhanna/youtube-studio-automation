@@ -238,5 +238,26 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertTrue(widths)
         self.assertGreaterEqual(widths[0], 260)
 
+
+    def test_rattle_proof_status_pill_is_lifted_clear_of_monitor_edge(self):
+        source = (ROOT / "pipeline" / "rattle_scene.py").read_text(encoding="utf-8")
+        stage = self._function(source, "_stage_proof")
+        ys = []
+        for node in ast.walk(stage):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+                continue
+            if node.func.attr != "pill" or len(node.args) < 4:
+                continue
+            label = node.args[2]
+            if isinstance(label, ast.Constant) and label.value == "AnTT CHECKS THE PROOF":
+                ys.append(node.args[1])
+        self.assertTrue(ys)
+        y = ys[0]
+        self.assertIsInstance(y, ast.BinOp)
+        self.assertIsInstance(y.left, ast.Name)
+        self.assertEqual(y.left.id, "cy")
+        self.assertIsInstance(y.right, ast.Constant)
+        self.assertEqual(y.right.value, 190)
+
 if __name__ == "__main__":
     unittest.main()
