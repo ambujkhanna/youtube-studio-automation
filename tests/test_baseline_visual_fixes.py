@@ -202,5 +202,23 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertIn("drawLine", attrs)
 
 
+
+    def test_mcp_call_flow_shows_model_proposal_before_host_gate(self):
+        episode = load_episode("episodes/ep049-mcp-host-client-server/episode.json")
+        items = episode["lines"][7]["board"]["items"]
+        self.assertEqual(
+            [(item["label"], item["cue"]) for item in items],
+            [
+                ("Model proposes", "model"),
+                ("Host checks", "host"),
+                ("Client sends", "client"),
+                ("Server validates", "server"),
+            ],
+        )
+
+    def test_self_driving_car_thumbnail_headline_is_clear(self):
+        episode = load_episode("episodes/ep035-how-self-driving-cars-see/episode.json")
+        self.assertEqual(episode["cover_text"], "SENSE THEN DECIDE")
+
 if __name__ == "__main__":
     unittest.main()
