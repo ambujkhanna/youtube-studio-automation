@@ -121,7 +121,8 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         source = (ROOT / "pipeline" / "bg_line.py").read_text(encoding="utf-8")
         self.assertIn("def soft_shadow", source)
         self.assertIn("plant pot shadow", source)
-        self.assertIn("book spines read as softly lit objects", source)
+        self.assertIn("Cool window bounce and warm lamp bounce", source)
+        self.assertIn("Plant leaves have a light-facing edge", source)
 
     def test_all_baseline_board_item_cues_follow_spoken_order(self):
         episode_paths = (
