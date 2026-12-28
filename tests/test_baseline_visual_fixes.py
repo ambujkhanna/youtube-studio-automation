@@ -277,5 +277,19 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertIsInstance(dad_speed, ast.Constant)
         self.assertGreaterEqual(dad_speed.value, 1.12)
 
+
+    def test_episode_voice_override_cannot_undo_dad_speed_floor(self):
+        source = (ROOT / "pipeline" / "tts.py").read_text(encoding="utf-8")
+        helper = self._function(source, "apply_dad_speed_floor")
+        namespace = {}
+        module = ast.Module(body=[helper], type_ignores=[])
+        exec(compile(module, "pipeline/tts.py", "exec"), namespace)
+        apply_floor = namespace["apply_dad_speed_floor"]
+        episode_voices = {"DAD": ("am_michael", 1.06), "TEEN": ("af_heart", 1.05)}
+        self.assertEqual(apply_floor(episode_voices, "full")["DAD"][1], 1.12)
+        self.assertEqual(apply_floor(episode_voices, "short")["DAD"][1], 1.14)
+        faster_override = {"DAD": ("am_michael", 1.2)}
+        self.assertEqual(apply_floor(faster_override, "full")["DAD"][1], 1.2)
+
 if __name__ == "__main__":
     unittest.main()
