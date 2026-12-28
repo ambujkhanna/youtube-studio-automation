@@ -123,13 +123,26 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         self.assertIn("plant pot shadow", source)
         self.assertIn("book spines read as softly lit objects", source)
 
-    def test_rag_extraction_flow_cues_follow_spoken_order(self):
-        episode = load_episode("episodes/ep069-rag-ingestion-indexing-pipeline/episode.json")
-        line = episode["lines"][1]
-        cues = [item["cue"].casefold() for item in line["board"]["items"]]
-        positions = [line["text"].casefold().find(cue) for cue in cues]
-        self.assertTrue(all(position >= 0 for position in positions))
-        self.assertEqual(positions, sorted(positions))
+    def test_all_baseline_board_item_cues_follow_spoken_order(self):
+        episode_paths = (
+            "episodes/ep004-how-chatgpt-works/episode.json",
+            "episodes/ep035-how-self-driving-cars-see/episode.json",
+            "episodes/ep049-mcp-host-client-server/episode.json",
+            "episodes/ep069-rag-ingestion-indexing-pipeline/episode.json",
+            "episodes/ep089-anthropic-rattle-verified-programming-language/episode.json",
+        )
+        for episode_path in episode_paths:
+            episode = load_episode(episode_path)
+            for line_number, line in enumerate(episode["lines"], start=1):
+                board = line.get("board", {})
+                items = board.get("items", board.get("rows", []))
+                cues = [str(item["cue"]).casefold() for item in items if item.get("cue")]
+                if len(cues) < 2:
+                    continue
+                positions = [line["text"].casefold().find(cue) for cue in cues]
+                with self.subTest(episode=episode_path, line=line_number):
+                    self.assertTrue(all(position >= 0 for position in positions))
+                    self.assertEqual(positions, sorted(positions))
 
     def test_road_scene_actor_slots_do_not_overlap(self):
         source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
