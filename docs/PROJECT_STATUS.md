@@ -239,3 +239,10 @@
 - Strengthened room props with more visible contact shadows, warm/cool floor bounce, gradients and highlights on the clock, plant leaves/pot and lamp shade. This is HDR-like shading within the existing SDR render pipeline, not true HDR mastering.
 - Latest code/test head is f6893f2f0a79436f089bddbe5f60f0e08273fdfe. Intermediate test failures on earlier commits were from stale assertions and were corrected in this head; latest exact-head unit/visual/episode checks are running. Latest render-only preview #52238884895 is queued behind #52237263274. Final acceptance still requires inspecting the second-pass EP035 and EP069 MP4 frames.
 - No merge, publish or production action performed.
+
+
+## 2026-12-28T12:32:00+05:30 — second-pass source validation green
+
+- Latest PR #68 head `f6893f2f0a79436f089bddbe5f60f0e08273fdfe` has all source-level checks green: unit/growth tests #52238884908, visual explanation checks #52238884909, episode validation #52238884924, and planner checks #52238884911.
+- First-pass EP069 render artifact #18027046843 was inspected at 10/12/14/16 s and 50/52/54/56 s: Read file → Extract text → OCR scans → Parse tables now appears in narration order; New version → Reprocess → Remove stale also appears in order. This validates the cue correction in rendered frames.
+- First-pass EP035 artifact #18026841891 is not accepted because the bike/car tracking frames still intersected. The tighter second-pass geometry and stronger room-prop shading are on the latest head; its render-only workflow #52238884895 is queued behind older preview #52237263274. Final visual acceptance remains pending the latest-head artifacts.
