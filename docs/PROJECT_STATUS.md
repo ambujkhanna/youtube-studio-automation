@@ -197,3 +197,12 @@
 - The sampled frames show the intended topic-specific visual sequences. No unambiguous new defect was identified that justifies a speculative code change. Dense labels/code in EP069/EP089 still warrant phone-size human legibility confirmation.
 - Remaining acceptance blocker: full audio listen-through and phrase-level narration/caption/scene synchronization across all five episodes. This environment can inspect media metadata and sampled frames but cannot provide a reliable human listen-through; do not mark editorial/audio sync accepted without it.
 - PR #68 remains open/draft/unmerged. No publishing or production action.
+
+
+## 2026-12-28T11:25:00+05:30 — AInation editorial feedback implementation
+
+- Recorded owner feedback from the first 2–3 preview reviews: moderately faster Dad narration; a stronger video-headline treatment; more realistic lighting/depth (HDR-style highlights, reflections and soft shadows); and richer shading/detail on background props.
+- Implemented on the existing draft PR #68 feature branch (not main): Dad Kokoro speed raised from 0.95 to 1.06 in all five baseline episode manifests; opening hook now has a compact “TODAY'S QUESTION” label, stronger contrast/outline/shadow and restrained motion; AInation room props receive soft contact shadows and small lighting highlights.
+- Updated preview workflow path filters so changes to TTS, finishing/caption rendering and room backgrounds trigger the render-only preview and visual-engine checks. Added regression tests for voice speed, hook treatment and background prop depth.
+- Validation is running on feature head 94dec28b65219d38c0d2b1f2ffa8bc4bd6e7c2d2. Render-only workflow run 52234846004 was queued at the time of this entry; do not treat the new visuals/audio as accepted until fresh artifacts are inspected.
+- User reported that some earlier artifact download links did not work; regenerate signed download links from the retained GitHub artifacts and provide fresh links. User reviewed only 2–3 of the six videos; remaining video review is still outstanding. No merge, publishing, or production change performed.
