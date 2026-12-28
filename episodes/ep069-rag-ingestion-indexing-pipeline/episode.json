@@ -139,7 +139,7 @@
           {
             "icon": "🆕",
             "label": "New version",
-            "cue": "version"
+            "cue": "changed"
           },
           {
             "icon": "🔄",
