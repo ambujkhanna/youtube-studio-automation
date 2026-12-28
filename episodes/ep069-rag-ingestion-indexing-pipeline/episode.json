@@ -61,7 +61,7 @@
           {
             "icon": "📄",
             "label": "Read file",
-            "cue": "file"
+            "cue": "First"
           },
           {
             "icon": "🔎",
