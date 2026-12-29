@@ -430,3 +430,9 @@
 - Added a small "TODAY'S QUESTION" kicker above the opening hook so the headline has clearer hierarchy.
 - Updated the 16:9 render-only workflow to run the Dad-speed unit test and compile the updated renderer/audio/background modules. Exact-head rerender pending.
 - PR #35 remains open/draft and currently diverged from main (630 commits ahead / 333 behind at last comparison); do not merge until integration/rebase/conflict strategy is explicitly reviewed. No publishing.
+
+
+## 2026-12-30T00:31:00+05:30 — AInation final polish validation queued
+
+- PR #35 branch latest head `99db9629cda5d6ad720027e7c56c5c46d19f50fd` includes Dad speed floor, 2.5D background prop shading, and the question-label headline treatment. Exact-head 16:9 Python + Remotion workflow run [52581249991](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581249991) is in progress; it will validate captions, case-study, Dad speed tests, type-check and render both outputs from the same audio/timing.
+- A separate vertical render/QC run [52581211368](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581211368) is also in progress but predates the Dad-speed commit; use the 16:9 run as the authoritative comparison artifact for the new voice setting.
