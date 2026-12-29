@@ -374,3 +374,11 @@
 - Dad 1.12× full-video speed is confirmed active by shorter rendered durations versus 1.06× previews while A/V sync remains aligned. The user still needs a listen-through to judge naturalness; no external transcription or audio service was used.
 - Visual treatment now includes more visible prop gradients, highlights, contact shadows and warm/cool floor bounce. This is HDR-like SDR shading; output remains SDR H.264, not a true HDR master.
 - PR #68 remains open/draft/unmerged. No videos were uploaded, scheduled or published. Final user editorial review is the remaining approval step.
+
+
+## 2026-12-29T20:35:00+05:30 — topic-matched icons and road realism feedback
+
+- AInation PR #68 follow-up: replaced the compass for “Host owns orchestration” with an application/desktop icon (`🖥️`); replaced the OCR-stage ABCD glyph with a document/receipt OCR visual (`🧾`); replaced scissors for RAG chunking with stacked blocks (`🧱`) in EP069 and EP076.
+- Road-scene renderer now uses a shaded asphalt gradient, soft contact shadow, clear-coat body highlights, window shading and a restrained blurred road reflection beneath the moving car. Reflection is intentionally subtle and clipped to the road; final visual strength/position must be judged in the fresh render.
+- Added regression tests for all icon mappings and road reflection/shading. Commits: icon edits `908ffdd`, `3fe9d53`, `c4abc58`; renderer `afce5ce`; tests `dca4c76`.
+- Exact-head validation and a fresh five-episode preview are running on PR #68 branch `feat/phase1-aination-baseline-preview-20261225`; no merge or production publish. Verify workflow runs and inspect final EP035 render before accepting the lighting/reflection treatment.
