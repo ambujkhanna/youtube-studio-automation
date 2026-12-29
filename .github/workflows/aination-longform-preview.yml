@@ -15,6 +15,7 @@ on:
       - "pipeline/caption_layout.py"
       - "tests/test_caption_layout.py"
       - "tests/test_case_study_context.py"
+      - "remotion/**"
 
 permissions:
   contents: read
@@ -64,9 +65,34 @@ jobs:
           SUBS: "on"
           SUBS_TRACKS: "2"
           INTRO: "off"
-          OUTRO: "on"
+          OUTRO: "off"
           PYTHONUNBUFFERED: "1"
         run: python pipeline/daily.py --dry-run --long --script scripts/what-is-rag-evidence.txt
+
+      - name: Prepare shared audio and episode timing for Remotion evaluation
+        run: |
+          set -euo pipefail
+          mkdir -p remotion/public
+          cp pipeline/build/mix.wav remotion/public/mix.wav
+          python - <<'PY'
+          import json
+          episode = json.load(open("custom/s-what-is-rag-evidence/episode.json", encoding="utf-8"))
+          timing = json.load(open("pipeline/build/timing.json", encoding="utf-8"))
+          json.dump({"episode": episode, "timing": timing}, open("remotion/props.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("Prepared", len(episode.get("lines", [])), "episode lines and", len(timing.get("lines", [])), "timed lines")
+          PY
+
+      - name: Install Remotion evaluation dependencies
+        run: npm install --prefix remotion --no-audit --no-fund
+
+      - name: Type-check Remotion composition
+        run: npx --prefix remotion tsc --noEmit -p remotion/tsconfig.json
+
+      - name: Render narration-synchronized Remotion comparison
+        run: |
+          set -euo pipefail
+          cd remotion
+          npx remotion render src/index.tsx RagEvidence ../out/AInation_remotion_rag_evidence_16x9.mp4 --props=props.json --codec=h264 --crf=18 --concurrency=2
 
       - name: Verify output is 1920x1080 with audio
         run: |
@@ -76,8 +102,25 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 "$video" | tee out/long-preview-video-metadata.txt
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of default=noprint_wrappers=1 "$video" | grep -q 'codec_type=audio'
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 "$video" | tee out/long-preview-duration.txt
+          remotion_video="out/AInation_remotion_rag_evidence_16x9.mp4"
+          test -f "$remotion_video"
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 "$remotion_video" | tee out/remotion-video-metadata.txt
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of default=noprint_wrappers=1 "$remotion_video" | grep -q 'codec_type=audio'
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          def duration(path):
+              raw = subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","json",path],text=True)
+              return float(json.loads(raw)["format"]["duration"])
+          python_video = next(Path("out").glob("AInation_long_*.mp4"))
+          a, b = duration(str(python_video)), duration("out/AInation_remotion_rag_evidence_16x9.mp4")
+          print(f"Python={a:.3f}s Remotion={b:.3f}s delta={abs(a-b):.3f}s")
+          assert abs(a-b) <= 0.5, "Python and Remotion output durations differ by more than 0.5s"
+          PY
           grep -q 'width=1920' out/long-preview-video-metadata.txt
           grep -q 'height=1080' out/long-preview-video-metadata.txt
+          grep -q 'width=1920' out/remotion-video-metadata.txt
+          grep -q 'height=1080' out/remotion-video-metadata.txt
 
       - name: Upload private review artifact
         if: always()
@@ -86,6 +129,7 @@ jobs:
           name: aination-rag-evidence-16x9-${{ github.run_number }}
           path: |
             out/AInation_long_*.mp4
+            out/AInation_remotion_rag_evidence_16x9.mp4
             out/*thumbnail.jpg
             out/*metadata.txt
             out/*duration.txt
