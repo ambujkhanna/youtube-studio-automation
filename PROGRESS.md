@@ -784,3 +784,11 @@ PR #35 branch now includes Dad speed floor and tests, richer room-prop shadows/g
 ## 2026-12-29T23:39:00+05:30 — timestamp correction
 
 The latest AInation progress checkpoint stamped `2026-12-30T00:25+05:30` was dated one day too late. Its content remains valid; the correct local timestamp is approximately 2026-12-29T23:39+05:30.
+
+
+## 2026-12-29T23:55:00+05:30 — AInation render inspection and headline correction
+
+- Inspected both latest artifacts from run 52581803226 (16:9 Python baseline + Remotion) and run 52581743957 (vertical Python preview). All outputs are H.264/AAC with audio; 16:9 outputs are 1920×1080 and ~101.8s, vertical output is 1080×1920 and ~105.3s. The 16:9 Python render, Remotion render and vertical preview all completed successfully.
+- The Remotion comparison is a clearly differentiated dark, narration-synchronized evidence-led design with source → question → search → context → answer → caveat stages and matching captions/audio. It is evaluation-only, not a production renderer replacement.
+- Manual frame inspection found the new "TODAY'S QUESTION" label overlapped the second line of the 16:9 headline. Moved the widescreen label to the top safe area (20px); vertical label position remains unchanged. A final exact-head rerender is required to verify the overlap is gone.
+- The legacy Python visual treatment remains intentionally included as the baseline comparison; the Remotion version is the visibly different candidate. No production default or publishing workflow changed.
