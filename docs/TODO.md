@@ -196,3 +196,14 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, search
 - [ ] Extend analytics/growth brief with format- and age-matched retention/CTR/search/subscriber insights only where the source metrics are available; keep Studio-only metrics explicitly labelled.
 - [ ] Run a controlled pilot and record baseline, hypothesis, sample size, observation window and outcome before generalizing.
 - [ ] Update progress and handoff at each milestone. No publishing, schedule, metadata, credentials or live channel changes without approval.
+
+
+## 2026-12-29T23:53:00+05:30 — AInation visual acceptance checkpoint
+
+- [x] Add isolated 16:9 RAG evidence preview workflow on PR #35 branch, render-only with private artifact output and 1920x1080/audio assertions.
+- [x] Long-form caption and case-study context regression tests pass in run 52579129218.
+- [ ] Inspect 16:9 MP4 and caption safe margins at full resolution; latest run 52579185701 queued after workflow correction.
+- [ ] Fix any measured 16:9 layout/caption clipping found in output.
+- [ ] Verify case-study stage transitions and caption/audio timing on the same rendered asset.
+- [ ] Genuine Remotion-vs-Python comparison remains open: current repo has Motion Canvas only, and its demo is silent/hard-coded, not Remotion or narration-synchronized.
+- [ ] Consolidate final vertical/16:9 artifacts and owner review package.
