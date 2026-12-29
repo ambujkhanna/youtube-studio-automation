@@ -69,7 +69,6 @@ def _stage_contract(E, c, t, start):
 
 def _stage_proof(E, c, t, start):
     cx, cy = E.BCX, E.BCY+25
-    E.pill(c, cx, E.BY+68, "ARRAY BOUNDS PROOF", "#1769AA", 40, E.BW-100)
     vals = ["12", "7", "24", "9"]
     xs = [cx-270, cx-90, cx+90, cx+270]
     for k, (x, val) in enumerate(zip(xs, vals)):
@@ -80,9 +79,9 @@ def _stage_proof(E, c, t, start):
     if t >= start+1.4:
         ix = cx+90+68*math.sin(min(1,(t-start-1.4)/0.5)*math.pi/2)
         c.drawPath((lambda p:(p.moveTo(ix,cy+5),p.lineTo(ix-18,cy+32),p.lineTo(ix+18,cy+32),p.close(),p)[-1])(skia.Path()),_paint(E,"#F39C35"))
-        _card(E,c,cx,cy+155,E.BW-150,110,"#E4F6EC","#279568")
-        E.big_text(c,"PROVE:  0 ≤ index < length",cx,cy+145,42,"#145B42",E.BW-210,lines=1,min_size=30)
-        E.pill(c,cx,cy+235,"AnTT CHECKS THE PROOF", "#17865D",34,E.BW-180)
+        _card(E,c,cx,cy+120,E.BW-150,90,"#E4F6EC","#279568")
+        E.big_text(c,"PROVE:  0 ≤ index < length",cx,cy+110,42,"#145B42",E.BW-210,lines=1,min_size=30)
+        E.pill(c,cx,cy+190,"AnTT CHECKS THE PROOF", "#17865D",30,E.BW-180)
 
 
 def _stage_compiler(E,c,t,start):
@@ -99,7 +98,7 @@ def _stage_compiler(E,c,t,start):
     if t>=start+1.3:
         _card(E,c,cx-220,cy+155,420,84,"#FDE8E7","#C84A45")
         E.big_text(c,"TRUSTED: SOURCE → MIR",cx-220,cy+150,34,"#9B302C",380,lines=1,min_size=28)
-        E.pill(c,cx+260,cy+155,"BACKEND PROOF", "#17865D",30,220)
+        E.pill(c,cx+260,cy+155,"BACKEND PROOF", "#17865D",28,260)
 
 
 def _stage_demos(E,c,t,start):

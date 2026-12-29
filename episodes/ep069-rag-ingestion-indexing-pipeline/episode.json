@@ -19,7 +19,7 @@
   "voices": {
     "DAD": [
       "am_michael",
-      0.95
+      1.06
     ],
     "TEEN": [
       "af_heart",
@@ -52,7 +52,34 @@
     },
     {
       "who": "TEEN",
-      "text": "First the ingestion job extracts text and structure from the file. It may need OCR for scanned pages and parsing for tables."
+      "text": "First the ingestion job extracts text and structure from the file. It may need OCR for scanned pages and parsing for tables.",
+      "board": {
+        "type": "flow",
+        "title": "EXTRACT THE CONTENT",
+        "packet": "📄",
+        "items": [
+          {
+            "icon": "📄",
+            "label": "Read file",
+            "cue": "First"
+          },
+          {
+            "icon": "🔎",
+            "label": "Extract text",
+            "cue": "extracts"
+          },
+          {
+            "icon": "🧾",
+            "label": "OCR scans",
+            "cue": "OCR"
+          },
+          {
+            "icon": "📊",
+            "label": "Parse tables",
+            "cue": "parsing"
+          }
+        ]
+      }
     },
     {
       "who": "DAD",
@@ -72,7 +99,7 @@
             "cue": "split"
           },
           {
-            "icon": "✂️",
+            "icon": "🧱",
             "label": "Chunk",
             "cue": "chunks"
           },
@@ -112,7 +139,7 @@
           {
             "icon": "🆕",
             "label": "New version",
-            "cue": "version"
+            "cue": "changed"
           },
           {
             "icon": "🔄",
