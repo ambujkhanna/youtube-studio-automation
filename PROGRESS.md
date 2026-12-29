@@ -774,3 +774,8 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
 - Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
 - No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-30T00:25:00+05:30 — AInation polish work
+
+PR #35 branch now includes Dad speed floor and tests, richer room-prop shadows/gradients/specular details, and a "TODAY'S QUESTION" headline kicker. 16:9 Python + Remotion comparison workflow includes these changes and is queued for latest-head validation. PR #35 remains draft; its branch is materially diverged from main, so integration strategy remains a gate.
