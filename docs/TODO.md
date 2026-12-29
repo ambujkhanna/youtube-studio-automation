@@ -242,3 +242,11 @@ The older checklist item to fix the dense RAG architecture diagram's overlap/cli
 - [ ] Latest 16:9 Python + Remotion workflow run 52581249991 must complete on head `99db9629cda5d6ad720027e7c56c5c46d19f50fd`.
 - [ ] Inspect both MP4s and verify same audio/timing, duration, captions and stage transitions.
 - [ ] Review final PR #35 mergeability; it remains highly diverged from main and must not be merged blindly.
+
+
+## 2026-12-30T00:40:00+05:30 — RAG script discovery and duration
+
+- [x] Add beginner-friendly "what is RAG", "why use RAG", "RAG for beginners" and "RAG benefits" wording to the spoken explanation and metadata.
+- [x] Keep the seven evidence-led visual stages and add enough useful explanation to target the 90-second minimum.
+- [x] Add regression tests for search-intent coverage and 90–170 second estimated runtime.
+- [ ] Confirm the new 16:9 Python + Remotion workflow passes QC and that the final video duration is within the allowed range.
