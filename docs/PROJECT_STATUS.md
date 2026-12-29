@@ -421,3 +421,12 @@
 - Updated `.github/workflows/aination-longform-preview.yml` to produce the Python 16:9 baseline and a separate Remotion MP4, assert dimensions/audio and compare durations. The preview disables intro/outro so both core teaching renders are directly comparable. Exact-head run 52579908719 is queued; previous Python-only run 52579129218 is still rendering.
 - **License guard:** Remotion is proprietary. This integration is one-off evaluation only. Do not use for recurring/production automation unless the owner confirms Free License eligibility or obtains the appropriate Company License. No paid cloud service is used.
 - Output acceptance remains pending; inspect both MP4s, compare phone/desktop readability, transitions and narration sync, and do not choose a production renderer based on CI alone.
+
+
+## 2026-12-30T00:25:00+05:30 — AInation creator feedback fixes added to PR #35 branch
+
+- Ported the merged Dad narration speed policy into the PR #35 branch: Kokoro DAD speed floor 1.12 for full and 1.14 for short, including episode-level overrides; added pure unit tests.
+- Ported the richer background-prop treatment from current main into the case-study branch: soft contact shadows, cool window bounce, warm lamp bounce, shaded/veined leaves, gradient pot, glass-gradient clock and specular lamp edge. The 3D board already has a glass reflection and bevel; no unsupported claim of true HDR is made.
+- Added a small "TODAY'S QUESTION" kicker above the opening hook so the headline has clearer hierarchy.
+- Updated the 16:9 render-only workflow to run the Dad-speed unit test and compile the updated renderer/audio/background modules. Exact-head rerender pending.
+- PR #35 remains open/draft and currently diverged from main (630 commits ahead / 333 behind at last comparison); do not merge until integration/rebase/conflict strategy is explicitly reviewed. No publishing.
