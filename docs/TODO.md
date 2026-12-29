@@ -250,3 +250,8 @@ The older checklist item to fix the dense RAG architecture diagram's overlap/cli
 - [x] Keep the seven evidence-led visual stages and add enough useful explanation to target the 90-second minimum.
 - [x] Add regression tests for search-intent coverage and 90–170 second estimated runtime.
 - [ ] Confirm the new 16:9 Python + Remotion workflow passes QC and that the final video duration is within the allowed range.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day too late. Their content is valid; treat their local timestamp as 2026-12-29T23:39+05:30 instead.
