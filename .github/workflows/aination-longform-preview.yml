@@ -53,7 +53,8 @@ jobs:
 
       - name: Run caption and case-study regression tests
         run: |
-          PYTHONPATH=pipeline python -m unittest tests.test_caption_layout tests.test_case_study_context -v
+          PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_caption_layout.py' -v
+          PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_case_study_context.py' -v
           python -m py_compile pipeline/daily.py pipeline/episode_engine.py pipeline/finish.py pipeline/scenes.py pipeline/case_study.py
 
       - name: Render 16:9 — no publishing
