@@ -779,3 +779,8 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 ## 2026-12-30T00:25:00+05:30 — AInation polish work
 
 PR #35 branch now includes Dad speed floor and tests, richer room-prop shadows/gradients/specular details, and a "TODAY'S QUESTION" headline kicker. 16:9 Python + Remotion comparison workflow includes these changes and is queued for latest-head validation. PR #35 remains draft; its branch is materially diverged from main, so integration strategy remains a gate.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest AInation progress checkpoint stamped `2026-12-30T00:25+05:30` was dated one day too late. Its content remains valid; the correct local timestamp is approximately 2026-12-29T23:39+05:30.
