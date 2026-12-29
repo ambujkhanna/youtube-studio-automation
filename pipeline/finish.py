@@ -133,7 +133,9 @@ if _hk:
         _w = _hu.split(); _best = min(range(1, len(_w)), key=lambda k: abs(len(" ".join(_w[:k])) - len(" ".join(_w[k:]))))
         _hu = " ".join(_w[:_best]) + "\\N" + " ".join(_w[_best:])
     _fs = 84 if len(_hk) <= 34 else 70
-    ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
+    tag_pos = "{\\\\an8\\\\pos(%d,%d)}" % (OUTW // 2, 150 if LONG else 135)
+    ass.append(f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{tag_pos}{{\\\\fs30\\\\bord2\\\\shad3\\\\1c&H00FFFFFF&\\\\3c&H00202A44&\\\\4c&H90000000&\\\\fad(120,250)}}TODAY'S QUESTION")
+    ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\\\fs{_fs}\\\\fad(0,300)\\\\t(0,180,\\\\fscx112\\\\fscy112)\\\\t(180,360,\\\\fscx100\\\\fscy100)}}{_hu}")
 if os.environ.get("DOODLE") == "1":
     ass = [l.replace("Style: Cap,Poppins,96,", "Style: Cap,Patrick Hand,108,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")
