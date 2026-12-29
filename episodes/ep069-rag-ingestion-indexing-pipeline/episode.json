@@ -69,7 +69,7 @@
             "cue": "extracts"
           },
           {
-            "icon": "🔠",
+            "icon": "🧾",
             "label": "OCR scans",
             "cue": "OCR"
           },
@@ -99,7 +99,7 @@
             "cue": "split"
           },
           {
-            "icon": "✂️",
+            "icon": "🧱",
             "label": "Chunk",
             "cue": "chunks"
           },
