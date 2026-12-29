@@ -436,3 +436,10 @@
 
 - PR #35 branch latest head `99db9629cda5d6ad720027e7c56c5c46d19f50fd` includes Dad speed floor, 2.5D background prop shading, and the question-label headline treatment. Exact-head 16:9 Python + Remotion workflow run [52581249991](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581249991) is in progress; it will validate captions, case-study, Dad speed tests, type-check and render both outputs from the same audio/timing.
 - A separate vertical render/QC run [52581211368](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581211368) is also in progress but predates the Dad-speed commit; use the 16:9 run as the authoritative comparison artifact for the new voice setting.
+
+
+## 2026-12-30T00:40:00+05:30 — AInation RAG content and duration fix
+
+- Expanded the evidence-led RAG script with natural beginner search-intent language: "what is RAG", "why use RAG", "retrieval-augmented generation", "RAG for beginners" and "RAG benefits". It now explains why teams use RAG when policies/prices/product details change, why retrieved evidence helps, and why it still needs checking.
+- Kept the seven case-study visual stages and 13 dialogue lines; estimated script runtime is about 101 seconds before bumper, intended to clear the existing 90-second long-preview QC floor without weakening QC.
+- Added tests for search-intent coverage and estimated 90–170 second runtime. Updated the long-form preview workflow to run them. Latest exact-head render pending.
