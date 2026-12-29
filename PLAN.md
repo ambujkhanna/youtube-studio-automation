@@ -818,3 +818,12 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Re-read the evidence-led script, storyboard loader/validator, episode timing helpers, case-study contract and preview workflow. Case-study boards explicitly bypass episode-wide sidecar loading; the generic RAG architecture sidecar remains identity-scoped to `what-is-rag`; line-cue timing uses the TTS timing table. No concrete new defect was established by this read-only audit. Exact-head CI for the current feature tip is not exposed by the commit-run lookup, so do not infer a new CI pass from the historical runs.
 - Preview #129 remains visually improved and owner-review pending: seven stages, cited answer, retrieval-miss caveat and Dad–Teen/studio continuity were confirmed; context text is readable. Caption placement over lower torso/upper legs and tight passage-card/connector clearance remain polish notes. Word-level synchronization has not been independently re-transcribed.
 - Render workflow audit remains unchanged: `contents: read`, `actions: read`, free Kokoro, `daily.py --dry-run`, private artifact upload only; no publish or persistent production-state commit step. Keep PR #35 draft and tokenization deferred pending owner acceptance.
+
+
+## 2026-12-30 — Updated RAG pilot gates
+
+1. Review corrected preview #135 and the 16:9 run #14 at exact-head. Verify the restored question stage, all seven screens, phone readability, cue timing and actual duration.
+2. Keep the 9:16 Short within 60–90 seconds; the previous #132 render was 105.301 seconds / 100.50 seconds of timed dialogue and failed the duration gate. The script is now shorter with a 165-word test budget; only the new artifact can validate actual TTS duration.
+3. Treat the Python 16:9 render and Remotion comparison as experimental. The former retains Dad–Teen but a two-line caption grazes the board edge; the latter is visually cleaner but drops the established character/studio format.
+4. Do not change renderer geometry or caption placement until the corrected artifacts establish whether a concrete defect remains. Do not resume tokenization or mark owner acceptance.
+5. Integration remains blocked: feature is 644 ahead / 356 behind main, with merge base ef1b32424bbbda066ed9a570f92ed7debf34785c. Preserve main-only work and state files; no automatic rebase/merge.
