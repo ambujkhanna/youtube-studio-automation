@@ -219,3 +219,8 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, search
 - [ ] Decide whether the Remotion direction is worth further work; no production adoption until visual acceptance and Remotion license eligibility are confirmed.
 
 Remotion project is evaluation-only under the proprietary Remotion license. Ongoing automated use may require a Company License depending on organization/team eligibility. No paid license or cloud rendering has been activated.
+
+
+## 2026-12-30T00:15:00+05:30 — RAG visual scope clarification
+
+The older checklist item to fix the dense RAG architecture diagram's overlap/clipping is **superseded** by the owner's 2026-12-13 direction: use the evidence-led case-study sequence (source document → question → search → selected passage → model context → cited answer → retrieval caveat), not the architecture diagram. Do not spend more time polishing the superseded diagram. The active layout gate is the current evidence-led case-study output at both portrait and 16:9 sizes, including caption/board safe areas and narration-synchronized transitions.
