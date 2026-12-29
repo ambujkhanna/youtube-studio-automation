@@ -224,3 +224,13 @@ Remotion project is evaluation-only under the proprietary Remotion license. Ongo
 ## 2026-12-30T00:15:00+05:30 — RAG visual scope clarification
 
 The older checklist item to fix the dense RAG architecture diagram's overlap/clipping is **superseded** by the owner's 2026-12-13 direction: use the evidence-led case-study sequence (source document → question → search → selected passage → model context → cited answer → retrieval caveat), not the architecture diagram. Do not spend more time polishing the superseded diagram. The active layout gate is the current evidence-led case-study output at both portrait and 16:9 sizes, including caption/board safe areas and narration-synchronized transitions.
+
+
+## 2026-12-30T00:25:00+05:30 — AInation feedback implementation checkpoint
+
+- [x] Increase Dad Kokoro narration speed (1.12 full / 1.14 short) and enforce a floor after episode voice overrides.
+- [x] Add regression tests for Dad speed floors and preserve faster explicit overrides.
+- [x] Add stronger 2.5D background prop shading: contact shadows, cool/warm floor bounce, leaf/pot/clock/lamp gradients and specular details.
+- [x] Add "TODAY'S QUESTION" label above the opening headline.
+- [ ] Validate exact-head tests and inspect 16:9 MP4 + Remotion comparison.
+- [ ] Decide PR #35 integration approach: its branch is 630 commits ahead and 333 behind main; do not merge/rebase blindly.
