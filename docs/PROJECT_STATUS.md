@@ -448,3 +448,11 @@
 ## 2026-12-29T23:39:00+05:30 — timestamp correction
 
 The latest AInation checkpoints appended during this session that were stamped `2026-12-30T00:xx+05:30` were entered with an incorrect local-date rollover. The actual local date/time for those updates was still 2026-12-29 (approximately 23:39 +05:30). Their content remains valid; this correction supersedes the displayed timestamp values for those entries.
+
+
+## 2026-12-29T23:55:00+05:30 — AInation render inspection and headline correction
+
+- Inspected both latest artifacts from run 52581803226 (16:9 Python baseline + Remotion) and run 52581743957 (vertical Python preview). All outputs are H.264/AAC with audio; 16:9 outputs are 1920×1080 and ~101.8s, vertical output is 1080×1920 and ~105.3s. The 16:9 Python render, Remotion render and vertical preview all completed successfully.
+- The Remotion comparison is a clearly differentiated dark, narration-synchronized evidence-led design with source → question → search → context → answer → caveat stages and matching captions/audio. It is evaluation-only, not a production renderer replacement.
+- Manual frame inspection found the new "TODAY'S QUESTION" label overlapped the second line of the 16:9 headline. Moved the widescreen label to the top safe area (20px); vertical label position remains unchanged. A final exact-head rerender is required to verify the overlap is gone.
+- The legacy Python visual treatment remains intentionally included as the baseline comparison; the Remotion version is the visibly different candidate. No production default or publishing workflow changed.
