@@ -140,6 +140,9 @@ export const RagEvidence: React.FC<RagEvidenceProps> = ({episode,timing}) => {
   const text=active?.board.text || episode.title || "RAG in practice";
   const style=palette[stage] || palette.document;
   const intro=spring({frame, fps, config:{damping:18,stiffness:100}});
+  const stageFrame=active?Math.max(0,frame-active.at*fps):frame;
+  const stageProgress=spring({frame:stageFrame,fps,config:{damping:16,stiffness:115}});
+  const stageOpacity=interpolate(stageProgress,[0,1],[0,1],{extrapolateRight:"clamp"});
   const fade=interpolate(frame,[0,18],[0,1],{extrapolateRight:"clamp"});
   const wordList=(currentLine?.words || []).map(normalizeWord);
   const wordIndex=wordList.findIndex((w)=>seconds>=w.start && seconds<w.end);
@@ -164,9 +167,9 @@ export const RagEvidence: React.FC<RagEvidenceProps> = ({episode,timing}) => {
         {Object.keys(palette).map((key,i)=><div key={key} style={{height:7,flex:1,borderRadius:7,background:boardEvents.some((event)=>event.board.stage===key&&seconds>=event.at)?palette[key].accent:"#40546E"}}/>)}
       </div>
     </div>
-    <div style={{position:"absolute",left:760,top:150,width:1080,height:700,display:"flex",alignItems:"center",justifyContent:"center",transform:`translateY(${interpolate(intro,[0,1],[34,0])}px) scale(${interpolate(intro,[0,1],[.94,1])})`}}>
+    <div style={{position:"absolute",left:760,top:150,width:1080,height:700,display:"flex",alignItems:"center",justifyContent:"center",transform:`translateY(${interpolate(stageProgress,[0,1],[58,0])}px) scale(${interpolate(stageProgress,[0,1],[.90,1])})`,opacity:stageOpacity}}>
       <div style={{position:"absolute",width:900,height:620,borderRadius:60,border:"1px solid #6E8FB533",background:"linear-gradient(145deg,#FFFFFF0A,#FFFFFF02)",boxShadow:"0 40px 120px #0005"}}/>
-      <div style={{position:"relative",transform:`scale(${interpolate(frame,[0,18],[.92,1],{extrapolateRight:"clamp"})})`}}>
+      <div style={{position:"relative"}}>
         <Art stage={stage} text={text} accent={style.accent}/>
       </div>
     </div>
