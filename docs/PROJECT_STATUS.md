@@ -398,3 +398,10 @@
 - Exact-head CI on `dca4c76872ed783c8f95f9f81934f20e5a4200ce` passed: Growth engine tests, AInation Phase 1 Baseline Previews (render-only), Validate AInation Episodes, Visual explanation engine checks and Automatic visual planner checks.
 - The five latest AInation baseline outputs had already been manually reviewed and accepted by the owner. No upload, scheduling, publishing or production workflow dispatch was performed as part of the merge.
 - Smaller overlapping PRs still require patch comparison against the merged commit before being closed as superseded. Paused PRs #35 and #11 remain untouched.
+
+
+## 2026-12-29T23:30:00+05:30 — superseded Phase 1 PR cleanup
+
+- Closed draft PRs #60, #61, #63, #65, #66 and #67 after comparing their patches with merged PR #68 (merge commit `c0d573647358d15c5a28f26744341b22ae2749ac`). Their episode, Rattle registration, storyboard-audit and sampled-frame/OCR QC changes are represented in #68/main; #67's one-off preview workflow is superseded by the consolidated five-episode baseline workflow.
+- No changes were merged from the six closed PRs independently. Their remote branches are still present because the connected GitHub actions available here support PR closure but not branch-ref deletion; branch cleanup remains outstanding.
+- No production publishing, scheduling, credential or channel settings were changed.
