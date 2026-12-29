@@ -291,5 +291,35 @@ class SceneLayoutRegressionTests(unittest.TestCase):
         faster_override = {"DAD": ("am_michael", 1.2)}
         self.assertEqual(apply_floor(faster_override, "full")["DAD"][1], 1.2)
 
+
+    def test_mcp_host_orchestration_uses_application_visual_not_compass(self):
+        episode = load_episode("episodes/ep049-mcp-host-client-server/episode.json")
+        board = episode["lines"][1]["board"]
+        self.assertEqual(board["icon"], "🖥️")
+        self.assertIn("Host owns orchestration", board["text"])
+
+    def test_rag_ocr_and_chunk_stages_use_topic_relevant_icons(self):
+        episode = load_episode("episodes/ep069-rag-ingestion-indexing-pipeline/episode.json")
+        extract_items = episode["lines"][1]["board"]["items"]
+        ocr = next(item for item in extract_items if item["label"] == "OCR scans")
+        self.assertEqual(ocr["icon"], "🧾")
+        chunk_items = episode["lines"][3]["board"]["items"]
+        chunk = next(item for item in chunk_items if item["label"] == "Chunk")
+        self.assertEqual(chunk["icon"], "🧱")
+
+    def test_chunking_episode_title_uses_chunk_blocks_not_scissors(self):
+        episode = load_episode("episodes/ep076-rag-chunking-strategies/episode.json")
+        self.assertEqual(episode["lines"][0]["board"]["right"]["icon"], "🧱")
+
+    def test_road_scene_has_shaded_asphalt_and_subtle_car_reflection(self):
+        source = (ROOT / "pipeline" / "scenes.py").read_text(encoding="utf-8")
+        road = self._function(source, "build_road_scene")
+        literals = {node.value for node in ast.walk(road) if isinstance(node, ast.Constant) and isinstance(node.value, str)}
+        self.assertIn("#303B4A", literals)
+        self.assertIn("#A9C9E8", literals)
+        self.assertIn("#DCEBFA", literals)
+        self.assertIn("clipRect", {node.attr for node in ast.walk(road) if isinstance(node, ast.Attribute)})
+        self.assertIn("blur", {node.arg for node in ast.walk(road) if isinstance(node, ast.keyword)})
+
 if __name__ == "__main__":
     unittest.main()
