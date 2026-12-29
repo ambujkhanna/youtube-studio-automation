@@ -443,3 +443,8 @@
 - Expanded the evidence-led RAG script with natural beginner search-intent language: "what is RAG", "why use RAG", "retrieval-augmented generation", "RAG for beginners" and "RAG benefits". It now explains why teams use RAG when policies/prices/product details change, why retrieved evidence helps, and why it still needs checking.
 - Kept the seven case-study visual stages and 13 dialogue lines; estimated script runtime is about 101 seconds before bumper, intended to clear the existing 90-second long-preview QC floor without weakening QC.
 - Added tests for search-intent coverage and estimated 90–170 second runtime. Updated the long-form preview workflow to run them. Latest exact-head render pending.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest AInation checkpoints appended during this session that were stamped `2026-12-30T00:xx+05:30` were entered with an incorrect local-date rollover. The actual local date/time for those updates was still 2026-12-29 (approximately 23:39 +05:30). Their content remains valid; this correction supersedes the displayed timestamp values for those entries.
