@@ -405,3 +405,11 @@
 - Closed draft PRs #60, #61, #63, #65, #66 and #67 after comparing their patches with merged PR #68 (merge commit `c0d573647358d15c5a28f26744341b22ae2749ac`). Their episode, Rattle registration, storyboard-audit and sampled-frame/OCR QC changes are represented in #68/main; #67's one-off preview workflow is superseded by the consolidated five-episode baseline workflow.
 - No changes were merged from the six closed PRs independently. Their remote branches are still present because the connected GitHub actions available here support PR closure but not branch-ref deletion; branch cleanup remains outstanding.
 - No production publishing, scheduling, credential or channel settings were changed.
+
+
+## 2026-12-29T23:53:00+05:30 — AInation 16:9 RAG evidence validation started
+
+- Added an isolated, read-only GitHub Actions workflow `.github/workflows/aination-longform-preview.yml` on PR #35's feature branch. It renders the same evidence-led RAG script with `daily.py --dry-run --long --script`, Kokoro voice and a 1920x1080 target, then checks audio/video metadata and uploads a private seven-day artifact. No publishing credentials or production-state writes are used.
+- Regression tests for long-form caption layout and case-study context pass in run 52579129218; the render step is in progress. A second run (52579185701) is queued for the latest workflow revision.
+- Repository contains a Motion Canvas pilot, not a Remotion project. The old "Remotion comparison" item must not be marked complete from that silent, hard-coded Motion Canvas demo. A genuine Remotion implementation/render comparison remains an explicit gap unless a proper Remotion project is built and synchronized to the same generated narration/timing.
+- PR #35 remains draft/unmerged. No merge or publish.
