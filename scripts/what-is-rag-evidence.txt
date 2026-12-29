@@ -1,20 +1,20 @@
 TITLE: RAG in Practice: Answer From a Travel Policy
 COVER: RAG IN PRACTICE
-DESCRIPTION: Follow one question from a travel policy to an answer with a source, then see what happens when retrieval misses.
+DESCRIPTION: What is RAG and why use retrieval-augmented generation? This beginner-friendly RAG example shows how AI answers from a travel policy, retrieves evidence, uses context, and cites its source.
 HASHTAGS: #RAG #AIArchitecture #GenerativeAI
-TAGS: retrieval augmented generation, RAG example, vector search, AI systems
+TAGS: what is RAG, why use RAG, retrieval augmented generation explained, RAG for beginners, RAG benefits, AI with documents, grounded AI answers, vector search
 VISUAL_MODE: case_study
 ---
-DAD: Your company has a travel policy. How can an AI answer from it?
-TEEN: Imagine this handbook says expense claims are due within 30 days after a trip. That's our example. | document@imagine; Travel policy · Section 4
+DAD: Your company has a travel policy. How can an AI answer from it? What is retrieval-augmented generation, or RAG?
+TEEN: RAG means retrieval-augmented generation. It lets an AI look up information in your own documents before answering. Imagine this handbook says expense claims are due within 30 days after a trip. That's our example. | document@imagine; Travel policy · Section 4
 DAD: I need the deadline. How many days do I have to file? | question@deadline; How many days to file an expense claim?
-TEEN: RAG searches the indexed handbook for a passage related to your question. | search@rag; Expense claim deadline
+TEEN: RAG searches the indexed handbook for a passage related to your question. This is why teams use RAG when information changes, like policies, prices, or product details. | search@rag; Expense claim deadline
 DAD: It needs the passage that actually answers me.
 TEEN: Right. Here the source says, “Submit expense claims within 30 days after the trip.” | evidence@right; Submit expense claims within 30 days after the trip.
 DAD: What does the model receive?
-TEEN: The app pairs your question with that selected passage as context. | context@pairs; QUESTION: How many days to file? / PASSAGE: Submit expense claims within 30 days after the trip.
+TEEN: The app pairs your question with that selected passage as context. This gives the model evidence to use when writing its answer. | context@pairs; QUESTION: How many days to file? / PASSAGE: Submit expense claims within 30 days after the trip.
 DAD: And what can it answer?
-TEEN: “File within 30 days,” with a citation to Travel Policy, section 4. | answer@file; File within 30 days after your trip.
-DAD: Does retrieval guarantee the answer is correct?
-TEEN: No. If it misses the relevant rule, the answer can still be wrong. RAG retrieves evidence; it does not guarantee truth. | caveat@no; Missing or wrong evidence can mislead.
+TEEN: It can give a more relevant answer: “File within 30 days,” with a citation to Travel Policy, section 4, so you can check the source. | answer@file; File within 30 days after your trip.
+DAD: Is RAG always better than asking a model on its own?
+TEEN: No. RAG can make answers more relevant and easier to check, but if it retrieves an old or unrelated rule, the answer can still be wrong. RAG retrieves evidence; it does not guarantee truth. | caveat@no; Missing or wrong evidence can mislead.
 DAD: One question, one source, one grounded answer. Subscribe to AI Nation Studio and share this with a friend!
