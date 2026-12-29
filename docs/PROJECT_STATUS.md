@@ -390,3 +390,11 @@
 - AInation Phase 1 consolidated PR #68 remains open/draft/unmerged. CI and final repository/PR review gates still apply; no merge or publishing action is authorized.
 - Started a separate read-only FFmpeg Skill evaluation. Created branch `feat/ffmpeg-skill-qa-pilot-20261229` from current `main`. Pilot implementation/validation is in progress; no executable has been installed in production and no existing workflow has been changed.
 - Intended pilot boundary: manual GitHub Actions dispatch against explicitly selected existing video artifacts, technical/visual/audio/subtitle inspection only, report artifacts, no video modification, no publishing credentials, no scheduled trigger, no production gate.
+
+
+## 2026-12-29T22:00:00+05:30 — AInation Phase 1 consolidated PR merged
+
+- Owner explicitly approved merge of PR #68. Marked it ready for review and squash-merged successfully; merge commit: `c0d573647358d15c5a28f26744341b22ae2749ac`.
+- Exact-head CI on `dca4c76872ed783c8f95f9f81934f20e5a4200ce` passed: Growth engine tests, AInation Phase 1 Baseline Previews (render-only), Validate AInation Episodes, Visual explanation engine checks and Automatic visual planner checks.
+- The five latest AInation baseline outputs had already been manually reviewed and accepted by the owner. No upload, scheduling, publishing or production workflow dispatch was performed as part of the merge.
+- Smaller overlapping PRs still require patch comparison against the merged commit before being closed as superseded. Paused PRs #35 and #11 remain untouched.
