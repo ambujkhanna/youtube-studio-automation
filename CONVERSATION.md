@@ -1014,3 +1014,8 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
 - Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
 - No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-29T23:42:00+05:30 — AInation content/visual implementation handoff
+
+Owner asked to complete remaining content and rendering work before one consolidated review. PR #35 branch includes: Dad Kokoro speed floor (1.12 full / 1.14 short) with regression tests; stronger 2.5D background prop shading/contact shadows/gradients/specular details; a "TODAY'S QUESTION" headline kicker; an expanded beginner-friendly RAG script with "what is RAG", "why use RAG", "RAG for beginners" and "RAG benefits" intent; and a Remotion evaluation composition driven by the Python pipeline's same generated mix.wav and timing.json. The 16:9 Python+Remotion render workflow [52581744016](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581744016) and vertical render [52581743957](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581743957) are running. Earlier 16:9 run failed its QC because the script was only 76s; the expanded script is estimated at ~101s and has a regression test for the 90–170s target. Remotion is evaluation-only until license eligibility is confirmed. PR #35 remains draft and diverged from main; no merge or publishing.
