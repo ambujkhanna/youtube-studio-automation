@@ -234,3 +234,11 @@ The older checklist item to fix the dense RAG architecture diagram's overlap/cli
 - [x] Add "TODAY'S QUESTION" label above the opening headline.
 - [ ] Validate exact-head tests and inspect 16:9 MP4 + Remotion comparison.
 - [ ] Decide PR #35 integration approach: its branch is 630 commits ahead and 333 behind main; do not merge/rebase blindly.
+
+
+## 2026-12-30T00:31:00+05:30 — latest AInation render status
+
+- [x] Dad speed floor and tests; 2.5D background prop shading; headline kicker.
+- [ ] Latest 16:9 Python + Remotion workflow run 52581249991 must complete on head `99db9629cda5d6ad720027e7c56c5c46d19f50fd`.
+- [ ] Inspect both MP4s and verify same audio/timing, duration, captions and stage transitions.
+- [ ] Review final PR #35 mergeability; it remains highly diverged from main and must not be merged blindly.
