@@ -1033,3 +1033,10 @@ Owner asked to complete remaining content and rendering work before one consolid
 
 - Moved the "TODAY'S QUESTION" kicker to the top safe area for 16:9 only; vertical positioning is unchanged. The prior 16:9 frame inspection showed the kicker overlapped the second line of the long hook, so this rerender specifically verifies that correction.
 - Exact-head rerenders are active on commit `a5ec33220915411b90682abd31337825c397f898`: [16:9 Python + Remotion comparison run 52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) and [vertical preview run 52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445). Regression and visual-engine checks passed on this head; rendering is in progress.
+
+
+## 2026-12-30T00:10:00+05:30 — AInation final preview artifacts available
+
+- Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
+- Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
+- The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.
