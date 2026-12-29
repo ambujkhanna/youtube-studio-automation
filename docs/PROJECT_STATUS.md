@@ -382,3 +382,11 @@
 - Road-scene renderer now uses a shaded asphalt gradient, soft contact shadow, clear-coat body highlights, window shading and a restrained blurred road reflection beneath the moving car. Reflection is intentionally subtle and clipped to the road; final visual strength/position must be judged in the fresh render.
 - Added regression tests for all icon mappings and road reflection/shading. Commits: icon edits `908ffdd`, `3fe9d53`, `c4abc58`; renderer `afce5ce`; tests `dca4c76`.
 - Exact-head validation and a fresh five-episode preview are running on PR #68 branch `feat/phase1-aination-baseline-preview-20261225`; no merge or production publish. Verify workflow runs and inspect final EP035 render before accepting the lighting/reflection treatment.
+
+
+## 2026-12-29T21:10:00+05:30 — five-episode owner review and FFmpeg Skill QA pilot kickoff
+
+- Owner reviewed the latest outputs for all five AInation baseline episodes and accepted them for now. Remaining concerns are deferred for a later discussion; do not reopen this accepted visual pass unless requested.
+- AInation Phase 1 consolidated PR #68 remains open/draft/unmerged. CI and final repository/PR review gates still apply; no merge or publishing action is authorized.
+- Started a separate read-only FFmpeg Skill evaluation. Created branch `feat/ffmpeg-skill-qa-pilot-20261229` from current `main`. Pilot implementation/validation is in progress; no executable has been installed in production and no existing workflow has been changed.
+- Intended pilot boundary: manual GitHub Actions dispatch against explicitly selected existing video artifacts, technical/visual/audio/subtitle inspection only, report artifacts, no video modification, no publishing credentials, no scheduled trigger, no production gate.
