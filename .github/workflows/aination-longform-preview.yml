@@ -13,6 +13,11 @@ on:
       - "pipeline/case_study.py"
       - "pipeline/scenes.py"
       - "pipeline/caption_layout.py"
+      - "pipeline/tts.py"
+      - "pipeline/voice_config.py"
+      - "pipeline/bg_line.py"
+      - "pipeline/finish.py"
+      - "tests/test_voice_config.py"
       - "tests/test_caption_layout.py"
       - "tests/test_case_study_context.py"
       - "remotion/**"
@@ -56,7 +61,8 @@ jobs:
         run: |
           PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_caption_layout.py' -v
           PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_case_study_context.py' -v
-          python -m py_compile pipeline/daily.py pipeline/episode_engine.py pipeline/finish.py pipeline/scenes.py pipeline/case_study.py
+          PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_voice_config.py' -v
+          python -m py_compile pipeline/daily.py pipeline/episode_engine.py pipeline/finish.py pipeline/scenes.py pipeline/case_study.py pipeline/tts.py pipeline/voice_config.py pipeline/bg_line.py
 
       - name: Render 16:9 — no publishing
         env:
