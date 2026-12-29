@@ -394,9 +394,27 @@ def build_road_scene(E, i, t0, t1, sc):
 
     def draw(c, t, e):
         # Environment: expanded sky band accommodates the upper detection strip.
-        c.drawRect(skia.Rect.MakeLTRB(L, road_top - 150, R, road_bottom), _p("#EAF5FF"))
-        c.drawRect(skia.Rect.MakeLTRB(L, road_top + 76, R, road_bottom), _p("#D9EAD3"))
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(L, road_top + 120, R, road_bottom + 36), 24, 24), _p("#4B5563"))
+        sky = skia.Paint(AntiAlias=True)
+        sky.setShader(skia.GradientShader.MakeLinear(
+            [(0, road_top - 150), (0, road_top + 125)],
+            [_c("#D8EEFF"), _c("#F7FBFF")]
+        ))
+        c.drawRect(skia.Rect.MakeLTRB(L, road_top - 150, R, road_top + 125), sky)
+        verge = skia.Paint(AntiAlias=True)
+        verge.setShader(skia.GradientShader.MakeLinear(
+            [(0, road_top + 76), (0, road_bottom)],
+            [_c("#C7DEBD"), _c("#E7F0D9")]
+        ))
+        c.drawRect(skia.Rect.MakeLTRB(L, road_top + 76, R, road_bottom), verge)
+        road = skia.Paint(AntiAlias=True)
+        road.setShader(skia.GradientShader.MakeLinear(
+            [(0, road_top + 120), (0, road_bottom + 36)],
+            [_c("#697586"), _c("#303B4A"), _c("#202B39")]
+        ))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(L, road_top + 120, R, road_bottom + 36), 24, 24), road)
+        # A restrained satin highlight gives the asphalt a lit surface without
+        # turning it into a wet mirror in every weather condition.
+        c.drawLine(L + 30, road_top + 137, R - 30, road_top + 137, _p("#DCE7F4", 0.18, 3, blur=5))
         c.drawLine(L + 10, road_top + 128, R - 10, road_top + 128, _p("#FFFFFF", 0.85, 7))
         c.drawLine(L + 10, road_bottom + 24, R - 10, road_bottom + 24, _p("#FFFFFF", 0.85, 7))
         dash_y = road_mid + 72
@@ -410,17 +428,30 @@ def build_road_scene(E, i, t0, t1, sc):
         # the left lane, leaving the obstacle lane visually clear on the right.
         track_span = max(40.0, layout["car_track_right"] - layout["car_track_left"])
         car_x = layout["car_track_left"] + ((t - t0) * 52) % track_span
-        car_y = layout["car_y"]
-        c.drawOval(skia.Rect.MakeXYWH(car_x - 112, car_y + 35, 224, 25), _p("#111827", 0.28, blur=12))
+        car_y = layout["car_y"] - 62
+        # Soft contact shadow anchors the vehicle to the road.
+        c.drawOval(skia.Rect.MakeXYWH(car_x - 120, car_y + 38, 240, 28), _p("#101827", 0.38, blur=16))
+        # Subtle, vertically compressed body/window reflection beneath the car.
+        # It is intentionally faint so it reads as road sheen, not a second car.
+        c.save()
+        c.clipRect(skia.Rect.MakeLTRB(L + 4, road_top + 120, R - 4, road_bottom + 34))
+        c.drawRRect(_rr(car_x - 86, car_y + 76, 172, 22, 10), _p("#A9C9E8", 0.15, blur=9))
+        c.drawRRect(_rr(car_x - 43, car_y + 72, 86, 12, 7), _p("#D9E9F7", 0.10, blur=7))
+        c.drawLine(car_x - 72, car_y + 104, car_x + 66, car_y + 104, _p("#DCEBFA", 0.10, 3, blur=5))
+        c.restore()
         body = skia.Paint(AntiAlias=True)
         body.setShader(skia.GradientShader.MakeLinear(
             [(car_x, car_y - 44), (car_x, car_y + 42)],
             [_c("#64B5F6"), _c("#1257A5")]
         ))
         c.drawRRect(_rr(car_x - 105, car_y - 42, 210, 82, 24), body)
-        c.drawRRect(_rr(car_x - 55, car_y - 88, 116, 58, 22), _p("#90CAF9"))
-        c.drawRRect(_rr(car_x - 42, car_y - 78, 40, 38, 10), _p("#E3F2FD"))
-        c.drawRRect(_rr(car_x + 8, car_y - 78, 40, 38, 10), _p("#E3F2FD"))
+        # Clear-coat highlight and shaded lower sill add dimensionality.
+        c.drawRRect(_rr(car_x - 82, car_y - 34, 164, 7, 4), _p("#EAF6FF", 0.48, blur=4))
+        c.drawRRect(_rr(car_x - 92, car_y + 22, 184, 15, 7), _p("#0C3768", 0.32))
+        c.drawRRect(_rr(car_x - 55, car_y - 88, 116, 58, 22), _p("#5C9CCB"))
+        c.drawRRect(_rr(car_x - 50, car_y - 83, 106, 48, 17), _p("#A9D7F4"))
+        c.drawRRect(_rr(car_x - 42, car_y - 78, 40, 38, 10), _p("#DFF3FF"))
+        c.drawRRect(_rr(car_x + 8, car_y - 78, 40, 38, 10), _p("#DFF3FF"))
         for wx in (car_x - 66, car_x + 66):
             c.drawCircle(wx, car_y + 39, 22, _p("#202938"))
             c.drawCircle(wx, car_y + 39, 10, _p("#CBD5E1"))
