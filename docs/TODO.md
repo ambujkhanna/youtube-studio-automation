@@ -207,3 +207,15 @@ Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, search
 - [ ] Verify case-study stage transitions and caption/audio timing on the same rendered asset.
 - [ ] Genuine Remotion-vs-Python comparison remains open: current repo has Motion Canvas only, and its demo is silent/hard-coded, not Remotion or narration-synchronized.
 - [ ] Consolidate final vertical/16:9 artifacts and owner review package.
+
+
+## 2026-12-30T00:02:00+05:30 — AInation Remotion comparison status correction
+
+- [x] Implement a separate Remotion composition for the same evidence-led RAG script.
+- [x] Wire it to the Python pipeline's generated episode JSON, timing.json and mix.wav; no synthetic narration or silent demo.
+- [x] Add a render-only workflow to create Python 16:9 and Remotion 16:9 outputs and compare resolution/audio/duration.
+- [ ] Confirm exact-head workflow run 52579908719 succeeds.
+- [ ] Inspect both rendered MP4s and record visual differences, timing, legibility and defects.
+- [ ] Decide whether the Remotion direction is worth further work; no production adoption until visual acceptance and Remotion license eligibility are confirmed.
+
+Remotion project is evaluation-only under the proprietary Remotion license. Ongoing automated use may require a Company License depending on organization/team eligibility. No paid license or cloud rendering has been activated.
