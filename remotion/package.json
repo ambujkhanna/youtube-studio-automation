@@ -1,0 +1,19 @@
+{
+  "name": "aination-remotion-rag-evaluation",
+  "private": true,
+  "version": "0.1.0",
+  "description": "One-off Remotion evaluation using the Python pipeline's generated RAG narration and timing.",
+  "scripts": {
+    "render": "remotion render src/index.tsx RagEvidence"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "remotion": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "typescript": "5.7.3"
+  }
+}
