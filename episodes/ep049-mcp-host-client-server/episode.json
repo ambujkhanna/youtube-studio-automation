@@ -56,7 +56,7 @@
       "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle.",
       "board": {
         "type": "big",
-        "icon": "🧭",
+        "icon": "🖥️",
         "text": "Host owns orchestration",
         "cue": "host"
       }
