@@ -23,6 +23,7 @@ on:
       script:
         description: "Repository script path (scripts/*.txt only)"
         required: true
+        # This portrait workflow validates the 60–90s Short; widescreen uses its own long-form gate.
         default: "scripts/what-is-rag-evidence-short.txt"
         type: string
 
