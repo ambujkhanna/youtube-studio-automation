@@ -3,7 +3,7 @@
   "slug": "how-self-driving-cars-see",
   "status": "ready",
   "title": "How Self-Driving Cars See the Road",
-  "cover_text": "SENSE → DECIDE",
+  "cover_text": "SENSE THEN DECIDE",
   "description": "How do self-driving cars see? Cameras, radar and often lidar feed AI that spots cars, people and signs, then plans a safe path.\n\nA dad asks, his teen explains how autonomous cars sense the world.\n\nAInation Studio — AI, explained simply. Subscribe: https://www.youtube.com/@AI.nationstudio",
   "hashtags": [
     "#SelfDriving",
@@ -21,7 +21,7 @@
   "voices": {
     "DAD": [
       "am_michael",
-      0.95
+      1.06
     ],
     "TEEN": [
       "af_heart",

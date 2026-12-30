@@ -1,0 +1,143 @@
+{
+  "id": "ep062",
+  "slug": "agent-skills-progressive-disclosure",
+  "status": "ready",
+  "title": "Agent Skills: How Reusable Instructions Load on Demand",
+  "cover_text": "SKILLS ON DEMAND",
+  "description": "Understand how agent skills package domain instructions and reveal details progressively without flooding the model's context.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "agent skills specification",
+    "SKILL.md progressive disclosure",
+    "AI agent skills"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can an agent learn a new workflow?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A coding agent needs to follow our team's release process. Do we paste the entire manual into every prompt?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📚",
+          "label": "📚"
+        },
+        "right": {
+          "icon": "🤖",
+          "label": "🤖"
+        },
+        "mid": "→",
+        "subtitle": "Reusable skills, loaded when needed"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "An agent skill packages reusable instructions, often with a short description and a detailed SKILL.md file the agent can load when relevant."
+    },
+    {
+      "who": "DAD",
+      "text": "Why not load every skill at startup?"
+    },
+    {
+      "who": "TEEN",
+      "text": "That wastes context. Progressive disclosure starts with lightweight metadata, then loads the full instructions only when the task matches.",
+      "board": {
+        "type": "flow",
+        "title": "PROGRESSIVE DISCLOSURE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🏷️",
+            "label": "Discover",
+            "cue": "metadata"
+          },
+          {
+            "icon": "📖",
+            "label": "Read skill",
+            "cue": "instructions"
+          },
+          {
+            "icon": "🧰",
+            "label": "Use resources",
+            "cue": "task"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What can a skill contain besides instructions?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It may include reference documents, scripts or examples. The agent can use those assets for a specialised task without memorising everything."
+    },
+    {
+      "who": "DAD",
+      "text": "Is a skill the same as a tool?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. A skill explains how to perform a kind of work. A tool provides an executable capability, such as reading a file or running a command.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SKILL",
+          "items": [
+            {
+              "text": "Instructions",
+              "icon": "⚙️",
+              "cue": "skill"
+            }
+          ]
+        },
+        "right": {
+          "label": "TOOL",
+          "items": [
+            {
+              "text": "Executes action",
+              "icon": "🤖",
+              "cue": "tool"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What makes a skill trustworthy?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Review its source, scripts, permissions and dependencies. Treat third-party skills like code you install, not harmless prompt text."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an agent loads a skill, remember: discover first, reveal details only when needed."
+    }
+  ]
+}

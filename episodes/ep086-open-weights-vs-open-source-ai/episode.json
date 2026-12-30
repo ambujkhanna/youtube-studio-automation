@@ -1,0 +1,131 @@
+{
+  "id": "ep086",
+  "slug": "open-weights-vs-open-source-ai",
+  "status": "ready",
+  "title": "Open-Weight vs Open-Source AI: Check the Release",
+  "cover_text": "OPEN ≠ OPEN",
+  "description": "Understand why downloadable model weights do not automatically make a release open source, reproducible or unrestricted for commercial use.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "open weights vs open source AI",
+    "AI model licensing",
+    "open source AI definition"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "If weights are downloadable, is everything open?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A company says its AI model is open. Does that mean I can inspect and reproduce everything?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "📦",
+          "label": "📦"
+        },
+        "right": {
+          "icon": "📚",
+          "label": "📚"
+        },
+        "mid": "→",
+        "subtitle": "Check what was actually released"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Not necessarily. Open weights means the trained parameter files are available under stated terms. It does not reveal the full training process."
+    },
+    {
+      "who": "DAD",
+      "text": "What else should an open release document?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Look for code, training information, data provenance, evaluation details and a licence that grants the rights required by the open-source definition.",
+      "board": {
+        "type": "flow",
+        "title": "RELEASE CHECKLIST",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📦",
+            "label": "Weights",
+            "cue": "code"
+          },
+          {
+            "icon": "💻",
+            "label": "Code",
+            "cue": "training"
+          },
+          {
+            "icon": "📚",
+            "label": "Data info",
+            "cue": "data"
+          },
+          {
+            "icon": "📜",
+            "label": "Licence",
+            "cue": "licence"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Can I use any open-weight model commercially?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Check the exact licence and acceptable-use terms. Some releases restrict certain uses or apply different terms to weights and other components."
+    },
+    {
+      "who": "DAD",
+      "text": "Does open weights mean I can retrain it from scratch?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Not automatically. Without training code, data information and a reproducible recipe, you may be able to run the model but not reproduce its training.",
+      "board": {
+        "type": "big",
+        "icon": "🔍",
+        "text": "Inspect the release, not the label",
+        "cue": "training"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "So what does the word open really tell us?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Only the licence and release contents can answer that. Check what is downloadable, documented, permitted and still unavailable."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time a model is called open, inspect the weights, data, code and licence."
+    }
+  ]
+}

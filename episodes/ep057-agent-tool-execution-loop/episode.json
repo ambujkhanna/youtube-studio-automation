@@ -1,0 +1,131 @@
+{
+  "id": "ep057",
+  "slug": "agent-tool-execution-loop",
+  "status": "ready",
+  "title": "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
+  "cover_text": "AGENT RELIABILITY",
+  "description": "A professional engineering deep dive: reliable agent tool execution: validation, retries and stop rules.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
+    "AI engineering",
+    "AI agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "What happens between an agent's decisions?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An agent says it updated a customer record. What evidence proves the operation really happened?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🤖",
+          "label": "AGENT"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "SYSTEM"
+        },
+        "mid": "→",
+        "subtitle": "A promise is not a result"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A reliable runtime treats a tool call as a state transition. The model proposes arguments; application code validates them before execution.",
+      "board": {
+        "type": "big",
+        "icon": "🔎",
+        "text": "Validate before side effects",
+        "cue": "validates"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should validation check besides the JSON schema?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Check permissions, business invariants, resource ownership and argument limits. Valid schema can still describe an unauthorized or destructive request."
+    },
+    {
+      "who": "DAD",
+      "text": "If a call times out, should the runtime retry?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Only after considering idempotency. A timed-out payment may already have succeeded. Use idempotency keys or reconcile state before repeating a side effect.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "SAFE TO RETRY",
+          "items": [
+            {
+              "text": "Idempotent read",
+              "icon": "🔁"
+            }
+          ]
+        },
+        "right": {
+          "label": "RECONCILE FIRST",
+          "items": [
+            {
+              "text": "Payment write",
+              "icon": "💳"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How do we stop an agent looping forever?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Set budgets for steps, elapsed time and cost. Stop on goal completion, policy denial, repeated failure or a required human decision."
+    },
+    {
+      "who": "DAD",
+      "text": "Who owns the final success status?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The runtime verifies the postcondition, such as reading the record back. Do not infer success from a confident model sentence.",
+      "board": {
+        "type": "big",
+        "icon": "✅",
+        "text": "Verify the postcondition",
+        "cue": "postcondition"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the reliability principle?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Make every action observable, bounded and verifiable. Subscribe to AInation Studio."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "ep079",
+  "slug": "context-engineering-what-model-sees",
+  "status": "ready",
+  "title": "Context Engineering: Choosing What the Model Sees",
+  "cover_text": "BUILD THE CONTEXT",
+  "description": "Learn how AI applications select, order and refresh instructions, history, retrieved data and tool results within a context budget.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#LLM",
+    "#AIEngineering",
+    "#Shorts"
+  ],
+  "tags": [
+    "context engineering",
+    "LLM context assembly",
+    "AI context management"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Is context engineering just a longer prompt?",
+    "cue": "next",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "People say context engineering is more important than prompt engineering. What does an application actually engineer?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🧩",
+          "label": "🧩"
+        },
+        "right": {
+          "icon": "🧠",
+          "label": "🧠"
+        },
+        "mid": "→",
+        "subtitle": "Choose the right input for each task"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "It decides what information enters the model: system rules, the user request, relevant history, retrieved documents, tool results and task state.",
+      "board": {
+        "type": "flow",
+        "title": "CONTEXT ASSEMBLY",
+        "items": [
+          {
+            "icon": "📜",
+            "label": "Instructions",
+            "cue": "rules"
+          },
+          {
+            "icon": "💬",
+            "label": "History",
+            "cue": "history"
+          },
+          {
+            "icon": "📚",
+            "label": "Retrieval",
+            "cue": "retrieved"
+          },
+          {
+            "icon": "🛠️",
+            "label": "Tool results",
+            "cue": "tool"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why not send the entire conversation and every document?"
+    },
+    {
+      "who": "TEEN",
+      "text": "That wastes the token budget and can bury useful details. The system selects relevant sources, removes stale content and compresses long history.",
+      "board": {
+        "type": "flow",
+        "title": "CONTEXT CONTROL",
+        "items": [
+          {
+            "icon": "🎯",
+            "label": "Select",
+            "cue": "selects"
+          },
+          {
+            "icon": "🧮",
+            "label": "Token budget",
+            "cue": "budget"
+          },
+          {
+            "icon": "🧹",
+            "label": "Remove stale",
+            "cue": "stale"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does the order of information matter?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Yes. Put trusted instructions in clear boundaries, distinguish untrusted documents, and place the most relevant evidence where the model can use it."
+    },
+    {
+      "who": "DAD",
+      "text": "What happens when the task changes?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Refresh the context. Keep current task state, retrieve new evidence and discard irrelevant details instead of blindly carrying old content forward."
+    },
+    {
+      "who": "DAD",
+      "text": "So this is more than writing clever instructions?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Exactly. Context engineering manages relevance, trust, privacy, freshness and token cost across the whole application, not just one prompt."
+    },
+    {
+      "who": "DAD",
+      "text": "What should we explain next? Drop a topic in the comments!"
+    },
+    {
+      "who": "TEEN",
+      "text": "Subscribe to AI Nation Studio. Next time an AI gives a poor answer, ask what context it was actually given."
+    }
+  ]
+}

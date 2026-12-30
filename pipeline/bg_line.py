@@ -342,36 +342,91 @@ def _kids_room(c, t):
 def _props(c, t):
     if V2:
         _living_room(c, t)
-    # shelf + books (left)
+
+    # Stronger contact shadows and restrained floor bounce make the room props
+    # read as separate objects rather than flat stickers.
+    def soft_shadow(x, y, rx, ry, alpha=0.26):
+        p = P("#182235", a=alpha)
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))
+        c.drawOval(ell(x, y, rx, ry), p)
+
+    # Cool window bounce and warm lamp bounce on the polished floor.
+    cool = skia.Paint(AntiAlias=True, Color=skia.Color(164, 211, 255, 34))
+    cool.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 24))
+    c.drawOval(ell(250, FLOOR - 20, 190, 18), cool)
+    warm = skia.Paint(AntiAlias=True, Color=skia.Color(255, 205, 92, 42))
+    warm.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 26))
+    c.drawOval(ell(1010, FLOOR - 18, 120, 20), warm)
+
+    soft_shadow(112, 1015, 122, 16, 0.30)  # shelf contact shadow
+    soft_shadow(990, 1015, 58, 14, 0.24)  # clock wall shadow
+    soft_shadow(80, FLOOR - 4, 72, 18, 0.32)  # plant pot shadow
+    soft_shadow(1010, FLOOR - 4, 64, 16, 0.30)  # lamp base shadow
+
+    # Shelf + books: each spine keeps its own shaded edge and top glint.
     for i, (w_, h_, col) in enumerate(((28, 96, "#FF6B6B"), (24, 80, "#3A86FF"), (32, 104, "#FFD23F"), (22, 72, "#7BD389"))):
         bx = 26 + sum(v for v in (32, 28, 36, 26)[:i])
         outline_rr(c, bx, 1006 - h_, w_, h_, 4, col, 4)
     outline_rr(c, 6, 1006, 210, 16, 5, "#FFFFFF", 5)
-    # clock (right)
-    c.drawCircle(990, 960, 50, P("#FFFFFF")); c.drawCircle(990, 960, 50, P(INK, 6))
+    for bx, top, width, col in ((26, 918, 28, "#FFE0E0"), (58, 926, 24, "#DCEBFF"), (86, 910, 32, "#FFF6CC"), (122, 934, 22, "#DDF8E3")):
+        c.drawLine(bx + 4, top + 7, bx + width - 4, top + 7, P(col, 4, a=0.95))
+        c.drawLine(bx + width - 3, top + 12, bx + width - 3, 1000, P("#17243A", 2, a=0.28))
+    c.drawLine(8, 1004, 210, 1004, P("#FFFFFF", 4, a=0.9))
+
+    # Clock face gets a cool glass gradient, rim highlight and clear hands.
+    clock_fill = skia.Paint(AntiAlias=True)
+    clock_fill.setShader(skia.GradientShader.MakeLinear(
+        [skia.Point(950, 915), skia.Point(1030, 1005)],
+        [skia.Color(255, 255, 255, 255), skia.Color(221, 232, 245, 255)]
+    ))
+    c.drawCircle(990, 960, 50, clock_fill)
+    c.drawCircle(990, 960, 50, P(INK, 6))
+    c.drawArc(skia.Rect.MakeXYWH(953, 923, 74, 74), 205, 125, False, P("#FFFFFF", 6, a=0.95))
+    c.drawArc(skia.Rect.MakeXYWH(960, 930, 60, 60), 205, 125, False, P("#B8CDE3", 2, a=0.55))
     for i in range(12):
         a = i * math.pi / 6
         c.drawLine(990 + math.cos(a) * 36, 960 + math.sin(a) * 36, 990 + math.cos(a) * 42, 960 + math.sin(a) * 42, P(INK, 3))
     c.drawLine(990, 960, 990 + math.sin(t * 0.6) * 32, 960 - math.cos(t * 0.6) * 32, P(INK, 4))
     c.drawLine(990, 960, 990 + math.sin(t * 0.05 + 1) * 22, 960 - math.cos(t * 0.05 + 1) * 22, P(INK, 6))
-    # plant (left)
+
+    # Plant leaves have a light-facing edge, darker underside and visible veins.
     c.save(); c.translate(80, FLOOR)
     for k, (ang, ln) in enumerate(((-30, 250), (-8, 300), (14, 270), (36, 210), (-50, 180))):
         c.save(); c.rotate(ang + math.sin(t * 1.3 + k) * 2.5)
         lp = skia.Path(); lp.moveTo(0, -70); lp.quadTo(-40, -70 - ln * 0.5, 0, -70 - ln); lp.quadTo(40, -70 - ln * 0.5, 0, -70); lp.close()
-        c.drawPath(lp, P("#7BD389")); c.drawPath(lp, P(INK, 5)); c.drawLine(0, -80, 0, -60 - ln * 0.9, P(INK, 3))
+        leaf = skia.Paint(AntiAlias=True)
+        leaf.setShader(skia.GradientShader.MakeLinear(
+            [skia.Point(-18, -70), skia.Point(18, -70 - ln)],
+            [skia.Color(183, 239, 163, 255), skia.Color(40, 126, 68, 255)]
+        ))
+        c.drawPath(lp, leaf); _shade(c, lp, 0.68); c.drawPath(lp, P(INK, 5))
+        c.drawLine(0, -80, 0, -60 - ln * 0.9, P("#E5FFD6", 3, a=0.92))
         c.restore()
     pot = skia.Path(); pot.moveTo(-60, -130); pot.lineTo(60, -130); pot.lineTo(46, 0); pot.lineTo(-46, 0); pot.close()
-    c.drawPath(pot, P("#FF8C5A")); c.drawPath(pot, P(INK, 6))
+    pot_fill = skia.Paint(AntiAlias=True)
+    pot_fill.setShader(skia.GradientShader.MakeLinear(
+        [skia.Point(-60, -130), skia.Point(60, 0)],
+        [skia.Color(255, 174, 119, 255), skia.Color(198, 73, 47, 255)]
+    ))
+    c.drawPath(pot, pot_fill); _shade(c, pot, 0.72); c.drawPath(pot, P(INK, 6))
+    c.drawLine(-42, -118, -34, -18, P("#FFD0A8", 5, a=0.85))
     c.restore()
-    # lamp (right)
-    c.save(); c.translate(1010, FLOOR)
-    c.drawLine(0, 0, 0, -520, P(INK, 8)); c.drawOval(ell(0, 0, 56, 10), P(INK))
-    sh = skia.Path(); sh.moveTo(-66, -520); sh.lineTo(66, -520); sh.lineTo(40, -616); sh.lineTo(-40, -616); sh.close()
-    c.drawPath(sh, P("#FFD23F")); c.drawPath(sh, P(INK, 6))
-    c.restore()
-    K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
 
+    # Lamp shade uses a warm gradient and a narrow specular edge.
+    c.save(); c.translate(1010, FLOOR)
+    c.drawLine(0, 0, 0, -520, P(INK, 8)); c.drawLine(-4, -80, -4, -490, P("#FFFFFF", 3, a=0.35))
+    c.drawOval(ell(0, 0, 56, 10), P(INK))
+    sh = skia.Path(); sh.moveTo(-66, -520); sh.lineTo(66, -520); sh.lineTo(40, -616); sh.lineTo(-40, -616); sh.close()
+    shade = skia.Paint(AntiAlias=True)
+    shade.setShader(skia.GradientShader.MakeLinear(
+        [skia.Point(-66, -616), skia.Point(66, -520)],
+        [skia.Color(255, 239, 153, 255), skia.Color(221, 153, 35, 255)]
+    ))
+    c.drawPath(sh, shade); _shade(c, sh, 0.7); c.drawPath(sh, P(INK, 6))
+    c.drawLine(-46, -600, 46, -600, P("#FFF6C9", 4, a=0.9))
+    c.restore()
+
+    K.logo(c, 540, 84, 0.95 * (1.0 + (0.18 * math.sin(min(1.0, max(0.0, (t - K.LOGO_T) / 0.5)) * math.pi) if t > K.LOGO_T else 0.0)), tcol="#1D1D1F")
 
 PANEL = os.environ.get("PANEL", "stage")  # kids look: stage (default) | cloud | book
 

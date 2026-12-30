@@ -14,9 +14,24 @@ S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build"); os.makedirs(OUT, exist_ok=True)
 SR, HOP = 24000, 600
 
-VOICES = {"DAD": ("am_michael", 0.95), "TEEN": ("af_heart", 1.08)}
+# Dad is intentionally brisker, while keeping the conversational Kokoro delivery natural.
+VOICES = {"DAD": ("am_michael", 1.12), "TEEN": ("af_heart", 1.08)}
 if os.environ.get("VARIANT") == "short":
-    VOICES = {"DAD": ("am_michael", 1.02), "TEEN": ("af_heart", 1.14)}
+    VOICES = {"DAD": ("am_michael", 1.14), "TEEN": ("af_heart", 1.14)}
+
+
+def apply_dad_speed_floor(voices, variant=None):
+    """Keep episode-level DAD overrides from silently undoing the faster delivery."""
+    floor = 1.14 if variant == "short" else 1.12
+    updated = dict(voices)
+    dad = tuple(updated.get("DAD", ("am_michael", floor)))
+    if len(dad) >= 2:
+        updated["DAD"] = (dad[0], max(float(dad[1]), floor), *dad[2:])
+    else:
+        updated["DAD"] = (*dad, floor)
+    return updated
+
+
 VARIANT = os.environ.get("VARIANT", "full")
 LOOP = "You got it! Follow AI Nation Studio for more. And next time someone asks... is an AI agent just a fancy chatbot?"
 SCRIPTS = {
@@ -67,8 +82,9 @@ if EP_FILE:  # data-driven episode (episodes/<id>/episode.json)
     RAW = [(l["who"], l["text"]) for l in _ep["lines"]]  # may contain Chatterbox-Turbo tags like [laugh] [gasp]
     LINES = [(w, strip_tags(t)) for w, t in RAW]  # tags are performed, never shown or read by Kokoro
     # The CurioKids Club voices: [kokoro voice, speed, pitch shift in semitones (optional)]. Override per episode with "voices".
-    VOICES = {"MIA": ("af_heart", 1.05), "LEO": ("af_sky", 1.08, 2.5), "DAD": ("am_michael", 0.95), "TEEN": ("af_heart", 1.05)}
+    VOICES = {"MIA": ("af_heart", 1.05), "LEO": ("af_sky", 1.08, 2.5), "DAD": ("am_michael", 1.06), "TEEN": ("af_heart", 1.05)}
     VOICES.update({k: tuple(v) for k, v in _ep.get("voices", {}).items()})
+    VOICES = apply_dad_speed_floor(VOICES, os.environ.get("VARIANT"))
 def speakable(t, lang="en"):
     """Text as it should be SAID: 'llama3.2' -> 'llama 3 point 2', 'ollama.com' -> 'ollama dot com', 'v2.1.0' -> 'v 2 point 1 point 0'."""
     pt, dt_ = (" दशमलव ", " डॉट ") if lang == "hi" else (" point ", " dot ")
