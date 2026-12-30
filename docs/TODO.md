@@ -276,3 +276,13 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
 - Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
 - The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.
+
+
+## 2026-12-30T18:28:00+05:30 — remaining AInation work (not yet complete)
+
+- [ ] Inspect 16:9 Python/Remotion artifact from run 52596642954; diagnose why actual duration is 70.9s despite script duration estimate.
+- [ ] Improve narration/content/beat pacing naturally to pass the 90s minimum; do not pad with dead air or weaken QC.
+- [ ] Rerun Python and Remotion 16:9 outputs on identical episode JSON, timing and audio; validate duration, resolution, audio, caption safe areas and stage synchronization.
+- [ ] Inspect vertical artifact 18176109939 at phone size for title/headline, caption margins, narration sync and overall polish.
+- [ ] Review PR #35 branch divergence and propose safe integration/rebase strategy; keep draft/unmerged until approved.
+- [ ] Compile final AInation review package; no publishing/scheduling or production renderer adoption without approval.
