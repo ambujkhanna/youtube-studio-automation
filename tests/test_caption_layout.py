@@ -186,7 +186,7 @@ class CaptionLayoutTests(unittest.TestCase):
 
         self.assertEqual(
             long_form_caption_position(1920, 1080),
-            r"{\\an2\\pos(540,1030)}",
+            r"{\an2\pos(540,1030)}",
         )
 
     def test_finish_imports_caption_helpers_as_executable_code(self):
