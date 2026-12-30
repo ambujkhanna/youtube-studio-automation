@@ -1388,3 +1388,10 @@ The ordinary `.github/workflows/daily-short.yml` supports an episode ID and dry-
 - Preview workflow safety confirmed from YAML and job log: contents/actions read-only, Kokoro free local model, `daily.py --dry-run`, private artifact upload only, no publish credentials or publishing step. No production state mutation.
 - PR #35 remains open/draft; PRs #36/#37/#38 are merged into its feature base. Fresh compare: feature branch is 699 commits ahead and 1 behind `main` (merge base `9b40a195ae4c06a844c27a484dd1aa6d93afe399`; current main `26f4a220897722845f19c6b77f382ac5a3d4cd93`). PR metadata reports mergeable=true, but keep draft and do not merge/rebase/force-push without owner approval. This supersedes the stale 650/356 and 619/321 snapshots.
 - Tokenization remains deferred pending owner acceptance. No publishing, merge, rebase, state reconciliation, settings, secrets, OAuth or billing changes.
+
+
+## 2026-12-31 — Exact-default portrait rerender queued
+
+- Current workflow default is `scripts/what-is-rag-evidence-short.txt` (159 spoken words, 14 dialogue lines; seven cue stages; regression budget <=170 words). Preview #135 reviewed the earlier 165-word evidence script at 74.282 s, so it does not validate this newly selected default.
+- Added an explanatory workflow comment to trigger the isolated push-path preview on the current default. Commit `ea86da33e8c7b7389e2ebd30030f16740a699d77`; run [#52822263460](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52822263460) is in progress. It is checking out the exact feature ref and has passed script-path validation; no artifact yet. Inspect the resulting MP4 before accepting the 159-word short variant.
+- The preceding #135 review remains a strong portrait candidate, but owner acceptance is still required. The 16:9 #14 run is invalid for long-form acceptance because its 70.9 s source falls below that workflow's 90 s minimum; a separate longer script is needed if landscape delivery remains required.
