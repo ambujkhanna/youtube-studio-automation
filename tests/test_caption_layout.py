@@ -181,6 +181,14 @@ class CaptionLayoutTests(unittest.TestCase):
         )
 
 
+    def test_widescreen_caption_anchor_sits_below_the_board(self):
+        from caption_layout import long_form_caption_position
+
+        self.assertEqual(
+            long_form_caption_position(1920, 1080),
+            r"{\\an2\\pos(540,1030)}",
+        )
+
     def test_finish_imports_caption_helpers_as_executable_code(self):
         import ast
         finish_path = os.path.join(os.path.dirname(__file__), "..", "pipeline", "finish.py")
