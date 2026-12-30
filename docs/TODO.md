@@ -305,3 +305,9 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [ ] Validate new PR #35 RAG render and 16:9 duration (90–900 seconds); inspect both Python and Remotion artifacts and synchronization.
 - [ ] Selectively integrate unique PR #35 changes after reviewing its 360-commit divergence; do not wholesale rebase or merge without owner approval.
 - [ ] Review PR #11 unique analytics/growth files and PR #64 test-only change for merge readiness.
+
+## 2026-12-30T22:12:00+05:30 — analytics workflow safety
+
+- [x] Remove automatic YouTube Reporting API job-creation flag from the scheduled/push analytics workflow.
+- [ ] Recheck PR #11 workflow after the change: analytics collection should remain read-only and gracefully report when no Reach Basic job exists.
+- [ ] Only create a YouTube Reporting API job after explicit owner approval and a valid API request has been confirmed.
