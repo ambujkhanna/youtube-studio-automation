@@ -7,12 +7,16 @@ VISUAL_MODE: case_study
 ---
 DAD: How can AI answer from your company's travel policy?
 TEEN: RAG searches your documents before answering. Imagine our handbook says claims are due within 30 days after a trip. | document@imagine; Travel policy · Section 4
+TEEN: Before a question arrives, the handbook is split into smaller passages called chunks. Each chunk keeps its source section, so a result can be traced back to the original policy.
 DAD: I need the deadline. How many days do I have? | question@deadline; How many days to file an expense claim?
 TEEN: RAG searches the indexed handbook for your question, even as policies, prices or products change. | search@rag; Expense claim deadline
+TEEN: The question is converted into an embedding, a numerical representation. Search compares it with stored chunk embeddings and ranks the closest matches.
+TEEN: Some systems rerank those candidates before selecting the passages sent to the model.
 DAD: It needs the passage that actually answers me.
 TEEN: Right. The source says, “Submit expense claims within 30 days after the trip.” | evidence@right; Submit expense claims within 30 days after the trip.
 DAD: What does the model receive?
 TEEN: The app pairs your question and the retrieved passage as context for the model. | context@pairs; QUESTION: How many days to file? / PASSAGE: Submit expense claims within 30 days after the trip.
+TEEN: It usually receives a focused set of relevant passages, not every page of the handbook. The citation still lets a person verify the original wording.
 DAD: And what can it answer?
 TEEN: “File within 30 days,” citing Travel Policy, section 4, so you can check the source. | answer@file; File within 30 days after your trip.
 DAD: Is RAG always better than asking a model on its own?
