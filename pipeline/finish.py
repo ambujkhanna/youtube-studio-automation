@@ -20,6 +20,7 @@ from caption_layout import (
     caption_lines,
     long_form_ass_styles,
     long_form_caption_position,
+    long_form_hook_kicker_position,
 )
 
 
@@ -550,11 +551,9 @@ if _hk:
     )
 
     tag_pos = (
-        "{\\an8\\pos(%d,%d)}"
-        % (
-            OUTW // 2,
-            150 if LONG else 135,
-        )
+        long_form_hook_kicker_position(OUTW)
+        if LONG
+        else "{\\an8\\pos(%d,%d)}" % (OUTW // 2, 135)
     )
 
     ass.append(
