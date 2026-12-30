@@ -668,4 +668,13 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [x] Removed automated Reporting API job creation from the analytics workflow; the workflow reads existing Reach Basic reports only. No job creation or YouTube write action was performed.
 - [ ] Run full AInation test suites and exact-head render workflows after consolidation; verify RAG duration, Python/Remotion parity, narration sync, and visual QA.
 - [ ] Reconcile the growth documentation with current main and complete analytics coverage gaps (Reach Basic availability, cohort provenance, retention gaps, swipe metric availability, and owner review).
-- [ ] Close PR #11 only after the consolidated PR #35 contains and passes all required growth checks. No merge performed.
+- [x] Closed PR #11 as superseded after porting its implementation and passing consolidated growth, visual-engine and read-only analytics checks. No code was discarded; PR #11 was not merged.
+
+
+## 2026-12-30T22:45:00+05:30 — reconcile AInation main documentation
+
+- [x] Preserve the merged PR #64 caption-helper import regression test in the consolidated branch.
+- [x] Carry forward the main-branch analytics refresh record and update it to reflect the new consolidated run 52796666037: 53 video rows, 100% metadata coverage.
+- [x] Confirm Reach Basic has no existing reporting job; automated workflow exits safely without creating one. No Reporting API job creation was attempted.
+- [x] Close PR #11 as superseded by PR #35 after transferring its unique implementation and verifying the consolidated test and analytics workflows.
+- [ ] Complete current-head 16:9/Remotion render and visual review before merging PR #35.
