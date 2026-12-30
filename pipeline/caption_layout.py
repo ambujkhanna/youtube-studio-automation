@@ -201,3 +201,8 @@ def long_form_ass_styles(lines):
 def long_form_caption_position(width=1920, height=1080):
     """Anchor widescreen captions below the left-side teaching board."""
     return r"{\an2\pos(%d,%d)}" % (width // 4 + 60, height - 50)
+
+
+def long_form_hook_kicker_position(width=1920, y=18):
+    """Place the widescreen kicker above the two-line headline."""
+    return r"{\an8\pos(%d,%d)}" % (width // 2, y)
