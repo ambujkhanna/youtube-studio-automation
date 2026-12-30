@@ -678,3 +678,12 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [x] Confirm Reach Basic has no existing reporting job; automated workflow exits safely without creating one. No Reporting API job creation was attempted.
 - [x] Close PR #11 as superseded by PR #35 after transferring its unique implementation and verifying the consolidated test and analytics workflows.
 - [ ] Complete current-head 16:9/Remotion render and visual review before merging PR #35.
+
+
+## 2026-12-30T23:05:00+05:30 — widescreen caption safe-area correction
+
+- [x] Manual inspection of the 16:9 RAG render found two-line captions could rise into the teaching-board area.
+- [x] Added an explicit widescreen ASS anchor below the board (left-side caption lane); portrait positioning is unchanged and the 3–8 minute long-form duration gate is unchanged.
+- [x] Added a regression test for the 1920×1080 caption anchor. Growth and visual-engine tests pass on the latest branch head (run 52799594875).
+- [ ] Inspect the new 16:9 Python + Remotion artifact from render-only run 52799574256 to verify captions no longer overlap the board, and recheck audio/narration timing.
+- [ ] Re-run and inspect the combined Phase 1 baseline preview matrix (run 52799594877) before declaring AInation visual acceptance.
