@@ -553,17 +553,13 @@ if _hk:
     if hook_kicker_enabled(LONG):
         tag_pos = "{\\an8\\pos(%d,%d)}" % (OUTW // 2, 135)
         ass.append(
-            f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{{\\fad(80,250)}}{tag_pos}{{\\fs30\\b1\\bord3\\shad1\\c&H00FFFFFF&\\3c&H00333333&}}TODAY'S QUESTION"
+            f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,"
+            f"{tag_pos}"
+            "{\\fs30\\bord2\\shad3"
+            "\\1c&H00FFFFFF&\\3c&H00202A44&"
+            "\\4c&H90000000&\\fad(120,250)}"
+            "TODAY'S QUESTION"
         )
-
-    ass.append(
-        f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,"
-        f"{tag_pos}"
-        "{\\fs30\\bord2\\shad3"
-        "\\1c&H00FFFFFF&\\3c&H00202A44&"
-        "\\4c&H90000000&\\fad(120,250)}"
-        "TODAY'S QUESTION"
-    )
 
     ass.append(
         f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,"
