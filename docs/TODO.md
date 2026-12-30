@@ -659,3 +659,13 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [x] Remove automatic YouTube Reporting API job-creation flag from the scheduled/push analytics workflow.
 - [ ] Recheck PR #11 workflow after the change: analytics collection should remain read-only and gracefully report when no Reach Basic job exists.
 - [ ] Only create a YouTube Reporting API job after explicit owner approval and a valid API request has been confirmed.
+
+
+## 2026-12-30T22:40:00+05:30 — consolidate AInation growth work into PR #35
+
+- [x] Ported PR #11's unique analytics/growth implementation, tests, and non-overlapping documentation into the AInation integration branch: analytics collection, topic performance, playlist planning, reach-reporting reader, taxonomy/radar updates, and read-only analytics workflow.
+- [x] Preserved PR #35's visual-storytelling files and caption-layout implementation; did not wholesale merge or rebase the 128-commit/663-commit divergent histories.
+- [x] Removed automated Reporting API job creation from the analytics workflow; the workflow reads existing Reach Basic reports only. No job creation or YouTube write action was performed.
+- [ ] Run full AInation test suites and exact-head render workflows after consolidation; verify RAG duration, Python/Remotion parity, narration sync, and visual QA.
+- [ ] Reconcile the growth documentation with current main and complete analytics coverage gaps (Reach Basic availability, cohort provenance, retention gaps, swipe metric availability, and owner review).
+- [ ] Close PR #11 only after the consolidated PR #35 contains and passes all required growth checks. No merge performed.
