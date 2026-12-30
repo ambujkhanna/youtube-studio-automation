@@ -26,21 +26,32 @@ if KIDS:
     LANGUAGE = {"default": "English", "hi": "Hindi", "es": "Spanish"}
 else:
     TOPICS = {
-        "AI Explained": {"ai", "artificial", "intelligence", "llm", "llms", "gpt", "model", "models", "token", "tokens", "embedding", "embeddings", "context", "prompt", "prompts"},
-        "AI Tools & Workflows": {"chatgpt", "gemini", "claude", "copilot", "ollama", "tool", "tools", "workflow", "workflows", "automation", "agent", "agents", "mcp"},
+        "AI Explained": {"ai", "artificial", "intelligence", "llm", "llms", "gpt", "model", "models", "token", "tokens", "embedding", "embeddings", "context", "prompt", "prompts", "neural", "network", "networks", "machine", "learning", "algorithm", "algorithms"},
+        "AI Tools & Workflows": {"chatgpt", "gemini", "claude", "copilot", "ollama", "tool", "tools", "workflow", "workflows", "automation", "agent", "agents", "mcp", "voice", "assistant", "assistants"},
         "AI Coding & Building": {"code", "coding", "developer", "development", "api", "build", "building", "app", "apps", "programming", "rag"},
         "AI Creativity": {"image", "images", "video", "videos", "creative", "creativity", "music", "design", "generation", "sora"},
-        "AI in Everyday Life": {"everyday", "life", "use", "using", "work", "productivity", "personal"},
+        "AI in Everyday Life": {"everyday", "life", "use", "using", "work", "productivity", "personal", "youtube", "recommendation", "recommendations"},
         "AI Safety, Privacy & Verification": {"safety", "safe", "privacy", "security", "verify", "verification", "hallucination", "hallucinations", "deepfake", "deepfakes", "guardrails", "risk"},
     }
     LANGUAGE = {"default": "English", "en": "English", "hi": "Hindi", "es": "Spanish", "trend": "English", "script": "English"}
+
+def classify_topics(title: str) -> list[str]:
+    """Return deterministic topic matches; an empty list means manual review, never a guessed category."""
+    normalized = (title or "").lower()
+    # Brand/product phrases must not be classified from ambiguous words such as "galaxy" or "code".
+    if KIDS and "samsung galaxy" in normalized:
+        return []
+    if not KIDS and "microsoft rewards" in normalized and "redeem code" in normalized:
+        return []
+    words = set(__import__("re").findall(r"[a-z0-9]+", normalized))
+    return [name for name, terms in TOPICS.items() if words & terms]
+
 
 def assignments(meta: dict[str, dict[str, str]]) -> list[dict[str, str]]:
     out = []
     for video_id, item in sorted(meta.items()):
         title = item.get("title", "").strip()
-        words = set(__import__("re").findall(r"[a-z0-9]+", title.lower()))
-        matched = [name for name, terms in TOPICS.items() if words & terms]
+        matched = classify_topics(title)
         language = LANGUAGE.get(item.get("language", "default"))
         playlists = matched[:]
         if language:
