@@ -377,3 +377,15 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [ ] Reach Basic remains unavailable because no reporting job exists. Keep job creation manual and owner-approved; do not pass `--ensure-job` from automated workflows.
 - [ ] Continue PR #11 remaining cohort provenance, retention coverage, swipe-metric availability, country evidence and owner recommendation reviews.
 - [ ] Keep PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
+
+
+## 2026-12-30T23:30:00+05:30 — AInation single-PR consolidation and visual gates
+
+- [x] Port PR #11's unique growth/analytics implementation, tests, workflow and supporting docs into PR #35; PR #11 is closed as superseded (not merged), with no implementation discarded.
+- [x] Preserve PR #64's merged caption-helper regression test and synchronize the AInation integration branch with all three main-only commits. PR #35 is now the only open AInation PR and is mergeable with 0 commits behind main.
+- [x] Consolidated Growth Engine, visual-engine, visual-planner and episode-validation checks pass. Read-only analytics run 52796666037 produced 53 video rows with 100% metadata coverage. Reach Basic remains unavailable because no reporting job exists; no job creation was attempted.
+- [x] Five vertical baseline previews (EP004, EP035, EP049, EP069, EP089) rendered with audio and passed media/OCR QC; contact sheets were reviewed. These are internal QA outputs, not owner-approved final videos.
+- [x] Found and corrected a widescreen two-line caption overlap with the teaching board; explicit long-form caption anchor and regression test are in PR #35.
+- [ ] Inspect the rerendered 16:9 Python + Remotion artifact after the caption correction; verify 1920×1080, audio, 90–900s duration, identical timing, caption clearance and visual quality.
+- [ ] Finish the exact-head baseline render matrix and combined visual QA; keep both channels' manual review package gated until CurioKids EP027 OCR issue is resolved too.
+- [ ] Keep PR #35 open as the single AInation implementation PR until internal validation and owner review are complete. No publishing or production default changes.
