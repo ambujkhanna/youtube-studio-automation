@@ -520,3 +520,10 @@ The latest AInation checkpoints appended during this session that were stamped `
 - Consolidated Growth Engine tests passed: run 52796515783. Visual explanation engine checks passed: run 52796515868. Read-only analytics workflow passed: run 52796666037.
 - Analytics artifact: 53 video rows, 100% metadata coverage. Reach Basic remains unavailable because no channel_reach_basic_a1 reporting job exists; the workflow explicitly did not create one.
 - PR #35 remains the only active AInation implementation PR. Current 16:9 Python/Remotion render is still running; merge remains gated on render duration, parity, sync and visual inspection.
+
+
+## 2026-12-30T23:05:00+05:30 — caption overlap found and corrected in preview code
+
+- Reviewed the RAG 16:9 Python artifact (103.075s) and Remotion comparison (103.104s), both 1920×1080 H.264/AAC. Durations differ by 29ms and both exceed the 90s minimum.
+- Frame review found the Python widescreen two-line captions could overlap the bottom of the teaching board. Corrected long-form caption positioning to an explicit bottom-left safe-area anchor below the board; portrait output is unchanged.
+- Regression coverage added; latest Growth and Visual Explanation tests passed. New render-only preview and baseline matrix are running; do not mark visual acceptance until their exact-head artifacts are inspected.
