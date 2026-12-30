@@ -160,3 +160,12 @@ At review, `main` had one commit absent from this branch; that commit only chang
 ## Safety boundary
 
 No publishing workflow, upload, live channel change or PR merge is authorized by this checklist. Use render-only validation.
+
+
+## 2026-12-30T23:50:00+05:30 — growth implementation handoff added to the unified AInation PR
+
+- PR #11's analytics/growth implementation is now consolidated into PR #35; the separate PR is closed as superseded. The 16 growth/analytics code and test files were additions to the original #35 change set, not replacements for existing visual-engine code. This document and PROGRESS.md were preserved and updated append-only.
+- Implemented in the consolidated branch: standard YouTube Analytics collection, age-matched cohorts, retention curves, country/language reporting, topic-format performance, manual playlist planning, related-video candidates, and a Reach Basic reader. Scheduled analytics is read-only; no Reporting API job creation is performed.
+- Remaining growth acceptance: reconcile publication dates/cohort provenance, verify retention coverage and missing-vs-zero handling, confirm Shorts swipe metrics are available or explicitly unavailable, refresh country/language evidence on a suitable window, and owner-review topic/playlist/related-video recommendations.
+- Reach Basic is blocked until a valid reporting job exists. Do not create one without explicit owner approval; current workflow reports its absence safely.
+- Keep PR #35 open as the only AInation implementation PR until the visual/render and growth evidence gates are complete. No live playlist, metadata, publishing, upload or schedule changes.
