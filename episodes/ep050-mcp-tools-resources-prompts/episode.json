@@ -1,0 +1,133 @@
+{
+  "id": "ep050",
+  "slug": "mcp-tools-resources-prompts",
+  "status": "ready",
+  "title": "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+  "cover_text": "MCP PRIMITIVES",
+  "description": "A professional engineering deep dive: mcp primitives: tool calls, resource reads and prompt templates.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+    "AI engineering",
+    "MCP",
+    "AI agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Is every MCP capability just a tool?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An MCP server lists tools, resources and prompts. How do I know which operation to invoke?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🛠️",
+          "label": "TOOL"
+        },
+        "right": {
+          "icon": "📄",
+          "label": "DATA"
+        },
+        "mid": "→",
+        "subtitle": "Three primitives, different jobs"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A tool is a callable operation with an input schema. The host decides when to offer or invoke it.",
+      "board": {
+        "type": "big",
+        "icon": "🛠️",
+        "text": "Tool = callable operation",
+        "cue": "tool"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "How is a resource different from a tool that reads a file?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A resource is addressable information the client can read through a URI. Discovery and reading resources are separate from executing tools."
+    },
+    {
+      "who": "DAD",
+      "text": "And prompts are not just saved resources?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A prompt is a reusable message template. The client requests it with arguments, and the server returns structured messages for a model interaction.",
+      "board": {
+        "type": "big",
+        "icon": "📝",
+        "text": "Prompt = message template",
+        "cue": "prompt"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Can we see all three in one database example?"
+    },
+    {
+      "who": "TEEN",
+      "text": "tools/list discovers query tools, resources/read fetches a schema URI, and prompts/get retrieves a SQL-review template.",
+      "board": {
+        "type": "flow",
+        "title": "THREE OPERATIONS",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🔎",
+            "label": "tools/list",
+            "cue": "tools/list"
+          },
+          {
+            "icon": "📄",
+            "label": "resources/read",
+            "cue": "resources/read"
+          },
+          {
+            "icon": "📝",
+            "label": "prompts/get",
+            "cue": "prompts/get"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does listing a tool mean the model can execute it automatically?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Discovery only describes a capability and its arguments. The host still validates input, applies policy and decides whether consent is required."
+    },
+    {
+      "who": "DAD",
+      "text": "Why does this separation matter in production?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It enables different caching, access and approval rules for data reads, actions and templates. Subscribe to AInation Studio for more."
+    }
+  ]
+}

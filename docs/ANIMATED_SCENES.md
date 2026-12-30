@@ -157,3 +157,21 @@ RAG is automatically mapped to two separate views:
 The planner is deterministic and recognises RAG-related narration keywords; it is not unrestricted semantic diagram generation. For other topics, author an explicit \`architecture\` board in episode JSON. The current renderer is a single horizontal flow, not a multi-lane UML or distributed-systems canvas.
 
 Technical accuracy: the retriever supplies relevant chunks; the language model generates the response using those chunks as context. RAG can improve grounding but does not guarantee correctness.
+## Anthropic Rattle proof-and-compiler scenes (AInation, 2026-12-24)
+
+EP089 uses a dedicated `rattle` scene in `pipeline/rattle_scene.py`, registered by `pipeline/episode_engine.py`. It is intentionally not a generic icon board. The five visual beats are:
+
+1. **Contracts:** a readable function example highlights `requires` and `ensures`.
+2. **Proof obligations:** an array and index illustration makes the bounds condition visible, followed by the AnTT proof-checking result.
+3. **Compiler boundary:** Rattle source → MIR → verified backend → x86-64 machine code, with the source-to-MIR front end explicitly marked trusted.
+4. **Project demonstrations:** decompressor data expands into output while ray paths converge in a second panel.
+5. **Specification caveat:** the final part of the same scene transitions to code versus specification, showing that a proof can pass while the requirement itself is wrong.
+
+Example:
+```json
+{"type":"rattle","stage":"compiler","title":"FROM SOURCE TO EXECUTABLE CODE","cue":"verified"}
+```
+
+For the combined demo/caveat scene, use `stage: "demos_spec"` with both `cue` and `spec_cue`; the second cue switches the board from the two project demonstrations to the specification warning. Both cues must occur in that spoken line.
+
+These are purpose-built vector illustrations, not screenshots of Anthropic's repository or generated photographs. They explain the concepts without implying that the front end is verified or that the research preview is production-ready.

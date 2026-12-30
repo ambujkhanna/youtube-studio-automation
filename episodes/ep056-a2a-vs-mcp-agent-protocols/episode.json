@@ -1,0 +1,152 @@
+{
+  "id": "ep056",
+  "slug": "a2a-vs-mcp-agent-protocols",
+  "status": "ready",
+  "title": "A2A vs MCP: Task Delegation Is Not Tool Access",
+  "cover_text": "A2A VS MCP",
+  "description": "Understand agent-to-agent task delegation, task state and how delegated agents can still use tools.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "A2A vs MCP",
+    "Agent Card",
+    "agent delegation",
+    "AI engineering"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "How can two AI agents delegate work?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An agent needs a specialist and a database. Are A2A and MCP interchangeable ways to connect them?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🤖",
+          "label": "AGENT"
+        },
+        "right": {
+          "icon": "🗄️",
+          "label": "TOOLS"
+        },
+        "mid": "→",
+        "subtitle": "Two different boundaries"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "MCP connects an application to tools and context. A2A supports communication and task delegation between independent agents.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "MCP",
+          "items": [
+            {
+              "text": "Tools + context",
+              "icon": "🔌"
+            }
+          ]
+        },
+        "right": {
+          "label": "A2A",
+          "items": [
+            {
+              "text": "Agent tasks",
+              "icon": "🤝"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What does an agent need before delegating?"
+    },
+    {
+      "who": "TEEN",
+      "text": "It discovers the specialist's advertised capabilities, often through an Agent Card, then sends a task with expected input and constraints."
+    },
+    {
+      "who": "DAD",
+      "text": "What happens after the task is submitted?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The receiver may report working, require input, fail or complete. The caller tracks task state instead of assuming the first response is final.",
+      "board": {
+        "type": "flow",
+        "title": "TASK LIFECYCLE",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "📨",
+            "label": "Submit"
+          },
+          {
+            "icon": "⏳",
+            "label": "Working",
+            "cue": "working"
+          },
+          {
+            "icon": "❓",
+            "label": "Input",
+            "cue": "input"
+          },
+          {
+            "icon": "✅",
+            "label": "Complete",
+            "cue": "complete"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does delegation mean the caller can trust every result?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Authenticate the peer, limit task scope, validate returned artifacts and treat external content as untrusted.",
+      "board": {
+        "type": "big",
+        "icon": "🛡️",
+        "text": "Authenticate peer. Validate result.",
+        "cue": "Authenticate"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the architecture decision?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use MCP for capability access and A2A for agent task coordination. Avoid another protocol when a local function call is enough."
+    },
+    {
+      "who": "DAD",
+      "text": "What should engineers remember?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Trace who owns the task, the tool and result validation. Subscribe to AInation Studio."
+    }
+  ]
+}

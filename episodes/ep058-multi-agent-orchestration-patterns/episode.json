@@ -1,0 +1,132 @@
+{
+  "id": "ep058",
+  "slug": "multi-agent-orchestration-patterns",
+  "status": "ready",
+  "title": "Multi-Agent Orchestration: Supervisor, Handoff or Parallel?",
+  "cover_text": "MULTI-AGENT DESIGN",
+  "description": "A professional engineering deep dive: multi-agent orchestration: supervisor, handoff or parallel?.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "Multi-Agent Orchestration: Supervisor, Handoff or Parallel?",
+    "AI engineering",
+    "AI agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Should every AI system use multiple agents?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "A team wants agents for research, coding and review. How should they coordinate without duplicating work?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "👥",
+          "label": "AGENTS"
+        },
+        "right": {
+          "icon": "🧭",
+          "label": "ORCHESTRATOR"
+        },
+        "mid": "→",
+        "subtitle": "Choose the coordination pattern"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "A supervisor keeps central ownership, delegates bounded subtasks and evaluates each result before routing the next step.",
+      "board": {
+        "type": "big",
+        "icon": "🧭",
+        "text": "Supervisor owns routing",
+        "cue": "supervisor"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "When is a handoff better than a supervisor loop?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Use handoff when the next specialist should own the next phase. The first agent transfers task context and control."
+    },
+    {
+      "who": "DAD",
+      "text": "When can parallel agents help?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Parallelise independent subtasks, such as reviewing separate modules. Then join results with an explicit merge or conflict-resolution step.",
+      "board": {
+        "type": "flow",
+        "title": "PARALLEL WORK",
+        "packet": "🔹",
+        "items": [
+          {
+            "icon": "🧩",
+            "label": "Split",
+            "cue": "subtasks"
+          },
+          {
+            "icon": "👥",
+            "label": "Parallel",
+            "cue": "parallel"
+          },
+          {
+            "icon": "🔀",
+            "label": "Join",
+            "cue": "join"
+          }
+        ]
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What breaks when two agents edit the same files?"
+    },
+    {
+      "who": "TEEN",
+      "text": "You get write conflicts, stale assumptions or duplicated effort. Partition ownership, use isolated workspaces and require an integration check."
+    },
+    {
+      "who": "DAD",
+      "text": "Does adding agents always improve throughput?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. Coordination, context transfer, retries and model calls add latency and cost. Parallelism helps only when tasks are independent.",
+      "board": {
+        "type": "big",
+        "icon": "⚖️",
+        "text": "Parallelism adds coordination cost",
+        "cue": "cost"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What is the design rule?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Start with one agent, measure the bottleneck, then add the simplest pattern that removes it. Subscribe to AInation Studio."
+    }
+  ]
+}

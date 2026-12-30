@@ -1,3 +1,4 @@
+
 name: Visual explanation engine checks
 
 on:
@@ -7,37 +8,59 @@ on:
     paths:
       - "pipeline/scenes.py"
       - "pipeline/case_study.py"
+      - "pipeline/rattle_scene.py"
       - "pipeline/episode_engine.py"
       - "pipeline/validate_episode.py"
       - "pipeline/storyboard_runtime.py"
       - "pipeline/caption_layout.py"
       - "pipeline/finish.py"
+      - "pipeline/tts.py"
+      - "pipeline/bg_line.py"
+      - "pipeline/visual_qc.py"
+      - "pipeline/visual_plan_audit.py"
       - "storyboards/**"
       - "tests/test_case_study_context.py"
       - "tests/test_storyboard_runtime.py"
       - "tests/test_caption_layout.py"
       - "tests/test_visual_architecture.py"
-      - "tests/test_case_study_context.py"
+      - "tests/test_visual_plan_audit.py"
+      - "tests/test_rattle_scene_registration.py"
+      - "tests/test_baseline_visual_fixes.py"
+      - "tests/test_visual_qc.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-engine-tests.yml"
+      - ".github/workflows/aination-native-episode-preview.yml"
+      - ".github/workflows/aination-phase1-baseline-preview.yml"
+
   pull_request:
     paths:
       - "pipeline/scenes.py"
       - "pipeline/case_study.py"
+      - "pipeline/rattle_scene.py"
       - "pipeline/episode_engine.py"
+      - "pipeline/tts.py"
+      - "pipeline/bg_line.py"
+      - "pipeline/finish.py"
+      - "pipeline/caption_layout.py"
       - "pipeline/validate_episode.py"
       - "pipeline/storyboard_runtime.py"
-      - "pipeline/caption_layout.py"
-      - "pipeline/finish.py"
+      - "pipeline/visual_qc.py"
+      - "pipeline/visual_plan_audit.py"
       - "storyboards/**"
       - "tests/test_storyboard_runtime.py"
       - "tests/test_caption_layout.py"
       - "tests/test_visual_architecture.py"
       - "tests/test_case_study_context.py"
+      - "tests/test_visual_plan_audit.py"
+      - "tests/test_rattle_scene_registration.py"
+      - "tests/test_baseline_visual_fixes.py"
+      - "tests/test_visual_qc.py"
       - "episodes/**"
       - "docs/ANIMATED_SCENES.md"
       - ".github/workflows/visual-engine-tests.yml"
+      - ".github/workflows/aination-native-episode-preview.yml"
+      - ".github/workflows/aination-phase1-baseline-preview.yml"
 
 permissions:
   contents: read
@@ -45,17 +68,77 @@ permissions:
 jobs:
   validate-visual-engine:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Check Python syntax
-        run: python -m py_compile pipeline/scenes.py pipeline/case_study.py pipeline/episode_engine.py pipeline/validate_episode.py pipeline/storyboard_runtime.py pipeline/caption_layout.py pipeline/finish.py
+        run: |
+          python -m py_compile \
+            pipeline/scenes.py \
+            pipeline/case_study.py \
+            pipeline/rattle_scene.py \
+            pipeline/episode_engine.py \
+            pipeline/tts.py \
+            pipeline/bg_line.py \
+            pipeline/finish.py \
+            pipeline/caption_layout.py \
+            pipeline/validate_episode.py \
+            pipeline/storyboard_runtime.py \
+            pipeline/visual_qc.py \
+            pipeline/visual_plan_audit.py
+
       - name: Test technical architecture renderer contract
-        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_visual_architecture.py' -v && PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_case_study_context.py' -v
-      - name: Test storyboard and caption layout contracts
-        run: PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_storyboard_runtime.py' -v && PYTHONPATH=pipeline python -m unittest discover -s tests -p 'test_caption_layout.py' -v
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_visual_architecture.py' -v
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_case_study_context.py' -v
+
+      - name: Test storyboard runtime
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_storyboard_runtime.py' -v
+
+      - name: Test caption layout
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_caption_layout.py' -v
+
+      - name: Test video QC screening
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_visual_qc.py' -v
+
+      - name: Test storyboard plan audit
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_visual_plan_audit.py' -v
+
+      - name: Test Rattle scene registration
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_rattle_scene_registration.py' -v
+
+      - name: Test cue-driven baseline visual fixes
+        run: |
+          PYTHONPATH=pipeline python -m unittest discover \
+            -s tests -p 'test_baseline_visual_fixes.py' -v
+
+      - name: Audit selected baseline visual plans (warnings only)
+        run: |
+          PYTHONPATH=pipeline python pipeline/visual_plan_audit.py \
+            episodes/ep004-how-chatgpt-works/episode.json \
+            episodes/ep035-how-self-driving-cars-see/episode.json \
+            episodes/ep049-mcp-host-client-server/episode.json \
+            episodes/ep069-rag-ingestion-indexing-pipeline/episode.json \
+            episodes/ep089-anthropic-rattle-verified-programming-language/episode.json
+
       - name: Validate every episode
-        run: python pipeline/validate_episode.py episodes/*/episode.json
+        run: |
+          python pipeline/validate_episode.py episodes/*/episode.json

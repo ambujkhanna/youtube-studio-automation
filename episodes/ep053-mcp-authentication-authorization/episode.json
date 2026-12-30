@@ -1,0 +1,132 @@
+{
+  "id": "ep053",
+  "slug": "mcp-authentication-authorization",
+  "status": "ready",
+  "title": "MCP Security: OAuth, Scopes and Tool-Level Policy",
+  "cover_text": "MCP SECURITY",
+  "description": "A professional engineering deep dive: mcp security: oauth, scopes and tool-level policy.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP Security: OAuth, Scopes and Tool-Level Policy",
+    "AI engineering",
+    "MCP",
+    "AI agents"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "If I sign in, are all tool calls safe?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "An MCP client has an access token. Does that prove every tool call should be allowed?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "🔑",
+          "label": "TOKEN"
+        },
+        "right": {
+          "icon": "🛡️",
+          "label": "POLICY"
+        },
+        "mid": "→",
+        "subtitle": "Identity is not permission"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "Authentication establishes caller identity. Authorization evaluates whether that identity may perform this operation on this resource.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "AUTHENTICATION",
+          "items": [
+            {
+              "text": "Who are you?",
+              "icon": "👤"
+            }
+          ]
+        },
+        "right": {
+          "label": "AUTHORIZATION",
+          "items": [
+            {
+              "text": "What is allowed?",
+              "icon": "🔐"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should the server check on a token?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Validate issuer, audience, expiry and signature, then enforce the scopes required by the operation. Never trust a token just because it exists.",
+      "board": {
+        "type": "big",
+        "icon": "🎯",
+        "text": "Audience binds token to service",
+        "cue": "audience"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Why does audience validation matter?"
+    },
+    {
+      "who": "TEEN",
+      "text": "A token issued for one service must not automatically be accepted by another. The receiving server checks it was intended for that service."
+    },
+    {
+      "who": "DAD",
+      "text": "Suppose a tool can delete customer records. What else is needed?"
+    },
+    {
+      "who": "TEEN",
+      "text": "For a destructive action, enforce target ownership and business policy on the server. Require human confirmation when the risk warrants it, and keep secrets out of model context."
+    },
+    {
+      "who": "DAD",
+      "text": "Can the model grant itself a broader scope?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. The authorization server grants scopes, and the resource server enforces them. The model can request a tool call; it cannot mint a token or expand its privileges.",
+      "board": {
+        "type": "big",
+        "icon": "🚫",
+        "text": "Model cannot grant scopes",
+        "cue": "scopes"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What should an audit record contain?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Record caller, tool, target, decision and outcome with a correlation ID. Redact bearer tokens. Subscribe to AInation Studio."
+    }
+  ]
+}

@@ -693,7 +693,7 @@
       "video_id": "-usK_UeEZXc",
       "url": "https://www.youtube.com/shorts/-usK_UeEZXc",
       "uploaded_at": "2026-12-11T08:28:51+05:30",
-      "thumbnail_checked": "2026-12-12T08:21+05:30 set"
+      "thumbnail_checked": "2026-12-13T07:04+05:30 set"
     },
     "ep042": {
       "voices": "chatterbox",
@@ -712,7 +712,267 @@
       "status": "uploaded",
       "video_id": "Ft8GSk9NANI",
       "url": "https://www.youtube.com/shorts/Ft8GSk9NANI",
-      "uploaded_at": "2026-12-12T08:21:32+05:30"
+      "uploaded_at": "2026-12-12T08:21:32+05:30",
+      "thumbnail_checked": "2026-12-14T07:00+05:30 set"
+    },
+    "ep043": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Simple AI Rules for Families",
+      "rendered_at": "2026-12-13T07:02:49+05:30",
+      "duration_s": 59.82,
+      "publish_at_ist": "2026-12-13T18:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "failed: HTTP 500: ProcessingFailedError; retriable=False; unknown error",
+      "instagram": "posted (reel 18208186585376862) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "nq91Zuhe0So",
+      "url": "https://www.youtube.com/shorts/nq91Zuhe0So",
+      "uploaded_at": "2026-12-13T07:03:54+05:30",
+      "thumbnail_checked": "2026-12-15T12:39+05:30 set"
+    },
+    "ep044": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Using AI for Your Job Search (the Right Way)",
+      "rendered_at": "2026-12-14T06:57:28+05:30",
+      "duration_s": 62.21,
+      "publish_at_ist": "2026-12-14T17:05+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2948584428843560), cover set",
+      "instagram": "posted (reel 18124061501060311) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "6yrG7NSW10A",
+      "url": "https://www.youtube.com/shorts/6yrG7NSW10A",
+      "uploaded_at": "2026-12-14T06:59:29+05:30",
+      "thumbnail_checked": "2026-12-16T10:16+05:30 set"
+    },
+    "ep045": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "How Face Unlock Works",
+      "rendered_at": "2026-12-15T12:37:17+05:30",
+      "duration_s": 60.91,
+      "publish_at_ist": "2026-12-15T19:00+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 995038003363486), cover set",
+      "instagram": "posted (reel 17935054653429990) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "eJzUxFjoTC0",
+      "url": "https://www.youtube.com/shorts/eJzUxFjoTC0",
+      "uploaded_at": "2026-12-15T12:39:04+05:30",
+      "thumbnail_checked": "2026-12-17T01:20+05:30 set"
+    },
+    "ep046": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "Plan a Trip With AI (and Avoid Mistakes)",
+      "rendered_at": "2026-12-16T10:13:17+05:30",
+      "duration_s": 60.07,
+      "publish_at_ist": "2026-12-16T17:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1148868944433128), cover set",
+      "instagram": "posted (reel 18126335416985999) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "nxSIHUBOdi4",
+      "url": "https://www.youtube.com/shorts/nxSIHUBOdi4",
+      "uploaded_at": "2026-12-16T10:15:06+05:30",
+      "thumbnail_checked": "2026-12-17T21:37+05:30 set"
+    },
+    "ep047": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.987,
+        "ok": true
+      },
+      "title": "5 AI Words Everyone Should Know",
+      "rendered_at": "2026-12-17T01:18:05+05:30",
+      "duration_s": 62.87,
+      "publish_at_ist": "2026-12-17T19:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2220000902201648), cover set",
+      "instagram": "posted (reel 17879492739593887) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "n48pEa3Aiew",
+      "url": "https://www.youtube.com/shorts/n48pEa3Aiew",
+      "uploaded_at": "2026-12-17T01:20:05+05:30",
+      "thumbnail_checked": "2026-12-18T19:01+05:30 set"
+    },
+    "ep048": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 1.0,
+        "ok": true
+      },
+      "title": "How AI Helps People With Disabilities",
+      "rendered_at": "2026-12-17T21:34:35+05:30",
+      "duration_s": 54.93,
+      "publish_at_ist": "2026-12-18T19:50+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1907701453994233), cover set",
+      "instagram": "posted (reel 18176899063483044) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "M0kruwBbWrE",
+      "url": "https://www.youtube.com/shorts/M0kruwBbWrE",
+      "uploaded_at": "2026-12-17T21:36:19+05:30",
+      "thumbnail_checked": "2026-12-18T19:00+05:30 set"
+    },
+    "ep089": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.976,
+        "ok": true
+      },
+      "title": "Rattle by Anthropic: Can a Programming Language Prove Its Own Code?",
+      "rendered_at": "2026-12-24T16:58:31+05:30",
+      "duration_s": 88.41,
+      "publish_at_ist": "2026-12-24T16:58+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1787919389561314), cover set",
+      "instagram": "posted (reel 18022956968985514) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "uV-oaU45OgI",
+      "url": "https://www.youtube.com/shorts/uV-oaU45OgI",
+      "uploaded_at": "2026-12-24T17:02:29+05:30",
+      "thumbnail_checked": "2026-12-25T22:37+05:30 set"
+    },
+    "ep049": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.985,
+        "ok": true
+      },
+      "title": "MCP Internals: What Host, Client and Server Actually Do",
+      "rendered_at": "2026-12-24T22:25:32+05:30",
+      "duration_s": 80.28,
+      "publish_at_ist": "2026-12-25T17:35+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1850055382713168), cover set",
+      "instagram": "posted (reel 18003220131098813) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "olzTmEf-Y7o",
+      "url": "https://www.youtube.com/shorts/olzTmEf-Y7o",
+      "uploaded_at": "2026-12-24T22:27:28+05:30",
+      "thumbnail_checked": "2026-12-26T21:36+05:30 set"
+    },
+    "ep050": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.995,
+        "ok": true
+      },
+      "title": "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+      "rendered_at": "2026-12-25T22:28:18+05:30",
+      "duration_s": 78.74,
+      "publish_at_ist": "2026-12-26T17:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1702279371360254), cover set",
+      "instagram": "posted (reel 18088725191718756) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "MDRV5yh_6sY",
+      "url": "https://www.youtube.com/shorts/MDRV5yh_6sY",
+      "uploaded_at": "2026-12-25T22:36:33+05:30",
+      "thumbnail_checked": "2026-12-27T22:15+05:30 set"
+    },
+    "ep051": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
+      "rendered_at": "2026-12-26T21:32:47+05:30",
+      "duration_s": 80.81,
+      "publish_at_ist": "2026-12-27T19:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1496238385189511), cover set",
+      "instagram": "posted (reel 18665225800039134) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "pKcf81azEZA",
+      "url": "https://www.youtube.com/shorts/pKcf81azEZA",
+      "uploaded_at": "2026-12-26T21:36:00+05:30",
+      "thumbnail_checked": "2026-12-29T02:02+05:30 set"
+    },
+    "ep052": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.969,
+        "ok": true
+      },
+      "title": "MCP Transports: STDIO vs Streamable HTTP",
+      "rendered_at": "2026-12-27T22:07:04+05:30",
+      "duration_s": 76.8,
+      "publish_at_ist": "2026-12-28T19:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2408653056576332), cover set",
+      "instagram": "posted (reel 18121201601045004) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "mgNkUfjxq1I",
+      "url": "https://www.youtube.com/shorts/mgNkUfjxq1I",
+      "uploaded_at": "2026-12-27T22:14:39+05:30",
+      "thumbnail_checked": "2026-12-29T23:20+05:30 set"
+    },
+    "ep053": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Security: OAuth, Scopes and Tool-Level Policy",
+      "rendered_at": "2026-12-29T01:57:42+05:30",
+      "duration_s": 78.44,
+      "publish_at_ist": "2026-12-29T18:45+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1176332425114570), cover set",
+      "instagram": "posted (reel 17934102657181706) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "A5-PgOFxfZw",
+      "url": "https://www.youtube.com/shorts/A5-PgOFxfZw",
+      "uploaded_at": "2026-12-29T02:01:18+05:30",
+      "thumbnail_checked": "2026-12-29T23:20+05:30 set"
+    },
+    "ep054": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "MCP vs APIs vs Function Calling: Three Different Layers",
+      "rendered_at": "2026-12-29T23:18:11+05:30",
+      "duration_s": 77.38,
+      "publish_at_ist": "2026-12-30T17:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 29557457297250528), cover set",
+      "instagram": "posted (reel 18175702108472173) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "VPLfI1zkqUI",
+      "url": "https://www.youtube.com/shorts/VPLfI1zkqUI",
+      "uploaded_at": "2026-12-29T23:20:01+05:30"
     }
   }
 }

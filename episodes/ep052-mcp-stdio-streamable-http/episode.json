@@ -1,0 +1,132 @@
+{
+  "id": "ep052",
+  "slug": "mcp-stdio-streamable-http",
+  "status": "ready",
+  "title": "MCP Transports: STDIO vs Streamable HTTP",
+  "cover_text": "MCP TRANSPORTS",
+  "description": "Compare local process pipes with remote HTTP transport, including operational failure modes.\n\nA dad asks, his teen explains the engineering behind AI.\n\nAInation Studio — AI, explained. Subscribe: https://www.youtube.com/@AI.nationstudio",
+  "hashtags": [
+    "#AI",
+    "#AIEngineering",
+    "#AIAgents",
+    "#Shorts"
+  ],
+  "tags": [
+    "MCP STDIO",
+    "Streamable HTTP",
+    "MCP transport",
+    "AI engineering"
+  ],
+  "voices": {
+    "DAD": [
+      "am_michael",
+      0.95
+    ],
+    "TEEN": [
+      "af_heart",
+      1.05
+    ]
+  },
+  "loop_card": {
+    "text": "Does MCP always need the internet?",
+    "cue": "subscribe",
+    "left": "brain",
+    "right": "robot"
+  },
+  "lines": [
+    {
+      "who": "DAD",
+      "text": "MCP standardises messages, but what moves them between a client and server process?",
+      "board": {
+        "type": "title",
+        "left": {
+          "icon": "💻",
+          "label": "LOCAL"
+        },
+        "right": {
+          "icon": "🌐",
+          "label": "REMOTE"
+        },
+        "mid": "→",
+        "subtitle": "Same protocol, different transport"
+      }
+    },
+    {
+      "who": "TEEN",
+      "text": "With STDIO, the host launches a local server process. The client writes messages to standard input and reads responses from standard output."
+    },
+    {
+      "who": "DAD",
+      "text": "Why warn against logging to standard output?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Because stdout is the protocol channel. A debug print can corrupt the message stream. Send diagnostics to stderr.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "stdout = protocol channel",
+        "cue": "stdout"
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "What changes with Streamable HTTP?"
+    },
+    {
+      "who": "TEEN",
+      "text": "The client sends MCP messages over HTTP to a separately running server. Responses can be streamed, and session handling may be part of deployment.",
+      "board": {
+        "type": "compare",
+        "left": {
+          "label": "STDIO",
+          "items": [
+            {
+              "text": "Local child process",
+              "icon": "💻"
+            }
+          ]
+        },
+        "right": {
+          "label": "HTTP",
+          "items": [
+            {
+              "text": "Remote service",
+              "icon": "🌐"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "who": "DAD",
+      "text": "Does remote HTTP automatically make integration scalable?"
+    },
+    {
+      "who": "TEEN",
+      "text": "No. You still need authentication, network controls, session strategy, timeouts and observability. A shared endpoint adds operational dependencies."
+    },
+    {
+      "who": "DAD",
+      "text": "How should an engineer choose?"
+    },
+    {
+      "who": "TEEN",
+      "text": "STDIO fits a locally managed child process. HTTP fits a separately deployed service, but adds network and identity boundaries."
+    },
+    {
+      "who": "DAD",
+      "text": "What is the mistake to avoid?"
+    },
+    {
+      "who": "TEEN",
+      "text": "Do not confuse transport choice with security or reliability. Those need explicit design and tests. Subscribe to AInation Studio.",
+      "board": {
+        "type": "big",
+        "icon": "⚠️",
+        "text": "Transport ≠ security",
+        "cue": "transport"
+      }
+    }
+  ]
+}

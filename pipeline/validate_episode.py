@@ -5,7 +5,7 @@
 import json, os, sys, unicodedata
 
 TYPES = {"chat", "permission", "title", "big", "steps", "compare", "checklist", "summary", "poem", "gallery", "body", "cycle", "journey", "orbit",
-         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "architecture", "case_study", "photo", "clip"}  # animated scenes (pipeline/scenes.py)
+         "lifecycle", "flow", "transform", "water_cycle", "plant_growth", "tiles", "timeline", "tokens", "road_scene", "architecture", "case_study", "photo", "clip", "rattle"}  # animated scenes (pipeline/scenes.py)
 CAST = {"DAD", "TEEN"}
 LEGACY_ICONS = {"chat", "robot", "check", "sun", "train", "doc", "lock", "target", "search", "calendar", "mail", "suitcase",
                 "warn", "x", "user", "bulb", "shield", "coin", "eye", "book", "globe", "brain", "phone"}
@@ -23,7 +23,7 @@ def cue_word(value):
 
 
 def cues(sc):
-    out = [sc.get("cue"), sc.get("sub_cue")]
+    out = [sc.get("cue"), sc.get("sub_cue"), sc.get("spec_cue")]
     for key in ("items", "rows", "lines", "labels"):
         out += [it.get("cue") for it in sc.get(key, []) if isinstance(it, dict)]
     for side in ("left", "right"):
@@ -90,7 +90,17 @@ def check(path):
         errs.append("board_style must be hanging, display or whiteboard (or left out = channel default)")
     for i, l in enumerate(ep["lines"]):
         if l.get("who") not in cast: errs.append(f"line {i}: who '{l.get('who')}' is not in cast {cast}")
-        if len(l.get("text", "")) > 230: errs.append(f"line {i}: text too long (> 230 chars)")
+        text = l.get("text", "")
+        if not isinstance(text, str):
+            errs.append(f"line {i}: text must be a string")
+        else:
+            if len(text) > 230: errs.append(f"line {i}: text too long (> 230 chars)")
+            # AInation narration is English and passes through the Kokoro/Chatterbox
+            # phonemizer. Keep spoken dialogue ASCII-safe; visual board labels and
+            # emoji remain Unicode-capable and are validated separately.
+            if not text.isascii():
+                chars = ", ".join(sorted({f"U+{ord(ch):04X}" for ch in text if ord(ch) > 127}))
+                errs.append(f"line {i}: non-ASCII character(s) in spoken text ({chars}); spell out or replace them for TTS")
         import re as _re
         if _re.search(r"\[(?!laugh\]|chuckle\]|gasp\]|sigh\]|cough\])[^\]]*\]", l.get("text", "")):
             errs.append(f"line {i}: unknown [tag] (use [laugh], [chuckle], [gasp], [sigh] or [cough])")
@@ -98,6 +108,7 @@ def check(path):
         words = [cue_word(w) for w in l["text"].split()]
         sc = l.get("board")
         if sc:
+            if "board" in sc: errs.append(f"line {i}: nested board object is not supported; put scene fields directly in board")
             if sc.get("type") not in TYPES: errs.append(f"line {i}: unknown board type {sc.get('type')}")
             if sc.get("type") in ("photo", "clip") and not (sc.get("query") or sc.get("art")): errs.append(f"line {i}: {sc['type']} board needs \"art\" (our picture) or \"query\" (what to search for)")
             for key, n in LIMITS.items():
