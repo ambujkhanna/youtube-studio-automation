@@ -13,7 +13,7 @@ import sys
 import numpy as np
 import soundfile as sf
 
-from caption_layout import (
+from caption_layout import (  # Keep widescreen headline and caption safe areas explicit.
     ass_safe_word,
     caption_chunks,
     caption_font_size,
