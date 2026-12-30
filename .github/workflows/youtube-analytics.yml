@@ -4,8 +4,7 @@ on:
   push:
     branches:
       - main
-      - feat/youtube-growth-engine
-      - feat/shared-growth-audit-2026-11
+      - feature/visual-storytelling-engine
     paths:
       - "pipeline/analytics.py"
       - "pipeline/reach_reporting.py"
