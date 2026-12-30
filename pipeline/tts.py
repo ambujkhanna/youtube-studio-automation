@@ -308,7 +308,7 @@ def kokoro_line(spk, text):
                 len([
                     char
                     for char in k.tokenizer.phonemize(word, "en-us")
-                    if char in vocab and char not in " .,!?",
+                    if char in vocab and char not in " .,!?":
                 ]),
             )
             for word in words_txt
