@@ -511,3 +511,12 @@ The latest AInation checkpoints appended during this session that were stamped `
 - The fresh analytics artifact was generated from 53 video rows with 98.1% metadata coverage. The standard Analytics API collection and growth brief succeeded.
 - Reach Basic remains unavailable because no `channel_reach_basic_a1` Reporting API job exists. The workflow did not create one: it runs `reach_reporting.py --output-dir out/analytics` without `--ensure-job`. Creating a Reporting API job remains an owner-approved manual setup only; no job creation was attempted.
 - PR #11 keeps the remaining API/data coverage and owner-review tasks open. PR #35 remains intentionally untouched and divergent from main.
+
+
+## 2026-12-30T23:30:00+05:30 — AInation consolidated PR and render follow-up
+
+- AInation now has one open implementation PR: #35. PR #11's unique growth/analytics code, tests, workflow and documentation were ported into #35; #11 was closed as superseded, not merged. No implementation was discarded.
+- Main's three independent commits were preserved in #35 with a merge commit; branch is 674 commits ahead, 0 behind, and GitHub reports mergeable. Growth, visual-engine, visual-planner and episode-validation checks pass on the latest branch head.
+- The consolidated read-only analytics run produced 53 video rows and 100% metadata coverage. Reach Basic is unavailable because no Reporting API job exists; no job was created.
+- Five vertical baseline previews (EP004/035/049/069/089) rendered with audio, passed OCR/media QC, and had their contact sheets reviewed. These are not owner-accepted final videos.
+- The RAG 16:9 Python and Remotion renders were both 1920×1080 with audio and measured 103.075s / 103.104s. Manual frame review found two-line captions could overlap the board; long-form caption positioning was corrected and a rerender is in progress. No merge, publishing or production-default change yet.
