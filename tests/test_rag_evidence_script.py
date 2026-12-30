@@ -53,6 +53,25 @@ class RagEvidenceScriptTests(unittest.TestCase):
         self.assertEqual(next_follow_up.get("stage"), "evidence")
         self.assertTrue(next_follow_up.get("hold"))
 
+    def test_short_variant_keeps_seven_stages_within_short_duration_budget(self):
+        path = os.path.join(ROOT, "scripts", "what-is-rag-evidence-short.txt")
+        episode, _, problems = script2episode.build(path)
+
+        self.assertEqual(problems, [])
+        self.assertIsNotNone(episode)
+        spoken_words = sum(len(line["text"].split()) for line in episode["lines"])
+        self.assertLessEqual(spoken_words, 170)
+        stages = [
+            line.get("board", {}).get("stage")
+            for line in episode["lines"]
+            if line.get("board", {}).get("type") == "case_study"
+            and not line.get("board", {}).get("hold")
+        ]
+        self.assertEqual(
+            stages,
+            ["document", "question", "search", "evidence", "context", "answer", "caveat"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
