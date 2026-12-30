@@ -20,7 +20,7 @@ from caption_layout import (  # Keep widescreen headline and caption safe areas 
     caption_lines,
     long_form_ass_styles,
     long_form_caption_position,
-    long_form_hook_kicker_position,
+    hook_kicker_enabled,
 )
 
 
@@ -550,11 +550,11 @@ if _hk:
         else 70
     )
 
-    tag_pos = (
-        long_form_hook_kicker_position(OUTW)
-        if LONG
-        else "{\\an8\\pos(%d,%d)}" % (OUTW // 2, 135)
-    )
+    if hook_kicker_enabled(LONG):
+        tag_pos = "{\\an8\\pos(%d,%d)}" % (OUTW // 2, 135)
+        ass.append(
+            f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{{\\fad(80,250)}}{tag_pos}{{\\fs30\\b1\\bord3\\shad1\\c&H00FFFFFF&\\3c&H00333333&}}TODAY'S QUESTION"
+        )
 
     ass.append(
         f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,"
