@@ -203,6 +203,6 @@ def long_form_caption_position(width=1920, height=1080):
     return r"{\an2\pos(%d,%d)}" % (width // 4 + 60, height - 50)
 
 
-def long_form_hook_kicker_position(width=1920, y=18):
-    """Place the widescreen kicker above the two-line headline."""
-    return r"{\an8\pos(%d,%d)}" % (width // 2, y)
+def hook_kicker_enabled(long_form):
+    """Avoid a redundant kicker colliding with the widescreen hook headline."""
+    return not long_form
