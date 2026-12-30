@@ -488,3 +488,17 @@ The latest AInation checkpoints appended during this session that were stamped `
 - Latest main activity includes a scheduled topic-radar/state update on 2026-12-30. Refresh main before documentation writes; do not confuse main commits with PR feature-branch validation.
 - Do not ask owner to review partial artifacts. Provide one consolidated AInation review pack only after current-head validation and internal visual/audio checks. No merge, upload, scheduling, publishing or production-state mutation.
 
+
+## 2026-12-30T22:00:00+05:30 — AInation PR validation and RAG narration correction
+
+- PR #64 is a narrowly scoped regression-test-only change (`tests/test_caption_layout.py`); its Growth Engine and Visual Explanation Engine checks passed on head `821e249166c918db54ecf10c947c1c74dba074e5`.
+- PR #11 remains 120 commits ahead and 0 behind main. Its Growth Engine tests and scheduled YouTube Analytics collection workflow both passed on head `873ada6c858510acb0c113355f6e1e1906242fda`; review its unique analytics/growth implementation and documentation before integration.
+- PR #35's RAG evidence regression test failed because narration was 239 words against a 230-word ceiling. Condensed the chunking explanation without removing the evidence workflow or any of the seven visual stages; current script count is 225 words. Commit `98e28c08479d6861a840f5d7a9080507129cd5b0` on `feature/visual-storytelling-engine`.
+- Latest PR #35 push triggered the RAG long-form preview, isolated render preview and Growth Engine tests. All are queued at this entry. The earlier 16:9 preview has not passed; duration must still meet the 90-second minimum through natural narration/visual pacing, with no dead-air padding.
+- No PR was merged. #35 remains highly divergent from main and needs selective integration after the preview and exact-head checks.
+
+## 2026-12-30T22:12:00+05:30 — keep automated reach reporting read-only
+
+- Inspected PR #11's successful analytics workflow logs. The workflow successfully collected the read-only YouTube Analytics report and built the growth brief, but its reach-reporting step invoked `reach_reporting.py --ensure-job`, which attempted a YouTube Reporting API job-creation request and received HTTP 400 (invalid argument).
+- No successful Reporting API job creation is evidenced. To avoid automated production-side job creation without owner approval, removed `--ensure-job` from the scheduled/push workflow. It now reads existing Reach Basic reports only; the explicit CLI option remains available for a separately approved manual setup.
+- PR #11 follow-up commit: `099f784c6a485e1eb4bceeb5de6f9fbc82814831` on `feat/shared-growth-audit-2026-11`. A fresh workflow run is expected after this push; confirm analytics tests and read-only behavior before considering integration.
