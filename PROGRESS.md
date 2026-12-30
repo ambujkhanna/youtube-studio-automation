@@ -1678,3 +1678,12 @@ The latest AInation progress checkpoint stamped `2026-12-30T00:25+05:30` was dat
 - Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
 - Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
 - The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.
+
+
+## 2026-12-30T23:50:00+05:30 — consolidated AInation growth implementation
+
+- Ported PR #11's 16 growth/analytics implementation, test, workflow and supporting-doc files into the single AInation integration PR #35. The original #35 branch did not modify those 16 paths; its two genuine overlaps (PROGRESS.md and AINATION_REMAINING_WORK_2026-12-13.md) were preserved and are being reconciled with append-only entries.
+- PR #11 is closed as superseded, not merged. Its unique implementation is retained in #35; no growth code was discarded.
+- Consolidated Growth Engine, visual-engine, planner and episode-validation checks passed. Read-only analytics run 52796666037 collected 53 videos with 100% metadata coverage. Reach Basic remains unavailable because no reporting job exists; no job creation was attempted.
+- Five vertical baseline renders (EP004/035/049/069/089) passed media/OCR QC and their contact sheets were reviewed. The 16:9 RAG Python/Remotion comparison passed render/type/duration checks; a caption safe-area correction is in the current branch and its artifact was visually inspected.
+- Remaining: inspect the latest exact-head baseline matrix, finish owner-facing visual review, resolve any further caption/narration issues, and complete growth data provenance/retention/swipe-metric review. No publishing or production defaults changed.
