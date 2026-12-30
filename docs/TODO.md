@@ -296,3 +296,12 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [ ] Revalidate PR #35 feature head and review its main-branch divergence/integration strategy without destructive rebase/force-push or merge.
 - [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #35 unmerged until owner approval.
 
+
+## 2026-12-30T22:00:00+05:30 — AInation validation follow-up
+
+- [x] Identify and correct the RAG evidence narration over-budget failure (239 → 225 spoken words, retaining all seven stages).
+- [x] Confirm PR #64 regression-only scope and successful engine/growth checks.
+- [x] Confirm PR #11 Growth Engine tests and scheduled analytics collection passed on its current head.
+- [ ] Validate new PR #35 RAG render and 16:9 duration (90–900 seconds); inspect both Python and Remotion artifacts and synchronization.
+- [ ] Selectively integrate unique PR #35 changes after reviewing its 360-commit divergence; do not wholesale rebase or merge without owner approval.
+- [ ] Review PR #11 unique analytics/growth files and PR #64 test-only change for merge readiness.
