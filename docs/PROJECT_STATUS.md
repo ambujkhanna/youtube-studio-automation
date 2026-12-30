@@ -512,3 +512,11 @@ The latest AInation checkpoints appended during this session that were stamped `
 - [ ] Run full AInation test suites and exact-head render workflows after consolidation; verify RAG duration, Python/Remotion parity, narration sync, and visual QA.
 - [ ] Reconcile the growth documentation with current main and complete analytics coverage gaps (Reach Basic availability, cohort provenance, retention gaps, swipe metric availability, and owner review).
 - [ ] Close PR #11 only after the consolidated PR #35 contains and passes all required growth checks. No merge performed.
+
+
+## 2026-12-30T22:45:00+05:30 — AInation single-PR consolidation
+
+- PR #11's unique analytics/growth code, tests, workflow and supporting docs have been ported into PR #35. PR #11 was closed as superseded (not merged); its changes are retained in the consolidated branch.
+- Consolidated Growth Engine tests passed: run 52796515783. Visual explanation engine checks passed: run 52796515868. Read-only analytics workflow passed: run 52796666037.
+- Analytics artifact: 53 video rows, 100% metadata coverage. Reach Basic remains unavailable because no channel_reach_basic_a1 reporting job exists; the workflow explicitly did not create one.
+- PR #35 remains the only active AInation implementation PR. Current 16:9 Python/Remotion render is still running; merge remains gated on render duration, parity, sync and visual inspection.
