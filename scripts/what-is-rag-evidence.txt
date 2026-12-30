@@ -10,8 +10,7 @@ TEEN: RAG searches your documents before answering. Imagine our handbook says cl
 TEEN: Before a question arrives, the handbook is split into smaller passages called chunks. Each chunk keeps its source section, so a result can be traced back to the original policy.
 DAD: I need the deadline. How many days do I have? | question@deadline; How many days to file an expense claim?
 TEEN: RAG searches the indexed handbook for your question, even as policies, prices or products change. | search@rag; Expense claim deadline
-TEEN: The question is converted into an embedding, a numerical representation. Search compares it with stored chunk embeddings and ranks the closest matches.
-TEEN: Some systems rerank those candidates before selecting the passages sent to the model.
+TEEN: The question is converted into an embedding, a numerical representation. Search compares it with stored chunk embeddings, ranks the closest matches, and some systems rerank those candidates before selecting passages for the model.
 DAD: It needs the passage that actually answers me.
 TEEN: Right. The source says, “Submit expense claims within 30 days after the trip.” | evidence@right; Submit expense claims within 30 days after the trip.
 DAD: What does the model receive?
