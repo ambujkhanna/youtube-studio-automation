@@ -200,4 +200,4 @@ def long_form_ass_styles(lines):
 
 def long_form_caption_position(width=1920, height=1080):
     """Anchor widescreen captions below the left-side teaching board."""
-    return "{\\an2\\pos(%d,%d)}" % (width // 4 + 60, height - 50)
+    return r"{\an2\pos(%d,%d)}" % (width // 4 + 60, height - 50)
