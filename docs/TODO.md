@@ -33,6 +33,53 @@ Plan: [`docs/PINTEREST_PLAN.md`](PINTEREST_PLAN.md)
 - [ ] Old branch `feature/modern-visual-engine` (kids): archive tag + delete, or keep
 - [ ] Old branches still on GitHub (both repos): `feat/growth-unmapped-review`, `feat/youtube-growth-engine`, `fix/analytics-push-paths` (+ AInation `fix/episode-id-case-insensitive`): delete (all merged)
 
+
+## E. Shared channel growth audit (2026-11-25)
+Plan and audit: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md) · [`docs/GROWTH_AUDIT_2026-11-25.md`](GROWTH_AUDIT_2026-11-25.md)
+
+- [x] Create a fresh growth branch from current `main` in both repos and sync latest `main` history; neither feature branch is behind.
+- [x] Implement strict channel-fit topic filtering, review-only playlist suggestions and regression tests.
+- [x] Implement country/language reports with engaged views, subscriber metrics, returned-row share denominator and custom-English grouping.
+- [x] Implement topic-level performance by channel taxonomy and format, including engaged views, average viewed and subscriber conversion; unmatched titles stay manual review.
+- [x] Implement primary-language market reports from actual channel country data; CurioKids retains English/Hindi/Spanish, India is Hindi-only (no Tamil/Telugu/Bengali), and AInation remains English-only.
+- [x] Generate conservative Short-to-long Related Video candidates using title/topic similarity and same-language matching; candidates are review-only and never update YouTube automatically.
+- [x] Implement publish timestamp persistence, 7/14/28-day age-matched cohorts for top 20 videos and bounded retention curves for top 10 videos.
+- [x] Implement YouTube Reporting API Reach Basic collector, per-video CTR summary and long-form packaging integration. **Blocked pending owner action:** enable YouTube Reporting API in Google Cloud project 702229494667 (current response: HTTP 403 SERVICE_DISABLED).
+- [x] Generate and inspect latest analytics artifacts: CurioKids run 45659908250; AInation run 45659918354. Both include country reports, market opportunities, topic performance, age cohorts, retention curves, related-video candidates and review-only playlist plans.
+- [x] Verify playlist suggestions: CurioKids 66 assignments / 2 manual topic reviews; AInation 79 / 1.
+- [x] Latest growth/analytics unit tests passed after related-video language guard: CurioKids run 45659932438; AInation run 45659941356.
+- [x] Editorially triaged Related Video candidates; same-lesson recommendations and weaker matches are recorded in the 2026-11-30 follow-up below. No live links were changed.
+- [x] Audited playlist suggestions (CurioKids: 66 assignments / 2 manual reviews; AInation: 79 / 1) and found two brand-name false positives. Regression guards are in place; regenerate the old CSV before any playlist action.
+- [ ] **Owner validation:** verify state-file publish dates against actual YouTube publish dates for the top videos before relying on age-cohort comparisons.
+- [ ] **Owner review:** check both Instagram bios, channel links and link-in-bio CTAs against the current channel promises; no profile changes have been made.
+- [ ] **Editorial experiment:** plan a controlled first-frame/hook test for each channel and review retention after a comparable cohort; no scripts or published videos have been modified.
+- [ ] **Owner validation:** run CurioKids Daily Short with the explicit `Dry run (render only, nothing uploaded)` action and visually inspect English/Hindi/Spanish thumbnail language badges.
+- [ ] **Owner validation:** run AInation Daily Short using `Trend Short dry run (auto topic)` (explicit dry-run path; no upload) or select a current unpublished test script. EP020 is already uploaded and is no longer a suitable pending-episode target.
+
+**Guardrails:** no upload-token changes, no publishing/visibility/schedule changes, no live playlist or metadata edits, and no automatic script changes.
+
+
+## 2026-11-27 — Branch sync and validation refresh
+
+- [x] Synced latest `main` into this feature branch (main → feature only); feature branch is now 0 commits behind `main`.
+- [x] Growth-engine unit tests passed on the post-sync commit.
+- [ ] Owner render-only checks remain pending. The AInation EP020 instruction is superseded: EP020 is already uploaded; use the explicit `Trend Short dry run (auto topic)` action or an unpublished test script instead.
+- [ ] Reach Basic still requires owner enablement of YouTube Reporting API in Google Cloud project 702229494667; no API settings were changed here.
+
+
+## 2026-11-30 — Editorial triage and reliability follow-up
+
+- [x] Reviewed the previous Related Video candidates. CurioKids: recommend the English Short “Where Does Rain Come From?” → “The Water Cycle: Where Rain Comes From” (same lesson). AInation: recommend “How to Spot a Deepfake” → the matching deepfake long-form video, and “Why AI Makes Things Up” → the matching AI-hallucinations long-form video. Keep “Can AI Recognise a Fake Voice?” as a weaker related-topic candidate for owner review, not an automatic match. No YouTube Related Video setting was changed.
+- [x] Audited playlist suggestions and found two false positives: CurioKids “Samsung Galaxy S26 Ultra” was classified as Space & Universe; AInation “Redeem Code in Microsoft Rewards” was classified as AI Coding & Building. Added brand-phrase exclusions and regression tests to pipeline/playlist_plan.py and tests/test_playlist_plan.py.
+- [x] Regenerated and inspected the review-only playlist plan in analytics run 49070833047 (artifact `youtube-analytics-111`): the Microsoft Rewards false positive is gone; unmatched titles remain in manual review. Keep Evolution vs Revolution and Children's Day videos in manual topic review unless a clear taxonomy fit is agreed.
+- [ ] Owner validation: compare episode-state publish timestamps with YouTube's actual publishedAt values for the top videos. The report uses state metadata for age cohorts; do not treat cohort comparisons as definitive until reconciled.
+- [ ] Owner review: inspect both Instagram bios, channel links and link-in-bio CTAs. No profile changes have been made.
+- [x] Drafted a channel-specific matched-age first-frame/hook experiment plan in docs/HOOK_EXPERIMENT_PLAN_2026-11-30.md. [ ] Owner to run the experiments using new, unpublished episodes and Studio Stayed-to-watch data.
+- [ ] Owner validation: run the explicit render-only workflow actions and inspect outputs. CurioKids: en, hi, es. AInation: use Trend Short dry run (auto topic) or an unpublished test script; EP020 is already uploaded.
+- [ ] Owner action: enable YouTube Reporting API in Google Cloud project 702229494667. The last confirmed collector response was HTTP 403 SERVICE_DISABLED; current analytics artifacts still contain no Reach Basic thumbnail-impression/CTR rows.
+- [ ] Reliability fix: review and merge the separate one-file radar syntax-fix PRs to main after checks. The feature branch already has the corrected multiline string; do not merge the growth feature PR as part of this fix.
+
+- [x] Re-synced production episode/long-video state from main on 2026-11-30 (main → feature only). Feature branch is 0 commits behind main; CurioKids PR #19 and AInation PR #14 were merged into the feature branches only.
 ## D. Channel growth roadmap (approved 2026-11-25)
 Plan: [`docs/GROWTH_ROADMAP.md`](GROWTH_ROADMAP.md)
 
@@ -75,6 +122,14 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - All PRs remain open and draft. No PR was merged, no publishing settings or schedules were changed, and no live channel state was modified by this audit.
 
 
+## F. PR #11 conflict-resolution follow-up (2026-12-13)
+- [x] Repair `pipeline/playlist_plan.py` so the brand-phrase exclusions are not overridden by duplicate keyword matching.
+- [x] Repair the malformed step name in `.github/workflows/youtube-analytics.yml`.
+- [x] Verify `pipeline/radar.py` retains both sides of the agreed merge: pricing exclusion, direct-input normalization, strict channel-fit filtering and Shorts-first sorting.
+- [x] Verify fresh CI on the repair code commit `b531ef69bcc3bbfd143767b0b0dc5a10784b911f`: GitHub Actions run 49070833047 passed the unit-test and read-only analytics workflow.
+- [x] Regenerate and inspect the review-only playlist plan (artifact `youtube-analytics-111`): 133 assignments / 56 unique titles / 4 manual topic reviews; Microsoft Rewards no longer receives the AI Coding & Building topic.
+
+- [ ] Keep PR #11 open and unmerged pending owner review.
 ## 2026-12-13 11:30 IST — 40-episode AInation technical batch
 - [x] Draft 40 new custom scripts in `scripts/tech-01-*.txt` through `scripts/tech-40-*.txt` on `content/aination-40-technical-episodes`.
 - [x] Add trend rationale, per-episode visual direction and source register: `docs/CONTENT_BATCH_2026-12-13.md`.
@@ -311,3 +366,14 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [x] Remove automatic YouTube Reporting API job-creation flag from the scheduled/push analytics workflow.
 - [ ] Recheck PR #11 workflow after the change: analytics collection should remain read-only and gracefully report when no Reach Basic job exists.
 - [ ] Only create a YouTube Reporting API job after explicit owner approval and a valid API request has been confirmed.
+
+
+## 2026-12-30T21:56:37+05:30 — analytics refresh and PR #64 integration
+
+- [x] Merge PR #64's test-only caption-helper import regression test into main.
+- [x] Re-sync PR #11 with main after the test-only merge; branch is 0 commits behind.
+- [x] Run the current PR #11 analytics workflow read-only (run 52791292476); standard Analytics API report and growth brief completed successfully.
+- [x] Confirm fresh analytics artifact coverage: 53 video rows, 98.1% metadata coverage.
+- [ ] Reach Basic remains unavailable because no reporting job exists. Keep job creation manual and owner-approved; do not pass `--ensure-job` from automated workflows.
+- [ ] Continue PR #11 remaining cohort provenance, retention coverage, swipe-metric availability, country evidence and owner recommendation reviews.
+- [ ] Keep PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.
