@@ -189,13 +189,11 @@ class CaptionLayoutTests(unittest.TestCase):
             r"{\an2\pos(540,1030)}",
         )
 
-    def test_widescreen_hook_kicker_sits_above_two_line_headline(self):
-        from caption_layout import long_form_hook_kicker_position
+    def test_hook_kicker_is_hidden_in_widescreen_longform(self):
+        from caption_layout import hook_kicker_enabled
 
-        self.assertEqual(
-            long_form_hook_kicker_position(1920),
-            r"{\an8\pos(960,18)}",
-        )
+        self.assertFalse(hook_kicker_enabled(True))
+        self.assertTrue(hook_kicker_enabled(False))
 
     def test_finish_imports_caption_helpers_as_executable_code(self):
         import ast
