@@ -166,7 +166,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="out/analytics")
     parser.add_argument("--days", type=int, default=28)
-    parser.add_argument("--ensure-job", action="store_true", help="Create the daily Reach Basic reporting job if absent.")
+    parser.add_argument("--ensure-job", action="store_true", help="Manual, owner-approved setup only: create the daily Reach Basic reporting job if absent.")
     args = parser.parse_args(argv)
     if args.days < 1 or args.days > 60:
         parser.error("--days must be between 1 and 60")
