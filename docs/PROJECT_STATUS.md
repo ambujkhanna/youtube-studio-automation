@@ -502,3 +502,13 @@ The latest AInation checkpoints appended during this session that were stamped `
 - Inspected PR #11's successful analytics workflow logs. The workflow successfully collected the read-only YouTube Analytics report and built the growth brief, but its reach-reporting step invoked `reach_reporting.py --ensure-job`, which attempted a YouTube Reporting API job-creation request and received HTTP 400 (invalid argument).
 - No successful Reporting API job creation is evidenced. To avoid automated production-side job creation without owner approval, removed `--ensure-job` from the scheduled/push workflow. It now reads existing Reach Basic reports only; the explicit CLI option remains available for a separately approved manual setup.
 - PR #11 follow-up commit: `099f784c6a485e1eb4bceeb5de6f9fbc82814831` on `feat/shared-growth-audit-2026-11`. A fresh workflow run is expected after this push; confirm analytics tests and read-only behavior before considering integration.
+
+
+## 2026-12-30T22:40:00+05:30 — consolidate AInation growth work into PR #35
+
+- [x] Ported PR #11's unique analytics/growth implementation, tests, and non-overlapping documentation into the AInation integration branch: analytics collection, topic performance, playlist planning, reach-reporting reader, taxonomy/radar updates, and read-only analytics workflow.
+- [x] Preserved PR #35's visual-storytelling files and caption-layout implementation; did not wholesale merge or rebase the 128-commit/663-commit divergent histories.
+- [x] Removed automated Reporting API job creation from the analytics workflow; the workflow reads existing Reach Basic reports only. No job creation or YouTube write action was performed.
+- [ ] Run full AInation test suites and exact-head render workflows after consolidation; verify RAG duration, Python/Remotion parity, narration sync, and visual QA.
+- [ ] Reconcile the growth documentation with current main and complete analytics coverage gaps (Reach Basic availability, cohort provenance, retention gaps, swipe metric availability, and owner review).
+- [ ] Close PR #11 only after the consolidated PR #35 contains and passes all required growth checks. No merge performed.
