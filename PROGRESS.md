@@ -1352,3 +1352,8 @@ Commits: `3d1ff05` helper/policy, `d5e5ed3` renderer gate, `eedf226` regression 
 - Next gate: run exact-head tests/render; confirm Python reaches at least 90s; then confirm Remotion renders from the same episode JSON, audio and timing and the two durations differ by no more than 0.5s. Inspect both MP4s for caption/board clearance, stage motion, audio and sync before manual review.
 - PR #35 remains draft/unmerged. No rebase, merge, force-push, publish or production-state change.
 
+## 2026-12-30 — narration line-count regression corrected
+
+- The first expanded RAG script render/test run exposed the converter's 9–16 dialogue-line limit: the added explanation produced 17 lines. Combined the embedding/similarity/reranking explanation into one natural spoken line without removing the new educational content.
+- Correction commit: `ebf4b4b89628b5533f09b8c1b3254ccc6136d1a9`. Exact-head Growth and 16:9 reruns are now in progress; no runtime or visual acceptance claim until they finish.
+
