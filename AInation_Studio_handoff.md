@@ -25,3 +25,14 @@
 | 2026-11-23 09:15 IST (03:45 UTC) | AInation | Owner asked whether the MD files are up to date: added a ▶ CURRENT STATE snapshot at the top of CONVERSATION.md (old 'Open items' section marked superseded) and refreshed docs/HOW_IT_WORKS.md (art run, country data, topic ranking, spotlight) + the presentation page. |
 
 | 2026-11-25 | AInation Studio | Owner approved a channel-specific YouTube growth roadmap. Added `docs/GROWTH_ROADMAP.md`; linked it from `docs/GROWTH_ENGINE.md`; added shared analytics/content-intelligence tasks and AInation-specific actions to `docs/TODO.md`; recorded status in `PROGRESS.md` and `CONVERSATION.md`. Documentation only on `docs/channel-growth-roadmap-2026-11`; analytics implementation and baseline validation remain pending. No workflow, publishing, schedule, credential or episode-state changes. |
+
+
+## 2026-12-25T15:49:00+05:30 — AInation watch-time and channel-growth handoff
+- Canonical plan: [docs/GROWTH_ROADMAP.md](docs/GROWTH_ROADMAP.md), new section “Watch-time, search discovery and channel-growth expansion”.
+- Canonical next task: audit script generation and pilot a search-intent + retention checklist on one unpublished episode (MCP is a useful pilot topic).
+- Required script frameworks: B.O.R.E.; H.V.C.; P.A.S. when the topic has a real problem/solution structure; seamless loop only when natural and truthful.
+- Discovery requirement: answer likely beginner and practical search questions naturally in spoken content and on-screen text. MCP examples include what it is, why it is used, benefits/trade-offs, beginner knowledge, MCP servers with AI and comparisons with APIs/function calling. Do not keyword-stuff.
+- Also planned: packaging-first title/thumbnail promise, 3–5-second purposeful visual-beat review, silent 3-second test, readable captions/audio, clean native cross-platform exports, review-only post-publish checklist and controlled age-matched analytics experiments.
+- Metrics must be source-aware: do not infer Shorts stayed-to-watch from engaged views; label unavailable/Studio-only metrics; do not treat a generic 70% target as a universal guarantee.
+- No implementation, publishing, schedule, metadata, credential or live channel changes were made. Owner approval remains required for production changes.
+- Timestamp: 2026-12-25T15:49:00+05:30.

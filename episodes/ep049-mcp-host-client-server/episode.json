@@ -20,7 +20,7 @@
   "voices": {
     "DAD": [
       "am_michael",
-      0.95
+      1.06
     ],
     "TEEN": [
       "af_heart",
@@ -56,7 +56,7 @@
       "text": "The host is the application running the assistant. It owns the model interaction, user interface, policy decisions and connection lifecycle.",
       "board": {
         "type": "big",
-        "icon": "🧭",
+        "icon": "🖥️",
         "text": "Host owns orchestration",
         "cue": "host"
       }
@@ -107,10 +107,31 @@
       "who": "TEEN",
       "text": "The model may propose the call, but the host checks policy and user approval. Then the client sends the request and the server validates it.",
       "board": {
-        "type": "big",
-        "icon": "🛡️",
-        "text": "Host checks. Server validates.",
-        "cue": "host"
+        "type": "flow",
+        "title": "WHO DOES WHAT",
+        "packet": "📨",
+        "items": [
+          {
+            "icon": "🧠",
+            "label": "Model proposes",
+            "cue": "model"
+          },
+          {
+            "icon": "🛡️",
+            "label": "Host checks",
+            "cue": "host"
+          },
+          {
+            "icon": "📨",
+            "label": "Client sends",
+            "cue": "client"
+          },
+          {
+            "icon": "🗄️",
+            "label": "Server validates",
+            "cue": "server"
+          }
+        ]
       }
     },
     {

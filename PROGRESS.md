@@ -1,6 +1,6 @@
 # Project Progress
 
-**Last updated:** 2026-12-24T15:05:26+05:30
+**Last updated:** 2026-12-25T16:30:00+05:30
 **Current phase:** Existing production pipelines operational; analytics foundation on feature branch, pending OAuth authorization and CI verification.
 **Overall status:** AInation Studio has daily Shorts and weekly long-form automation. A read-only YouTube Analytics collector, report workflow, tests and setup guide have been added to `feat/youtube-growth-engine`; no analytics token has been configured and no live collection has yet been verified.
 
@@ -707,3 +707,101 @@ Rendered a 10-second vertical 720×1280, 24 fps MP4 directly in the hosted execu
 - Its EP089 job is still inside the render/QC step; it is not the corrected renderer and cannot be used for approval.
 - Corrected preview [#51556666715](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/51556666715) is pending behind it. Once the older run releases the group, the corrected run should start. No further branch sync should trigger a replacement preview because the workflow now uses opened/reopened/labeled events only.
 - No merge until the corrected preview completes and the EP089 artifact is inspected.
+
+
+## 2026-12-25T15:49:00+05:30 — Growth roadmap expanded: watch time + search discovery
+- Added a dedicated AInation growth workstream covering search-intent clusters and natural beginner explanations (including the MCP example), B.O.R.E., H.V.C., P.A.S., natural seamless loops, title/thumbnail promise, visual pattern interrupts, captions/audio, cross-platform distribution and controlled analytics experiments.
+- Added a clear next implementation task: audit the script-generation path and build an advisory checklist, then pilot one unpublished episode before rollout.
+- Planning/documentation only. No code, scripts, episodes, workflow, upload, schedule, credentials, metadata or live channel state changed. No implementation or performance outcome is claimed.
+- Timestamp: 2026-12-25T15:49:00+05:30.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement plan
+- [x] Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on branch `docs/ai-production-enhancement-plan-2026-12-25`.
+- [x] Added six implementation phases: baseline/licensing, ECC-inspired harness, Diagram Design, Mimvox voice benchmark, optional MiniMax API benchmark, channel pilots and measured rollout.
+- [x] Recorded personal-use vs commercial-use licensing check, consent/privacy rules, cost gates, feature flags, no-publish guardrails and owner approval requirements.
+- [ ] Review and approve the plan PR before implementation begins.
+- **No production code, dependencies, API keys, paid services, voice models, schedules or publishing settings were changed.**
+
+
+## 2026-12-25T17:05:00+05:30 — Owner inputs and local-first implementation constraints
+- [x] Monetization recorded as **not sure**; Mimvox production use remains blocked pending channel revenue/sponsorship/affiliate clarification and current licence review.
+- [x] Hardware recorded: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64 Intel CPU reported around 2.2 GHz; BIOS 1.11.0 (2025-12-24).
+- [ ] Hardware inventory still needed: exact CPU SKU, installed RAM, GPU model and VRAM, and free disk space. No local model install/benchmark until these are known.
+- [x] MiniMax preference recorded as **local-first**; no cloud account, API key, paid endpoint or billable test is planned.
+- [x] Reprioritized execution: Phase 0 → Phase 1 → Phase 2; Phase 3 is gated; Phase 4 is optional/local-survey-only unless the owner explicitly changes preference.
+- No production code, dependencies, model downloads, credentials, API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Owner implementation inputs recorded
+- [x] Channel monetization recorded as **No** (owner-confirmed current status); tool licences still require individual verification and re-check if channel status changes.
+- [x] Workstation recorded: Dell Pro Max 16 MC16250, Windows 11 Enterprise build 26100, x64 Intel processor (~2.2 GHz), BIOS 1.11.0 (2025-12-24).
+- [ ] Exact CPU SKU, RAM, GPU model/VRAM and free model-drive space still required before local model selection or installation.
+- [x] Preference recorded as **local-first**; MiniMax cloud account/API key/endpoints and billable tests deferred unless explicitly re-authorized.
+- [x] Execution order clarified: Phase 0 inventory → Phase 1 local harness → Phase 2 diagram/visual work → Phase 3 gated local voice feasibility → Phase 4 local/open-weight survey only → render-only pilots.
+- No production code, dependencies, model downloads, credentials, cloud API calls, publishing settings or channel defaults changed.
+
+
+## 2026-12-25 — Hardware details received
+- [x] CPU confirmed: Intel Core Ultra 7 265H, 16 cores / 16 logical processors.
+- [x] System RAM confirmed: 32.0 GB.
+- [x] GPU identified: Intel Arc 140T; reported 16 GB is pending dedicated/shared-memory verification. MirrorOp Virtual Graphics Adaptor is not the target compute GPU.
+- [ ] Confirm free disk space on the intended model drive and verify GPU memory details before model selection.
+- [x] Local-model planning can now focus on small/quantized models, CPU fallback and Windows/Intel-supported runtimes; do not assume CUDA support.
+- No model downloads, driver changes, code changes, API calls or production settings changed.
+
+
+## 2026-12-25 — MiniMax decision and disk inventory
+- [x] Owner explicitly chose to avoid MiniMax because API access is not available on the free tier. Removed the MiniMax API benchmark from the implementation roadmap; no account, key, cloud call, or paid endpoint will be used unless the owner reopens the decision.
+- [x] Intended model drive identified: C: has 618.8 GB free.
+- [x] Secondary volume reports 8.8 GB free with no drive letter; it is not the selected model-storage volume.
+- [ ] Verify whether Intel Arc 140T's reported 16 GB is dedicated or shared graphics memory before GPU model sizing.
+- [ ] Proceed with a cautious local model/runtime shortlist; check model size, license, Windows/Intel support, and CPU fallback before any download or installation.
+- No downloads, installs, API calls, code changes, driver changes, or production settings changed.
+
+
+## 2026-12-25T17:00:00+05:30 — Execution handoff prepared
+- [x] Added `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` with selectable work packages, dependencies, deliverables, process, validation, rollback, approval gates and resume prompt.
+- [x] Initiative is ready for task selection; no implementation package has been assigned or started.
+- [x] MiniMax remains excluded by owner decision; local-first/free tooling and no paid/cloud dependency remain the constraints.
+- [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
+- [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
+- No downloads, installations, production changes, publishing actions or merges.
+
+
+## 2026-12-25T23:12:00+05:30 — Video editing work integrated into phased sequence
+- Updated `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` on `main`.
+- Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
+- Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
+- No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-30T00:25:00+05:30 — AInation polish work
+
+PR #35 branch now includes Dad speed floor and tests, richer room-prop shadows/gradients/specular details, and a "TODAY'S QUESTION" headline kicker. 16:9 Python + Remotion comparison workflow includes these changes and is queued for latest-head validation. PR #35 remains draft; its branch is materially diverged from main, so integration strategy remains a gate.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest AInation progress checkpoint stamped `2026-12-30T00:25+05:30` was dated one day too late. Its content remains valid; the correct local timestamp is approximately 2026-12-29T23:39+05:30.
+
+
+## 2026-12-29T23:55:00+05:30 — AInation render inspection and headline correction
+
+- Inspected both latest artifacts from run 52581803226 (16:9 Python baseline + Remotion) and run 52581743957 (vertical Python preview). All outputs are H.264/AAC with audio; 16:9 outputs are 1920×1080 and ~101.8s, vertical output is 1080×1920 and ~105.3s. The 16:9 Python render, Remotion render and vertical preview all completed successfully.
+- The Remotion comparison is a clearly differentiated dark, narration-synchronized evidence-led design with source → question → search → context → answer → caveat stages and matching captions/audio. It is evaluation-only, not a production renderer replacement.
+- Manual frame inspection found the new "TODAY'S QUESTION" label overlapped the second line of the 16:9 headline. Moved the widescreen label to the top safe area (20px); vertical label position remains unchanged. A final exact-head rerender is required to verify the overlap is gone.
+- The legacy Python visual treatment remains intentionally included as the baseline comparison; the Remotion version is the visibly different candidate. No production default or publishing workflow changed.
+
+
+## 2026-12-29T23:59:00+05:30 — final AInation headline-safe rerenders
+
+- Moved the "TODAY'S QUESTION" kicker to the top safe area for 16:9 only; vertical positioning is unchanged. The prior 16:9 frame inspection showed the kicker overlapped the second line of the long hook, so this rerender specifically verifies that correction.
+- Exact-head rerenders are active on commit `a5ec33220915411b90682abd31337825c397f898`: [16:9 Python + Remotion comparison run 52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) and [vertical preview run 52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445). Regression and visual-engine checks passed on this head; rendering is in progress.
+
+
+## 2026-12-30T00:10:00+05:30 — AInation final preview artifacts available
+
+- Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
+- Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
+- The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.

@@ -968,3 +968,75 @@ Run the isolated EP089 preview with the exact refs above; inspect the generated 
 - Preview workflow has been changed to trigger only on PR open/reopen/label, preventing ordinary docs commits from repeatedly replacing queued previews.
 - If the stale render remains stuck, owner can cancel run #51556100157 in GitHub Actions to release the corrected run. The connected GitHub tools do not expose cancellation.
 - PR #42 remains draft, mergeable and unmerged. No publishing or upload. Do not merge until corrected MP4 review passes.
+
+
+## 2026-12-25T16:30:00+05:30 — AI production enhancement initiative
+
+- Owner requested a detailed task-by-task, phased implementation plan using Mimvox, MiniMax AI, Diagram Design, ECC/ECC Tools and selected AI agent harness patterns.
+- Created `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` on `docs/ai-production-enhancement-plan-2026-12-25`.
+- Plan sequence: baseline and safeguards → ECC-inspired agent/quality harness → Diagram Design and geometry validation → local Mimvox voice benchmark → optional MiniMax API benchmark → render-only channel pilots → controlled rollout and analytics measurement.
+- Cost policy: local/free-first; no paid subscription, API usage or purchase without explicit owner approval. API keys, if later required, belong only in local environment/GitHub Actions Secrets.
+- Licence clarification: Mimvox README states free personal use and a one-time commercial licence for paid work. Channel ownership alone does not settle whether monetized/sponsored/affiliate video production is commercial; confirm before production use. Personal/non-commercial local evaluation can proceed subject to current terms.
+- Preserve existing channel defaults, voice rights/consent, visual identities, publishing settings and owner review gates. No production code or settings changed in this planning session.
+
+
+## 2026-12-25 — Owner implementation inputs
+- Owner confirmed neither channel is currently monetized.
+- Owner supplied workstation details: Windows 11 Enterprise build 26100; Dell Pro Max 16 MC16250; x64; Intel processor reported at ~2.2 GHz; BIOS 1.11.0 dated 2025-12-24. Exact CPU SKU, RAM, GPU/VRAM and available disk space remain outstanding.
+- Owner selected local-first execution. MiniMax hosted API/account/key/costs are deferred; no cloud calls or paid usage without explicit new approval.
+- Adjusted sequence to prioritize local inventory, harness and diagram/visual tasks. Voice-model feasibility remains gated on hardware inventory and licence verification.
+- No code, dependencies, model downloads, credentials, external uploads, API calls or publishing settings changed.
+
+
+## 2026-12-25 — Additional hardware inventory
+- Owner confirmed 32.0 GB RAM, Intel Core Ultra 7 265H (16 cores / 16 logical processors), and Intel Arc 140T GPU (reported 16 GB). MirrorOp Virtual Graphics Adaptor also appears in the device listing.
+- Treat the GPU memory figure as unverified dedicated/shared memory; verify in Task Manager or Intel graphics utility. Do not treat the virtual display adapter as compute hardware and do not assume CUDA compatibility.
+- Remaining inventory item: free disk space on the intended model drive. Favor small/quantized benchmarks with CPU fallback and documented Windows/Intel support.
+
+
+## 2026-12-25 — Owner decision: MiniMax excluded; storage confirmed
+- Owner prefers to avoid MiniMax because its API is not available on the free tier. The earlier optional MiniMax API benchmark is removed from the plan. No MiniMax account/key/API or paid/cloud dependency will be introduced unless the owner explicitly changes this decision.
+- Owner supplied disk inventory: C: has 618.8 GB free; another volume shows 8.8 GB free with no drive letter. C: is the intended model-storage drive for planning.
+- Local-first/free tooling remains the direction. GPU memory type still needs verification; use small, licensed, Windows/Intel-compatible models with CPU fallback.
+
+
+## 2026-12-25T17:00:00+05:30 — Execution handoff prepared
+- [x] Added `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` with selectable work packages, dependencies, deliverables, process, validation, rollback, approval gates and resume prompt.
+- [x] Initiative is ready for task selection; no implementation package has been assigned or started.
+- [x] MiniMax remains excluded by owner decision; local-first/free tooling and no paid/cloud dependency remain the constraints.
+- [x] C: storage recorded with 618.8 GB free; secondary volume reports 8.8 GB free without a drive letter.
+- [ ] Owner selects an available package after active-task overlap check; verify Arc 140T dedicated/shared memory before GPU-heavy model sizing.
+- No downloads, installations, production changes, publishing actions or merges.
+
+
+## 2026-12-25T23:12:00+05:30 — Video editing work integrated into phased sequence
+- Updated `docs/AI_PRODUCTION_ENHANCEMENT_PLAN.md` and `docs/AI_PRODUCTION_ENHANCEMENT_HANDOFF.md` on `main`.
+- Sequenced WP0.7 (editing-reference inventory) in Phase 0; WP2.9 (visual edit-decision schema) in Phase 2; WP5.7 (render-only editing pilots) in Phase 5.
+- Replaced the stale MiniMax API phase with a local/open-weight capability survey; MiniMax hosted API/account/key/billable usage remains excluded.
+- No code, dependencies, model downloads, renderer defaults, publishing settings or production workflows changed.
+
+
+## 2026-12-29T23:42:00+05:30 — AInation content/visual implementation handoff
+
+Owner asked to complete remaining content and rendering work before one consolidated review. PR #35 branch includes: Dad Kokoro speed floor (1.12 full / 1.14 short) with regression tests; stronger 2.5D background prop shading/contact shadows/gradients/specular details; a "TODAY'S QUESTION" headline kicker; an expanded beginner-friendly RAG script with "what is RAG", "why use RAG", "RAG for beginners" and "RAG benefits" intent; and a Remotion evaluation composition driven by the Python pipeline's same generated mix.wav and timing.json. The 16:9 Python+Remotion render workflow [52581744016](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581744016) and vertical render [52581743957](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52581743957) are running. Earlier 16:9 run failed its QC because the script was only 76s; the expanded script is estimated at ~101s and has a regression test for the 90–170s target. Remotion is evaluation-only until license eligibility is confirmed. PR #35 remains draft and diverged from main; no merge or publishing.
+
+
+## 2026-12-29T23:55:00+05:30 — AInation render inspection and headline correction
+
+- Inspected both latest artifacts from run 52581803226 (16:9 Python baseline + Remotion) and run 52581743957 (vertical Python preview). All outputs are H.264/AAC with audio; 16:9 outputs are 1920×1080 and ~101.8s, vertical output is 1080×1920 and ~105.3s. The 16:9 Python render, Remotion render and vertical preview all completed successfully.
+- The Remotion comparison is a clearly differentiated dark, narration-synchronized evidence-led design with source → question → search → context → answer → caveat stages and matching captions/audio. It is evaluation-only, not a production renderer replacement.
+- Manual frame inspection found the new "TODAY'S QUESTION" label overlapped the second line of the 16:9 headline. Moved the widescreen label to the top safe area (20px); vertical label position remains unchanged. A final exact-head rerender is required to verify the overlap is gone.
+- The legacy Python visual treatment remains intentionally included as the baseline comparison; the Remotion version is the visibly different candidate. No production default or publishing workflow changed.
+
+
+## 2026-12-29T23:59:00+05:30 — final AInation headline-safe rerenders
+
+- Moved the "TODAY'S QUESTION" kicker to the top safe area for 16:9 only; vertical positioning is unchanged. The prior 16:9 frame inspection showed the kicker overlapped the second line of the long hook, so this rerender specifically verifies that correction.
+- Exact-head rerenders are active on commit `a5ec33220915411b90682abd31337825c397f898`: [16:9 Python + Remotion comparison run 52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) and [vertical preview run 52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445). Regression and visual-engine checks passed on this head; rendering is in progress.
+
+
+## 2026-12-30T00:10:00+05:30 — AInation final preview artifacts available
+
+- Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
+- Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
+- The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.

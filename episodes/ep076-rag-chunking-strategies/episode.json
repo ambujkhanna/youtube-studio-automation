@@ -43,8 +43,8 @@
           "label": "📄"
         },
         "right": {
-          "icon": "✂️",
-          "label": "✂️"
+          "icon": "🧱",
+          "label": "🧱"
         },
         "mid": "→",
         "subtitle": "Chunk boundaries shape retrieval"

@@ -183,3 +183,116 @@ Reference: owner-provided Un invest Instagram Reel screenshots.
 - Pending: render updated EP049–EP052 with the current PR #35 renderer and inspect the MP4 at phone size. Then apply the same dialogue-first audit to EP059–EP088. Structural CI is not visual acceptance.
 - Communication preference: keep chat updates /compact and point-to-point; retain detailed decisions, checks and handoff in these repository docs.
 - PR #42 remains open/draft and unmerged. No publish, scheduler, state, credential or production workflow changes.
+
+
+## 2026-12-25T15:49:00+05:30 — Next growth task: watch time + search discovery (AInation)
+Plan: [docs/GROWTH_ROADMAP.md](GROWTH_ROADMAP.md), section “Watch-time, search discovery and channel-growth expansion”.
+- [ ] **Next task:** audit current script generation/template and choose one unpublished AInation pilot (MCP is a suitable example); do not rewrite or publish existing episodes without review.
+- [ ] Build a search-intent cluster with beginner, why/use, benefits/trade-offs, how-to, comparison and practical queries. For MCP include natural answers to “What is MCP?”, “Why use MCP?”, “Is MCP beneficial?”, “MCP for beginners”, “MCP server with AI” and “MCP vs API/function calling”.
+- [ ] Implement an advisory script checklist for B.O.R.E., H.V.C., P.A.S. (when suitable), natural seamless loops, first-frame promise, payoff, value density and one CTA.
+- [ ] Add title/thumbnail-first packaging review and narration-to-visual beat plan; validate the 3-second silent test and purposeful visual/pattern changes.
+- [ ] Add mobile caption/audio/pacing review and remove dead air, repeated definitions and stale visuals.
+- [ ] Add a review-only distribution checklist for YouTube, Instagram and Facebook; clean watermark-free exports and native platform adaptation.
+- [ ] Extend analytics/growth brief with format- and age-matched retention/CTR/search/subscriber insights only where the source metrics are available; keep Studio-only metrics explicitly labelled.
+- [ ] Run a controlled pilot and record baseline, hypothesis, sample size, observation window and outcome before generalizing.
+- [ ] Update progress and handoff at each milestone. No publishing, schedule, metadata, credentials or live channel changes without approval.
+
+
+## 2026-12-29T23:53:00+05:30 — AInation visual acceptance checkpoint
+
+- [x] Add isolated 16:9 RAG evidence preview workflow on PR #35 branch, render-only with private artifact output and 1920x1080/audio assertions.
+- [x] Long-form caption and case-study context regression tests pass in run 52579129218.
+- [ ] Inspect 16:9 MP4 and caption safe margins at full resolution; latest run 52579185701 queued after workflow correction.
+- [ ] Fix any measured 16:9 layout/caption clipping found in output.
+- [ ] Verify case-study stage transitions and caption/audio timing on the same rendered asset.
+- [ ] Genuine Remotion-vs-Python comparison remains open: current repo has Motion Canvas only, and its demo is silent/hard-coded, not Remotion or narration-synchronized.
+- [ ] Consolidate final vertical/16:9 artifacts and owner review package.
+
+
+## 2026-12-30T00:02:00+05:30 — AInation Remotion comparison status correction
+
+- [x] Implement a separate Remotion composition for the same evidence-led RAG script.
+- [x] Wire it to the Python pipeline's generated episode JSON, timing.json and mix.wav; no synthetic narration or silent demo.
+- [x] Add a render-only workflow to create Python 16:9 and Remotion 16:9 outputs and compare resolution/audio/duration.
+- [ ] Confirm exact-head workflow run 52579908719 succeeds.
+- [ ] Inspect both rendered MP4s and record visual differences, timing, legibility and defects.
+- [ ] Decide whether the Remotion direction is worth further work; no production adoption until visual acceptance and Remotion license eligibility are confirmed.
+
+Remotion project is evaluation-only under the proprietary Remotion license. Ongoing automated use may require a Company License depending on organization/team eligibility. No paid license or cloud rendering has been activated.
+
+
+## 2026-12-30T00:15:00+05:30 — RAG visual scope clarification
+
+The older checklist item to fix the dense RAG architecture diagram's overlap/clipping is **superseded** by the owner's 2026-12-13 direction: use the evidence-led case-study sequence (source document → question → search → selected passage → model context → cited answer → retrieval caveat), not the architecture diagram. Do not spend more time polishing the superseded diagram. The active layout gate is the current evidence-led case-study output at both portrait and 16:9 sizes, including caption/board safe areas and narration-synchronized transitions.
+
+
+## 2026-12-30T00:25:00+05:30 — AInation feedback implementation checkpoint
+
+- [x] Increase Dad Kokoro narration speed (1.12 full / 1.14 short) and enforce a floor after episode voice overrides.
+- [x] Add regression tests for Dad speed floors and preserve faster explicit overrides.
+- [x] Add stronger 2.5D background prop shading: contact shadows, cool/warm floor bounce, leaf/pot/clock/lamp gradients and specular details.
+- [x] Add "TODAY'S QUESTION" label above the opening headline.
+- [ ] Validate exact-head tests and inspect 16:9 MP4 + Remotion comparison.
+- [ ] Decide PR #35 integration approach: its branch is 630 commits ahead and 333 behind main; do not merge/rebase blindly.
+
+
+## 2026-12-30T00:31:00+05:30 — latest AInation render status
+
+- [x] Dad speed floor and tests; 2.5D background prop shading; headline kicker.
+- [ ] Latest 16:9 Python + Remotion workflow run 52581249991 must complete on head `99db9629cda5d6ad720027e7c56c5c46d19f50fd`.
+- [ ] Inspect both MP4s and verify same audio/timing, duration, captions and stage transitions.
+- [ ] Review final PR #35 mergeability; it remains highly diverged from main and must not be merged blindly.
+
+
+## 2026-12-30T00:40:00+05:30 — RAG script discovery and duration
+
+- [x] Add beginner-friendly "what is RAG", "why use RAG", "RAG for beginners" and "RAG benefits" wording to the spoken explanation and metadata.
+- [x] Keep the seven evidence-led visual stages and add enough useful explanation to target the 90-second minimum.
+- [x] Add regression tests for search-intent coverage and 90–170 second estimated runtime.
+- [ ] Confirm the new 16:9 Python + Remotion workflow passes QC and that the final video duration is within the allowed range.
+
+
+## 2026-12-29T23:39:00+05:30 — timestamp correction
+
+The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day too late. Their content is valid; treat their local timestamp as 2026-12-29T23:39+05:30 instead.
+
+
+## 2026-12-29T23:55:00+05:30 — AInation render inspection and headline correction
+
+- Inspected both latest artifacts from run 52581803226 (16:9 Python baseline + Remotion) and run 52581743957 (vertical Python preview). All outputs are H.264/AAC with audio; 16:9 outputs are 1920×1080 and ~101.8s, vertical output is 1080×1920 and ~105.3s. The 16:9 Python render, Remotion render and vertical preview all completed successfully.
+- The Remotion comparison is a clearly differentiated dark, narration-synchronized evidence-led design with source → question → search → context → answer → caveat stages and matching captions/audio. It is evaluation-only, not a production renderer replacement.
+- Manual frame inspection found the new "TODAY'S QUESTION" label overlapped the second line of the 16:9 headline. Moved the widescreen label to the top safe area (20px); vertical label position remains unchanged. A final exact-head rerender is required to verify the overlap is gone.
+- The legacy Python visual treatment remains intentionally included as the baseline comparison; the Remotion version is the visibly different candidate. No production default or publishing workflow changed.
+
+
+## 2026-12-29T23:59:00+05:30 — final AInation headline-safe rerenders
+
+- Moved the "TODAY'S QUESTION" kicker to the top safe area for 16:9 only; vertical positioning is unchanged. The prior 16:9 frame inspection showed the kicker overlapped the second line of the long hook, so this rerender specifically verifies that correction.
+- Exact-head rerenders are active on commit `a5ec33220915411b90682abd31337825c397f898`: [16:9 Python + Remotion comparison run 52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) and [vertical preview run 52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445). Regression and visual-engine checks passed on this head; rendering is in progress.
+
+
+## 2026-12-30T00:10:00+05:30 — AInation final preview artifacts available
+
+- Final 16:9 Python + Remotion comparison run [52585575427](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427) passed all checks on head `a5ec33220915411b90682abd31337825c397f898`; private review artifact [18170714364](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575427/artifacts/18170714364). Python 16:9 and Remotion 16:9 outputs both verified 1920×1080 with audio; Remotion typecheck/render and duration verification passed.
+- Final vertical Python preview run [52585575445](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445) passed; artifact [18171869951](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52585575445/artifacts/18171869951). Frame inspection confirms the headline kicker no longer overlaps the title.
+- The RAG script now produces ~101.8s 16:9 and ~105.3s vertical outputs; Dad speed floor and search-intent tests passed. No publishing.
+
+
+## 2026-12-30T18:28:00+05:30 — remaining AInation work (not yet complete)
+
+- [ ] Inspect 16:9 Python/Remotion artifact from run 52596642954; diagnose why actual duration is 70.9s despite script duration estimate.
+- [ ] Improve narration/content/beat pacing naturally to pass the 90s minimum; do not pad with dead air or weaken QC.
+- [ ] Rerun Python and Remotion 16:9 outputs on identical episode JSON, timing and audio; validate duration, resolution, audio, caption safe areas and stage synchronization.
+- [ ] Inspect vertical artifact 18176109939 at phone size for title/headline, caption margins, narration sync and overall polish.
+- [ ] Review PR #35 branch divergence and propose safe integration/rebase strategy; keep draft/unmerged until approved.
+- [ ] Compile final AInation review package; no publishing/scheduling or production renderer adoption without approval.
+
+## 2026-12-30 — consolidated AInation completion gate
+
+- [ ] Inspect the failed 16:9 comparison artifact and diagnose why Python output is 70.9s against the 90s gate.
+- [ ] Improve narration/story beats naturally; preserve technical accuracy and avoid dead-air padding.
+- [ ] Render Python and Remotion using identical episode JSON, narration and timing; compare actual MP4s, not workflow labels.
+- [ ] Inspect current-head vertical preview for phone readability, caption safe margins, Dad voice speed, scene transitions, lighting/depth/background detail and narration sync; rerun after changes.
+- [ ] Revalidate PR #35 feature head and review its main-branch divergence/integration strategy without destructive rebase/force-push or merge.
+- [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #35 unmerged until owner approval.
+

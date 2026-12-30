@@ -65,7 +65,7 @@ ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {OUTW}", f"PlayResY: {
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
        "Style: Cap,M PLUS U SemiBold,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,2,2,90,90,330,1",
        "Style: Who,M PLUS U SemiBold,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,5,0,2,60,60,450,1",
-       "Style: Hook,M PLUS U Bold,72,&H0037D6FF,&H0037D6FF,&H00402D1F,&H96000000,0,0,0,0,100,100,0,0,1,9,4,8,90,90,215,1",
+       "Style: Hook,M PLUS U Bold,76,&H00FFFFFF,&H00FFFFFF,&H00202A44,&H8C101827,0,0,0,0,100,100,0,0,1,6,5,8,76,76,235,1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 if LONG:  # widescreen: smaller captions, centred under the board on the left
     ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,M PLUS U SemiBold,64,").replace(",1,5,2,2,90,90,330,1", ",1,4,2,2,40,800,24,1") for l in ass]
@@ -119,7 +119,9 @@ if _hk:
         _w = _hu.split(); _best = min(range(1, len(_w)), key=lambda k: abs(len(" ".join(_w[:k])) - len(" ".join(_w[k:]))))
         _hu = " ".join(_w[:_best]) + "\\N" + " ".join(_w[_best:])
     _fs = 72 if len(_hk) <= 34 else 62
-    ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\fad(0,300)\\t(0,180,\\fscx112\\fscy112)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
+    tag_pos = "{\\an8\\pos(%d,%d)}" % (OUTW // 2, 150 if LONG else 135)
+    ass.append(f"Dialogue: 2,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{tag_pos}{{\\fs30\\bord2\\shad3\\1c&H00FFFFFF&\\3c&H00202A44&\\4c&H90000000&\\fad(120,250)}}TODAY'S QUESTION")
+    ass.append(f"Dialogue: 1,{ts(0.0)},{ts(2.3)},Hook,,0,0,0,,{_pos}{{\\fs{_fs}\\bord6\\shad6\\blur0.35\\3c&H00202A44&\\4c&H90000000&\\fad(0,300)\\t(0,180,\\fscx108\\fscy108)\\t(180,360,\\fscx100\\fscy100)}}{_hu}")
 if os.environ.get("DOODLE") == "1":
     ass = [l.replace("Style: Cap,M PLUS U SemiBold,72,", "Style: Cap,Patrick Hand,88,") for l in ass]
 assf = os.path.join(B, "captions.ass"); open(assf, "w").write("\n".join(ass) + "\n")

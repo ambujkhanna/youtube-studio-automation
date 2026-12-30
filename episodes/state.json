@@ -853,7 +853,7 @@
       "video_id": "uV-oaU45OgI",
       "url": "https://www.youtube.com/shorts/uV-oaU45OgI",
       "uploaded_at": "2026-12-24T17:02:29+05:30",
-      "thumbnail_checked": "2026-12-24T22:28+05:30 set"
+      "thumbnail_checked": "2026-12-25T22:37+05:30 set"
     },
     "ep049": {
       "voices": "chatterbox",
@@ -872,7 +872,107 @@
       "status": "uploaded",
       "video_id": "olzTmEf-Y7o",
       "url": "https://www.youtube.com/shorts/olzTmEf-Y7o",
-      "uploaded_at": "2026-12-24T22:27:28+05:30"
+      "uploaded_at": "2026-12-24T22:27:28+05:30",
+      "thumbnail_checked": "2026-12-26T21:36+05:30 set"
+    },
+    "ep050": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.995,
+        "ok": true
+      },
+      "title": "MCP Primitives: Tool Calls, Resource Reads and Prompt Templates",
+      "rendered_at": "2026-12-25T22:28:18+05:30",
+      "duration_s": 78.74,
+      "publish_at_ist": "2026-12-26T17:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1702279371360254), cover set",
+      "instagram": "posted (reel 18088725191718756) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "MDRV5yh_6sY",
+      "url": "https://www.youtube.com/shorts/MDRV5yh_6sY",
+      "uploaded_at": "2026-12-25T22:36:33+05:30",
+      "thumbnail_checked": "2026-12-27T22:15+05:30 set"
+    },
+    "ep051": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Request Lifecycle: Handshake, Discovery and JSON-RPC",
+      "rendered_at": "2026-12-26T21:32:47+05:30",
+      "duration_s": 80.81,
+      "publish_at_ist": "2026-12-27T19:10+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1496238385189511), cover set",
+      "instagram": "posted (reel 18665225800039134) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "pKcf81azEZA",
+      "url": "https://www.youtube.com/shorts/pKcf81azEZA",
+      "uploaded_at": "2026-12-26T21:36:00+05:30",
+      "thumbnail_checked": "2026-12-29T02:02+05:30 set"
+    },
+    "ep052": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.969,
+        "ok": true
+      },
+      "title": "MCP Transports: STDIO vs Streamable HTTP",
+      "rendered_at": "2026-12-27T22:07:04+05:30",
+      "duration_s": 76.8,
+      "publish_at_ist": "2026-12-28T19:40+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2408653056576332), cover set",
+      "instagram": "posted (reel 18121201601045004) with the 1.2 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "mgNkUfjxq1I",
+      "url": "https://www.youtube.com/shorts/mgNkUfjxq1I",
+      "uploaded_at": "2026-12-27T22:14:39+05:30",
+      "thumbnail_checked": "2026-12-29T23:20+05:30 set"
+    },
+    "ep053": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.984,
+        "ok": true
+      },
+      "title": "MCP Security: OAuth, Scopes and Tool-Level Policy",
+      "rendered_at": "2026-12-29T01:57:42+05:30",
+      "duration_s": 78.44,
+      "publish_at_ist": "2026-12-29T18:45+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 1176332425114570), cover set",
+      "instagram": "posted (reel 17934102657181706) with the 2.4 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "A5-PgOFxfZw",
+      "url": "https://www.youtube.com/shorts/A5-PgOFxfZw",
+      "uploaded_at": "2026-12-29T02:01:18+05:30",
+      "thumbnail_checked": "2026-12-29T23:20+05:30 set"
+    },
+    "ep054": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "MCP vs APIs vs Function Calling: Three Different Layers",
+      "rendered_at": "2026-12-29T23:18:11+05:30",
+      "duration_s": 77.38,
+      "publish_at_ist": "2026-12-30T17:25+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 29557457297250528), cover set",
+      "instagram": "posted (reel 18175702108472173) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "VPLfI1zkqUI",
+      "url": "https://www.youtube.com/shorts/VPLfI1zkqUI",
+      "uploaded_at": "2026-12-29T23:20:01+05:30"
     }
   }
 }
