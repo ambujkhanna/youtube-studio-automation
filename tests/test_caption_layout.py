@@ -189,6 +189,14 @@ class CaptionLayoutTests(unittest.TestCase):
             r"{\an2\pos(540,1030)}",
         )
 
+    def test_widescreen_hook_kicker_sits_above_two_line_headline(self):
+        from caption_layout import long_form_hook_kicker_position
+
+        self.assertEqual(
+            long_form_hook_kicker_position(1920),
+            r"{\an8\pos(960,18)}",
+        )
+
     def test_finish_imports_caption_helpers_as_executable_code(self):
         import ast
         finish_path = os.path.join(os.path.dirname(__file__), "..", "pipeline", "finish.py")
