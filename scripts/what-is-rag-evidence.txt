@@ -7,7 +7,7 @@ VISUAL_MODE: case_study
 ---
 DAD: How can AI answer from your company's travel policy?
 TEEN: RAG searches your documents before answering. Imagine our handbook says claims are due within 30 days after a trip. | document@imagine; Travel policy · Section 4
-TEEN: Before a question arrives, the handbook is split into smaller passages called chunks. Each chunk keeps its source section, so a result can be traced back to the original policy.
+TEEN: Before questions arrive, the handbook is split into chunks. Each keeps its source section for traceability.
 DAD: I need the deadline. How many days do I have? | question@deadline; How many days to file an expense claim?
 TEEN: RAG searches the indexed handbook for your question, even as policies, prices or products change. | search@rag; Expense claim deadline
 TEEN: The question is converted into an embedding, a numerical representation. Search compares it with stored chunk embeddings, ranks the closest matches, and some systems rerank those candidates before selecting passages for the model.
