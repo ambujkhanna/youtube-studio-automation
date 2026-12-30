@@ -19,6 +19,7 @@ from caption_layout import (
     caption_font_size,
     caption_lines,
     long_form_ass_styles,
+    long_form_caption_position,
 )
 
 
@@ -442,7 +443,7 @@ for ln in T["lines"]:
                 else ""
             )
 
-            pos = "{\\fs" + str(fs) + "}"
+            pos = (long_form_caption_position(OUTW, OUTH) if LONG else "") + "{\\fs" + str(fs) + "}"
 
             ass.append(
                 "Dialogue: 0,"
