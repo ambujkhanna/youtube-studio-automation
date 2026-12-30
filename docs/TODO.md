@@ -366,3 +366,14 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [x] Remove automatic YouTube Reporting API job-creation flag from the scheduled/push analytics workflow.
 - [ ] Recheck PR #11 workflow after the change: analytics collection should remain read-only and gracefully report when no Reach Basic job exists.
 - [ ] Only create a YouTube Reporting API job after explicit owner approval and a valid API request has been confirmed.
+
+
+## 2026-12-30T21:56:37+05:30 — analytics refresh and PR #64 integration
+
+- [x] Merge PR #64's test-only caption-helper import regression test into main.
+- [x] Re-sync PR #11 with main after the test-only merge; branch is 0 commits behind.
+- [x] Run the current PR #11 analytics workflow read-only (run 52791292476); standard Analytics API report and growth brief completed successfully.
+- [x] Confirm fresh analytics artifact coverage: 53 video rows, 98.1% metadata coverage.
+- [ ] Reach Basic remains unavailable because no reporting job exists. Keep job creation manual and owner-approved; do not pass `--ensure-job` from automated workflows.
+- [ ] Continue PR #11 remaining cohort provenance, retention coverage, swipe-metric availability, country evidence and owner recommendation reviews.
+- [ ] Keep PR #35 out of automatic rebase/merge; plan selective conflict resolution separately.

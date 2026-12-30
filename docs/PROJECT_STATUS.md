@@ -502,3 +502,12 @@ The latest AInation checkpoints appended during this session that were stamped `
 - Inspected PR #11's successful analytics workflow logs. The workflow successfully collected the read-only YouTube Analytics report and built the growth brief, but its reach-reporting step invoked `reach_reporting.py --ensure-job`, which attempted a YouTube Reporting API job-creation request and received HTTP 400 (invalid argument).
 - No successful Reporting API job creation is evidenced. To avoid automated production-side job creation without owner approval, removed `--ensure-job` from the scheduled/push workflow. It now reads existing Reach Basic reports only; the explicit CLI option remains available for a separately approved manual setup.
 - PR #11 follow-up commit: `099f784c6a485e1eb4bceeb5de6f9fbc82814831` on `feat/shared-growth-audit-2026-11`. A fresh workflow run is expected after this push; confirm analytics tests and read-only behavior before considering integration.
+
+
+## 2026-12-30T21:56:37+05:30 — AInation growth PR validation and read-only analytics refresh
+
+- Merged AInation PR #64 as a test-only regression improvement (squash commit `5765b67a75fcefc4f37f2607d88be2fedf7b4026`). The added AST test verifies `pipeline/finish.py` imports `ass_safe_word` and `caption_chunks` as executable Python statements.
+- PR #11 is synchronized with main (0 commits behind) and remains open. Exact-head Growth Engine tests passed after the main sync; its latest analytics workflow run `52791292476` completed successfully.
+- The fresh analytics artifact was generated from 53 video rows with 98.1% metadata coverage. The standard Analytics API collection and growth brief succeeded.
+- Reach Basic remains unavailable because no `channel_reach_basic_a1` Reporting API job exists. The workflow did not create one: it runs `reach_reporting.py --output-dir out/analytics` without `--ensure-job`. Creating a Reporting API job remains an owner-approved manual setup only; no job creation was attempted.
+- PR #11 keeps the remaining API/data coverage and owner-review tasks open. PR #35 remains intentionally untouched and divergent from main.
