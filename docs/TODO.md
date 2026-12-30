@@ -286,3 +286,13 @@ The latest TODO checkpoints stamped `2026-12-30T00:xx+05:30` were dated one day 
 - [ ] Inspect vertical artifact 18176109939 at phone size for title/headline, caption margins, narration sync and overall polish.
 - [ ] Review PR #35 branch divergence and propose safe integration/rebase strategy; keep draft/unmerged until approved.
 - [ ] Compile final AInation review package; no publishing/scheduling or production renderer adoption without approval.
+
+## 2026-12-30 — consolidated AInation completion gate
+
+- [ ] Inspect the failed 16:9 comparison artifact and diagnose why Python output is 70.9s against the 90s gate.
+- [ ] Improve narration/story beats naturally; preserve technical accuracy and avoid dead-air padding.
+- [ ] Render Python and Remotion using identical episode JSON, narration and timing; compare actual MP4s, not workflow labels.
+- [ ] Inspect current-head vertical preview for phone readability, caption safe margins, Dad voice speed, scene transitions, lighting/depth/background detail and narration sync; rerun after changes.
+- [ ] Revalidate PR #35 feature head and review its main-branch divergence/integration strategy without destructive rebase/force-push or merge.
+- [ ] Only after all internal gates pass, provide one consolidated manual-review package with direct downloadable MP4s and a short review checklist. Keep PR #35 unmerged until owner approval.
+
