@@ -17,7 +17,7 @@ class RagEvidenceScriptTests(unittest.TestCase):
         self.assertIsNotNone(episode)
         lines = episode["lines"]
         spoken_words = sum(len(line["text"].split()) for line in lines)
-        self.assertLessEqual(spoken_words, 165, "RAG Short should stay within the 60–90 second narration budget")
+        self.assertLessEqual(spoken_words, 230, "RAG long-form preview should stay within its planned narration budget")
         stages = [
             line.get("board", {}).get("stage")
             for line in lines
