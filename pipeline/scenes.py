@@ -13,9 +13,9 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 import math, random
 import skia
 try:
-    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES, CONTEXT_ILLUSTRATION_SCALE as _CASE_STUDY_CONTEXT_SCALE, CONTEXT_ARROW_START_X as _CASE_STUDY_ARROW_START_X, CONTEXT_ARROW_END_X as _CASE_STUDY_ARROW_END_X
+    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES, CONTEXT_ILLUSTRATION_SCALE as _CASE_STUDY_CONTEXT_SCALE, CONTEXT_ARROW_START_X as _CASE_STUDY_ARROW_START_X, CONTEXT_ARROW_END_X as _CASE_STUDY_ARROW_END_X, CONTEXT_ILLUSTRATION_SCALE as _CASE_STUDY_CONTEXT_SCALE, CONTEXT_ARROW_START_X as _CASE_STUDY_ARROW_START_X, CONTEXT_ARROW_END_X as _CASE_STUDY_ARROW_END_X
 except ImportError:  # direct execution with pipeline/ on sys.path
-    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES
+    from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES, CONTEXT_ILLUSTRATION_SCALE as _CASE_STUDY_CONTEXT_SCALE, CONTEXT_ARROW_START_X as _CASE_STUDY_ARROW_START_X, CONTEXT_ARROW_END_X as _CASE_STUDY_ARROW_END_X
 
 NAVY = "#1F2D44"
 
@@ -905,11 +905,11 @@ def build_case_study(E, i, t0, t1, sc):
             c.drawRRect(_rr(cx-330,mid+12,260,132,18),_p("#E5F7EF"))
             E.big_text(c,"RETRIEVED PASSAGE",cx-200,mid+36,pl_size,"#21836B",230,lines=1,min_size=pl_min)
             E.big_text(c,passage or "Selected source evidence",cx-200,mid+92,p_size,"#26364D",230,lines=3,min_size=p_min)
-            arrow(c,cx-68,mid-75,cx+8,mid-18,"#6757C5",7)
-            arrow(c,cx-68,mid+78,cx+8,mid+18,"#21836B",7)
+            arrow(c,cx+_CASE_STUDY_ARROW_START_X,mid-75,cx+_CASE_STUDY_ARROW_END_X,mid-18,"#6757C5",7)
+            arrow(c,cx+_CASE_STUDY_ARROW_START_X,mid+78,cx+_CASE_STUDY_ARROW_END_X,mid+18,"#21836B",7)
             # Separate moving packets converge while retaining their source colours.
-            c.drawCircle(cx-68+78*motion,mid-75+57*motion,10,_p("#6757C5"))
-            c.drawCircle(cx-68+78*motion,mid+78-60*motion,10,_p("#21836B"))
+            c.drawCircle(cx+_CASE_STUDY_ARROW_START_X+(_CASE_STUDY_ARROW_END_X-_CASE_STUDY_ARROW_START_X)*motion,mid-75+57*motion,10,_p("#6757C5"))
+            c.drawCircle(cx+_CASE_STUDY_ARROW_START_X+(_CASE_STUDY_ARROW_END_X-_CASE_STUDY_ARROW_START_X)*motion,mid+78-60*motion,10,_p("#21836B"))
             c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#EAF3FF"))
             c.drawRRect(_rr(cx+20,mid-105,250,210,26),_p("#3273C7",1,5))
             model_pulse = 1.0 + 0.10 * math.sin(t*6)
