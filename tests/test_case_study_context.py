@@ -3,7 +3,16 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "pipeline"))
-from case_study import context_parts, case_study_footer, CONTEXT_FONT_SIZES
+from case_study import (
+    context_parts,
+    case_study_footer,
+    CONTEXT_FONT_SIZES,
+    CONTEXT_ILLUSTRATION_SCALE,
+    CONTEXT_TEXT_RIGHT_EDGE,
+    CONTEXT_LLM_LEFT_EDGE,
+    CONTEXT_ARROW_START_X,
+    CONTEXT_ARROW_END_X,
+)
 
 
 class CaseStudyContextPartsTests(unittest.TestCase):
@@ -26,6 +35,14 @@ class CaseStudyContextPartsTests(unittest.TestCase):
         for maximum, minimum in CONTEXT_FONT_SIZES.values():
             self.assertGreaterEqual(maximum, minimum)
             self.assertGreaterEqual(minimum, 22)
+
+    def test_context_packet_arrows_clear_passage_text_and_llm_card(self):
+        arrow_start = CONTEXT_ARROW_START_X * CONTEXT_ILLUSTRATION_SCALE
+        arrow_end = CONTEXT_ARROW_END_X * CONTEXT_ILLUSTRATION_SCALE
+        text_gap = arrow_start - CONTEXT_TEXT_RIGHT_EDGE
+        model_gap = CONTEXT_LLM_LEFT_EDGE - arrow_end
+        self.assertGreaterEqual(text_gap, 6)
+        self.assertGreaterEqual(model_gap, 15)
 
     def test_other_stages_keep_their_supporting_footer(self):
         self.assertEqual(case_study_footer("search", "Expense claim deadline"), "Expense claim deadline")
