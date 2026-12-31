@@ -1,3 +1,12 @@
+## 2027-01-01 — short RAG preview #151 review and context-clearance fix
+
+- Corrected exact-default preview [#151](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/52822507702) completed successfully on `feature/visual-storytelling-engine` at source commit `1f1f98f8134e8dc355d67d15b10439207cbbfbd4`. Private artifact `aination-preview-151` (ID `18270532966`, 36.1 MB; expires 2027-01-06 19:30 UTC) was downloaded and inspected.
+- Media: 81.024 s, 1080×1920, 24 fps, H.264 + AAC stereo. TTS line timing totals 77.5 s; all dialogue lines have line-level intervals, with the final Dad CTA using weighted word-timing fallback. No independent ASR/word-level sync audit was performed.
+- Inspected all 81 whole-second timeline samples and full-resolution crops for question, evidence, context, answer and caveat. Seven stages and Dad–Teen/AInation room continuity are present. The 30-day answer and Travel Policy §4 citation are visible. The context-stage packet arrows intrude into the retrieved-passage text after the 1.28× illustration scale; this is a concrete layout defect, not a general polish guess.
+- Fixed the context packet lane: `40b66fd` adds explicit geometry constants, `c82428b` adds a regression test requiring at least 6 px text clearance and 15 px model-card clearance, and `8770376` routes both arrows and packet dots through the corrected lane. This is feature-branch-only. Exact-head CI/render results for these commits have not yet been returned; the visual correction remains unverified until a fresh MP4 is inspected.
+- Preview workflow remains isolated: read-only permissions, free Kokoro, `daily.py --dry-run`, and private artifact-only upload. The job log says “Rendered + QC passed (not uploaded)”; no YouTube/social publishing step or persistent production-state commit ran.
+- Live compare after the three fix commits: feature branch 719 ahead / 2 behind `main`; merge base `9b40a195ae4c06a844c27a484dd1aa6d93afe399`. PR #35 remains open/draft. Do not rebase, merge, force-push or reconcile state files automatically. Tokenization remains deferred until the RAG pilot is accepted.
+
 ## Exact-head CI and follow-up render — 2026-12-26
 
 - Added feature-branch push triggers to the visual-engine and growth-test workflows so GitHub API commits receive CI coverage. The visual workflow now compiles `pipeline/case_study.py` and runs `tests/test_case_study_context.py` in addition to its existing renderer/storyboard checks.
