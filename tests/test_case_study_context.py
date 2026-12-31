@@ -1,4 +1,4 @@
-import inspect
+import ast
 import os
 import sys
 import unittest
@@ -14,7 +14,6 @@ from case_study import (
     CONTEXT_ARROW_START_X,
     CONTEXT_ARROW_END_X,
 )
-from scenes import build_case_study
 
 
 class CaseStudyContextPartsTests(unittest.TestCase):
@@ -47,7 +46,14 @@ class CaseStudyContextPartsTests(unittest.TestCase):
         self.assertGreaterEqual(model_gap, 15)
 
     def test_renderer_uses_the_clearance_geometry_for_arrows_and_packets(self):
-        source = inspect.getsource(build_case_study)
+        scenes_path = os.path.join(os.path.dirname(__file__), "..", "pipeline", "scenes.py")
+        with open(scenes_path, encoding="utf-8") as handle:
+            module = ast.parse(handle.read())
+        builder = next(
+            node for node in module.body
+            if isinstance(node, ast.FunctionDef) and node.name == "build_case_study"
+        )
+        source = ast.get_source_segment(open(scenes_path, encoding="utf-8").read(), builder)
         self.assertIn("cx+_CASE_STUDY_ARROW_START_X", source)
         self.assertIn("cx+_CASE_STUDY_ARROW_END_X", source)
         self.assertNotIn("cx-68", source)
