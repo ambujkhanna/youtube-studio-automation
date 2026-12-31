@@ -13,7 +13,7 @@ If anything inside a scene fails, the scene is skipped for that frame (the video
 import math, random
 import skia
 try:
-    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES
+    from .case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES, CONTEXT_ILLUSTRATION_SCALE as _CASE_STUDY_CONTEXT_SCALE, CONTEXT_ARROW_START_X as _CASE_STUDY_ARROW_START_X, CONTEXT_ARROW_END_X as _CASE_STUDY_ARROW_END_X
 except ImportError:  # direct execution with pipeline/ on sys.path
     from case_study import context_parts as _case_study_context_parts, case_study_footer as _case_study_footer, CONTEXT_FONT_SIZES as _CASE_STUDY_CONTEXT_FONT_SIZES
 
@@ -843,7 +843,7 @@ def build_case_study(E, i, t0, t1, sc):
         # selected passage, model input, cited answer, and a retrieval miss.
         # Enlarge the explanatory graphic so it uses the board instead of a tiny centre tile.
         c.save()
-        c.translate(cx, mid); c.scale(1.28, 1.28); c.translate(0, -24); c.translate(-cx, -mid)
+        c.translate(cx, mid); c.scale(_CASE_STUDY_CONTEXT_SCALE, _CASE_STUDY_CONTEXT_SCALE); c.translate(0, -24); c.translate(-cx, -mid)
         if stage == "document":
             pw, ph = 170, 230
             paper(c, cx-250, mid-110, pw, ph)
