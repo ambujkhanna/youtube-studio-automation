@@ -973,7 +973,7 @@
       "video_id": "VPLfI1zkqUI",
       "url": "https://www.youtube.com/shorts/VPLfI1zkqUI",
       "uploaded_at": "2026-12-29T23:20:01+05:30",
-      "thumbnail_checked": "2026-12-30T23:01+05:30 set"
+      "thumbnail_checked": "2026-12-31T23:22+05:30 set"
     },
     "ep055": {
       "voices": "chatterbox",
@@ -992,7 +992,27 @@
       "status": "uploaded",
       "video_id": "lqBcv5bJGmc",
       "url": "https://www.youtube.com/shorts/lqBcv5bJGmc",
-      "uploaded_at": "2026-12-30T23:01:13+05:30"
+      "uploaded_at": "2026-12-30T23:01:13+05:30",
+      "thumbnail_checked": "2026-12-31T23:21+05:30 set"
+    },
+    "ep056": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.994,
+        "ok": true
+      },
+      "title": "A2A vs MCP: Task Delegation Is Not Tool Access",
+      "rendered_at": "2026-12-31T23:12:05+05:30",
+      "duration_s": 71.1,
+      "publish_at_ist": "2027-01-01T17:15+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2939419666441956), cover set",
+      "instagram": "failed: 1) direct: [3 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [2.4 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.8 Mbps] HTTP 400: ProcessingFailedError; retriable=False; Request processing failed [1.2 Mbps] HTTP 400: ProcessingFailedErro | 2) hidden copy: processing Error: Media upload has failed with error code 2207076 | 3) FB reel copy: processing Error: Media upload has failed with error code 2207076",
+      "status": "uploaded",
+      "video_id": "BxxSE2sJBmg",
+      "url": "https://www.youtube.com/shorts/BxxSE2sJBmg",
+      "uploaded_at": "2026-12-31T23:20:55+05:30"
     }
   }
 }
