@@ -48,12 +48,13 @@ class CaseStudyContextPartsTests(unittest.TestCase):
     def test_renderer_uses_the_clearance_geometry_for_arrows_and_packets(self):
         scenes_path = os.path.join(os.path.dirname(__file__), "..", "pipeline", "scenes.py")
         with open(scenes_path, encoding="utf-8") as handle:
-            module = ast.parse(handle.read())
+            source_text = handle.read()
+        module = ast.parse(source_text)
         builder = next(
             node for node in module.body
             if isinstance(node, ast.FunctionDef) and node.name == "build_case_study"
         )
-        source = ast.get_source_segment(open(scenes_path, encoding="utf-8").read(), builder)
+        source = ast.get_source_segment(source_text, builder)
         self.assertIn("cx+_CASE_STUDY_ARROW_START_X", source)
         self.assertIn("cx+_CASE_STUDY_ARROW_END_X", source)
         self.assertNotIn("cx-68", source)
