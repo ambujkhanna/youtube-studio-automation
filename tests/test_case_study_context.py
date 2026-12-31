@@ -1,3 +1,4 @@
+import inspect
 import os
 import sys
 import unittest
@@ -13,6 +14,7 @@ from case_study import (
     CONTEXT_ARROW_START_X,
     CONTEXT_ARROW_END_X,
 )
+from scenes import build_case_study
 
 
 class CaseStudyContextPartsTests(unittest.TestCase):
@@ -43,6 +45,12 @@ class CaseStudyContextPartsTests(unittest.TestCase):
         model_gap = CONTEXT_LLM_LEFT_EDGE - arrow_end
         self.assertGreaterEqual(text_gap, 6)
         self.assertGreaterEqual(model_gap, 15)
+
+    def test_renderer_uses_the_clearance_geometry_for_arrows_and_packets(self):
+        source = inspect.getsource(build_case_study)
+        self.assertIn("cx+_CASE_STUDY_ARROW_START_X", source)
+        self.assertIn("cx+_CASE_STUDY_ARROW_END_X", source)
+        self.assertNotIn("cx-68", source)
 
     def test_other_stages_keep_their_supporting_footer(self):
         self.assertEqual(case_study_footer("search", "Expense claim deadline"), "Expense claim deadline")
