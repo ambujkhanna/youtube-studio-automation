@@ -20,6 +20,7 @@ from caption_layout import (  # Keep widescreen headline and caption safe areas 
     caption_lines,
     long_form_ass_styles,
     long_form_caption_position,
+    short_form_ass_style,
     hook_kicker_enabled,
 )
 
@@ -216,11 +217,7 @@ ass = [
     ),
 
     # Preserve the feature-branch Poppins visual identity.
-    (
-        "Style: Cap,Poppins,96,&H00FFFFFF,&H00FFFFFF,"
-        "&H00000000,&H64000000,1,0,0,0,100,100,0,0,"
-        "1,7,3,2,64,64,300,1"
-    ),
+    short_form_ass_style(),
 
     (
         "Style: Who,Poppins,40,&H00FFFFFF,&H00FFFFFF,"
