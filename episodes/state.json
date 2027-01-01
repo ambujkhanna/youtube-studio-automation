@@ -993,7 +993,7 @@
       "video_id": "lqBcv5bJGmc",
       "url": "https://www.youtube.com/shorts/lqBcv5bJGmc",
       "uploaded_at": "2026-12-30T23:01:13+05:30",
-      "thumbnail_checked": "2026-12-31T23:21+05:30 set"
+      "thumbnail_checked": "2027-01-01T23:22+05:30 set"
     },
     "ep056": {
       "voices": "chatterbox",
@@ -1012,7 +1012,27 @@
       "status": "uploaded",
       "video_id": "BxxSE2sJBmg",
       "url": "https://www.youtube.com/shorts/BxxSE2sJBmg",
-      "uploaded_at": "2026-12-31T23:20:55+05:30"
+      "uploaded_at": "2026-12-31T23:20:55+05:30",
+      "thumbnail_checked": "2027-01-01T23:21+05:30 set"
+    },
+    "ep057": {
+      "voices": "chatterbox",
+      "selfcheck": {
+        "heard": 0.982,
+        "ok": true
+      },
+      "title": "Reliable Agent Tool Execution: Validation, Retries and Stop Rules",
+      "rendered_at": "2027-01-01T23:19:35+05:30",
+      "duration_s": 74.62,
+      "publish_at_ist": "2027-01-02T19:50+05:30",
+      "thumbnail": "set (re-applied after posting: set)",
+      "subtitles": "en",
+      "facebook": "posted (reel 2189764634962800), cover set",
+      "instagram": "posted (reel 18130619875925592) with the 3 Mbps copy, designed cover",
+      "status": "uploaded",
+      "video_id": "g1OZzcB98Aw",
+      "url": "https://www.youtube.com/shorts/g1OZzcB98Aw",
+      "uploaded_at": "2027-01-01T23:21:21+05:30"
     }
   }
 }
