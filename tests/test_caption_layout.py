@@ -11,6 +11,7 @@ from caption_layout import (
     caption_lines,
     caption_font_size,
     long_form_ass_styles,
+    short_form_ass_style,
     text_units,
 )
 
@@ -181,6 +182,12 @@ class CaptionLayoutTests(unittest.TestCase):
         )
 
 
+
+    def test_portrait_caption_style_uses_lower_safe_band(self):
+        fields = short_form_ass_style().split(",")
+        self.assertEqual(fields[21], "220")
+        self.assertEqual(fields[19:21], ["64", "64"])
+
     def test_widescreen_caption_anchor_sits_below_the_board(self):
         from caption_layout import long_form_caption_position
 
@@ -208,6 +215,7 @@ class CaptionLayoutTests(unittest.TestCase):
         }
         self.assertIn("ass_safe_word", imported)
         self.assertIn("caption_chunks", imported)
+        self.assertIn("short_form_ass_style", imported)
 
 
 if __name__ == "__main__":
