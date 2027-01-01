@@ -1,3 +1,19 @@
+Last updated: 2027-01-02T01:17:00+05:30
+
+## 2027-01-02 — preview #153 completed and visually reviewed
+
+- Corrected portrait preview [#153](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53024559130) completed successfully from renderer head `72aed8a6d69fad203596b8520fb1b567551e6d2c`. Private artifact `aination-preview-153` (ID `18354408295`, 35.91 MB; SHA-256 `882934ccc7a7d24c560563d02ea48d02a6cbe806d731111a0a8fac5f6b24faa0`) expires 2027-01-07T19:34:26Z.
+- MP4 metadata: 81.024 s, 1080×1920, 24 fps, H.264 video + AAC audio. Render log records 14 Dad–Teen dialogue lines and 77.5 s total TTS; the closing CTA uses weighted word-timing fallback, so independent ASR/word-level synchronization verification remains open.
+- Systematic visual review: extracted and inspected 81 frames at 1 fps across the complete timeline, plus full-resolution crops at representative source/caption, context and grounded-answer moments. All seven evidence stages are present in order: source document, viewer question, index search, selected passage, app context assembly, grounded answer/citation, retrieval-miss caveat. Dad–Teen character continuity, room and AInation branding are preserved.
+- The context-stage geometry correction is visually verified: the purple question arrow and green retrieved-passage arrow enter the LLM card through clear channels; neither overlaps the passage copy. The context question and passage remain legible at full resolution. The 30-day answer and Travel Policy §4 citation are especially clear.
+- Remaining visual polish: burned-in captions cross the hosts' lower torso/leg area in some frames, and two-line caption groups can obscure more of the character artwork. They do not obscure the teaching board or its evidence text in inspected frames. This is a review note, not a reason for another speculative geometry change.
+- Renderer logs confirm `storyboard sidecar: skipped; case-study boards are authoritative`, as intended for this evidence-led script. TTS line timing is logged; one final CTA line uses weighted fallback, so do not claim independently verified word-level sync.
+- Preview workflow safety confirmed from the YAML and completed job log: `contents: read`, `actions: read`, free Kokoro, `python pipeline/daily.py --dry-run`, render/QC-only, and private seven-day artifact upload. Log explicitly says `Rendered + QC passed (not uploaded)`. No public YouTube/social publishing or persistent production-state commit occurred.
+- Exact-head Visual Explanation Engine run [#531](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53024559076) passed: syntax, architecture renderer contract, storyboard runtime, caption layout, video QC, storyboard audit, Rattle registration, baseline visual fixes and all-episode validation. Growth run #561 (158 tests) is a prior nearby-head pass, not represented as an exact-head run for #153.
+- Fresh compare: feature branch is **733 commits ahead / 3 behind** `main`; current main SHA `ca0d7a66d336e574925a1644cacf91317a8f3381`, merge base `9b40a195ae4c06a844c27a484dd1aa6d93afe399`. PR #35 remains open/draft. PRs #36/#37/#38 are merged into the feature workstream. Do not rebase, merge, force-push, retarget or reconcile state files automatically.
+- Status: #153 is the strongest exact-default short candidate and the context-arrow fix is visually confirmed, but formal owner acceptance is still pending. Keep PR #35 draft and tokenization deferred. No production-state or publishing changes.
+
+---
 ## 2027-01-01 follow-up — renderer wiring and regression CI
 
 - The first context-clearance test revision imported `pipeline/scenes.py` directly and failed in lightweight CI because `skia` is not installed in the unit-test environment. This was a test-harness dependency mistake, not a renderer failure. Replaced the import with an AST-only source assertion in `cd3f3aa` and made file reading resource-safe in `0375551`.
