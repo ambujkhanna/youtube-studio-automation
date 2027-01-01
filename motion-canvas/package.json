@@ -1,0 +1,22 @@
+{
+  "name": "youtube-studio-motion-canvas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Isolated Motion Canvas workspace for authored technical explainer scenes.",
+  "scripts": {
+    "serve": "vite --host 0.0.0.0",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "3.17.2",
+    "@motion-canvas/core": "3.17.2",
+    "@motion-canvas/ffmpeg": "3.17.2"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "3.17.2",
+    "@motion-canvas/vite-plugin": "3.17.2",
+    "playwright": "1.66.0",
+    "typescript": "5.8.3",
+    "vite": "5.4.21"
+  }
+}

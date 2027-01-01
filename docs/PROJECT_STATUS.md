@@ -504,13 +504,29 @@ The latest AInation checkpoints appended during this session that were stamped `
 - PR #11 follow-up commit: `099f784c6a485e1eb4bceeb5de6f9fbc82814831` on `feat/shared-growth-audit-2026-11`. A fresh workflow run is expected after this push; confirm analytics tests and read-only behavior before considering integration.
 
 
-## 2026-12-30T21:56:37+05:30 — AInation growth PR validation and read-only analytics refresh
+## 2026-12-30T22:40:00+05:30 — consolidate AInation growth work into PR #35
 
-- Merged AInation PR #64 as a test-only regression improvement (squash commit `5765b67a75fcefc4f37f2607d88be2fedf7b4026`). The added AST test verifies `pipeline/finish.py` imports `ass_safe_word` and `caption_chunks` as executable Python statements.
-- PR #11 is synchronized with main (0 commits behind) and remains open. Exact-head Growth Engine tests passed after the main sync; its latest analytics workflow run `52791292476` completed successfully.
-- The fresh analytics artifact was generated from 53 video rows with 98.1% metadata coverage. The standard Analytics API collection and growth brief succeeded.
-- Reach Basic remains unavailable because no `channel_reach_basic_a1` Reporting API job exists. The workflow did not create one: it runs `reach_reporting.py --output-dir out/analytics` without `--ensure-job`. Creating a Reporting API job remains an owner-approved manual setup only; no job creation was attempted.
-- PR #11 keeps the remaining API/data coverage and owner-review tasks open. PR #35 remains intentionally untouched and divergent from main.
+- [x] Ported PR #11's unique analytics/growth implementation, tests, and non-overlapping documentation into the AInation integration branch: analytics collection, topic performance, playlist planning, reach-reporting reader, taxonomy/radar updates, and read-only analytics workflow.
+- [x] Preserved PR #35's visual-storytelling files and caption-layout implementation; did not wholesale merge or rebase the 128-commit/663-commit divergent histories.
+- [x] Removed automated Reporting API job creation from the analytics workflow; the workflow reads existing Reach Basic reports only. No job creation or YouTube write action was performed.
+- [ ] Run full AInation test suites and exact-head render workflows after consolidation; verify RAG duration, Python/Remotion parity, narration sync, and visual QA.
+- [ ] Reconcile the growth documentation with current main and complete analytics coverage gaps (Reach Basic availability, cohort provenance, retention gaps, swipe metric availability, and owner review).
+- [ ] Close PR #11 only after the consolidated PR #35 contains and passes all required growth checks. No merge performed.
+
+
+## 2026-12-30T22:45:00+05:30 — AInation single-PR consolidation
+
+- PR #11's unique analytics/growth code, tests, workflow and supporting docs have been ported into PR #35. PR #11 was closed as superseded (not merged); its changes are retained in the consolidated branch.
+- Consolidated Growth Engine tests passed: run 52796515783. Visual explanation engine checks passed: run 52796515868. Read-only analytics workflow passed: run 52796666037.
+- Analytics artifact: 53 video rows, 100% metadata coverage. Reach Basic remains unavailable because no channel_reach_basic_a1 reporting job exists; the workflow explicitly did not create one.
+- PR #35 remains the only active AInation implementation PR. Current 16:9 Python/Remotion render is still running; merge remains gated on render duration, parity, sync and visual inspection.
+
+
+## 2026-12-30T23:05:00+05:30 — caption overlap found and corrected in preview code
+
+- Reviewed the RAG 16:9 Python artifact (103.075s) and Remotion comparison (103.104s), both 1920×1080 H.264/AAC. Durations differ by 29ms and both exceed the 90s minimum.
+- Frame review found the Python widescreen two-line captions could overlap the bottom of the teaching board. Corrected long-form caption positioning to an explicit bottom-left safe-area anchor below the board; portrait output is unchanged.
+- Regression coverage added; latest Growth and Visual Explanation tests passed. New render-only preview and baseline matrix are running; do not mark visual acceptance until their exact-head artifacts are inspected.
 
 
 ## 2026-12-30T23:30:00+05:30 — AInation consolidated PR and render follow-up

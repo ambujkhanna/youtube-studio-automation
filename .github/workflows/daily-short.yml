@@ -32,6 +32,11 @@ on:
           - "YouTube + Instagram"
           - "Facebook only"
           - "Instagram only"
+      motion_canvas_preview:
+        description: "Also render a separate silent, hard-coded Motion Canvas RAG demo (not tied to the selected script or narration)"
+        type: boolean
+        required: false
+        default: false
       episode:
         description: "Episode id, e.g. ep014 or s-ollama (empty = next in line; with Refresh thumbnails = only that video)"
         required: false
@@ -74,6 +79,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Install Motion Canvas preview dependencies
+        if: ${{ inputs.motion_canvas_preview == true && inputs.action == 'Dry run (render only, nothing uploaded)' }}
+        timeout-minutes: 10
+        run: npm ci --prefix motion-canvas
+
+      - name: Install Chromium for Motion Canvas preview
+        if: ${{ inputs.motion_canvas_preview == true && inputs.action == 'Dry run (render only, nothing uploaded)' }}
+        timeout-minutes: 10
+        run: |
+          cd motion-canvas
+          npx playwright install --with-deps chromium
 
       - name: Chatterbox voices (cached; if this fails the run uses the Kokoro voices)
         if: ${{ inputs.action != 'Refresh thumbnails' }}
@@ -249,6 +266,7 @@ jobs:
           THUMB_MARK: ${{ vars.THUMB_MARK || 'sticker' }}
           OUTRO: ${{ vars.SHORT_OUTRO || vars.OUTRO || 'on' }}
           SCRIPT_IN: ${{ inputs.script }}
+          MOTION_CANVAS_PREVIEW: ${{ inputs.motion_canvas_preview == true && inputs.action == 'Dry run (render only, nothing uploaded)' && '1' || '0' }}
           BOARD_STYLE: ${{ vars.BOARD_STYLE || 'hanging' }}
           THEME: ${{ vars.THEME || 'classic' }}
           ICON_STYLE: ${{ vars.ICON_STYLE || 'house' }}
@@ -300,7 +318,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit run state
-        if: always()
+        if: always() && inputs.action != 'Dry run (render only, nothing uploaded)'
         env:
           STATE_BOT: aination-bot
         run: |

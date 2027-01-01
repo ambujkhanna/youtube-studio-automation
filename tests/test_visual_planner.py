@@ -30,13 +30,32 @@ class VisualPlannerTests(unittest.TestCase):
     def test_playing_example_uses_actual_subword_pieces(self):
         b=plan_board('Look! The word "playing" can be split into "play" and "ing".', "How Does AI Turn Text Into Tokens?", no_icon)
         self.assertEqual(b["type"], "tokens")
-        self.assertEqual([x["label"] for x in b["items"]], ["playing", "play", "ing"])
+        self.assertEqual(b["mode"], "split")
+        self.assertEqual(b["parts"], ["play", "ing"])
 
     def test_token_number_explanation_shows_illustrative_ids(self):
         b=plan_board("Exactly! Each token gets its own number.", "How Does AI Turn Text Into Tokens?", no_icon)
         self.assertEqual(b["type"], "tokens")
-        self.assertIn("ID 01", b["items"][0]["label"])
-        self.assertIn("ID 02", b["items"][1]["label"])
+        self.assertEqual(b["mode"], "ids")
+        self.assertEqual(b["ids"], ["ID 01*", "ID 02*"])
+
+    def test_token_sequence_uses_fixed_order(self):
+        b=plan_board("The model receives the sequence of tokens.", "How Does AI Turn Text Into Tokens?", no_icon)
+        self.assertEqual(b["type"], "tokens")
+        self.assertEqual(b["mode"], "sequence")
+        self.assertEqual(b["parts"], ["play", "ing"])
+
+    def test_rag_ingestion_selects_technical_architecture(self):
+        b=plan_board("Documents are parsed, chunked and passed to an embedding model before vector storage.", "What is RAG?", no_icon)
+        self.assertEqual(b["type"], "architecture")
+        self.assertEqual(b["caption"], "OFFLINE INDEXING")
+        self.assertEqual([x["label"] for x in b["items"]], ["Documents", "Chunking", "Embeddings", "Vector store"])
+
+    def test_rag_query_selects_online_retrieval_architecture(self):
+        b=plan_board("The question becomes a query vector, then similarity search retrieves the top-K chunks and adds context for the answer.", "What is RAG?", no_icon)
+        self.assertEqual(b["type"], "architecture")
+        self.assertEqual(b["caption"], "ONLINE RETRIEVAL")
+        self.assertEqual([x["label"] for x in b["items"]], ["User query", "Query vector", "Top-K retrieval", "LLM + context"])
 
     def test_unknown_topic_does_not_force_unrelated_scene(self):
         self.assertIsNone(plan_board("A surprising story about kindness.", "Being kind", no_icon))

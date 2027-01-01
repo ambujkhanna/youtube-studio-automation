@@ -18,6 +18,20 @@ def plan_board(text, title="", auto_icon=None, kids=False):
         entries=[item("Cars","🚙","car"),item("People","🚶","people"),item("Bikes","🚲","bike"),item("Road signs","🚦","sign")]
         entries=[x for x in entries if x.get("cue")]
         if entries: return {"type":"road_scene","title":"WHAT'S ON THE ROAD","mode":"traffic","items":entries[:4]}
+    # RAG uses two distinct architecture views: offline indexing and online retrieval.
+    if re.search(r"\b(rag|retrieval[- ]augmented generation|retrieval augmented)\b",s):
+        if re.search(r"\b(document|documents|chunking|chunked|embedding|index|vector database|ingestion)\w*\b",line):
+            return {"type":"architecture","title":"RAG · KNOWLEDGE INGESTION","caption":"OFFLINE INDEXING","items":[
+                {"label":"Documents","detail":"PDF · web · files","icon":"📄","cue":cue("documents") or cue("document")},
+                {"label":"Chunking","detail":"small passages","icon":"🧩","cue":cue("chunk") or cue("chunking")},
+                {"label":"Embeddings","detail":"vectors + metadata","icon":"🧠","cue":cue("embedding")},
+                {"label":"Vector store","detail":"indexed chunks","icon":"🗄️","cue":cue("vector") or cue("database")}]}
+        if re.search(r"\b(query|question|similarity|retrieve|retrieval|rerank|context|prompt|answer)\w*\b",line):
+            return {"type":"architecture","title":"RAG · ANSWER GENERATION","caption":"ONLINE RETRIEVAL","items":[
+                {"label":"User query","detail":"question","icon":"❓","cue":cue("question") or cue("query")},
+                {"label":"Query vector","detail":"same embedding model","icon":"🧠","cue":cue("embedding") or cue("vector")},
+                {"label":"Top-K retrieval","detail":"similarity search","icon":"🔎","cue":cue("retrieve") or cue("similarity")},
+                {"label":"LLM + context","detail":"grounded response","icon":"🤖","cue":cue("context") or cue("answer")}]}
     if re.search(r"\b(water cycle|evaporat|condensat|precipitat)\w*\b",s):
         return {"type":"water_cycle","title":"THE WATER CYCLE","items":[item("Evaporation","☀️","evaporat"),item("Condensation","☁️","condensat"),item("Precipitation","🌧️","precipitat"),item("Collection","🌊","collect")]}
     if re.search(r"\b(seed|germin|sprout|plant growth|grow into a plant)\w*\b",s):
@@ -25,16 +39,14 @@ def plan_board(text, title="", auto_icon=None, kids=False):
     if re.search(r"\b(token|tokenization|tokens|word pieces)\w*\b",s) and re.search(r"\b(ai|language model|model|word|text)\w*\b",s):
         # Prefer the concrete example being spoken over arbitrary words from the sentence.
         if re.search(r"\bplaying\b", line) and re.search(r"\b(split|pieces|smaller)\b", line):
-            return {"type":"tokens","title":"ONE WORD, TWO TOKENS","items":[
-                {"label":"playing","cue":"playing"},
-                {"label":"play","cue":"play"},
-                {"label":"ing"}]}
+            return {"type":"tokens","mode":"split","title":"ONE WORD → TWO TOKENS",
+                "source":"playing","parts":["play","ing"],"cue":"playing"}
         if re.search(r"\b(number|numbers|id|ids)\b", line) and re.search(r"\b(token|piece)\w*\b", line):
-            return {"type":"tokens","title":"TOKENS GET NUMBER IDS","items":[
-                {"label":"play · ID 01"},{"label":"ing · ID 02"}]}
+            return {"type":"tokens","mode":"ids","title":"TOKENS HAVE NUMBER IDS",
+                "parts":["play","ing"],"ids":["ID 01*","ID 02*"]}
         if re.search(r"\b(sequence|sentence)\b", line) and re.search(r"\b(token|tokens)\b", line):
-            return {"type":"tokens","title":"A SEQUENCE OF TOKENS","items":[
-                {"label":"play"},{"label":"ing"},{"label":"…"}]}
+            return {"type":"tokens","mode":"sequence","title":"TOKEN SEQUENCE",
+                "parts":["play","ing"]}
         words=re.findall(r"[A-Za-z]+",text)[:4]
         if len(words)>=2: return {"type":"tokens","title":"WORDS BECOME TOKENS","items":[{"label":w} for w in words[:6]]}
     if re.search(r"\b(first|next|then|finally|process|flows through|step by step)\b",line) and re.search(r"\b(input|process|output|data|result|stage|step)\w*\b",s):
