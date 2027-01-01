@@ -206,3 +206,16 @@ def long_form_caption_position(width=1920, height=1080):
 def hook_kicker_enabled(long_form):
     """Avoid a redundant kicker colliding with the widescreen hook headline."""
     return not long_form
+
+# Keep portrait word captions below the Dad–Teen artwork while retaining
+# a conservative bottom safe area for mobile platform controls.
+SHORT_CAPTION_MARGIN_V = 220
+
+
+def short_form_ass_style():
+    """Return the portrait caption style with a lower, safer caption band."""
+    return (
+        "Style: Cap,Poppins,96,&H00FFFFFF,&H00FFFFFF,"
+        "&H00000000,&H64000000,1,0,0,0,100,100,0,0,"
+        f"1,7,3,2,64,64,{SHORT_CAPTION_MARGIN_V},1"
+    )
