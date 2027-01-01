@@ -1,3 +1,15 @@
+Last updated: 2027-01-02T01:22:00+05:30
+
+## 2027-01-02 — portrait caption clearance follow-up (render pending)
+
+- Preview #153 review confirmed the context-arrow correction: both question and retrieved-passage arrows enter the LLM card without crossing the evidence copy. The remaining visible polish issue is the portrait caption band overlapping lower torso/leg artwork in some frames.
+- Implemented a targeted portrait-only caption adjustment: `pipeline/caption_layout.py` now exposes `SHORT_CAPTION_MARGIN_V = 220` and `short_form_ass_style()`; `pipeline/finish.py` uses the helper for the portrait ASS style. Widescreen caption geometry remains unchanged. This moves captions lower while retaining a 220 px bottom margin; visual confirmation is pending.
+- Added `test_portrait_caption_style_uses_lower_safe_band` and extended the AST import guard in `tests/test_caption_layout.py`. Commits: `d1d8e28` (helper), `3f18c23` (renderer use), `e599468` (regression test).
+- Exact-input CI is running: Growth Engine [#568](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179545) and Visual Explanation Engine [#543](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179566). Corrected portrait preview [#154](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179505) is also in progress; no artifact yet. It must be inspected before claiming the caption adjustment works.
+- Before this docs-only refresh, compare was 741 ahead / 3 behind `main`; main SHA `ca0d7a66d336e574925a1644cacf91317a8f3381`, merge base `9b40a195ae4c06a844c27a484dd1aa6d93afe399`. The three main-only commits are confined to `episodes/state.json`; preserve rather than overwrite/reconcile automatically.
+- PR #35 remains open/draft. PRs #36/#37/#38 are merged into the feature workstream. No rebase, merge, force-push, retarget, publishing or production-state change. Tokenization remains deferred pending owner acceptance of the RAG pilot.
+
+---
 Last updated: 2027-01-02T01:17:00+05:30
 
 ## 2027-01-02 — preview #153 completed and visually reviewed
