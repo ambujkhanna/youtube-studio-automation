@@ -1,3 +1,15 @@
+Last updated: 2027-01-02T01:24:00+05:30
+
+## 2027-01-02 — caption-band regression CI passed; preview #154 rendering
+
+- Exact-input Growth Engine [#568](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179545) passed; job log confirms **158 tests**.
+- Exact-input Visual Explanation Engine [#543](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179566) passed, including Python syntax, renderer contract, storyboard runtime, caption-layout tests, video-QC tests, storyboard audit and all-episode validation.
+- Corrected portrait preview [#154](https://github.com/ambujkhanna/youtube-studio-automation/actions/runs/53190179505) has completed setup and free Kokoro model preparation and is currently in `Render and QC only`. No artifact is available yet. The renderer input is the portrait caption-band fix from `3f18c23`; the regression test is in `e599468`.
+- Do not mark the caption adjustment visually accepted until #154 completes and the full video is sampled/reviewed. If it passes, inspect bottom safe area, host feet/legs, two-line caption groups, board text, answer/citation and CTA.
+- The preceding #153 visual review remains valid: context arrows clear the passage copy, all seven evidence stages and Dad–Teen/AInation continuity are intact. Caption placement was the only concrete remaining polish issue.
+- Documentation and PR #35 are current through the latest docs commits. PR #35 remains open/draft; branch remains heavily diverged (746 ahead / 3 behind main before this docs-only update), with the three main-only changes confined to `episodes/state.json`. No merge/rebase/force-push/state reconciliation/publishing. Tokenization remains deferred.
+
+---
 Last updated: 2027-01-02T01:22:00+05:30
 
 ## 2027-01-02 — portrait caption clearance follow-up (render pending)
